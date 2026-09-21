@@ -9,15 +9,16 @@ type InlineFilterSelectOptionContentProps = {
   option: EnhancedSelectOptionProps;
 };
 
-const InlineFilterSelectOptionContent: FC<InlineFilterSelectOptionContentProps> = ({ option }) =>
-  !isEmpty(option?.groupVersionKind) ? (
-    <ResourceLink
-      groupVersionKind={option.groupVersionKind}
-      linkTo={false}
-      name={option?.label || option.value}
-    />
+const InlineFilterSelectOptionContent: FC<InlineFilterSelectOptionContentProps> = ({ option }) => {
+  if (!option) return null;
+
+  const name = String(option.label ?? option.value);
+
+  return !isEmpty(option?.groupVersionKind) ? (
+    <ResourceLink groupVersionKind={option.groupVersionKind} linkTo={false} name={name} />
   ) : (
     <>{option?.children}</>
   );
+};
 
 export default InlineFilterSelectOptionContent;
