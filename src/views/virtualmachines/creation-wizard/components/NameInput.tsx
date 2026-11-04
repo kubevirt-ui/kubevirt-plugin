@@ -4,9 +4,9 @@ import FormGroupHelperText from '@kubevirt-utils/components/FormGroupHelperText/
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { useNameValidation } from '@kubevirt-utils/hooks/useNameValidation';
 import {
-  getDNS1123LabelError,
-  getDNS1123LabelErrorLenient,
-} from '@kubevirt-utils/utils/validation';
+  getVMNameError,
+  getVMNameErrorLenient,
+} from '@kubevirt-utils/utils/dns1123SubdomainValidation';
 import { InputGroup, InputGroupItem, TextInput } from '@patternfly/react-core';
 
 import useVMWizardStore from '../state/vm-wizard-store/useVMWizardStore';
@@ -17,7 +17,7 @@ const NameInput: FC = () => {
   const { t } = useKubevirtTranslation();
   const { setShouldCheckVMNameProperly, setVMName, shouldCheckVMNameProperly, vmName } =
     useVMWizardStore();
-  const getError = shouldCheckVMNameProperly ? getDNS1123LabelError : getDNS1123LabelErrorLenient;
+  const getError = shouldCheckVMNameProperly ? getVMNameError : getVMNameErrorLenient;
   const { errorText, validated } = useNameValidation({ getError, name: vmName });
 
   const applyName = useCallback(

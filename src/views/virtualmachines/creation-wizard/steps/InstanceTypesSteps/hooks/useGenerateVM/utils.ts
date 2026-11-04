@@ -51,6 +51,11 @@ import {
 import { getRandomChars, isEmpty } from '@kubevirt-utils/utils/utils';
 import { AutomaticSubscriptionTypeEnum } from '@settings/tabs/ClusterTab/components/GuestManagmentSection/AutomaticSubscriptionRHELGuests/components/AutomaticSubscriptionType/utils/utils';
 import useInstanceTypeVMStore from '@virtualmachines/creation-wizard/state/instance-type-vm-store/useInstanceTypeVMStore';
+import {
+  getBootDataVolumeName,
+  getIsoBlankDataVolumeName,
+  getIsoCdromDiskName,
+} from '@virtualmachines/creation-wizard/steps/InstanceTypesSteps/hooks/useGenerateVM/bootVolumeNames';
 import { GenerateVMCallback } from '@virtualmachines/creation-wizard/steps/InstanceTypesSteps/hooks/useGenerateVM/types';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
 
@@ -114,7 +119,7 @@ export const addISOFlowToVM = (vm: V1VirtualMachine, storageClassName: string) =
   return produce(vm, (vmDraft) => {
     vmDraft.spec.dataVolumeTemplates.push({
       metadata: {
-        name: `${vmDraft.metadata.name}-volume-blank`,
+        name: getIsoBlankDataVolumeName(vmDraft.metadata.name),
       },
       spec: {
         source: {
@@ -138,7 +143,7 @@ export const addISOFlowToVM = (vm: V1VirtualMachine, storageClassName: string) =
           cdrom: {
             bus: InterfaceTypes.SATA,
           },
-          name: `${vmDraft.metadata.name}-cdrom-iso`,
+          name: getIsoCdromDiskName(vmDraft.metadata.name),
         },
         {
           bootOrder: 1,
@@ -148,10 +153,10 @@ export const addISOFlowToVM = (vm: V1VirtualMachine, storageClassName: string) =
 
     const volumes = vmDraft.spec.template.spec.volumes;
     const volumeRootDisk = volumes.find((volume) => volume.name === ROOTDISK);
-    if (volumeRootDisk) volumeRootDisk.name = `${vmDraft.metadata.name}-cdrom-iso`;
+    if (volumeRootDisk) volumeRootDisk.name = getIsoCdromDiskName(vmDraft.metadata.name);
 
     vmDraft.spec.template.spec.volumes.push({
-      dataVolume: { name: `${vmDraft.metadata.name}-volume-blank` },
+      dataVolume: { name: getIsoBlankDataVolumeName(vmDraft.metadata.name) },
       name: ROOTDISK,
     });
   });
@@ -159,7 +164,9 @@ export const addISOFlowToVM = (vm: V1VirtualMachine, storageClassName: string) =
 
 export const addSizeToROOTDISKVM = (vm: V1VirtualMachine, storage: string, isIso: boolean) => {
   return produce(vm, (vmDraft) => {
-    const dvName = `${vmDraft.metadata.name}-volume${isIso ? '-blank' : ''}`;
+    const dvName = isIso
+      ? getIsoBlankDataVolumeName(vmDraft.metadata.name)
+      : getBootDataVolumeName(vmDraft.metadata.name);
 
     const rootDisk = vmDraft.spec.dataVolumeTemplates.find((dv) => dv.metadata.name === dvName);
     if (rootDisk) {
@@ -253,7 +260,7 @@ export const generateVM: GenerateVMCallback = ({
     : DEFAULT_NETWORK_INTERFACE;
 
   const volumeArchitecture = getArchitecture(selectedBootableVolume);
-  const volumeName = `${vmName}-volume`;
+  const volumeName = getBootDataVolumeName(vmName);
 
   let emptyVM: V1VirtualMachine = {
     apiVersion: `${VirtualMachineModel.apiGroup}/${VirtualMachineModel.apiVersion}`,

@@ -1,7 +1,7 @@
 import React, { FC, ReactNode } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isDNS1123Label, isDNS1123LabelLenient } from '@kubevirt-utils/utils/validation';
+import { isVMName, isVMNameLenient } from '@kubevirt-utils/utils/dns1123SubdomainValidation';
 import { Button, Tooltip } from '@patternfly/react-core';
 
 import useVMWizardStore from '../state/vm-wizard-store/useVMWizardStore';
@@ -19,8 +19,8 @@ const VMNameConfirmationNextButton: FC<VMNameConfirmationNextButtonProps> = ({
 }) => {
   const { t } = useKubevirtTranslation();
   const { setShouldCheckVMNameProperly, shouldCheckVMNameProperly, vmName } = useVMWizardStore();
-  const isVMNameValid = isDNS1123Label(vmName);
-  const isVMNameAlmostValid = isDNS1123LabelLenient(vmName);
+  const isVMNameValid = isVMName(vmName);
+  const isVMNameAlmostValid = isVMNameLenient(vmName);
   const isVMNameInvalid = shouldCheckVMNameProperly ? !isVMNameValid : !isVMNameAlmostValid;
   const isDisabled = isSubmitting || isVMNameInvalid;
   const handleClick = () => {
