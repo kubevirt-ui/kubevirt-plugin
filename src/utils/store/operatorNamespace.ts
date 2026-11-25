@@ -32,10 +32,18 @@ const resolveOperatorNamespace = async (): Promise<string> => {
   return DEFAULT_OPERATOR_NAMESPACE;
 };
 
+const setOperatorNamespace = (ns: string): void => {
+  // Lazy import keeps the migration module out of the early Module Federation init path (CNV-102854)
+  import('@kubevirt-utils/hooks/useKubevirtUserSettings/utils/migrateLegacyKubevirtUserSettings')
+    .then(({ startLegacyKubevirtUserSettingsMigration }) =>
+      startLegacyKubevirtUserSettingsMigration(ns),
+    )
+    .catch(() => undefined);
+  operatorNamespaceSignal.value = ns;
+};
+
 resolveOperatorNamespace()
-  .then((ns) => {
-    operatorNamespaceSignal.value = ns;
-  })
+  .then(setOperatorNamespace)
   .catch(() => {
-    operatorNamespaceSignal.value = DEFAULT_OPERATOR_NAMESPACE;
+    setOperatorNamespace(DEFAULT_OPERATOR_NAMESPACE);
   });
