@@ -61,6 +61,7 @@ export type BootableVolumeWizardImageSourceValues = {
 export type BootableVolumeWizardOperatingSystemValues = {
   architecture: string;
   architectures: string[];
+  architecturesDefaultApplied: boolean;
   defaultInstanceType?: string;
   labels: Record<string, string>;
   lockedPreference?: string;

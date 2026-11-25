@@ -51,6 +51,7 @@ export const createOperatingSystemDefaultValues = (
 ): BootableVolumeWizardOperatingSystemValues => ({
   architecture: lockedPreference?.architecture ?? '',
   architectures: lockedPreference?.architecture ? [lockedPreference.architecture] : [],
+  architecturesDefaultApplied: Boolean(lockedPreference?.architecture),
   defaultInstanceType: undefined,
   labels: lockedPreference
     ? {
