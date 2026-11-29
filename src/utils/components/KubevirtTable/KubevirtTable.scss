@@ -8,16 +8,16 @@
   table-layout: fixed;
   width: 100%;
 
+  thead .pf-v6-c-table__check,
+  tbody .pf-v6-c-table__check {
+    width: 2.5rem;
+    min-width: 2.5rem;
+    max-width: 2.5rem;
+    padding-inline-end: var(--pf-t--global--spacer--sm);
+  }
+
   &.kubevirt-table__resizable {
     table-layout: auto;
-
-    thead .pf-v6-c-table__check,
-    tbody .pf-v6-c-table__check {
-      width: 2.5rem;
-      min-width: 2.5rem;
-      max-width: 2.5rem;
-      padding-inline-end: var(--pf-t--global--spacer--sm);
-    }
   }
 
   // Actions column - fixed small width for kebab menu

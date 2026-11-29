@@ -45,7 +45,6 @@ type SyncedEditorProps = {
 export const SyncedEditor: FC<SyncedEditorProps> = ({
   context = {} as SyncedEditorProps['context'],
   displayConversionError,
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   FormEditor,
   initialData = {},
   isEdit = false,
@@ -53,7 +52,6 @@ export const SyncedEditor: FC<SyncedEditorProps> = ({
   onChangeEditorType = (): void => undefined,
   telemetryResourceType,
   telemetryStepOrField,
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   YAMLEditor,
 }) => {
   const { t } = useKubevirtTranslation();

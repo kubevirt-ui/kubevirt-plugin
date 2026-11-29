@@ -2,16 +2,13 @@ import { type FC } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import AckConfirmationModal from '@kubevirt-utils/components/AckConfirmationModal/AckConfirmationModal';
-import { type VMActionTelemetry } from '@kubevirt-utils/extensions/telemetry';
+import { mapVMActionTypeToTelemetry } from '@kubevirt-utils/extensions/telemetry/utils/action-source';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { Stack, StackItem } from '@patternfly/react-core';
-import {
-  getVMNamesByNamespace,
-  runActionOnVMs,
-} from '@virtualmachines/actions/components/ConfirmMultipleVMActionsModal/utils/utils';
 
 import VMsCountByNamespacePopoverLink from './components/VMsCountByNamespacePopoverLink';
+import { getVMNamesByNamespace, runActionOnVMs } from './utils/utils';
 
 import './ConfirmMultipleVMActionsModal.scss';
 
@@ -42,6 +39,7 @@ const ConfirmMultipleVMActionsModal: FC<ConfirmMultipleVMActionsModalProps> = ({
   vms,
 }) => {
   const { t } = useKubevirtTranslation();
+
   const vmsByNamespace = getVMNamesByNamespace(vms);
   const numVMs = vms?.length;
 
@@ -50,8 +48,10 @@ const ConfirmMultipleVMActionsModal: FC<ConfirmMultipleVMActionsModalProps> = ({
   const numExcludedVMs = excludedVMs?.length;
   const totalSelectedVMs = numVMs + (numExcludedVMs ?? 0);
 
-  const actionOnVms = (): Promise<void> =>
-    runActionOnVMs(vms, action, actionType as VMActionTelemetry);
+  const actionOnVms = async (): Promise<void> => {
+    const telemetryAction = mapVMActionTypeToTelemetry(actionType);
+    await runActionOnVMs(vms, action, telemetryAction, actionType);
+  };
 
   const defaultBody = (
     <>

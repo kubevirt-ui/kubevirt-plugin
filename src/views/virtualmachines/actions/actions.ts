@@ -1,4 +1,3 @@
-import { VirtualMachineInstanceMigrationModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { VirtualMachineInstanceModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import {
@@ -6,20 +5,15 @@ import {
   type V1RemoveVolumeOptions,
   type V1StopOptions,
   type V1VirtualMachine,
-  type V1VirtualMachineInstanceMigration,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { TELEMETRY_VM_ACTION, type VMActionTelemetry } from '@kubevirt-utils/extensions/telemetry';
 import { logVMActionPerformed } from '@kubevirt-utils/extensions/telemetry/vm-actions';
 import { cancelPendingVmUploads } from '@kubevirt-utils/hooks/useInFlightToast/cancel/cancelPendingVmUploads';
 import { getStorageMigrationPlanModelForKind } from '@kubevirt-utils/resources/migrations/backends';
 import { type MultiNamespaceVirtualMachineStorageMigrationPlan } from '@kubevirt-utils/resources/migrations/constants';
-import { getRandomChars, kubevirtConsole, truncateToK8sName } from '@kubevirt-utils/utils/utils';
+import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
-import {
-  getKubevirtBaseAPIPath,
-  kubevirtK8sCreate,
-  kubevirtK8sDelete,
-} from '@multicluster/k8sRequests';
+import { getKubevirtBaseAPIPath, kubevirtK8sDelete } from '@multicluster/k8sRequests';
 import { consoleFetch, type K8sModel } from '@openshift-console/dynamic-plugin-sdk';
 
 export enum VMActionType {
@@ -112,38 +106,11 @@ export const removeVolume = async (
   body: V1RemoveVolumeOptions,
 ): Promise<string | undefined> =>
   VMActionRequest(vm, VMActionType.RemoveVolume, VirtualMachineModel, body);
-export const migrateVM = async (vm: V1VirtualMachine, node?: string): Promise<void> => {
-  const name = vm?.metadata?.name;
-  const namespace = vm?.metadata?.namespace;
-
-  const migrationData: V1VirtualMachineInstanceMigration = {
-    apiVersion: 'kubevirt.io/v1',
-    kind: 'VirtualMachineInstanceMigration',
-    metadata: {
-      name: truncateToK8sName(name, `mig-${getRandomChars(4)}`),
-    },
-    spec: {
-      vmiName: name,
-    },
-  };
-
-  if (node) migrationData.spec.addedNodeSelector = { 'kubernetes.io/hostname': node };
-
-  await kubevirtK8sCreate({
-    cluster: getCluster(vm),
-    data: migrationData,
-    model: VirtualMachineInstanceMigrationModel,
-    ns: namespace,
-  });
-};
-
-export const cancelMigration = async (vmim: V1VirtualMachineInstanceMigration): Promise<void> => {
-  await kubevirtK8sDelete({
-    cluster: vmim?.cluster,
-    model: VirtualMachineInstanceMigrationModel,
-    resource: vmim,
-  });
-};
+export {
+  cancelFailedMigrationIfPresent,
+  cancelMigration,
+  migrateVM,
+} from './computeMigrationActions';
 
 export const cancelStorageMigrationPlan = async (
   vm: V1VirtualMachine,

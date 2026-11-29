@@ -15,13 +15,10 @@ import {
   getMigrationSourceNode,
   getMigrationTargetNode,
 } from '@kubevirt-utils/resources/vmim/selectors';
-import { vmimStatuses } from '@kubevirt-utils/resources/vmim/statuses';
-import { getStatusIcon } from '@kubevirt-utils/resources/vmim/statusIcon';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useIsACMPage from '@multicluster/useIsACMPage';
-import { GenericStatus } from '@openshift-console/dynamic-plugin-sdk';
-import { Progress, ProgressMeasureLocation, Tooltip } from '@patternfly/react-core';
+import { Progress, ProgressMeasureLocation } from '@patternfly/react-core';
 
 import MigrationPolicyTooltip from './components/MigrationPolicyTooltip/MigrationPolicyTooltip';
 import useMigrationProgress from './hooks/useMigrationProgress';
@@ -71,27 +68,6 @@ export const NamespaceCell: FC<CellProps> = ({ row }) => {
         groupVersionKind={modelToGroupVersionKind(NamespaceModel)}
         name={namespace}
       />
-    </span>
-  );
-};
-
-export const StatusCell: FC<CellProps> = ({ row }) => {
-  const { vmim, vmiObj } = row;
-  const migrationPhase = getMigrationPhase(vmim);
-  const StatusIcon = getStatusIcon(migrationPhase ?? '');
-  const showTooltip =
-    migrationPhase === vmimStatuses.Failed || migrationPhase === vmimStatuses.Succeeded;
-  const endTimestamp = vmiObj?.status?.migrationState?.endTimestamp;
-  const timestampSuffix = endTimestamp ? ` ${endTimestamp}` : '';
-  const tooltipContent = `${migrationPhase}${timestampSuffix}`;
-
-  return (
-    <span data-test={`migration-status-${getName(vmim)}`}>
-      <Tooltip content={tooltipContent} hidden={!showTooltip}>
-        <span tabIndex={showTooltip ? 0 : undefined}>
-          <GenericStatus Icon={StatusIcon} title={migrationPhase} />
-        </span>
-      </Tooltip>
     </span>
   );
 };
@@ -164,5 +140,5 @@ export const CreatedCell: FC<CellProps> = ({ row }) => (
   </span>
 );
 export const ActionsCell: FC<CellProps> = ({ row }) => (
-  <MigrationActionsDropdown isKebabToggle vmim={row.vmim} />
+  <MigrationActionsDropdown isKebabToggle row={row} />
 );

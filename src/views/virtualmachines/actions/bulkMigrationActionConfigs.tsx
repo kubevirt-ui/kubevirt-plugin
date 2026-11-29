@@ -20,8 +20,7 @@ import { getCluster } from '@multicluster/helpers/selectors';
 
 import { isLiveMigratable, isRunning } from '../utils';
 
-import { migrateVM } from './actions';
-import ConfirmMultipleVMActionsModal from './components/ConfirmMultipleVMActionsModal/ConfirmMultipleVMActionsModal';
+import ConfirmBulkComputeMigrationModal from './components/ConfirmMultipleVMActionsModal/ConfirmBulkComputeMigrationModal';
 import VirtualMachineMigrateModal from './components/VirtualMachineMigration/VirtualMachineMigrationModal';
 import { BULK_ACTIONS_ID } from './hooks/constants';
 
@@ -83,9 +82,7 @@ export const createMigrateComputeConfig =
       },
       cta: () =>
         createModal(({ isOpen, onClose }) => (
-          <ConfirmMultipleVMActionsModal
-            action={migrateVM}
-            actionType="Migrate"
+          <ConfirmBulkComputeMigrationModal
             excludedVMs={!isEmpty(nonMigratableVMs) ? nonMigratableVMs : undefined}
             excludedVMsReason={
               nonMigratableVMs.length > 1
