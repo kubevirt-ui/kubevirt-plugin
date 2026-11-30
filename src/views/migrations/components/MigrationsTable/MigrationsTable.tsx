@@ -1,19 +1,21 @@
 import { type FC, useMemo } from 'react';
+import { useSearchParams } from 'react-router';
 import { type UseMigrationCardDataAndFiltersValues } from 'src/views/migrations/components/MigrationsTable/hooks/useMigrationCardData';
+import { useMigrationsTableBulkSelection } from 'src/views/migrations/components/MigrationsTable/hooks/useMigrationsTableBulkSelection';
 
 import { NodeModel } from '@kubevirt-ui-ext/kubevirt-api/console';
-import KubevirtFilterToolbar from '@kubevirt-utils/components/KubevirtFilterToolbar/KubevirtFilterToolbar';
 import KubevirtTable from '@kubevirt-utils/components/KubevirtTable/KubevirtTable';
 import { buildColumnLayout } from '@kubevirt-utils/components/KubevirtTable/utils';
 import useActiveNamespace from '@kubevirt-utils/hooks/useActiveNamespace';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useKubevirtTableColumns from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtTableColumns';
 import usePaginationWithFilters from '@kubevirt-utils/hooks/usePagination/usePaginationWithFilters';
-import { paginationDefaultValues } from '@kubevirt-utils/hooks/usePagination/utils/constants';
 import { isAllNamespaces, isEmpty } from '@kubevirt-utils/utils/utils';
 import { type K8sVerb, ListPageBody, useAccessReview } from '@openshift-console/dynamic-plugin-sdk';
-import { Pagination } from '@patternfly/react-core';
 
+import MigrationsBulkRerunButton from './components/MigrationsBulkRerunButton';
+import MigrationsBulkSelect from './components/MigrationsBulkSelect';
+import MigrationsTableToolbar from './components/MigrationsTableToolbar';
 import { getMigrationsTableColumns, getMigrationsTableRowId } from './migrationsTableDefinition';
 import { COLUMN_MANAGEMENT_ID_MIGRATIONS, MIGRATION_COLUMN_KEYS } from './utils/constants';
 
@@ -26,6 +28,7 @@ type MigrationTableProps = {
 const MigrationTable: FC<MigrationTableProps> = ({ tableData }) => {
   const { t } = useKubevirtTranslation();
   const activeNamespace = useActiveNamespace();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const {
     clearAllFilters,
@@ -44,7 +47,6 @@ const MigrationTable: FC<MigrationTableProps> = ({ tableData }) => {
   });
 
   const showNamespaceColumn = isAllNamespaces(activeNamespace);
-
   const columns = useMemo(
     () => getMigrationsTableColumns(t, showNamespaceColumn, canGetNode),
     [t, showNamespaceColumn, canGetNode],
@@ -54,6 +56,15 @@ const MigrationTable: FC<MigrationTableProps> = ({ tableData }) => {
     columnManagementID: COLUMN_MANAGEMENT_ID_MIGRATIONS,
     columns,
   });
+
+  const { selectedMigrationsCurrent, setSelectedMigrations, sortedMigrations } =
+    useMigrationsTableBulkSelection({
+      activeColumnKeys,
+      columns,
+      filteredMigrations: migrationsTableFilteredData ?? [],
+      searchParams,
+      setSearchParams,
+    });
 
   const {
     handleFilterChange: handleSetFilters,
@@ -74,32 +85,43 @@ const MigrationTable: FC<MigrationTableProps> = ({ tableData }) => {
   );
 
   const isLoaded = loaded && loadedColumns;
+  const hasMigrations = !isEmpty(migrationsTableFilteredData);
 
   return (
     <ListPageBody>
-      <div className="list-managment-group">
-        <KubevirtFilterToolbar
-          clearAllFilters={clearAllFilters}
-          columnLayout={columnLayout}
-          data={migrationsTableUnfilteredData}
-          filterDefinitions={filterDefinitions}
-          filters={filters}
-          loaded={isLoaded}
-          onSetFilters={handleSetFilters}
-        />
-        {!isEmpty(migrationsTableFilteredData) && isLoaded && (
-          <Pagination
-            className="list-managment-group__pagination"
-            isLastFullPageShown
-            itemCount={migrationsTableFilteredData?.length ?? 0}
-            onPerPageSelect={handlePerPageSelect}
-            onSetPage={handleSetPage}
-            page={pagination?.page}
-            perPage={pagination?.perPage}
-            perPageOptions={paginationDefaultValues}
-          />
-        )}
-      </div>
+      <MigrationsTableToolbar
+        clearAllFilters={clearAllFilters}
+        columnLayout={columnLayout}
+        filterDefinitions={filterDefinitions}
+        filters={filters}
+        handleSetFilters={handleSetFilters}
+        hasMigrations={hasMigrations}
+        isLoaded={isLoaded}
+        itemCount={migrationsTableFilteredData?.length ?? 0}
+        loaded={isLoaded}
+        migrationsTableUnfilteredData={migrationsTableUnfilteredData}
+        onPerPageSelect={handlePerPageSelect}
+        onSetPage={handleSetPage}
+        pagination={pagination}
+        toolbarAfterSearchContent={
+          hasMigrations ? (
+            <MigrationsBulkRerunButton
+              onRerunComplete={() => setSelectedMigrations([])}
+              selectedMigrations={selectedMigrationsCurrent}
+            />
+          ) : undefined
+        }
+        toolbarStartContent={
+          hasMigrations ? (
+            <MigrationsBulkSelect
+              filteredMigrations={sortedMigrations}
+              pagination={pagination}
+              selectedMigrations={selectedMigrationsCurrent}
+              setSelectedMigrations={setSelectedMigrations}
+            />
+          ) : undefined
+        }
+      />
       <KubevirtTable
         activeColumnKeys={activeColumnKeys}
         ariaLabel={t('Migrations table')}
@@ -112,8 +134,12 @@ const MigrationTable: FC<MigrationTableProps> = ({ tableData }) => {
         loaded={isLoaded}
         loadError={loadErrors}
         noDataMsg={t('No migrations found')}
+        onSelect={setSelectedMigrations}
         pagination={pagination}
         persistSortInUrl
+        selectable
+        selectedItems={selectedMigrationsCurrent}
+        showSelectAllCheckbox={false}
         unfilteredData={migrationsTableUnfilteredData}
       />
     </ListPageBody>

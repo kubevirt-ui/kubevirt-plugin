@@ -10,6 +10,7 @@ import {
   getMigrationTargetNode,
 } from '@kubevirt-utils/resources/vmim/selectors';
 
+import { MigrationsStatusCell as StatusCell } from './components/MigrationsStatusCell';
 import {
   ActionsCell,
   CreatedCell,
@@ -17,7 +18,6 @@ import {
   NamespaceCell,
   ProgressCell,
   SourceNodeCell,
-  StatusCell,
   TargetNodeCell,
   VMIMNameCell,
   VMNameCell,

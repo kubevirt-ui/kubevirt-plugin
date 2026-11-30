@@ -5,7 +5,7 @@ import type { ColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/ty
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { humanizeBinaryBytes } from '@kubevirt-utils/utils/humanize.js';
 import Status from '@openshift-console/dynamic-plugin-sdk/lib/app/components/status/Status';
-import { Radio } from '@patternfly/react-core';
+import { Label, Radio } from '@patternfly/react-core';
 
 import type { NodeData } from '../../utils/types';
 
@@ -90,8 +90,30 @@ const renderSelectionCell = (row: NodeData, callbacks: NodesTableCallbacks): Rea
   <SelectionCell callbacks={callbacks} row={row} />
 );
 
+type NameCellProps = {
+  nodeName: string;
+  priorFailedTargetNode?: string;
+};
+
+const NameCell: FC<NameCellProps> = ({ nodeName, priorFailedTargetNode }) => {
+  const { t } = useKubevirtTranslation();
+  const showPriorFailedLabel = priorFailedTargetNode && priorFailedTargetNode === nodeName;
+
+  return (
+    <span data-test={`node-name-${nodeName}`}>
+      {nodeName}
+      {showPriorFailedLabel && (
+        <Label className="pf-v6-u-ml-sm" color="red" data-test={`node-prior-failed-${nodeName}`}>
+          {t('Previously failed')}
+        </Label>
+      )}
+    </span>
+  );
+};
+
 export const getNodesTableColumns = (
   t: TFunction,
+  priorFailedTargetNode?: string,
 ): ColumnConfig<NodeData, NodesTableCallbacks>[] => [
   {
     key: 'selection',
@@ -103,7 +125,9 @@ export const getNodesTableColumns = (
     getValue: (row) => row.name ?? '',
     key: 'name',
     label: t('Name'),
-    renderCell: (row) => <span data-test={`node-name-${row.name}`}>{row.name}</span>,
+    renderCell: (row) => (
+      <NameCell nodeName={row.name} priorFailedTargetNode={priorFailedTargetNode} />
+    ),
     sortable: true,
   },
   {

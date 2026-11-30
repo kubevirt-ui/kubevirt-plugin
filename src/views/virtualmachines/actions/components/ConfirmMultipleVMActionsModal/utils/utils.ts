@@ -24,32 +24,59 @@ export const getNamespaces = (vms: V1VirtualMachine[]): string[] => [
 export const getClusters = (vms: V1VirtualMachine[]): string[] =>
   [...new Set(vms.map((vm) => getCluster(vm)))].filter((cluster) => cluster !== undefined);
 
-export const runActionOnVMs = async (
+export type BulkVMActionSummary = {
+  failedCount: number;
+  totalCount: number;
+};
+
+export const runActionOnVMsWithSummary = async (
   vms: V1VirtualMachine[],
   action: (vm: V1VirtualMachine) => Promise<string | void>,
-  actionType: VMActionTelemetry,
-): Promise<void> => {
+  telemetryAction: VMActionTelemetry | undefined,
+  actionTypeLabel: string,
+): Promise<BulkVMActionSummary> => {
   const results: PromiseSettledResult<string | void>[] = await Promise.allSettled(
     vms?.map((vm) => action(vm)) ?? [],
   );
 
-  if (vms.length) {
-    logVMBulkActionPerformed(actionType, vms.length);
+  if (vms.length && telemetryAction) {
+    logVMBulkActionPerformed(telemetryAction, vms.length);
   }
 
+  const actionLabel = actionTypeLabel.toLowerCase();
   const failures: PromiseRejectedResult[] = results.filter(
     (result): result is PromiseRejectedResult => result.status === 'rejected',
   );
 
-  if (failures.length === 0) {
+  for (const failure of failures) {
+    kubevirtConsole.error(`Failed to ${actionLabel}:`, failure.reason);
+  }
+
+  return { failedCount: failures.length, totalCount: vms?.length ?? 0 };
+};
+
+export const runActionOnVMs = async (
+  vms: V1VirtualMachine[],
+  action: (vm: V1VirtualMachine) => Promise<string | void>,
+  telemetryAction: VMActionTelemetry | undefined,
+  actionTypeLabel: string,
+): Promise<void> => {
+  if (!telemetryAction) {
+    kubevirtConsole.error(`Unsupported bulk action for telemetry: ${actionTypeLabel}`);
+  }
+
+  const { failedCount, totalCount } = await runActionOnVMsWithSummary(
+    vms,
+    action,
+    telemetryAction,
+    actionTypeLabel,
+  );
+
+  if (failedCount === 0) {
     return;
   }
 
-  for (const failure of failures)
-    kubevirtConsole.error(`Failed to ${actionType.toLowerCase()}:`, failure.reason);
   throw new Error(
-    `Failed to ${actionType.toLowerCase()} for ${failures.length} of ${
-      vms?.length ?? 0
-    } VirtualMachine(s)`,
+    `Failed to ${actionTypeLabel.toLowerCase()} for ${failedCount} of ${totalCount} VirtualMachine(s)`,
   );
 };

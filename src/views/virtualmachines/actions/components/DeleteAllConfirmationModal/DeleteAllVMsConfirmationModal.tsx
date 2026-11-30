@@ -53,7 +53,7 @@ const DeleteAllVMsConfirmationModal: FC<DeleteAllVMsConfirmationModalProps> = ({
   const isConfirmed = confirmationValue === numVMs.toString();
 
   const actionOnVms = (): Promise<void> =>
-    runActionOnVMs(vms, deleteVM, TELEMETRY_VM_ACTION.DELETE);
+    runActionOnVMs(vms, deleteVM, TELEMETRY_VM_ACTION.DELETE, 'Delete');
 
   const handleSearchVirtualMachines = (value: string): void => {
     setSearchVirtualMachines(value);

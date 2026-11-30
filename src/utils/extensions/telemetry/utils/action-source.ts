@@ -7,6 +7,7 @@ export const mapVMActionTypeToTelemetry = (actionType: string): undefined | VMAc
     delete: TELEMETRY_VM_ACTION.DELETE,
     migrate: TELEMETRY_VM_ACTION.MIGRATE,
     pause: TELEMETRY_VM_ACTION.PAUSE,
+    reset: TELEMETRY_VM_ACTION.RESET,
     restart: TELEMETRY_VM_ACTION.RESTART,
     snapshot: TELEMETRY_VM_ACTION.SNAPSHOT,
     start: TELEMETRY_VM_ACTION.START,

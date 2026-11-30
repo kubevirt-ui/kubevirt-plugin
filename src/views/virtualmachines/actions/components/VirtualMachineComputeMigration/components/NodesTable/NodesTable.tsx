@@ -27,15 +27,24 @@ import './NodesTable.scss';
 
 type NodesTableProps = {
   handleNodeSelection: (node: string) => void;
+  priorFailedTargetNode?: string;
   selectedNode: string;
   vm: V1VirtualMachine;
 };
 
-const NodesTable: FC<NodesTableProps> = ({ handleNodeSelection, selectedNode, vm }) => {
+const NodesTable: FC<NodesTableProps> = ({
+  handleNodeSelection,
+  priorFailedTargetNode,
+  selectedNode,
+  vm,
+}) => {
   const { t } = useKubevirtTranslation();
   const { nodesData, nodesDataLoaded, vmArch, vmiLoadError, vmiMissing, vmiNodeSelector } =
     useNodesData(vm);
-  const columns = useMemo(() => getNodesTableColumns(t), [t]);
+  const columns = useMemo(
+    () => getNodesTableColumns(t, priorFailedTargetNode),
+    [priorFailedTargetNode, t],
+  );
   const [searchValue, setSearchValue] = useState<string>('');
 
   const filteredData = useMemo(

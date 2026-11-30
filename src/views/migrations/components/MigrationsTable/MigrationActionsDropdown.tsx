@@ -1,17 +1,17 @@
 import { type FC } from 'react';
 
-import { type V1VirtualMachineInstanceMigration } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import ActionsDropdown from '@kubevirt-utils/components/ActionsDropdown/ActionsDropdown';
 
 import useVirtualMachineInstanceMigrationActionsProvider from './hooks/useVirtualMachineInstanceMigrationActionsProvider';
+import { type MigrationTableDataLayout } from './utils/utils';
 
 type MigrationActionsDropdownProps = {
   isKebabToggle?: boolean;
-  vmim: V1VirtualMachineInstanceMigration;
+  row: MigrationTableDataLayout;
 };
 
-const MigrationActionsDropdown: FC<MigrationActionsDropdownProps> = ({ isKebabToggle, vmim }) => {
-  const [actions] = useVirtualMachineInstanceMigrationActionsProvider(vmim);
+const MigrationActionsDropdown: FC<MigrationActionsDropdownProps> = ({ isKebabToggle, row }) => {
+  const [actions] = useVirtualMachineInstanceMigrationActionsProvider(row);
 
   return (
     <ActionsDropdown

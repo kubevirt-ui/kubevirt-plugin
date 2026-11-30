@@ -14,7 +14,8 @@ import {
 } from '@patternfly/react-core';
 
 export type AckConfirmationModalProps = {
-  action: () => Promise<string | void> | void;
+  /** Return `false` to keep the modal open after the action completes. */
+  action: () => Promise<string | void | false> | void | false;
   actionLabel: string;
   actionType?: string;
   checkToConfirmMessage?: string;
@@ -54,21 +55,17 @@ const AckConfirmationModal: FC<AckConfirmationModalProps> = ({
     }
     setIsSubmitting(true);
     try {
-      await action();
-      onClose();
+      const shouldClose = await action();
+      if (shouldClose !== false) {
+        onClose();
+      }
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <Modal
-      className={className}
-      isOpen={isOpen}
-      onClose={onClose}
-      onSubmit={submitHandler}
-      variant="small"
-    >
+    <Modal className={className} isOpen={isOpen} onClose={onClose} variant="small">
       <ModalHeader title={title} titleIconVariant={severityVariant ? 'warning' : undefined} />
       <ModalBody>
         <Stack hasGutter>

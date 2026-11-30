@@ -11,7 +11,7 @@ import {
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { type ColumnLayout } from '@openshift-console/dynamic-plugin-sdk';
-import { Toolbar, ToolbarContent, ToolbarToggleGroup } from '@patternfly/react-core';
+import { Toolbar, ToolbarContent, ToolbarItem, ToolbarToggleGroup } from '@patternfly/react-core';
 import { FilterIcon } from '@patternfly/react-icons';
 
 import GroupedFilterDropdown from './components/GroupedFilterDropdown';
@@ -33,6 +33,7 @@ type KubevirtFilterToolbarProps = {
   hideLabelFilter?: boolean;
   loaded?: boolean;
   onSetFilters: OnSetFilters;
+  toolbarAfterSearchContent?: ReactNode;
   toolbarEndContent?: ReactNode;
   toolbarStartContent?: ReactNode;
 };
@@ -49,6 +50,7 @@ const KubevirtFilterToolbar: FC<KubevirtFilterToolbarProps> = ({
   hideLabelFilter,
   loaded,
   onSetFilters,
+  toolbarAfterSearchContent,
   toolbarEndContent,
   toolbarStartContent,
 }) => {
@@ -120,6 +122,7 @@ const KubevirtFilterToolbar: FC<KubevirtFilterToolbarProps> = ({
             onSetFilters={onSetFilters}
           />
         </ToolbarToggleGroup>
+        {toolbarAfterSearchContent && <ToolbarItem>{toolbarAfterSearchContent}</ToolbarItem>}
         <ToolbarActions
           columnLayout={columnLayout}
           hideColumnManagement={hideColumnManagement}
