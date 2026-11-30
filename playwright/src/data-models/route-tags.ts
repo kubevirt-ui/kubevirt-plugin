@@ -20,6 +20,7 @@ const ROUTE_TAG_BY_REL_DIR = {
   'virtual-machines/detail/configuration': '@route-virtual-machines-detail-configuration',
   'virtual-machines/detail/diagnostics': '@route-virtual-machines-detail-diagnostics',
   'virtual-machines/detail/disks': '@route-virtual-machines-detail-disks',
+  'virtual-machines/detail/migration': '@route-virtual-machines-detail-migration',
   'virtual-machines/detail/network': '@route-virtual-machines-detail-network',
   'virtual-machines/detail/overview': '@route-virtual-machines-detail-overview',
   'virtual-machines/list': '@route-virtual-machines-list',
@@ -44,6 +45,8 @@ export const ROUTE_VIRTUAL_MACHINES_DETAIL_DIAGNOSTICS_TAG =
   ROUTE_TAG_BY_REL_DIR['virtual-machines/detail/diagnostics'];
 export const ROUTE_VIRTUAL_MACHINES_DETAIL_DISKS_TAG =
   ROUTE_TAG_BY_REL_DIR['virtual-machines/detail/disks'];
+export const ROUTE_VIRTUAL_MACHINES_DETAIL_MIGRATION_TAG =
+  ROUTE_TAG_BY_REL_DIR['virtual-machines/detail/migration'];
 export const ROUTE_VIRTUAL_MACHINES_DETAIL_NETWORK_TAG =
   ROUTE_TAG_BY_REL_DIR['virtual-machines/detail/network'];
 export const ROUTE_VIRTUAL_MACHINES_DETAIL_OVERVIEW_TAG =

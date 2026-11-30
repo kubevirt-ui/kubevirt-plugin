@@ -16,6 +16,7 @@ import VirtualMachineDetailConsolePage from './virtual-machine-detail-console-pa
 import VirtualMachineDetailDiagnosticsPage from './virtual-machine-detail-diagnostics-page';
 import VirtualMachineDetailDisksPage from './virtual-machine-detail-disks-page';
 import VirtualMachineDetailMetricsSnapshotsPage from './virtual-machine-detail-metrics-snapshots-page';
+import VirtualMachineDetailMigrationPage from './virtual-machine-detail-migration-page';
 import VirtualMachineDetailNavigationPage from './virtual-machine-detail-navigation-page';
 import VirtualMachineDetailNetworkPage from './virtual-machine-detail-network-page';
 import VirtualMachineDetailOverviewTabPage from './virtual-machine-detail-overview-tab-page';
@@ -38,6 +39,7 @@ export default class VirtualMachineDetailPage extends PageCommons {
   readonly diagnostics: VirtualMachineDetailDiagnosticsPage;
   readonly disks: VirtualMachineDetailDisksPage;
   readonly metricsSnapshots: VirtualMachineDetailMetricsSnapshotsPage;
+  readonly migration: VirtualMachineDetailMigrationPage;
   readonly navigation: VirtualMachineDetailNavigationPage;
   readonly network: VirtualMachineDetailNetworkPage;
   readonly overviewTab: VirtualMachineDetailOverviewTabPage;
@@ -53,6 +55,7 @@ export default class VirtualMachineDetailPage extends PageCommons {
     this.console = new VirtualMachineDetailConsolePage(page);
     this.metricsSnapshots = new VirtualMachineDetailMetricsSnapshotsPage(page);
     this.diagnostics = new VirtualMachineDetailDiagnosticsPage(page);
+    this.migration = new VirtualMachineDetailMigrationPage(page);
     this.overviewWidgets = new VirtualMachineDetailOverviewWidgetsPage(page);
     this.alerts = new VirtualMachineDetailAlertsPage(page);
     this.network = new VirtualMachineDetailNetworkPage(page);
@@ -720,8 +723,44 @@ export default class VirtualMachineDetailPage extends PageCommons {
     return this.navigation.navigateToMetrics();
   }
 
+  async navigateToMigration(): Promise<void> {
+    return this.navigation.navigateToMigration();
+  }
+
   async navigateToNetworks(): Promise<void> {
     return this.navigation.navigateToNetworks();
+  }
+
+  async waitForMigrationHistoryRow(migrationName: string, timeout?: number): Promise<boolean> {
+    return this.migration.waitForHistoryRow(migrationName, timeout);
+  }
+
+  async waitForMigrationHistoryStatus(
+    migrationName: string,
+    expectedStatus: string,
+    timeout?: number,
+  ): Promise<boolean> {
+    return this.migration.waitForHistoryStatus(migrationName, expectedStatus, timeout);
+  }
+
+  async getMigrationHistoryStatusText(migrationName: string): Promise<string> {
+    return this.migration.getHistoryStatusText(migrationName);
+  }
+
+  async getMigrationHistoryTriggerText(migrationName: string): Promise<string> {
+    return this.migration.getHistoryTriggerText(migrationName);
+  }
+
+  async isMigrationHistoryEmptyStateVisible(timeout?: number): Promise<boolean> {
+    return this.migration.isEmptyStateVisible(timeout);
+  }
+
+  async isMigrationHistoryPageTitleVisible(timeout?: number): Promise<boolean> {
+    return this.migration.isPageTitleVisible(timeout);
+  }
+
+  async waitForMigrationHistoryEmptyState(timeout?: number): Promise<boolean> {
+    return this.migration.waitForEmptyState(timeout);
   }
 
   async navigateToNetworkTabFromOverview(): Promise<void> {

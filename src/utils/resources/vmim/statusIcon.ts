@@ -12,29 +12,44 @@ import {
   UnknownIcon,
 } from '@patternfly/react-icons';
 
-const iconMapper = {
-  Failed: RedExclamationCircleIcon,
-  Paused: PausedIcon,
-  Pending: OutlinedClockIcon,
-  PreparingTarget: InProgressIcon,
-  Running: GreenRunningIcon,
-  Scheduled: OutlinedClockIcon,
-  Scheduling: OutlinedClockIcon,
-  Succeeded: GreenCheckCircleIcon,
-  Synchronizing: InProgressIcon,
-  TargetReady: InProgressIcon,
-  WaitingForSync: InProgressIcon,
+import { vmimStatuses } from './statuses';
+
+const iconMapper: Record<string, ComponentType> = {
+  [vmimStatuses.Failed]: RedExclamationCircleIcon,
+  [vmimStatuses.Paused]: PausedIcon,
+  [vmimStatuses.Pending]: OutlinedClockIcon,
+  [vmimStatuses.PreparingTarget]: InProgressIcon,
+  [vmimStatuses.Running]: GreenRunningIcon,
+  [vmimStatuses.Scheduled]: OutlinedClockIcon,
+  [vmimStatuses.Scheduling]: OutlinedClockIcon,
+  [vmimStatuses.Succeeded]: GreenCheckCircleIcon,
+  [vmimStatuses.Synchronizing]: InProgressIcon,
+  [vmimStatuses.TargetReady]: InProgressIcon,
+  [vmimStatuses.WaitingForSync]: InProgressIcon,
 };
 
-type StatusIconPhase = keyof typeof iconMapper;
+const iconMapperByLowerPhase = Object.fromEntries(
+  Object.entries(iconMapper).map(([phase, icon]) => [phase.toLowerCase(), icon]),
+) as Record<string, ComponentType>;
 
-const isStatusIconPhase = (phase: string): phase is StatusIconPhase =>
-  Object.hasOwn(iconMapper, phase);
+/**
+ * Returns the canonical PascalCase VMIM phase for a metric or API phase string.
+ * Metric labels are lowercase (e.g. "succeeded"); the API uses PascalCase ("Succeeded").
+ */
+export const getCanonicalMigrationPhase = (phase: string): string => {
+  if (!phase) {
+    return phase;
+  }
+  const match = Object.values(vmimStatuses).find(
+    (status) => status?.toLowerCase() === phase.toLowerCase(),
+  );
+  return match ?? phase;
+};
 
 /** Maps a VirtualMachineInstanceMigration phase to a status icon. */
 export const getStatusIcon = (phase: string): ComponentType => {
-  if (isStatusIconPhase(phase)) {
-    return iconMapper[phase];
+  if (!phase) {
+    return UnknownIcon;
   }
-  return UnknownIcon;
+  return iconMapperByLowerPhase[phase.toLowerCase()] ?? UnknownIcon;
 };

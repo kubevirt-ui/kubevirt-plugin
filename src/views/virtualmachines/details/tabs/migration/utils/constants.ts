@@ -7,7 +7,7 @@ export const MIGRATION_END_TIME_METRIC = 'kubevirt_vmi_migration_end_time_second
 
 // Label keys on kubevirt_vmi_migration_info.
 export const MIGRATION_INFO_LABELS = {
-  migrationName: 'migration_name',
+  migrationName: 'name',
   phase: 'phase',
   reason: 'reason',
   result: 'result',
@@ -17,7 +17,9 @@ export const MIGRATION_INFO_LABELS = {
   vmi: 'vmi',
 };
 
-export const MIGRATION_TIME_MIGRATION_NAME_LABEL = 'migration_name';
+export const MIGRATION_TIME_LABELS = {
+  migrationName: 'migration_name',
+};
 
 // Possible values of the `trigger` label on kubevirt_vmi_migration_info.
 export const MIGRATION_TRIGGER = {
