@@ -83,7 +83,7 @@ export class JiraClient {
     });
   };
 
-  /** Auto-discover custom field IDs for "Story Points" and "Activity Type" (cached). */
+  /** Auto-discover custom field IDs for Story Points, Activity Type, and Severity (cached). */
   discoverCustomFields = async (): Promise<DiscoveredFields> => {
     if (this.fieldCache) {
       return this.fieldCache;
@@ -92,9 +92,11 @@ export class JiraClient {
     const fields = await this.getAllFields();
     const storyPointsField = fields.find((field) => field.name.toLowerCase() === 'story points');
     const activityTypeField = fields.find((field) => field.name.toLowerCase() === 'activity type');
+    const severityField = fields.find((field) => field.name.toLowerCase() === 'severity');
 
     this.fieldCache = {
       activityTypeFieldId: activityTypeField?.id ?? null,
+      severityFieldId: severityField?.id ?? null,
       storyPointsFieldId: storyPointsField?.id ?? null,
     };
     return this.fieldCache;
