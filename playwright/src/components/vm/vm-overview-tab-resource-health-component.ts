@@ -16,7 +16,7 @@ export default class VmOverviewTabResourceHealthComponent extends BaseComponent 
   );
   private readonly _clusterStatusWidget = this.testId('cluster-status-widget');
   private readonly _clusterUtilizationWidget = this.testId('cluster-utilization-widget');
-  private readonly _guestAgentIssuesWidget = this.testId('guest-agent-issues-widget');
+  private readonly _guestAgentIssuesWidget = this.testId('vm-management-tools-widget');
   private readonly _migrationsWidget = this.testId('migrations-widget');
   private readonly _resourceAllocationWidget = this.testId('resource-allocation-widget');
   private readonly _vmAlertsWidget = this.testId('vm-alerts-widget');
@@ -138,10 +138,10 @@ export default class VmOverviewTabResourceHealthComponent extends BaseComponent 
   async getHealthSectionWidgetsVisibility(
     timeout = TestTimeouts.DEFAULT,
   ): Promise<{ allVisible: boolean; missing: string[] }> {
+    // VM management tools is exception-based and may be hidden when healthy.
     const widgets: { name: string; locator: ReturnType<typeof this.locator> }[] = [
       { name: 'vm-alerts-widget', locator: this._vmAlertsWidget },
       { name: 'vm-statuses-card', locator: this._vmStatusesCard },
-      { name: 'guest-agent-issues-widget', locator: this._guestAgentIssuesWidget },
     ];
     const missing: string[] = [];
     for (const { name, locator } of widgets) {
@@ -412,12 +412,6 @@ export default class VmOverviewTabResourceHealthComponent extends BaseComponent 
       .then(() => true)
       .catch(() => false);
     if (!statusesVisible) missing.push('vm-statuses-card');
-
-    const guestVisible = await this._guestAgentIssuesWidget
-      .waitFor({ state: 'visible', timeout })
-      .then(() => true)
-      .catch(() => false);
-    if (!guestVisible) missing.push('guest-agent-issues-widget');
 
     return { allVisible: missing.length === 0, missing };
   }

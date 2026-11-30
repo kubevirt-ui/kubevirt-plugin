@@ -15,7 +15,7 @@ export default class VmOverviewTabComponent extends BaseComponent {
   private readonly _filterToolbarProjectButton = this._filterToolbar.locator('button', {
     hasText: 'Project',
   });
-  private readonly _guestAgentIssuesWidget = this.testId('guest-agent-issues-widget');
+  private readonly _guestAgentIssuesWidget = this.testId('vm-management-tools-widget');
   private readonly _migrationsWidget = this.testId('migrations-widget');
   private readonly _nodeLoadDistributionTitle = this.locator('.pf-v6-c-card__title-text', {
     hasText: 'Node load distribution',

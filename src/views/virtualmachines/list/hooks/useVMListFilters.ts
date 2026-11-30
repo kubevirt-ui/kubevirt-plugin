@@ -27,6 +27,7 @@ import { getIPFilter } from '../filters/getIPFilter';
 import { getMemoryFilter } from '../filters/getMemoryFilter';
 import { getNADsFilter } from '../filters/getNADsFilter';
 import { getOSFilter } from '../filters/getOSFilter';
+import { getPanicDetectionFilter } from '../filters/getPanicDetectionFilter';
 import { getSchedulingFilter } from '../filters/getSchedulingFilter';
 import { getStatusFilter } from '../filters/getStatusFilter';
 import useArchitectureFilter from '../filters/useArchitectureFilter';
@@ -89,6 +90,7 @@ const useVMListFilters = (
       getSchedulingFilter(t),
       nodeFilter,
       getGuestAgentFilter(t),
+      getPanicDetectionFilter(t),
       getDescriptionFilter(t),
       getCPUFilter(t, vmiMapper, instanceTypeMapper),
       getMemoryFilter(t, vmiMapper, instanceTypeMapper),

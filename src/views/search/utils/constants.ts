@@ -16,6 +16,11 @@ export enum GuestAgentStatus {
   REPORTING = 'reporting',
 }
 
+export enum PanicDetectionStatus {
+  CONFIGURED = 'configured',
+  NOT_CONFIGURED = 'notConfigured',
+}
+
 export const singleStringFields = new Set([
   VirtualMachineRowFilterType.DateCreatedFrom,
   VirtualMachineRowFilterType.DateCreatedTo,
