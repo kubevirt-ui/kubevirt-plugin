@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react';
 
 import { VirtualMachineClusterInstancetypeModelRef } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { V1beta1VirtualMachineClusterInstancetype } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
+import useCanPatchFeaturesConfigMap from '@kubevirt-utils/hooks/useCanPatchFeaturesConfigMap';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useKubevirtUserSettingsTableColumns from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettingsTableColumns';
 import { PaginationState } from '@kubevirt-utils/hooks/usePagination/utils/types';
@@ -28,6 +29,12 @@ const useClusterInstancetypeListColumns: UseClusterInstancetypeListColumns = (pa
   const { t } = useKubevirtTranslation();
   const isACMPage = useIsACMPage();
   const cluster = useClusterParam();
+
+  // Family status reveals family availability, so the whole column (header and column
+  // management included) exists only for users who can patch the features ConfigMap. Fails
+  // closed while the access review is loading. Rows from other clusters are gated per cell.
+  const [canPatchFeaturesConfigMap, canPatchLoading] = useCanPatchFeaturesConfigMap();
+  const showFamilyStatusColumn = canPatchFeaturesConfigMap && !canPatchLoading;
 
   const sorting = useCallback(
     (direction, path) => columnSorting(data, direction, pagination, path),
@@ -73,17 +80,21 @@ const useClusterInstancetypeListColumns: UseClusterInstancetypeListColumns = (pa
         id: 'vendor',
         title: t('Vendor'),
       },
-      {
-        id: 'familyStatus',
-        title: t('Family status'),
-      },
+      ...(showFamilyStatusColumn
+        ? [
+            {
+              id: 'familyStatus',
+              title: t('Family status'),
+            },
+          ]
+        : []),
       {
         id: '',
         props: { className: 'pf-v6-c-table__action' },
         title: '',
       },
     ],
-    [t, isACMPage, sorting, sortingMemory],
+    [t, isACMPage, cluster, showFamilyStatusColumn, sorting, sortingMemory],
   );
 
   const [activeColumns, , loadedColumns] =
