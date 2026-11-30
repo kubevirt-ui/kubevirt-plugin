@@ -1,5 +1,6 @@
 import { type FC } from 'react';
 
+import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import {
   Button,
@@ -23,6 +24,7 @@ export type BulkMigrateFailuresModalState = {
 type BulkMigrateFailuresModalProps = BulkMigrateFailuresModalState & {
   isOpen: boolean;
   onClose: () => void;
+  vms: V1VirtualMachine[];
 };
 
 const BulkMigrateFailuresModal: FC<BulkMigrateFailuresModalProps> = ({
@@ -31,6 +33,7 @@ const BulkMigrateFailuresModal: FC<BulkMigrateFailuresModalProps> = ({
   isOpen,
   onClose,
   totalCount,
+  vms,
 }) => {
   const { t } = useKubevirtTranslation();
 
@@ -44,7 +47,7 @@ const BulkMigrateFailuresModal: FC<BulkMigrateFailuresModalProps> = ({
             failedToStartVmsByNamespace={failedToStartVmsByNamespace}
             totalCount={totalCount}
           />
-          <BulkMigrateMonitorMigrationsSection onClose={onClose} />
+          <BulkMigrateMonitorMigrationsSection onClose={onClose} vms={vms} />
         </Stack>
       </ModalBody>
       <ModalFooter>

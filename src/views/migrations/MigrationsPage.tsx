@@ -1,13 +1,15 @@
 import { type FC } from 'react';
 import { Link } from 'react-router';
 
+import ClusterProjectDropdown from '@kubevirt-utils/components/ClusterProjectDropdown/ClusterProjectDropdown';
 import DurationDropdown from '@kubevirt-utils/components/DurationOption/DurationDropdown';
 import DurationOption from '@kubevirt-utils/components/DurationOption/DurationOption';
+import useActiveNamespace from '@kubevirt-utils/hooks/useActiveNamespace';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useLocalStorage from '@kubevirt-utils/hooks/useLocalStorage';
-import { VirtualMachineModelRef } from '@kubevirt-utils/models';
-import { getNamespacePathSegment } from '@kubevirt-utils/utils/utils';
-import { DocumentTitle, useActiveNamespace } from '@openshift-console/dynamic-plugin-sdk';
+import useActiveClusterParam from '@multicluster/hooks/useActiveClusterParam';
+import { getVMListURL } from '@multicluster/urls';
+import { DocumentTitle } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -24,7 +26,8 @@ import './MigrationsPage.scss';
 
 const MigrationsPage: FC = () => {
   const { t } = useKubevirtTranslation();
-  const [activeNamespace] = useActiveNamespace();
+  const activeNamespace = useActiveNamespace();
+  const cluster = useActiveClusterParam();
 
   const [duration, setDuration] = useLocalStorage(
     MIGRATIONS_DURATION_KEY,
@@ -40,12 +43,11 @@ const MigrationsPage: FC = () => {
     <>
       <DocumentTitle>{t('Compute migrations')}</DocumentTitle>
       <div className="migrations-page__layout">
+        <ClusterProjectDropdown includeAllClusters includeAllProjects />
         <PageSection className="migrations-page__sticky-header" hasBodyWrapper={false}>
           <Breadcrumb>
             <BreadcrumbItem>
-              <Link
-                to={`/k8s/${getNamespacePathSegment(activeNamespace)}/${VirtualMachineModelRef}`}
-              >
+              <Link to={getVMListURL(cluster ?? undefined, activeNamespace)}>
                 {t('Virtualization')}
               </Link>
             </BreadcrumbItem>
