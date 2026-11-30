@@ -49,6 +49,8 @@ export type JiraIssueFields = {
   components: JiraComponent[];
   description: unknown;
   fixVersions: JiraVersion[];
+  /** Jira "Affects Version/s" (`versions` on the issue). */
+  versions: JiraVersion[];
   issuelinks: JiraIssueLink[];
   issuetype: JiraIssueType;
   labels: string[];
@@ -86,10 +88,13 @@ export type JiraCreateIssuePayload = {
     project: { key: string };
     reporter?: { accountId: string } | null;
     summary: string;
+    /** Jira "Affects Version/s" on create. */
+    versions?: Array<{ id: string }>;
   };
 };
 
 export type DiscoveredFields = {
   activityTypeFieldId: null | string;
+  severityFieldId: null | string;
   storyPointsFieldId: null | string;
 };

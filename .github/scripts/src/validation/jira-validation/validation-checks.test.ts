@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import type { JiraClient } from '../../jira-client';
-import type { JiraIssue } from '../../types/index';
+import type { DiscoveredFields, JiraIssue } from '../../types/index';
 import { REQUIRED_COMPONENT } from '../../types/index';
 import { validateTicket } from './validation-checks';
 
@@ -23,8 +23,10 @@ const baseIssue = (overrides: Partial<JiraIssue['fields']> = {}): JiraIssue => (
       statusCategory: { key: 'new', name: 'To Do' },
     },
     summary: 'Example ticket',
+    versions: [{ archived: false, id: '2', name: 'CNV v5.0.0', released: true }],
     customfield_10016: 3,
     customfield_10464: { value: 'Product / Portfolio Work' },
+    customfield_10840: { value: 'Moderate' },
     ...overrides,
   },
   id: '1',
@@ -32,11 +34,13 @@ const baseIssue = (overrides: Partial<JiraIssue['fields']> = {}): JiraIssue => (
   self: 'https://example.test/CNV-1',
 });
 
-const mockJira = (): JiraClient =>
+const mockJira = (discovered: Partial<DiscoveredFields> = {}): JiraClient =>
   ({
     discoverCustomFields: async () => ({
       activityTypeFieldId: 'customfield_10464',
+      severityFieldId: 'customfield_10840',
       storyPointsFieldId: 'customfield_10016',
+      ...discovered,
     }),
   }) as JiraClient;
 
@@ -61,13 +65,70 @@ describe('validateTicket priority check', () => {
   });
 
   it('fails when priority is missing', async () => {
+    const checks = await validateTicket(mockJira(), baseIssue({ priority: null }), '5.1.0', 'main');
+    const priorityCheck = checks.find((check) => check.name === 'Priority');
+    assert.equal(priorityCheck?.passed, false);
+  });
+});
+
+describe('validateTicket severity check', () => {
+  it('passes when severity is a valid option', async () => {
+    const checks = await validateTicket(mockJira(), baseIssue(), '5.1.0', 'main');
+    const severityCheck = checks.find((check) => check.name === 'Severity');
+    assert.equal(severityCheck?.passed, true);
+    assert.match(severityCheck?.message ?? '', /Severity: Moderate/);
+  });
+
+  it('fails when severity is missing', async () => {
     const checks = await validateTicket(
       mockJira(),
-      baseIssue({ priority: null }),
+      baseIssue({ customfield_10840: null }),
       '5.1.0',
       'main',
     );
-    const priorityCheck = checks.find((check) => check.name === 'Priority');
-    assert.equal(priorityCheck?.passed, false);
+    const severityCheck = checks.find((check) => check.name === 'Severity');
+    assert.equal(severityCheck?.passed, false);
+    assert.match(severityCheck?.message ?? '', /Severity is not set/);
+  });
+
+  it('fails when severity is not an allowed value', async () => {
+    const checks = await validateTicket(
+      mockJira(),
+      baseIssue({ customfield_10840: { value: 'Blocker' } }),
+      '5.1.0',
+      'main',
+    );
+    const severityCheck = checks.find((check) => check.name === 'Severity');
+    assert.equal(severityCheck?.passed, false);
+    assert.match(severityCheck?.message ?? '', /must be Critical, Important, Moderate, or Low/);
+    assert.match(severityCheck?.message ?? '', /current: Blocker/);
+  });
+
+  it('fails when the Severity field cannot be discovered', async () => {
+    const checks = await validateTicket(
+      mockJira({ severityFieldId: null }),
+      baseIssue(),
+      '5.1.0',
+      'main',
+    );
+    const severityCheck = checks.find((check) => check.name === 'Severity');
+    assert.equal(severityCheck?.passed, false);
+    assert.match(severityCheck?.message ?? '', /Could not discover "Severity" custom field/);
+  });
+});
+
+describe('validateTicket affects version check', () => {
+  it('passes when at least one affects version is set', async () => {
+    const checks = await validateTicket(mockJira(), baseIssue(), '5.1.0', 'main');
+    const affectsCheck = checks.find((check) => check.name === 'Affects Version/s');
+    assert.equal(affectsCheck?.passed, true);
+    assert.match(affectsCheck?.message ?? '', /Affects version: CNV v5.0.0/);
+  });
+
+  it('fails when affects versions are empty', async () => {
+    const checks = await validateTicket(mockJira(), baseIssue({ versions: [] }), '5.1.0', 'main');
+    const affectsCheck = checks.find((check) => check.name === 'Affects Version/s');
+    assert.equal(affectsCheck?.passed, false);
+    assert.match(affectsCheck?.message ?? '', /Affects Version\/s is not set/);
   });
 });

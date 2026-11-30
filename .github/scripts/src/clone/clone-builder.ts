@@ -65,5 +65,18 @@ export const buildClonePayload = (
     }
   }
 
+  if (discoveredFields.severityFieldId) {
+    const severityValue = fields[discoveredFields.severityFieldId as `customfield_${string}`];
+    if (isCustomFieldOption(severityValue)) {
+      payload.fields[discoveredFields.severityFieldId as `customfield_${string}`] = {
+        id: severityValue.id,
+      };
+    }
+  }
+
+  if (fields.versions.length > 0) {
+    payload.fields.versions = fields.versions.map((ver) => ({ id: ver.id }));
+  }
+
   return payload;
 };
