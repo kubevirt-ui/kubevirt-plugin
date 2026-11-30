@@ -10,7 +10,8 @@ const SUITE = 'VM Migrations tab history';
 const getVmimPhase = (vmim: KubernetesResource | null): string =>
   String((vmim?.status as { phase?: string } | undefined)?.phase ?? '');
 
-test.describe(
+// kubevirt_vmi_migration_info (and related migration history metrics) ship in CNV 5.1+.
+test.describe.skip(
   SUITE,
   {
     tag: [
@@ -19,6 +20,10 @@ test.describe(
       '@tier2-migration-history',
       ADMIN_ONLY_TAG,
     ],
+    annotation: {
+      type: 'skip',
+      description: 'Requires CNV 5.1 for kubevirt_vmi_migration_info metric',
+    },
   },
   () => {
     test('Migrations tab shows empty state when VM has no compute migrations', async ({
