@@ -5,6 +5,7 @@ import {
   type V1VirtualMachineInstance,
   type V1VirtualMachineInstanceGuestAgentInfo,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
+import type { SimplifiedAlert } from '@kubevirt-utils/components/AlertsCard/utils/types';
 import NUMABadge from '@kubevirt-utils/components/badges/NUMABadge/NUMABadge';
 import CPUMemory from '@kubevirt-utils/components/CPUMemory/CPUMemory';
 import { getCPUMemoryTitle } from '@kubevirt-utils/components/CPUMemory/utils';
@@ -29,6 +30,7 @@ import OverviewDetailsIdentityItems from './OverviewDetailsIdentityItems';
 import TemplateDescription from './TemplateDescription';
 
 type OverviewDetailsDescriptionListProps = {
+  alerts?: SimplifiedAlert[];
   cpuMemoryVM: V1VirtualMachine;
   guestAgentData: V1VirtualMachineInstanceGuestAgentInfo;
   isLoading: boolean;
@@ -37,6 +39,7 @@ type OverviewDetailsDescriptionListProps = {
 };
 
 const OverviewDetailsDescriptionList: FC<OverviewDetailsDescriptionListProps> = ({
+  alerts,
   cpuMemoryVM,
   guestAgentData,
   isLoading,
@@ -76,6 +79,7 @@ const OverviewDetailsDescriptionList: FC<OverviewDetailsDescriptionListProps> = 
   return (
     <DescriptionList isHorizontal>
       <OverviewDetailsIdentityItems
+        alerts={alerts}
         timestamp={timestamp}
         timestampPluralized={timestampPluralized}
         treeViewFoldersEnabled={treeViewFoldersEnabled}

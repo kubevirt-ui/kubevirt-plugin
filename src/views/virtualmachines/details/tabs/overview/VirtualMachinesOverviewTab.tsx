@@ -1,4 +1,4 @@
-import { type FC, useRef } from 'react';
+import { type FC, useMemo, useRef } from 'react';
 
 import AlertsCard from '@kubevirt-utils/components/AlertsCard/AlertsCard';
 import useContainerWidth from '@kubevirt-utils/hooks/useContainerWidth';
@@ -26,6 +26,10 @@ const VirtualMachinesOverviewTab: FC<NavPageComponentProps> = ({
   obj: vm,
 }) => {
   const vmAlerts = useVMAlerts(vm);
+  const flatAlerts = useMemo(
+    () => [...(vmAlerts.critical ?? []), ...(vmAlerts.warning ?? []), ...(vmAlerts.info ?? [])],
+    [vmAlerts],
+  );
   const { error, loaded, pod, vmi } = useVMIAndPodForVM(
     getName(vm),
     getNamespace(vm),
@@ -47,6 +51,7 @@ const VirtualMachinesOverviewTab: FC<NavPageComponentProps> = ({
             <Grid hasGutter>
               <GridItem>
                 <VirtualMachinesOverviewTabDetails
+                  alerts={flatAlerts}
                   guestAgentData={guestAgentData}
                   instanceTypeExpandedSpec={instanceTypeExpandedSpec}
                   isLoading={isLoading}

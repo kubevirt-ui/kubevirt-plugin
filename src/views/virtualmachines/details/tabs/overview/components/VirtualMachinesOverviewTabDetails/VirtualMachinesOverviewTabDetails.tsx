@@ -6,6 +6,7 @@ import {
   type V1VirtualMachineInstance,
   type V1VirtualMachineInstanceGuestAgentInfo,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
+import type { SimplifiedAlert } from '@kubevirt-utils/components/AlertsCard/utils/types';
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { Card, CardBody, CardTitle, Divider, Grid, GridItem } from '@patternfly/react-core';
@@ -17,6 +18,7 @@ import VirtualMachinesOverviewTabDetailsConsoleWrapper from './components/Virtua
 import './virtual-machines-overview-tab-details.scss';
 
 type VirtualMachinesOverviewTabDetailsProps = {
+  alerts?: SimplifiedAlert[];
   guestAgentData: V1VirtualMachineInstanceGuestAgentInfo;
   instanceTypeExpandedSpec: V1VirtualMachine;
   isLoading: boolean;
@@ -25,6 +27,7 @@ type VirtualMachinesOverviewTabDetailsProps = {
 };
 
 const VirtualMachinesOverviewTabDetails: FC<VirtualMachinesOverviewTabDetailsProps> = ({
+  alerts,
   guestAgentData,
   instanceTypeExpandedSpec,
   isLoading,
@@ -54,6 +57,7 @@ const VirtualMachinesOverviewTabDetails: FC<VirtualMachinesOverviewTabDetailsPro
           <Grid>
             <GridItem span={5}>
               <OverviewDetailsDescriptionList
+                alerts={alerts}
                 cpuMemoryVM={cpuMemoryVM}
                 guestAgentData={guestAgentData}
                 isLoading={isLoading}
