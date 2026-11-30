@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { AlertType, type SimplifiedAlert } from '@kubevirt-utils/components/AlertsCard/utils/types';
 import { alertIcon } from '@kubevirt-utils/components/AlertsCard/utils/utils';
+import { getPanicAlertDisplayName } from '@kubevirt-utils/components/PanicDeviceDescriptionItem/utils/panicAlerts';
 import Timestamp from '@kubevirt-utils/components/Timestamp/Timestamp';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 
@@ -21,6 +22,7 @@ const AlertStatusItem: FC<AlertStatusItemProps> = ({ alertDetails, alertType }) 
 
   const linkText =
     alertType === AlertType.Critical ? t('View alert') : t('View {{alertType}}', { alertType });
+  const displayName = getPanicAlertDisplayName(alertName, t);
 
   return (
     <div className="alert-item">
@@ -40,7 +42,7 @@ const AlertStatusItem: FC<AlertStatusItemProps> = ({ alertDetails, alertType }) 
             </span>
           </div>
           <div className="alert-name" title={alertName}>
-            {alertName}
+            {displayName}
           </div>
           <span className="alert-item__text co-break-word">{description}</span>
           <div className="alert-item__more">

@@ -4,6 +4,7 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
+import type { SimplifiedAlert } from '@kubevirt-utils/components/AlertsCard/utils/types';
 import ArchitectureLabel from '@kubevirt-utils/components/ArchitectureLabel/ArchitectureLabel';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
@@ -11,15 +12,17 @@ import { getLabel, getName, getVMStatus } from '@kubevirt-utils/resources/shared
 import { getArchitecture } from '@kubevirt-utils/resources/vm';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { Timestamp } from '@openshift-console/dynamic-plugin-sdk';
-import { Flex, Split, SplitItem } from '@patternfly/react-core';
+import { Flex, Split, SplitItem, Stack, StackItem } from '@patternfly/react-core';
 import VMNotMigratableLabel from '@virtualmachines/list/components/VMNotMigratableLabel/VMNotMigratableLabel';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
 import { printableVMStatus } from '@virtualmachines/utils';
 
+import PanicDetectedStatusLink from './PanicDetectedStatusLink';
 import VirtualMachineMigrationPercentage from './VirtualMachineMigrationPercentage';
 import StatusPopover from './VirtualMachineStatusWithPopover/VirtualMachineStatusWithPopover';
 
 type OverviewDetailsIdentityItemsProps = {
+  alerts?: SimplifiedAlert[];
   timestamp: { time: string; value: number } | string;
   timestampPluralized: string;
   treeViewFoldersEnabled: boolean;
@@ -28,6 +31,7 @@ type OverviewDetailsIdentityItemsProps = {
 };
 
 const OverviewDetailsIdentityItems: FC<OverviewDetailsIdentityItemsProps> = ({
+  alerts = [],
   timestamp,
   timestampPluralized,
   treeViewFoldersEnabled,
@@ -59,15 +63,22 @@ const OverviewDetailsIdentityItems: FC<OverviewDetailsIdentityItemsProps> = ({
       <DescriptionItem
         data-test="virtual-machine-overview-details-status"
         descriptionData={
-          <Split hasGutter isWrappable>
-            <SplitItem>
-              <StatusPopover vm={vm} vmi={vmi} />
-              {vmPrintableStatus === printableVMStatus.Migrating && (
-                <VirtualMachineMigrationPercentage vm={vm} />
-              )}
-            </SplitItem>
-            <VMNotMigratableLabel vm={vm} />
-          </Split>
+          <Stack>
+            <StackItem>
+              <Split hasGutter isWrappable>
+                <SplitItem>
+                  <StatusPopover vm={vm} vmi={vmi} />
+                  {vmPrintableStatus === printableVMStatus.Migrating && (
+                    <VirtualMachineMigrationPercentage vm={vm} />
+                  )}
+                </SplitItem>
+                <VMNotMigratableLabel vm={vm} />
+              </Split>
+            </StackItem>
+            <StackItem>
+              <PanicDetectedStatusLink alerts={alerts} />
+            </StackItem>
+          </Stack>
         }
         descriptionHeader={t('Status')}
       />
