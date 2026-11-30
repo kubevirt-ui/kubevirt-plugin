@@ -1,0 +1,133 @@
+import { consoleFetch } from '@openshift-console/dynamic-plugin-sdk';
+import { act, renderHook } from '@testing-library/react';
+
+import useCaExchange from './useCaExchange';
+
+jest.mock('@openshift-console/dynamic-plugin-sdk', () => ({
+  consoleFetch: jest.fn(),
+}));
+
+const mockConsoleFetch = consoleFetch as jest.MockedFunction<typeof consoleFetch>;
+
+const successResponse = (payload: unknown, ok = true, status = 200) =>
+  ({
+    json: async () => payload,
+    ok,
+    status,
+    statusText: status === 200 ? 'OK' : 'Bad Request',
+  }) as Response;
+
+describe('useCaExchange', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('posts the source and target ManagedCluster names', async () => {
+    mockConsoleFetch.mockResolvedValueOnce(
+      successResponse({
+        clusterA: { caVerified: true, cluster: 'source-cluster' },
+        clusterB: { caVerified: true, cluster: 'target-cluster' },
+        status: 'success',
+      }),
+    );
+
+    const { result } = renderHook(() =>
+      useCaExchange(
+        '/api/proxy/plugin/kubevirt-plugin/mtv-advisor',
+        true,
+        'source-cluster',
+        'target-cluster',
+      ),
+    );
+
+    await act(async () => {
+      await result.current.exchange();
+    });
+
+    expect(mockConsoleFetch).toHaveBeenCalledWith(
+      '/api/proxy/plugin/kubevirt-plugin/mtv-advisor/api/v1/proxy-cclm/ca-exchange',
+      {
+        body: JSON.stringify({ clusterA: 'source-cluster', clusterB: 'target-cluster' }),
+        headers: { 'Content-Type': 'application/json' },
+        method: 'POST',
+      },
+    );
+    expect(result.current.state).toBe('success');
+    expect(result.current.isReady).toBe(true);
+  });
+
+  it('marks successful responses with warnings as ready with warnings', async () => {
+    mockConsoleFetch.mockResolvedValueOnce(
+      successResponse({
+        status: 'success',
+        warnings: [{ cluster: 'target-cluster', code: 'CA_LIMIT', message: 'Approaching limit' }],
+      }),
+    );
+
+    const { result } = renderHook(() => useCaExchange('/advisor', true, 'source', 'target'));
+
+    await act(async () => {
+      await result.current.exchange();
+    });
+
+    expect(result.current.state).toBe('warning');
+    expect(result.current.isReady).toBe(true);
+    expect(result.current.response?.warnings).toHaveLength(1);
+  });
+
+  it('does not mark a partial exchange as ready', async () => {
+    mockConsoleFetch.mockResolvedValueOnce(successResponse({ status: 'partial' }));
+
+    const { result } = renderHook(() => useCaExchange('/advisor', true, 'source', 'target'));
+
+    await act(async () => {
+      await result.current.exchange();
+    });
+
+    expect(result.current.state).toBe('warning');
+    expect(result.current.isReady).toBe(false);
+  });
+
+  it('captures failed responses and errors', async () => {
+    mockConsoleFetch.mockResolvedValueOnce(
+      successResponse(
+        { message: 'The kubevirt-ca ConfigMap is too large', status: 'failed' },
+        false,
+        400,
+      ),
+    );
+
+    const { result } = renderHook(() => useCaExchange('/advisor', true, 'source', 'target'));
+
+    await act(async () => {
+      await result.current.exchange();
+    });
+
+    expect(result.current.state).toBe('failure');
+    expect(result.current.isReady).toBe(false);
+    expect(result.current.error?.message).toBe('The kubevirt-ca ConfigMap is too large');
+  });
+
+  it('does not call the hub API without a target cluster', async () => {
+    const { result } = renderHook(() => useCaExchange('/advisor', true, 'source', ''));
+
+    await act(async () => {
+      await result.current.exchange();
+    });
+
+    expect(mockConsoleFetch).not.toHaveBeenCalled();
+    expect(result.current.state).toBe('idle');
+  });
+});
+
+it('reports an unavailable advisor route after it finishes loading', async () => {
+  const { result } = renderHook(() => useCaExchange(null, true, 'source', 'target'));
+
+  await act(async () => {
+    await result.current.exchange();
+  });
+
+  expect(mockConsoleFetch).not.toHaveBeenCalled();
+  expect(result.current.state).toBe('failure');
+  expect(result.current.error?.message).toBe('The migration advisor route is not available.');
+});

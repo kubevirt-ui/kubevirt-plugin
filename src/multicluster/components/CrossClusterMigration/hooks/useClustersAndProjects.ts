@@ -7,12 +7,22 @@ import useProjects from '@kubevirt-utils/hooks/useProjects';
 import { modelToGroupVersionKind, ProjectModel } from '@kubevirt-utils/models';
 import { getName } from '@kubevirt-utils/resources/shared';
 import { ManagedClusterModel } from '@multicluster/constants';
+import useK8sListData from '@multicluster/hooks/useK8sListData';
+import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { useFleetClusterNames } from '@stolostron/multicluster-sdk';
 
+import { PROXY_CCLM_LABEL_KEY } from '../constants';
 import { getClusterFromProvider, getProviderByClusterName } from '../utils';
 
 import useProviders from './useProviders';
 import { getSelectableOptions } from './utils';
+
+type ManagedClusterResource = K8sResourceCommon & {
+  metadata?: {
+    labels?: Record<string, string>;
+    name?: string;
+  };
+};
 
 type UseClustersAndProjects = (
   sourceCluster: string,
@@ -22,6 +32,8 @@ type UseClustersAndProjects = (
   clustersLoaded: boolean;
   clustersOptions: EnhancedSelectOptionProps[];
   getProviderFromClusterName: (clusterName: string) => V1beta1Provider | undefined;
+  isProxyCclmEnabled: (clusterName: string) => boolean;
+  managedClusters: ManagedClusterResource[];
   projectOptions: EnhancedSelectOptionProps[];
   projectsError: Error | undefined;
   projectsLoaded: boolean;
@@ -31,11 +43,28 @@ type UseClustersAndProjects = (
 const useClustersAndProjects: UseClustersAndProjects = (sourceCluster, selectedClusterTarget) => {
   const [clusterNames, clustersLoaded, clustersError] =
     useFleetClusterNames() as ConvertAnyToK8sApiError<ReturnType<typeof useFleetClusterNames>>;
+  const [managedClusters, managedClustersLoaded, managedClustersError] =
+    useK8sListData<ManagedClusterResource>({
+      model: ManagedClusterModel,
+    }) as [ManagedClusterResource[], boolean, Error | undefined];
   const [providers, providersLoaded, providersError] = useProviders();
 
+  const isProxyCclmEnabled = useCallback(
+    (clusterName: string) =>
+      managedClusters?.some(
+        (managedCluster) =>
+          getName(managedCluster) === clusterName &&
+          managedCluster?.metadata?.labels?.[PROXY_CCLM_LABEL_KEY] === 'true',
+      ) ?? false,
+    [managedClusters],
+  );
+
   const selectableClusters = useMemo(
-    () => clusterNames?.filter((clusterName) => clusterName !== sourceCluster),
-    [clusterNames, sourceCluster],
+    () =>
+      clusterNames?.filter(
+        (clusterName) => clusterName !== sourceCluster && isProxyCclmEnabled(clusterName),
+      ),
+    [clusterNames, isProxyCclmEnabled, sourceCluster],
   );
 
   const enabledClusters = useMemo(
@@ -63,10 +92,12 @@ const useClustersAndProjects: UseClustersAndProjects = (sourceCluster, selectedC
   );
 
   return {
-    clustersError: (clustersError ?? providersError) as Error | undefined,
-    clustersLoaded: clustersLoaded && providersLoaded,
+    clustersError: (clustersError ?? managedClustersError ?? providersError) as Error | undefined,
+    clustersLoaded: clustersLoaded && managedClustersLoaded && providersLoaded,
     clustersOptions,
     getProviderFromClusterName,
+    isProxyCclmEnabled,
+    managedClusters,
     projectOptions,
     projectsError,
     projectsLoaded,

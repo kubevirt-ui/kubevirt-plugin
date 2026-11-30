@@ -103,6 +103,15 @@ objects:
         console.openshift.io/use-i18n: 'true'
     spec:
       displayName: 'Console Plugin Kubevirt Template'
+      proxy:
+        - alias: mtv-advisor
+          authorization: UserToken
+          endpoint:
+            type: Service
+            service:
+              name: mtv-advisor-service
+              namespace: open-cluster-management
+              port: 8082
       service:
         name: '${PLUGIN_NAME}'
         namespace: '${NAMESPACE}'

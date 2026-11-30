@@ -12,32 +12,38 @@ import {
 import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { Bullseye, Form, Split, SplitItem, Title } from '@patternfly/react-core';
-import { ArrowRightIcon } from '@patternfly/react-icons';
+import { Title } from '@patternfly/react-core';
 import { useHubClusterName } from '@stolostron/multicluster-sdk';
 
 import { getClusterFromProvider } from '../utils';
 
-import useAdvisorRouteURL from '../hooks/useAdvisorRouteURL';
+import type useCaExchange from '../hooks/useCaExchange';
 import useClustersAndProjects from '../hooks/useClustersAndProjects';
-import ClusterRecommendationSection from './ClusterRecommendationSection';
-import SourceInput from './SourceInput';
-import TargetInput from './TargetInput';
+import TargetPlacementForm from './TargetPlacementForm';
 
 import './TargetStep.scss';
 
 type TargetStepProps = {
+  advisorBaseURL: null | string;
+  caExchange: ReturnType<typeof useCaExchange>;
+  isAdvisorRouteLoaded: boolean;
   migrationPlan: V1beta1Plan;
   setMigrationPlan: Updater<V1beta1Plan>;
   vms: V1VirtualMachine[];
 };
 
-const TargetStep: FC<TargetStepProps> = ({ migrationPlan, setMigrationPlan, vms }) => {
+const TargetStep: FC<TargetStepProps> = ({
+  advisorBaseURL,
+  caExchange,
+  isAdvisorRouteLoaded,
+  migrationPlan,
+  setMigrationPlan,
+  vms,
+}) => {
   const { t } = useKubevirtTranslation();
   const [hubClusterName] = useHubClusterName();
   const sourceCluster = getCluster(vms?.[0]) ?? hubClusterName;
   const sourceNamespace = getNamespace(vms?.[0]);
-  const [advisorBaseURL] = useAdvisorRouteURL();
 
   const vmQueryParams = useMemo(
     () => ({
@@ -57,11 +63,15 @@ const TargetStep: FC<TargetStepProps> = ({ migrationPlan, setMigrationPlan, vms 
     clustersLoaded,
     clustersOptions,
     getProviderFromClusterName,
+    isProxyCclmEnabled,
     projectOptions,
     projectsError,
     projectsLoaded,
     providers,
   } = useClustersAndProjects(sourceCluster, selectedClusterTarget);
+
+  const isSourceProxyCclmEnabled = isProxyCclmEnabled(sourceCluster);
+  const isTargetProxyCclmEnabled = isProxyCclmEnabled(selectedClusterTarget);
 
   useEffect(() => {
     if (!clustersOptions?.length || selectedProviderTarget) return;
@@ -71,16 +81,8 @@ const TargetStep: FC<TargetStepProps> = ({ migrationPlan, setMigrationPlan, vms 
       plan.spec.provider.source.name = getName(sourceProvider);
       plan.spec.provider.source.uid = getUID(sourceProvider);
       plan.spec.provider.source.namespace = getNamespace(sourceProvider);
-
-      if (!advisorBaseURL) {
-        const selectedProvider = getProviderFromClusterName(clustersOptions?.[0]?.value);
-        plan.spec.provider.destination.name = getName(selectedProvider);
-        plan.spec.provider.destination.uid = getUID(selectedProvider);
-        plan.spec.provider.destination.namespace = getNamespace(selectedProvider);
-      }
     });
   }, [
-    advisorBaseURL,
     clustersOptions,
     setMigrationPlan,
     selectedProviderTarget,
@@ -109,13 +111,6 @@ const TargetStep: FC<TargetStepProps> = ({ migrationPlan, setMigrationPlan, vms 
     [setMigrationPlan],
   );
 
-  const onRecommendationSelect = useCallback(
-    (clusterName: string) => {
-      onClusterChange(clusterName);
-    },
-    [onClusterChange],
-  );
-
   return (
     <StateHandler
       error={clustersError ?? projectsError}
@@ -125,33 +120,24 @@ const TargetStep: FC<TargetStepProps> = ({ migrationPlan, setMigrationPlan, vms 
       <Title className="cross-cluster-migration-title" headingLevel="h2" size="lg">
         {t('Target placement')}
       </Title>
-      <Form>
-        <Split hasGutter>
-          <SourceInput
-            clustersOptions={clustersOptions}
-            sourceCluster={sourceCluster}
-            sourceNamespace={sourceNamespace}
-          />
-          <SplitItem>
-            <Bullseye>
-              <ArrowRightIcon />
-            </Bullseye>
-          </SplitItem>
-          <TargetInput
-            clustersOptions={clustersOptions}
-            onClusterChange={onClusterChange}
-            onProjectChange={onProjectChange}
-            projectOptions={projectOptions}
-            projectsLoaded={projectsLoaded}
-            selectedClusterTarget={selectedClusterTarget}
-            selectedProjectTarget={selectedProjectTarget}
-          />
-        </Split>
-        <ClusterRecommendationSection
-          onRecommendationSelect={onRecommendationSelect}
-          vmQueryParams={vmQueryParams}
-        />
-      </Form>
+      <TargetPlacementForm
+        advisorBaseURL={advisorBaseURL}
+        caExchange={caExchange}
+        clustersOptions={clustersOptions}
+        isAdvisorRouteLoaded={isAdvisorRouteLoaded}
+        isProxyCclmEnabled={isProxyCclmEnabled}
+        isSourceProxyCclmEnabled={isSourceProxyCclmEnabled}
+        isTargetProxyCclmEnabled={isTargetProxyCclmEnabled}
+        onClusterChange={onClusterChange}
+        onProjectChange={onProjectChange}
+        projectOptions={projectOptions}
+        projectsLoaded={projectsLoaded}
+        selectedClusterTarget={selectedClusterTarget}
+        selectedProjectTarget={selectedProjectTarget}
+        sourceCluster={sourceCluster}
+        sourceNamespace={sourceNamespace}
+        vmQueryParams={vmQueryParams}
+      />
     </StateHandler>
   );
 };

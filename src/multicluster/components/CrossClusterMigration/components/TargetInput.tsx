@@ -33,6 +33,7 @@ const TargetInput: FC<TargetInputProps> = ({
       <FormGroup label={t('Cluster')}>
         <InlineFilterSelect
           options={clustersOptions}
+          placeholder={t('Select cluster')}
           selected={selectedClusterTarget}
           selectProps={{ id: 'target-cluster-select' }}
           setSelected={onClusterChange}
