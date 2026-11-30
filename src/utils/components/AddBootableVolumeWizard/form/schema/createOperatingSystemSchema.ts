@@ -9,6 +9,7 @@ export const createOperatingSystemSchema =
     yup.object({
       architecture: optionalString().defined(),
       architectures: yup.array().of(yup.string().defined()).defined(),
+      architecturesDefaultApplied: yup.boolean().defined(),
       defaultInstanceType: yup.string().optional(),
       labels: yup.object().defined(),
       lockedPreference: yup.string().optional(),
