@@ -6,9 +6,9 @@ import type { OverviewSectionData } from '../../types';
 import { GRID_VM_HEALTH } from '../../types';
 import OverviewSection from '../OverviewSection/OverviewSection';
 import OverviewSectionRow from '../OverviewSection/OverviewSectionRow';
-import GuestAgentIssues from './components/GuestAgentIssues';
 import VMAlerts from './components/VMAlerts';
 import VMAlertsCard from './components/VMAlertsCard';
+import VMManagementTools from './components/VMManagementTools';
 import VMStatuses from './components/VMStatuses';
 import useVMAlertsNavigation from './hooks/useVMAlertsNavigation';
 
@@ -40,7 +40,7 @@ const VirtualMachinesHealthWidget: FC<OverviewSectionData> = ({
         {!isAllClustersPage && (
           <>
             <VMStatuses vms={vms} />
-            <GuestAgentIssues vms={vms} />
+            <VMManagementTools vms={vms} />
           </>
         )}
       </OverviewSectionRow>

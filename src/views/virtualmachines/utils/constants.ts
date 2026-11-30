@@ -29,6 +29,7 @@ export enum VirtualMachineRowFilterType {
   Node = 'node',
   OS = 'os',
   OutdatedVirtioDrivers = 'outdatedVirtioDrivers',
+  PanicDetection = 'panicDetection',
   Project = PROJECT_LIST_FILTER_TYPE,
   Scheduling = 'scheduling',
   Status = 'status',

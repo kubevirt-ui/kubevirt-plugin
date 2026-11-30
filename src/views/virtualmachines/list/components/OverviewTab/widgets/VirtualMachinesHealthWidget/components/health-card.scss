@@ -7,4 +7,27 @@
     padding-bottom: 0;
     margin-bottom: var(--pf-t--global--spacer--lg);
   }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: var(--pf-t--global--spacer--xs);
+  }
+
+  &__help-icon {
+    margin-block-start: 0;
+  }
+}
+
+.vm-management-tools {
+  &__metrics {
+    .status-count-item__grid-item {
+      align-items: flex-start;
+      padding-block: var(--pf-t--global--spacer--sm);
+    }
+
+    .status-count-item__label {
+      white-space: normal;
+    }
+  }
 }
