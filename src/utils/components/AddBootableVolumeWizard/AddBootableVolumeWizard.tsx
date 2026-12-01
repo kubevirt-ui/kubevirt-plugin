@@ -15,6 +15,7 @@ const AddBootableVolumeWizard: FC<AddBootableVolumeWizardProps> = ({
   initialValues,
   onClose,
   onCreateVolume,
+  onDeleteVolume,
   onUploadStart,
 }) => {
   return (
@@ -23,6 +24,7 @@ const AddBootableVolumeWizard: FC<AddBootableVolumeWizardProps> = ({
         <AddBootableVolumeWizardContent
           onClose={onClose}
           onCreateVolume={onCreateVolume}
+          onDeleteVolume={onDeleteVolume}
           onUploadStart={onUploadStart}
         />
       </BootableVolumeWizardStateProvider>

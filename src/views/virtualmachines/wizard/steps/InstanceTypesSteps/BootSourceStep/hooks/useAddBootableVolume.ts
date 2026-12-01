@@ -8,6 +8,7 @@ import useCanCreateBootableVolume from '@kubevirt-utils/resources/bootableresour
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import { getName } from '@kubevirt-utils/resources/shared';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
+import { clearDeletedBootableVolumeSelection } from '@virtualmachines/wizard/utils/pendingUploads';
 import { type OnSelectBootableVolume } from '@virtualmachines/wizard/utils/types';
 import {
   applySelectedBootableVolumeToForm,
@@ -20,6 +21,7 @@ export type AddBootableVolume = {
   lockedPreference?: PreferenceOption;
   namespace?: string;
   onCreateVolume: (volume: BootableVolume) => void;
+  onDeleteVolume: (volume: BootableVolume) => void;
   onSelectBootableVolume: OnSelectBootableVolume;
   onUploadStart: (uploadKey: string) => void;
 };
@@ -77,6 +79,14 @@ const useAddBootableVolume = (): AddBootableVolume => {
     });
   };
 
+  const onDeleteVolume = (volume: BootableVolume): void => {
+    const isCurrentCluster = cluster === getValues('deployment.cluster');
+
+    if (!isCurrentCluster) return;
+
+    clearDeletedBootableVolumeSelection(getValues, setValue, volume);
+  };
+
   const onUploadStart = (uploadKey: string): void =>
     trackWizardPendingUploadKey(getValues, setValue, uploadKey);
 
@@ -86,6 +96,7 @@ const useAddBootableVolume = (): AddBootableVolume => {
     lockedPreference: preference ?? guestOperatingSystem ?? undefined,
     namespace: getAddVolumeNamespace(volumeListNamespace, project),
     onCreateVolume,
+    onDeleteVolume,
     onSelectBootableVolume,
     onUploadStart,
   };

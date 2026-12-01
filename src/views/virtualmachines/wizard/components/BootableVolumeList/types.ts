@@ -62,6 +62,7 @@ export type BootableVolumeListProps = {
   loadError?: Error;
   lockedPreference?: PreferenceOption;
   onCreateVolume: (volume: BootableVolume) => void;
+  onDeleteVolume?: (volume: BootableVolume) => void;
   onSelectBootableVolume: OnSelectBootableVolume;
   onUploadStart?: (uploadKey: string) => void;
   onVolumeListNamespaceChange: (namespace: string) => void;

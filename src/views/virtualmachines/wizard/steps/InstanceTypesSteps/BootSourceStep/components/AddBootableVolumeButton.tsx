@@ -18,8 +18,15 @@ const AddBootableVolumeButton: FC<AddBootableVolumeButtonProps> = ({ loadError }
   const { t } = useKubevirtTranslation();
   useSignals();
   const { createModal } = useModal();
-  const { canCreate, cluster, lockedPreference, namespace, onCreateVolume, onUploadStart } =
-    useAddBootableVolume();
+  const {
+    canCreate,
+    cluster,
+    lockedPreference,
+    namespace,
+    onCreateVolume,
+    onDeleteVolume,
+    onUploadStart,
+  } = useAddBootableVolume();
 
   const isEnabled = runningTourSignal.value || (isEmpty(loadError) && canCreate);
 
@@ -29,6 +36,7 @@ const AddBootableVolumeButton: FC<AddBootableVolumeButtonProps> = ({ loadError }
         initialValues={{ cluster, lockedPreference, namespace }}
         onClose={onClose}
         onCreateVolume={onCreateVolume}
+        onDeleteVolume={onDeleteVolume}
         onUploadStart={onUploadStart}
       />
     ));

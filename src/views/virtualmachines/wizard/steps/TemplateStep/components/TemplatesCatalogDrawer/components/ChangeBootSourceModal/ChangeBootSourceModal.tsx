@@ -24,6 +24,7 @@ const ChangeBootSourceModal: FC<ChangeBootSourceModalProps> = (props) => {
     lockedPreference,
     onConfirm,
     onCreateVolume,
+    onDeleteVolume,
     onSelectBootableVolume,
     preferenceName,
     selectedBootableVolume,
@@ -55,6 +56,7 @@ const ChangeBootSourceModal: FC<ChangeBootSourceModalProps> = (props) => {
           lockedPreference={lockedPreference}
           namespace={addVolumeNamespace}
           onCreateVolume={onCreateVolume}
+          onDeleteVolume={onDeleteVolume}
         />
         <BootableVolumeList
           addVolumeNamespace={addVolumeNamespace}
@@ -66,6 +68,7 @@ const ChangeBootSourceModal: FC<ChangeBootSourceModalProps> = (props) => {
           loadError={instanceTypesAndPreferencesData?.loadError}
           lockedPreference={lockedPreference}
           onCreateVolume={onCreateVolume}
+          onDeleteVolume={onDeleteVolume}
           onSelectBootableVolume={onSelectBootableVolume}
           onVolumeListNamespaceChange={setVolumeListNamespace}
           selectedTableRow={selectedTableRow}

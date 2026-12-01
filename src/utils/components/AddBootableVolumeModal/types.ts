@@ -65,5 +65,6 @@ export type BootableVolumeToastHandlers = Pick<ToastActions, 'addInfoToast' | 'a
 
 export type BootableVolumeCreateCallbacks = {
   onCreateVolume?: (createdVolume: BootableVolume) => void;
+  onDeleteVolume?: (deletedVolume: BootableVolume) => void;
   onUploadStart?: (uploadKey: string) => void;
 };

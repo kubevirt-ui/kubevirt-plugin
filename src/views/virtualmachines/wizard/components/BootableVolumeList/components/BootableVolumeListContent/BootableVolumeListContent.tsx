@@ -36,6 +36,7 @@ type BootableVolumeListContentProps = {
   loadError?: Error;
   lockedPreference?: PreferenceOption;
   onCreateVolume: (volume: BootableVolume) => void;
+  onDeleteVolume?: (volume: BootableVolume) => void;
   onSelectBootableVolume: OnSelectBootableVolume;
   onUploadStart?: (uploadKey: string) => void;
   preferenceName?: string;
@@ -62,6 +63,7 @@ const BootableVolumeListContent: FC<BootableVolumeListContentProps> = ({
   loadError,
   lockedPreference,
   onCreateVolume,
+  onDeleteVolume,
   onSelectBootableVolume,
   onUploadStart,
   preferenceName,
@@ -98,6 +100,7 @@ const BootableVolumeListContent: FC<BootableVolumeListContentProps> = ({
           lockedPreference={lockedPreference}
           namespace={addVolumeNamespace}
           onCreateVolume={onCreateVolume}
+          onDeleteVolume={onDeleteVolume}
           onUploadStart={onUploadStart}
           preferenceName={preferenceName}
           showNoBootSourceHint={showNoBootSourceHint}

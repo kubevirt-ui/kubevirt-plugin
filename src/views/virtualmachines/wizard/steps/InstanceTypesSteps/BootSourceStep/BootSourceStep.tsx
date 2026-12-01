@@ -70,6 +70,7 @@ const BootSourceStep: FC = () => {
     lockedPreference,
     namespace: addVolumeNamespace,
     onCreateVolume,
+    onDeleteVolume,
     onSelectBootableVolume,
     onUploadStart,
   } = useAddBootableVolume();
@@ -121,6 +122,7 @@ const BootSourceStep: FC = () => {
             loadError={instanceTypesAndPreferencesData?.loadError}
             lockedPreference={lockedPreference}
             onCreateVolume={onCreateVolume}
+            onDeleteVolume={onDeleteVolume}
             onSelectBootableVolume={onSelectBootableVolume}
             onUploadStart={onUploadStart}
             onVolumeListNamespaceChange={(namespace) =>
