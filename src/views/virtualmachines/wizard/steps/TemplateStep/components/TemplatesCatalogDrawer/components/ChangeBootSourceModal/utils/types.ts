@@ -27,6 +27,7 @@ export type UseChangeBootSourceModalValues = ChangeBootSourcePreferenceData & {
   instanceTypesAndPreferencesData: UseInstanceTypeAndPreferencesValues;
   onConfirm: () => void;
   onCreateVolume: (volume: BootableVolume) => void;
+  onDeleteVolume: (volume: BootableVolume) => void;
   onSelectBootableVolume: OnSelectBootableVolume;
   selectedBootableVolume?: BootableVolume;
   selectedPreference?: PreferenceRef;

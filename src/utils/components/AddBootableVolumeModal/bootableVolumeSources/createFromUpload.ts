@@ -3,15 +3,15 @@ import produce from 'immer';
 
 import { DataSourceModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
+import { isUploadCanceledError } from '@kubevirt-utils/hooks/useCDIUpload/errors';
 import { type CdiUploadDataFn } from '@kubevirt-utils/hooks/useCDIUpload/types';
-import {
-  completeBootableVolumeUpload,
-  failBootableVolumeUpload,
-} from '@kubevirt-utils/hooks/useInFlightToast/completion/uploadCompletion';
+import { completeBootableVolumeUpload } from '@kubevirt-utils/hooks/useInFlightToast/completion/uploadCompletion';
 import { getBootableVolumeContextLink } from '@kubevirt-utils/hooks/useInFlightToast/completion/uploadLinks';
 import { getBootableVolumeUploadKey } from '@kubevirt-utils/hooks/useInFlightToast/keys/uploadKeys';
+import { isK8sNotFoundError } from '@kubevirt-utils/resources/errorStatusChecks';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
-import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
+import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
+import { kubevirtK8sCreate, kubevirtK8sDelete } from '@multicluster/k8sRequests';
 
 import { type DataVolumeSpecFields, getDataVolumeWithSource } from './dataVolumeHelpers';
 
@@ -20,6 +20,8 @@ export type CreateUploadBootableVolumeArgs = {
   dataVolume: DataVolumeSpecFields;
   draftDataSource: V1beta1DataSource;
   namespace: string;
+  onDataSourceCreated?: (dataSource: V1beta1DataSource) => void;
+  onDataSourceDeleted?: (dataSource: V1beta1DataSource) => void;
   onUploadStart?: (uploadKey: string) => void;
   t: TFunction;
   uploadData: CdiUploadDataFn;
@@ -31,6 +33,8 @@ export const createBootableVolumeFromUpload = async ({
   dataVolume,
   draftDataSource,
   namespace,
+  onDataSourceCreated,
+  onDataSourceDeleted,
   onUploadStart,
   t,
   uploadData,
@@ -51,9 +55,43 @@ export const createBootableVolumeFromUpload = async ({
   const volumeNamespace = getNamespace(dataSourceToCreate);
   const uploadKey = getBootableVolumeUploadKey(volumeNamespace, volumeName, cluster);
 
+  const dataSource = await kubevirtK8sCreate<V1beta1DataSource>({
+    cluster,
+    data: dataSourceToCreate,
+    model: DataSourceModel,
+  });
+
+  onDataSourceCreated?.(dataSource);
+
+  const deleteCreatedDataSource = async (): Promise<void> => {
+    const dataSourceUID = dataSource.metadata?.uid;
+
+    if (!dataSourceUID) {
+      throw new Error('Cannot clean up DataSource without a UID');
+    }
+
+    try {
+      await kubevirtK8sDelete({
+        cluster,
+        json: {
+          apiVersion: 'v1',
+          kind: 'DeleteOptions',
+          preconditions: { uid: dataSourceUID },
+          propagationPolicy: DataSourceModel.propagationPolicy,
+        },
+        model: DataSourceModel,
+        resource: dataSource,
+      });
+    } catch (error) {
+      if (!isK8sNotFoundError(error)) throw error;
+    }
+
+    onDataSourceDeleted?.(dataSource);
+  };
+
   onUploadStart?.(uploadKey);
 
-  const expectedGeneration = await uploadData({
+  void uploadData({
     dataVolume: bootableVolumeToCreate,
     file: uploadFile as File,
     uploadKey,
@@ -64,27 +102,30 @@ export const createBootableVolumeFromUpload = async ({
       dvCluster: cluster,
       dvName: getName(bootableVolumeToCreate),
       dvNamespace: getNamespace(bootableVolumeToCreate),
+      onCancelCleanup: deleteCreatedDataSource,
       resourceName: volumeName,
     },
-  });
-
-  try {
-    const createdDataSource = await kubevirtK8sCreate({
-      cluster,
-      data: dataSourceToCreate,
-      model: DataSourceModel,
+  })
+    .then((expectedGeneration) =>
+      completeBootableVolumeUpload({
+        dataSource,
+        expectedGeneration,
+        t,
+        uploadKey,
+      }),
+    )
+    .catch(async (error: unknown) => {
+      if (!isUploadCanceledError(error)) {
+        try {
+          await deleteCreatedDataSource();
+        } catch (cleanupError) {
+          kubevirtConsole.error(
+            'Failed to clean up DataSource after upload failure:',
+            cleanupError,
+          );
+        }
+      }
     });
 
-    completeBootableVolumeUpload({
-      dataSource: createdDataSource,
-      expectedGeneration,
-      t,
-      uploadKey,
-    });
-
-    return createdDataSource;
-  } catch (error) {
-    failBootableVolumeUpload(uploadKey, error, expectedGeneration);
-    throw error;
-  }
+  return dataSource;
 };

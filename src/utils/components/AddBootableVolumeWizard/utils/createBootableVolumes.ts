@@ -36,6 +36,7 @@ import {
 type CreateBootableVolumesArgs = {
   cluster?: string;
   onCreateVolume?: (createdVolume: BootableVolume) => void;
+  onDeleteVolume?: (deletedVolume: BootableVolume) => void;
   onUploadStart?: (uploadKey: string) => void;
   t: TFunction;
   uploadData: CdiUploadDataFn;
@@ -64,6 +65,8 @@ const dataSourceMetadata = (values: BootableVolumeWizardFormValues): DataSourceM
 const createOne = async ({
   arch,
   cluster,
+  onDataSourceCreated,
+  onDataSourceDeleted,
   onUploadStart,
   t,
   uploadData,
@@ -71,6 +74,8 @@ const createOne = async ({
 }: {
   arch?: string;
   cluster?: string;
+  onDataSourceCreated?: (dataSource: V1beta1DataSource) => void;
+  onDataSourceDeleted?: (dataSource: V1beta1DataSource) => void;
   onUploadStart?: (uploadKey: string) => void;
   t: TFunction;
   uploadData: CdiUploadDataFn;
@@ -96,7 +101,13 @@ const createOne = async ({
   const actionBySourceType: Record<string, () => Promise<V1beta1DataSource>> = {
     [DROPDOWN_FORM_SELECTION.UPLOAD_VOLUME]: () =>
       createBootableVolumeFromUpload(
-        createUploadParams(values, common, { onUploadStart, t, uploadData }),
+        createUploadParams(values, common, {
+          onDataSourceCreated,
+          onDataSourceDeleted,
+          onUploadStart,
+          t,
+          uploadData,
+        }),
       ),
     [DROPDOWN_FORM_SELECTION.USE_EXISTING_PVC]: () =>
       createPVCBootableVolume(createPVCParams(values, common)),
@@ -115,24 +126,34 @@ const createOne = async ({
 export const createBootableVolumes = async ({
   cluster,
   onCreateVolume,
+  onDeleteVolume,
   onUploadStart,
   t,
   uploadData,
   values,
 }: CreateBootableVolumesArgs): Promise<V1beta1DataSource[]> => {
-  const architectures = values.operatingSystem.architectures;
+  const selectedArchitectures = values.operatingSystem.architectures;
+  const architectures = isEmpty(selectedArchitectures) ? [undefined] : selectedArchitectures;
+  const isUpload = values.imageSource.sourceType === DROPDOWN_FORM_SELECTION.UPLOAD_VOLUME;
 
-  if (!isEmpty(architectures)) {
-    const dataSources = await Promise.all(
-      architectures.map((arch) =>
-        createOne({ arch, cluster, onUploadStart, t, uploadData, values }),
-      ),
-    );
-    onCreateVolume?.(dataSources[0]);
-    return dataSources;
-  }
+  const dataSources = await Promise.all(
+    architectures.map((arch, index) => {
+      const shouldSelectCreatedDataSource = isUpload && index === 0;
 
-  const dataSource = await createOne({ cluster, onUploadStart, t, uploadData, values });
-  onCreateVolume?.(dataSource);
-  return [dataSource];
+      return createOne({
+        arch,
+        cluster,
+        onDataSourceCreated: shouldSelectCreatedDataSource ? onCreateVolume : undefined,
+        onDataSourceDeleted: onDeleteVolume,
+        onUploadStart,
+        t,
+        uploadData,
+        values,
+      });
+    }),
+  );
+
+  if (!isUpload) onCreateVolume?.(dataSources[0]);
+
+  return dataSources;
 };

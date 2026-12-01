@@ -22,6 +22,7 @@ type BootableVolumeWizardFooterProps = BootableVolumeWizardCallbacks & {
 const BootableVolumeWizardFooter: FC<BootableVolumeWizardFooterProps> = ({
   navigation,
   onCreateVolume,
+  onDeleteVolume,
   onUploadStart,
 }) => {
   const { t } = useKubevirtTranslation();
@@ -30,6 +31,7 @@ const BootableVolumeWizardFooter: FC<BootableVolumeWizardFooterProps> = ({
     goToStepById,
     onClose: navigation.onDismiss,
     onCreateVolume,
+    onDeleteVolume,
     onUploadStart,
     setIsSubmitting: navigation.setIsSubmitting,
   });

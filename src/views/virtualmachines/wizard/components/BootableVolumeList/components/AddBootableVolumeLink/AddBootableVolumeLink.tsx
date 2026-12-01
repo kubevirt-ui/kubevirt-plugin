@@ -19,6 +19,7 @@ type AddBootableVolumeLinkProps = {
   lockedPreference?: PreferenceOption;
   namespace?: string;
   onCreateVolume: (volume: BootableVolume) => void;
+  onDeleteVolume?: (volume: BootableVolume) => void;
   onUploadStart?: (uploadKey: string) => void;
   text?: string;
 };
@@ -31,6 +32,7 @@ const AddBootableVolumeLink: FC<AddBootableVolumeLinkProps> = ({
   lockedPreference,
   namespace,
   onCreateVolume,
+  onDeleteVolume,
   onUploadStart,
   text,
 }) => {
@@ -49,6 +51,7 @@ const AddBootableVolumeLink: FC<AddBootableVolumeLinkProps> = ({
         initialValues={{ cluster, lockedPreference, namespace }}
         onClose={onClose}
         onCreateVolume={onCreateVolume}
+        onDeleteVolume={onDeleteVolume}
         onUploadStart={onUploadStart}
       />
     ));

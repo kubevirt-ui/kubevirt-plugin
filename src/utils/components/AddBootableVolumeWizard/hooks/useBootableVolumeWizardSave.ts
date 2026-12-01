@@ -3,11 +3,9 @@ import { useNavigate } from 'react-router';
 
 import { handleAddBootableVolumeSuccess } from '@kubevirt-utils/components/AddBootableVolumeModal/components/BootableVolumeModalToasts';
 import { isUploadVolumeSource } from '@kubevirt-utils/components/AddBootableVolumeModal/consts';
-import { isUploadCanceledError } from '@kubevirt-utils/hooks/useCDIUpload/errors';
 import { useCDIUpload } from '@kubevirt-utils/hooks/useCDIUpload/useCDIUpload';
 import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 
 import { useBootableVolumeWizardForm } from '../form/BootableVolumeWizardFormProvider';
 import {
@@ -34,6 +32,7 @@ const useBootableVolumeWizardSave = ({
   goToStepById,
   onClose,
   onCreateVolume,
+  onDeleteVolume,
   onUploadStart,
   setIsSubmitting,
 }: UseBootableVolumeWizardSaveArgs): UseBootableVolumeWizardSaveResult => {
@@ -50,22 +49,15 @@ const useBootableVolumeWizardSave = ({
 
       if (isUploadVolumeSource(sourceType)) {
         await checkUploadReady();
-        void (async (): Promise<void> => {
-          try {
-            await createBootableVolumes({
-              cluster,
-              onCreateVolume,
-              onUploadStart,
-              t,
-              uploadData,
-              values,
-            });
-          } catch (uploadError) {
-            if (!isUploadCanceledError(uploadError)) {
-              kubevirtConsole.error(uploadError);
-            }
-          }
-        })();
+        await createBootableVolumes({
+          cluster,
+          onCreateVolume,
+          onDeleteVolume,
+          onUploadStart,
+          t,
+          uploadData,
+          values,
+        });
         onClose();
         return;
       }
@@ -73,6 +65,7 @@ const useBootableVolumeWizardSave = ({
       const result = await createBootableVolumes({
         cluster,
         onCreateVolume,
+        onDeleteVolume,
         onUploadStart,
         t,
         uploadData,
@@ -94,6 +87,7 @@ const useBootableVolumeWizardSave = ({
       navigate,
       onClose,
       onCreateVolume,
+      onDeleteVolume,
       onUploadStart,
       t,
       uploadData,
@@ -124,9 +118,7 @@ const useBootableVolumeWizardSave = ({
     try {
       await createFromValues(getValues());
     } catch (submitError) {
-      if (!isUploadCanceledError(submitError)) {
-        setError(submitError);
-      }
+      setError(submitError);
     } finally {
       setIsSubmitting(false);
     }

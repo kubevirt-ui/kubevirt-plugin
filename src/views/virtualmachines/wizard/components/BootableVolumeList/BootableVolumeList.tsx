@@ -1,4 +1,4 @@
-import { type FC, useCallback, useState } from 'react';
+import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 
 import { useCanListNamespaces } from '@kubevirt-utils/hooks/useCanListNamespaces';
 import type { OnSetFilters } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
@@ -9,7 +9,11 @@ import BootableVolumeListToolbar from './components/BootableVolumeListToolbar/Bo
 import useBootableVolumesTableData from './hooks/useBootableVolumesTableData';
 import usePreferencesData from './hooks/usePreferencesData';
 import { type BootableVolumeListProps } from './types';
-import { getEffectiveVolumeNamespace } from './utils/utils';
+import {
+  getEffectiveVolumeNamespace,
+  getPaginationFromVolumeIndex,
+  isSameTableRow,
+} from './utils/utils';
 
 import './BootableVolumeList.scss';
 
@@ -23,6 +27,7 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
   loadError,
   lockedPreference,
   onCreateVolume,
+  onDeleteVolume,
   onSelectBootableVolume,
   onUploadStart,
   onVolumeListNamespaceChange,
@@ -32,6 +37,7 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
   volumeListNamespace,
 }) => {
   const canListAllNamespaces = useCanListNamespaces();
+  const navigatedSelectionKeyRef = useRef<string>();
   const effectiveNamespace = getEffectiveVolumeNamespace(volumeListNamespace, canListAllNamespaces);
   const { preferences: preferencesData } = instanceTypesAndPreferencesData;
   const { loaded } = bootableVolumesData;
@@ -57,6 +63,7 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
     onSetFilters,
     pagination,
     setPagination,
+    sortedData,
     sortedPaginatedData,
     unfilteredData,
   } = useBootableVolumesTableData(
@@ -75,6 +82,26 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
     },
     [onSetFilters, setPagination],
   );
+
+  useEffect(() => {
+    const selectionKey = selectedTableRow?.rowKey && `${cluster ?? ''}/${selectedTableRow.rowKey}`;
+
+    if (!selectionKey) {
+      navigatedSelectionKeyRef.current = undefined;
+      return;
+    }
+
+    if (selectionKey === navigatedSelectionKeyRef.current) return;
+
+    const selectedVolumeIndex = sortedData.findIndex((row) =>
+      isSameTableRow(selectedTableRow, row),
+    );
+
+    if (selectedVolumeIndex < 0) return;
+
+    setPagination(getPaginationFromVolumeIndex(selectedVolumeIndex));
+    navigatedSelectionKeyRef.current = selectionKey;
+  }, [cluster, selectedTableRow, setPagination, sortedData]);
 
   const isVolumesLoaded = loaded && loadedColumns && userPreferencesLoaded;
   const displayVolumes = isVolumesLoaded && !isEmptyVolumes && !isPreferenceFilterEmpty;
@@ -120,6 +147,7 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
             loadError={loadError}
             lockedPreference={lockedPreference}
             onCreateVolume={onCreateVolume}
+            onDeleteVolume={onDeleteVolume}
             onSelectBootableVolume={onSelectBootableVolume}
             onUploadStart={onUploadStart}
             preferenceName={guestOperatingSystem?.name}
