@@ -51,6 +51,12 @@ const ClusterRecommendationSection: FC<ClusterRecommendationSectionProps> = ({
     };
   }, [isClusterEligible, recData]);
 
+  const resourceCandidates = recData?.candidates ?? [];
+  const noEligibleCandidates =
+    Boolean(isClusterEligible) &&
+    resourceCandidates.length > 0 &&
+    eligibleRecommendationData?.candidates?.length === 0;
+
   if (!advisorBaseURL) {
     return null;
   }
@@ -67,6 +73,12 @@ const ClusterRecommendationSection: FC<ClusterRecommendationSectionProps> = ({
       </Button>
       <ClusterRecommendationPanel
         data={eligibleRecommendationData}
+        emptyMessage={
+          noEligibleCandidates
+            ? t('All resource-suitable clusters require the acm/proxy-cclm=true label.')
+            : undefined
+        }
+        emptyTitle={noEligibleCandidates ? t('No proxy-CCLM eligible clusters found') : undefined}
         error={recError}
         loaded={recLoaded}
         loading={recLoading}

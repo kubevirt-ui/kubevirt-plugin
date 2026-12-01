@@ -1,13 +1,15 @@
 import { consoleFetch } from '@openshift-console/dynamic-plugin-sdk';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 
 import useProjects from './useProjects';
 
+let baseK8sPathLoaded = true;
+
 jest.mock('@multicluster/hooks/useK8sBaseAPIPath', () => ({
   __esModule: true,
-  default: (cluster?: string): [string, boolean] => [
+  default: (cluster?: string): [string | undefined, boolean] => [
     cluster ? `/proxy/${cluster}` : '/api/kubernetes',
-    true,
+    baseK8sPathLoaded,
   ],
 }));
 
@@ -28,6 +30,7 @@ const successResponse = (items: { metadata: { name: string } }[]): Response =>
 describe('useProjects', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    baseK8sPathLoaded = true;
   });
 
   it('loads projects from the managed-cluster proxy', async () => {
@@ -73,5 +76,51 @@ describe('useProjects', () => {
 
     expect(result.current[0]).toEqual([]);
     expect(result.current[2]?.message).toBe('Unable to load projects');
+  });
+
+  it('clears stale projects while the target cluster API path is loading', async () => {
+    mockConsoleFetch.mockResolvedValueOnce(
+      successResponse([{ metadata: { name: 'target-project' } }]),
+    );
+
+    const { rerender, result } = renderHook(() => useProjects('target-cluster'));
+
+    await waitFor(() => {
+      expect(result.current[1]).toBe(true);
+    });
+    expect(result.current[0]).toEqual(['target-project']);
+
+    baseK8sPathLoaded = false;
+    rerender();
+
+    expect(result.current[0]).toEqual([]);
+    expect(result.current[1]).toBe(false);
+    expect(result.current[2]).toBeUndefined();
+  });
+
+  it('refreshes projects while the hook remains mounted', async () => {
+    jest.useFakeTimers();
+
+    mockConsoleFetch.mockResolvedValueOnce(successResponse([{ metadata: { name: 'initial' } }]));
+
+    const { result } = renderHook(() => useProjects('target-cluster'));
+
+    await waitFor(() => {
+      expect(result.current[1]).toBe(true);
+    });
+    expect(result.current[0]).toEqual(['initial']);
+
+    mockConsoleFetch.mockResolvedValueOnce(successResponse([{ metadata: { name: 'refreshed' } }]));
+
+    await act(async () => {
+      jest.advanceTimersByTime(30_000);
+    });
+
+    await waitFor(() => {
+      expect(result.current[0]).toEqual(['refreshed']);
+    });
+    expect(mockConsoleFetch).toHaveBeenCalledTimes(2);
+
+    jest.useRealTimers();
   });
 });

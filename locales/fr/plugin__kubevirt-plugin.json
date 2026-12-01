@@ -2761,5 +2761,9 @@
   "You're ready to start managing your VMs. For more tips and deep dives, check out our <2>documentation</2> or follow the <6>blog</6>.": "Vous êtes prêt à gérer vos machines virtuelles. Pour plus de conseils et d'informations détaillées, consultez notre <2> documentation</2> ou suivez le <6> blog</6>.",
   "Your physical network switch must be configured with a VLAN trunk that is permitted to carry traffic for this specific ID.": "Votre commutateur réseau physique doit être configuré avec un trunk VLAN autorisé à transporter le trafic pour cet ID spécifique.",
   "Your VirtualMachine will be created in the following location": "Votre machine virtuelle sera créée à l'emplacement suivant",
-  "zero": "zéro"
+  "zero": "zéro",
+  "All resource-suitable clusters require the acm/proxy-cclm=true label.": "All resource-suitable clusters require the acm/proxy-cclm=true label.",
+  "No proxy-CCLM eligible clusters found": "No proxy-CCLM eligible clusters found",
+  "Peer CA trust exchange incomplete": "Peer CA trust exchange incomplete",
+  "Unable to load target projects": "Unable to load target projects"
 }

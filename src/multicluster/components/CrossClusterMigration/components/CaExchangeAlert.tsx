@@ -43,7 +43,9 @@ const CaExchangeAlert: FC<CaExchangeAlertProps> = ({
       case 'success':
         return t('Peer CA trust configured');
       case 'warning':
-        return t('Peer CA trust configured with warnings');
+        return caExchange.isReady
+          ? t('Peer CA trust configured with warnings')
+          : t('Peer CA trust exchange incomplete');
       default:
         return t('Peer CA trust exchange required');
     }

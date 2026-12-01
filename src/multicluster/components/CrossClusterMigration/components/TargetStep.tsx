@@ -112,11 +112,7 @@ const TargetStep: FC<TargetStepProps> = ({
   );
 
   return (
-    <StateHandler
-      error={clustersError ?? projectsError}
-      hasData={!isEmpty(providers)}
-      loaded={clustersLoaded}
-    >
+    <StateHandler error={clustersError} hasData={!isEmpty(providers)} loaded={clustersLoaded}>
       <Title className="cross-cluster-migration-title" headingLevel="h2" size="lg">
         {t('Target placement')}
       </Title>
@@ -131,6 +127,7 @@ const TargetStep: FC<TargetStepProps> = ({
         onClusterChange={onClusterChange}
         onProjectChange={onProjectChange}
         projectOptions={projectOptions}
+        projectsError={projectsError}
         projectsLoaded={projectsLoaded}
         selectedClusterTarget={selectedClusterTarget}
         selectedProjectTarget={selectedProjectTarget}

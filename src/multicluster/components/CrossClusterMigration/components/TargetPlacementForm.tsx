@@ -20,6 +20,7 @@ type TargetPlacementFormProps = {
   onClusterChange: (cluster: string) => void;
   onProjectChange: (project: string) => void;
   projectOptions: Parameters<typeof TargetInput>[0]['projectOptions'];
+  projectsError?: Error | undefined;
   projectsLoaded: boolean;
   selectedClusterTarget: string;
   selectedProjectTarget: string;
@@ -39,6 +40,7 @@ const TargetPlacementForm: FC<TargetPlacementFormProps> = ({
   onClusterChange,
   onProjectChange,
   projectOptions,
+  projectsError,
   projectsLoaded,
   selectedClusterTarget,
   selectedProjectTarget,
@@ -64,6 +66,7 @@ const TargetPlacementForm: FC<TargetPlacementFormProps> = ({
           onClusterChange={onClusterChange}
           onProjectChange={onProjectChange}
           projectOptions={projectOptions}
+          projectsError={projectsError}
           projectsLoaded={projectsLoaded}
           selectedClusterTarget={selectedClusterTarget}
           selectedProjectTarget={selectedProjectTarget}

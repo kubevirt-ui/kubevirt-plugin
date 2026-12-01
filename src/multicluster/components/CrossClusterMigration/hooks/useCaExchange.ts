@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { consoleFetch } from '@openshift-console/dynamic-plugin-sdk';
 
@@ -44,6 +44,9 @@ const getExchangeState = (response: CclmCaExchangeResponse): CclmCaExchangeState
   return 'failure';
 };
 
+const getPairKey = (sourceCluster: string, targetCluster: string): string =>
+  `${sourceCluster}:${targetCluster}`;
+
 const useCaExchange = (
   advisorBaseURL: null | string,
   isAdvisorRouteLoaded: boolean,
@@ -55,10 +58,17 @@ const useCaExchange = (
   const [response, setResponse] = useState<CclmCaExchangeResponse | null>(null);
   const [state, setState] = useState<CclmCaExchangeState>('idle');
 
+  const currentPairRef = useRef(getPairKey(sourceCluster, targetCluster));
+  const requestGenerationRef = useRef(0);
+
   useEffect(() => {
+    currentPairRef.current = getPairKey(sourceCluster, targetCluster);
+    requestGenerationRef.current += 1;
+
     setError(null);
     setResponse(null);
     setState('idle');
+    setIsExchanging(false);
   }, [sourceCluster, targetCluster]);
 
   const exchange = useCallback(async () => {
@@ -70,6 +80,11 @@ const useCaExchange = (
       setError(new Error('The migration advisor route is not available.'));
       return;
     }
+
+    const requestPair = getPairKey(sourceCluster, targetCluster);
+    const requestGeneration = (requestGenerationRef.current += 1);
+    const isCurrentRequest = (): boolean =>
+      requestGenerationRef.current === requestGeneration && currentPairRef.current === requestPair;
 
     setIsExchanging(true);
     setError(null);
@@ -97,14 +112,20 @@ const useCaExchange = (
         );
       }
 
+      if (!isCurrentRequest()) return;
+
       setResponse(payload);
       setState(getExchangeState(payload));
     } catch (requestError) {
+      if (!isCurrentRequest()) return;
+
       setResponse(null);
       setState('failure');
       setError(requestError instanceof Error ? requestError : new Error(String(requestError)));
     } finally {
-      setIsExchanging(false);
+      if (isCurrentRequest()) {
+        setIsExchanging(false);
+      }
     }
   }, [advisorBaseURL, isAdvisorRouteLoaded, isExchanging, sourceCluster, targetCluster]);
 

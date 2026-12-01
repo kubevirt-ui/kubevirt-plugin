@@ -3,13 +3,14 @@ import { type FC } from 'react';
 import InlineFilterSelect from '@kubevirt-utils/components/FilterSelect/InlineFilterSelect';
 import { type EnhancedSelectOptionProps } from '@kubevirt-utils/components/FilterSelect/utils/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { FormGroup, Spinner, SplitItem, Title } from '@patternfly/react-core';
+import { Alert, FormGroup, Spinner, SplitItem, Title } from '@patternfly/react-core';
 
 type TargetInputProps = {
   clustersOptions: EnhancedSelectOptionProps[];
   onClusterChange: (cluster: string) => void;
   onProjectChange: (project: string) => void;
   projectOptions: EnhancedSelectOptionProps[];
+  projectsError?: Error | undefined;
   projectsLoaded: boolean;
   selectedClusterTarget: string;
   selectedProjectTarget: string;
@@ -20,6 +21,7 @@ const TargetInput: FC<TargetInputProps> = ({
   onClusterChange,
   onProjectChange,
   projectOptions,
+  projectsError,
   projectsLoaded,
   selectedClusterTarget,
   selectedProjectTarget,
@@ -54,6 +56,12 @@ const TargetInput: FC<TargetInputProps> = ({
       ) : (
         <Spinner />
       )}
+
+      {projectsError ? (
+        <Alert isInline title={t('Unable to load target projects')} variant="danger">
+          {projectsError.message}
+        </Alert>
+      ) : null}
     </SplitItem>
   );
 };

@@ -8,6 +8,8 @@ import CandidateRow from './CandidateRow';
 
 type ClusterRecommendationPanelProps = {
   data: MigrationTargetResponse | null;
+  emptyMessage?: string;
+  emptyTitle?: string;
   error: Error | null;
   loaded: boolean;
   loading: boolean;
@@ -16,6 +18,8 @@ type ClusterRecommendationPanelProps = {
 
 const ClusterRecommendationPanel: FC<ClusterRecommendationPanelProps> = ({
   data,
+  emptyMessage,
+  emptyTitle,
   error,
   loaded,
   loading,
@@ -51,8 +55,8 @@ const ClusterRecommendationPanel: FC<ClusterRecommendationPanelProps> = ({
 
   if (!data.candidates?.length) {
     return (
-      <Alert isInline title={t('No suitable clusters found')} variant="warning">
-        {t('No clusters meet the resource requirements for this VirtualMachine.')}
+      <Alert isInline title={emptyTitle ?? t('No suitable clusters found')} variant="warning">
+        {emptyMessage ?? t('No clusters meet the resource requirements for this VirtualMachine.')}
       </Alert>
     );
   }

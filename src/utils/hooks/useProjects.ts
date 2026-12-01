@@ -16,6 +16,8 @@ type UseProjects = (
   onlyUserProjects?: boolean,
 ) => [projectNames: string[], loaded: boolean, error: Error | undefined];
 
+const PROJECT_REFRESH_INTERVAL_MS = 30_000;
+
 const fetchProjects = async (url: string): Promise<K8sResourceCommon[]> => {
   const response = await consoleFetch(url);
 
@@ -34,7 +36,6 @@ const useProjects: UseProjects = (cluster, onlyUserProjects = false) => {
   const [error, setError] = useState<Error | undefined>();
 
   const memoizedBaseK8sPath = useDeepCompareMemoize(baseK8sPath);
-
   const projectURL = useMemo(() => {
     if (!baseK8sPathLoaded || !memoizedBaseK8sPath) return null;
 
@@ -47,13 +48,25 @@ const useProjects: UseProjects = (cluster, onlyUserProjects = false) => {
   }, [baseK8sPathLoaded, memoizedBaseK8sPath]);
 
   useEffect(() => {
-    if (!projectURL) return;
-
-    let canceled = false;
-
-    const fetchData = async (): Promise<void> => {
+    if (!projectURL) {
+      setProjectsData([]);
       setLoaded(false);
       setError(undefined);
+      return;
+    }
+
+    let canceled = false;
+    let requestInFlight = false;
+
+    const fetchData = async (isInitialLoad: boolean): Promise<void> => {
+      if (canceled || requestInFlight) return;
+
+      requestInFlight = true;
+
+      if (isInitialLoad) {
+        setLoaded(false);
+        setError(undefined);
+      }
 
       try {
         const items = await fetchProjects(projectURL);
@@ -62,18 +75,28 @@ const useProjects: UseProjects = (cluster, onlyUserProjects = false) => {
 
         setProjectsData(items);
         setLoaded(true);
+        setError(undefined);
       } catch (fetchError) {
         if (canceled) return;
 
         setError(fetchError instanceof Error ? fetchError : new Error(String(fetchError)));
         setLoaded(true);
+      } finally {
+        requestInFlight = false;
       }
     };
 
-    void fetchData();
+    void fetchData(true);
+
+    const refreshInterval = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void fetchData(false);
+      }
+    }, PROJECT_REFRESH_INTERVAL_MS);
 
     return (): void => {
       canceled = true;
+      window.clearInterval(refreshInterval);
     };
   }, [projectURL]);
 

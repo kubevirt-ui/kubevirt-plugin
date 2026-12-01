@@ -131,3 +131,36 @@ it('reports an unavailable advisor route after it finishes loading', async () =>
   expect(result.current.state).toBe('failure');
   expect(result.current.error?.message).toBe('The migration advisor route is not available.');
 });
+
+it('ignores stale exchange results after the cluster pair changes', async () => {
+  let resolveFetch: (response: Response) => void;
+  mockConsoleFetch.mockImplementationOnce(
+    () =>
+      new Promise<Response>((resolve) => {
+        resolveFetch = resolve;
+      }),
+  );
+
+  const { rerender, result } = renderHook(
+    ({ targetCluster }: { targetCluster: string }) =>
+      useCaExchange('/advisor', true, 'source', targetCluster),
+    { initialProps: { targetCluster: 'target-a' } },
+  );
+
+  let exchangePromise: Promise<void>;
+  await act(async () => {
+    exchangePromise = result.current.exchange();
+  });
+
+  rerender({ targetCluster: 'target-b' });
+
+  await act(async () => {
+    resolveFetch?.(successResponse({ status: 'success' }));
+    await exchangePromise;
+  });
+
+  expect(result.current.state).toBe('idle');
+  expect(result.current.response).toBeNull();
+  expect(result.current.isReady).toBe(false);
+  expect(result.current.isExchanging).toBe(false);
+});
