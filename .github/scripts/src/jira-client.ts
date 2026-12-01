@@ -2,8 +2,10 @@ import type {
   DiscoveredFields,
   JiraConfig,
   JiraCreateIssuePayload,
+  JiraEditMeta,
   JiraFieldMeta,
   JiraIssue,
+  JiraUpdateIssuePayload,
   JiraVersion,
 } from './types/index';
 
@@ -102,6 +104,12 @@ export class JiraClient {
     return this.fieldCache;
   };
 
+  /** Editable fields (with allowed values) for this exact issue; varies by issue type and screen. */
+  getEditMeta = async (issueKey: string): Promise<JiraEditMeta> => {
+    const meta = await this.request<{ fields?: JiraEditMeta }>(`/issue/${issueKey}/editmeta`);
+    return meta.fields ?? {};
+  };
+
   getAllFields = async (): Promise<JiraFieldMeta[]> => this.request<JiraFieldMeta[]>('/field');
 
   /** Fetch a single Jira issue by key. */
@@ -111,6 +119,11 @@ export class JiraClient {
   /** Fetch all versions (fix versions) for a Jira project. */
   getProjectVersions = async (projectKey: string): Promise<JiraVersion[]> =>
     this.request<JiraVersion[]>(`/project/${projectKey}/versions`);
+
+  /** `PUT /issue/{key}` (204). Use `update` add-operations so existing values are preserved. */
+  updateIssue = async (issueKey: string, payload: JiraUpdateIssuePayload): Promise<void> => {
+    await this.request<void>(`/issue/${issueKey}`, { body: payload, method: 'PUT' });
+  };
 
   constructor(config: JiraConfig) {
     this.baseUrl = config.baseUrl.replace(/\/$/, '');

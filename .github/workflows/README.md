@@ -49,11 +49,16 @@ Merge Gate refreshes on `labeled`/`unlabeled`/`synchronize`/`opened`/`reopened`,
 
 ## PR validation (OWNERS-gated paths)
 
-| Workflow            | Trigger               | Role                                                    |
-| ------------------- | --------------------- | ------------------------------------------------------- |
-| `pr-validation.yml` | `pull_request_target` | Jira status + AI/CI/i18n path labels (`do-not-merge/*`) |
+| Workflow            | Trigger               | Role                                                          |
+| ------------------- | --------------------- | ------------------------------------------------------------- |
+| `pr-validation.yml` | `pull_request_target` | Jira status + AI/CI/i18n path labels (`do-not-merge/*`)       |
+| `jira-autofix.yml`  | `workflow_dispatch`   | Cursor (`composer-2.5`) evaluates + fixes failing Jira fields |
 
 Sensitive-path review uses `/ai-approved`, `/ci-approved`, and `/i18n-approved` (`.github/OWNERS`), not `/approve`. Blocking is via `do-not-merge/*` labels (Merge Gate); review label trust enforcement is handled by the label-gate route in `pr-validation.yml`.
+
+### Jira autofix (`jira-autofix.yml`)
+
+When Jira validation fails for a PR whose author is a root `OWNERS` approver, `pr-validation.yml` and `/recheck-jira` dispatch `jira-autofix.yml` (never on `labeled`/`unlabeled` events, and never from the autofix's own re-validation). It runs default-branch scripts only (no PR checkout, no `contents: write`, no `git push`), evaluates each `CNV-*` ticket in the PR title with Cursor (`AUTOFIX_MODEL`, default `composer-2.5`; key `AUTOFIX_API_KEY`), and writes only failing fields that Jira's `editmeta` lists as editable for that issue type, with values validated against `editmeta`'s allowed values. Cursor runs in an empty temp dir with only `CURSOR_API_KEY` in its environment (no Jira/GitHub tokens). Results are posted in a `<!-- jira-autofix -->` comment and Jira validation is re-run once.
 
 ## Cluster lifecycle & manual console
 

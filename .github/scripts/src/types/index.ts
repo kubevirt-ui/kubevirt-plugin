@@ -23,6 +23,8 @@ export type {
   DiscoveredFields,
   JiraComponent,
   JiraCreateIssuePayload,
+  JiraEditField,
+  JiraEditMeta,
   JiraFieldMeta,
   JiraIssue,
   JiraIssueFields,
@@ -30,6 +32,7 @@ export type {
   JiraIssueType,
   JiraPriority,
   JiraStatus,
+  JiraUpdateIssuePayload,
   JiraUser,
   JiraVersion,
 } from './jira';

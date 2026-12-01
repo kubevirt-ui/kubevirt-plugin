@@ -1,5 +1,6 @@
 import { createOctokit, getPullRequestFiles } from '../../github-repo';
 import { requireEnv, safeErrorMessage } from '../../utils';
+import { shouldTriggerJiraAutofix } from '../jira-validation/autofix-dispatch';
 import { executeJiraValidation } from '../jira-validation/execute';
 import {
   executeAiConfigValidation,
@@ -40,7 +41,15 @@ export const main = async (): Promise<void> => {
     {
       name: 'jira-validation',
       run: (): Promise<void> =>
-        executeJiraValidation({ baseBranch, config, headSha, prNumber, prTitle }),
+        executeJiraValidation({
+          baseBranch,
+          config,
+          headSha,
+          prAuthor,
+          prNumber,
+          prTitle,
+          triggerJiraAutofix: shouldTriggerJiraAutofix(eventAction),
+        }),
     },
     {
       name: 'ai-config-validation',

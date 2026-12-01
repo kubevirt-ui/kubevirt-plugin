@@ -93,6 +93,26 @@ export type JiraCreateIssuePayload = {
   };
 };
 
+/** One editable field from `GET /issue/{key}/editmeta` (only fields editable on this issue appear). */
+export type JiraEditField = {
+  allowedValues?: Array<{ id?: string; name?: string; value?: string }>;
+  name?: string;
+};
+
+/** Editable fields of one issue, keyed by field ID (`priority`, `versions`, `customfield_10840`, ...). */
+export type JiraEditMeta = Record<string, JiraEditField>;
+
+/** Body for `PUT /issue/{key}`: `fields` replaces a value, `update` applies add/remove operations. */
+export type JiraUpdateIssuePayload = {
+  fields?: {
+    [customField: `customfield_${string}`]: unknown;
+    fixVersions?: Array<{ id: string }>;
+    priority?: { id: string } | { name: string };
+    versions?: Array<{ id: string }>;
+  };
+  update?: { components?: Array<{ add: { name: string } }> };
+};
+
 export type DiscoveredFields = {
   activityTypeFieldId: null | string;
   severityFieldId: null | string;
