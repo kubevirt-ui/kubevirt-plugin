@@ -10,12 +10,12 @@ jest.mock('@kubevirt-utils/hooks/useKubevirtTranslation', () => ({
 
 jest.mock('@kubevirt-utils/components/FilterSelect/InlineFilterSelect', () => ({
   __esModule: true,
-  default: () => <div data-testid="cluster-select" />,
+  default: () => <div data-test-id="cluster-select" />,
 }));
 
 describe('TargetInput', () => {
   it('keeps the target cluster selector available when project loading fails', () => {
-    const { container } = render(
+    render(
       <TargetInput
         clustersOptions={[]}
         onClusterChange={jest.fn()}
@@ -28,7 +28,7 @@ describe('TargetInput', () => {
       />,
     );
 
-    expect(container.querySelector('[data-testid="cluster-select"]')).not.toBeNull();
+    expect(screen.getAllByTestId('cluster-select').length).toBeGreaterThan(0);
     expect(screen.getByText('Unable to load target projects')).toBeInTheDocument();
     expect(screen.getByText('Unable to load projects')).toBeInTheDocument();
   });
