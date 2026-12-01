@@ -10,6 +10,7 @@ const ROUTE_TAG_BY_REL_DIR = {
   api: '@route-api',
   'bootable-volumes': '@route-bootable-volumes',
   checkups: '@route-checkups',
+  'compute-migrations': '@route-compute-migrations',
   'instance-types': '@route-instance-types',
   'migration-policies': '@route-migration-policies',
   quotas: '@route-quotas',
@@ -31,6 +32,7 @@ const ROUTE_TAG_BY_REL_DIR = {
 export const ROUTE_API_TAG = ROUTE_TAG_BY_REL_DIR.api;
 export const ROUTE_BOOTABLE_VOLUMES_TAG = ROUTE_TAG_BY_REL_DIR['bootable-volumes'];
 export const ROUTE_CHECKUPS_TAG = ROUTE_TAG_BY_REL_DIR.checkups;
+export const ROUTE_COMPUTE_MIGRATIONS_TAG = ROUTE_TAG_BY_REL_DIR['compute-migrations'];
 export const ROUTE_INSTANCE_TYPES_TAG = ROUTE_TAG_BY_REL_DIR['instance-types'];
 export const ROUTE_MIGRATION_POLICIES_TAG = ROUTE_TAG_BY_REL_DIR['migration-policies'];
 export const ROUTE_QUOTAS_TAG = ROUTE_TAG_BY_REL_DIR.quotas;

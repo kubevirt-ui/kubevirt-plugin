@@ -52,6 +52,8 @@ export const ConsoleRoutes = {
   userInstanceTypesInNamespace: (namespace: string) =>
     `/k8s/ns/${namespace}/${instancetypeConsoleSegment}~VirtualMachineInstancetype`,
   virtualizationOverview: () => '/k8s/all-namespaces/virtualization-overview',
+  /** Standalone Compute migrations list (all namespaces). */
+  virtualizationMigrations: () => '/k8s/all-namespaces/virtualization-migrations',
   /** 4.22+ cluster route when overview horizontal nav is not registered (uit-422). */
   virtualizationMigrationsInNamespace: (namespace: string) =>
     `/k8s/ns/${namespace}/virtualization-migrations`,

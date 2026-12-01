@@ -10,6 +10,7 @@ const SIDEBAR_COLLAPSED_CLASS = 'pf-m-collapsed';
 const LIST_URL_PATTERNS = {
   bootableVolumes: /\/bootablevolumes(?:\?|$)/i,
   checkups: /\/checkups(?:\?|$)/i,
+  computeMigrations: /\/virtualization-migrations(?:[/?#]|$)/i,
   instanceTypes: /VirtualMachineClusterInstancetype(?:\?|$)/i,
   migrationPolicies: /MigrationPolicy(?:\?|$)/i,
   settings: /\/virtualization-settings(?:[/?#]|$)/i,
@@ -250,6 +251,26 @@ export default class NavigationComponent extends BaseComponent {
     );
   }
 
+  async clickNavComputeMigrations(): Promise<boolean> {
+    await this.expandVirtualizationNavSection();
+    const virtItem = this.testId('compute-migrations-virt-perspective-nav-item');
+    const adminItem = this.testId('compute-migrations-nav-item');
+
+    const visibleItem = async (): Promise<Locator | undefined> => {
+      if (await virtItem.isVisible().catch(() => false)) return virtItem;
+      if (await adminItem.isVisible().catch(() => false)) return adminItem;
+      return undefined;
+    };
+
+    let item = await visibleItem();
+    if (!item) {
+      await this.expandMigrationSection();
+      item = await visibleItem();
+    }
+    if (!item) return false;
+    return this.clickSidebarNavItem(item, LIST_URL_PATTERNS.computeMigrations);
+  }
+
   async clickNavMigrationPolicies(): Promise<boolean> {
     await this.expandVirtualizationNavSection();
     return this.clickSidebarNavItem(
@@ -268,10 +289,7 @@ export default class NavigationComponent extends BaseComponent {
 
   async clickNavTemplates(): Promise<boolean> {
     await this.expandVirtualizationNavSection();
-    return this.clickSidebarNavItem(
-      this.testId('templates-nav-item'),
-      LIST_URL_PATTERNS.templates,
-    );
+    return this.clickSidebarNavItem(this.testId('templates-nav-item'), LIST_URL_PATTERNS.templates);
   }
 
   async clickNavVirtualizationOverview(): Promise<boolean> {
@@ -310,7 +328,10 @@ export default class NavigationComponent extends BaseComponent {
         .click({ force: true, timeout: TestTimeouts.UI_DELAY_MEDIUM })
         .then(() => true)
         .catch(() =>
-          navLocator.dispatchEvent('click').then(() => true).catch(() => false),
+          navLocator
+            .dispatchEvent('click')
+            .then(() => true)
+            .catch(() => false),
         );
       if (!clicked) return false;
 
@@ -341,6 +362,24 @@ export default class NavigationComponent extends BaseComponent {
     await navItem.waitFor({ state: 'visible', timeout: TestTimeouts.DEFAULT });
     await navItem.click();
     await this.page.waitForLoadState('load');
+  }
+
+  private async expandMigrationSection(): Promise<void> {
+    const sections = [
+      this.testId('migration-virt-perspective-nav-item'),
+      this.testId('migration-nav-item'),
+    ];
+
+    for (const section of sections) {
+      if (!(await section.isVisible().catch(() => false))) continue;
+
+      const nestedToggle = section.locator('[aria-expanded]');
+      const toggle = (await nestedToggle.count()) > 0 ? nestedToggle.first() : section;
+      if ((await toggle.getAttribute('aria-expanded')) !== 'false') continue;
+
+      await toggle.click({ timeout: TestTimeouts.UI_DELAY_MEDIUM }).catch(() => undefined);
+      await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
+    }
   }
 
   async expandVirtualizationNavSection(): Promise<void> {
@@ -387,9 +426,9 @@ export default class NavigationComponent extends BaseComponent {
 
     const isExpanded = await this._virtNavSection.getAttribute('aria-expanded');
     if (isExpanded === 'false') {
-      await this._virtNavSection.click().catch(() =>
-        this._virtNavSection.dispatchEvent('click').catch(() => undefined),
-      );
+      await this._virtNavSection
+        .click()
+        .catch(() => this._virtNavSection.dispatchEvent('click').catch(() => undefined));
       await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
     }
 
