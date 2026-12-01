@@ -20,6 +20,7 @@ import {
   Grid,
   GridItem,
   SelectProps,
+  Stack,
   TextInput,
 } from '@patternfly/react-core';
 
@@ -30,9 +31,12 @@ import {
   TEST_SUITES,
 } from '../../utils';
 import { calculatePVCStorageSize } from '../../utils/selfValidationJob/resourceTemplates';
+import useIsOpenShiftPipelinesInstalled from '../hooks/useIsOpenShiftPipelinesInstalled';
 
 import AdvancedSettings from './AdvancedSettings';
 import CheckupsSelfValidationFormActions from './CheckupsSelfValidationFormActions';
+import useWindowsValidationFormState from './useWindowsValidationFormState';
+import WindowsValidationSettings from './WindowsValidationSettings';
 
 import './checkups-self-validation-form.scss';
 
@@ -48,6 +52,8 @@ const CheckupsSelfValidationForm = () => {
   const [storageClass, setStorageClass] = useState<string>('');
   const [testSkips, setTestSkips] = useState<string>('');
   const [storageCapabilities, setStorageCapabilities] = useState<string[]>([]);
+  const windowsState = useWindowsValidationFormState(selectedTestSuites);
+  const [pipelinesInstalled, pipelinesLoaded] = useIsOpenShiftPipelinesInstalled();
 
   // Calculate default PVC size based on selected test suites
   const defaultPvcSize = useMemo(
@@ -173,6 +179,19 @@ const CheckupsSelfValidationForm = () => {
                   toggleTitle={testSuitesToggleTitle}
                 />
               </FormGroup>
+              <Stack hasGutter>
+                <WindowsValidationSettings
+                  isEulaConfirmed={windowsState.isEulaConfirmed}
+                  isTier2Selected={windowsState.isTier2Selected}
+                  pipelinesInstalled={pipelinesInstalled}
+                  pipelinesLoaded={pipelinesLoaded}
+                  setIsEulaConfirmed={windowsState.setIsEulaConfirmed}
+                  setWindowsServerTesting={windowsState.setWindowsServerTesting}
+                  setWinImageDownloadUrl={windowsState.setWinImageDownloadUrl}
+                  windowsServerTesting={windowsState.windowsServerTesting}
+                  winImageDownloadUrl={windowsState.winImageDownloadUrl}
+                />
+              </Stack>
               <AdvancedSettings
                 defaultSC={defaultSC}
                 handleStorageCapabilitySelect={handleStorageCapabilitySelect}
@@ -192,12 +211,15 @@ const CheckupsSelfValidationForm = () => {
               <CheckupsSelfValidationFormActions
                 checkupImage={checkupImage}
                 isDryRun={isDryRun}
+                isEulaConfirmed={windowsState.isEulaConfirmed}
                 name={name}
                 pvcSize={pvcSize}
                 selectedTestSuites={selectedTestSuites}
                 storageCapabilities={storageCapabilities}
                 storageClass={storageClass || defaultSC?.metadata?.name}
                 testSkips={testSkips}
+                windowsServerTesting={windowsState.windowsServerTesting}
+                winImageDownloadUrl={windowsState.winImageDownloadUrl}
               />
             </FormSection>
           </Form>
