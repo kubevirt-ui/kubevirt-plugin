@@ -80,7 +80,9 @@ const useProjects: UseProjects = (cluster, onlyUserProjects = false) => {
       } catch (fetchError) {
         if (canceled) return;
 
-        setProjectsData([]);
+        if (isInitialLoad) {
+          setProjectsData([]);
+        }
         setError(fetchError instanceof Error ? fetchError : new Error(String(fetchError)));
         setLoaded(true);
       } finally {

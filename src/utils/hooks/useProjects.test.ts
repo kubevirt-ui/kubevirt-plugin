@@ -123,6 +123,33 @@ describe('useProjects', () => {
     expect(result.current[1]).toBe(true);
   });
 
+  it('keeps the last successful projects when a background refresh fails', async () => {
+    jest.useFakeTimers();
+
+    mockConsoleFetch.mockResolvedValueOnce(successResponse([{ metadata: { name: 'initial' } }]));
+
+    const { result } = renderHook(() => useProjects('target-cluster'));
+
+    await waitFor(() => {
+      expect(result.current[1]).toBe(true);
+    });
+    expect(result.current[0]).toEqual(['initial']);
+
+    mockConsoleFetch.mockRejectedValueOnce(new Error('Temporary refresh failure'));
+
+    await act(async () => {
+      jest.advanceTimersByTime(30_000);
+    });
+
+    await waitFor(() => {
+      expect(result.current[2]?.message).toBe('Temporary refresh failure');
+    });
+    expect(result.current[0]).toEqual(['initial']);
+    expect(result.current[1]).toBe(true);
+
+    jest.useRealTimers();
+  });
+
   it('refreshes projects while the hook remains mounted', async () => {
     jest.useFakeTimers();
 
