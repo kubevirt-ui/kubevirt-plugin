@@ -43,6 +43,23 @@ export default class VmTreeViewComponent extends BaseComponent {
     await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
   }
 
+  async clickClusterSetInTree(): Promise<void> {
+    const clusterSetItem = this._treeView.locator('[id^="clusterSetSelector/"]').first();
+    await clusterSetItem.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
+    const labelButton = clusterSetItem.getByRole('button').first();
+    await labelButton.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
+    await this.robustClick(labelButton);
+    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
+  }
+
+  async hasClusterSetInTree(): Promise<boolean> {
+    return this._treeView
+      .locator('[id^="clusterSetSelector/"]')
+      .first()
+      .isVisible({ timeout: TestTimeouts.SHORT_WAIT })
+      .catch(() => false);
+  }
+
   async clickFolderNode(folderName: string, namespace: string): Promise<void> {
     const nodeId = `folderSelector/#single-cluster#/${namespace}/${folderName}`;
     // Target only the folder row's label button (direct child div), not nested VM buttons.

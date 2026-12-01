@@ -126,6 +126,14 @@ export default class VirtualMachinesPage extends TreeContextMenuMixin(PageCommon
     return this.tree.clickClusterNodeInTree(clusterName);
   }
 
+  async clickClusterSetInTree(): Promise<void> {
+    return this.tree.clickClusterSetInTree();
+  }
+
+  async hasClusterSetInTree(): Promise<boolean> {
+    return this.tree.hasClusterSetInTree();
+  }
+
   override async clickCreateAndSelectOption(
     option: 'From InstanceType' | 'From template' | 'With YAML',
   ): Promise<void> {
@@ -944,6 +952,15 @@ export default class VirtualMachinesPage extends TreeContextMenuMixin(PageCommon
     await this.goTo(
       `/fleet-virtualization/kubevirt.io~v1~VirtualMachine/cluster/${clusterName}/ns/${namespace}`,
     );
+  }
+
+  /** Fleet Virtualization VM list — all clusters, all namespaces (ACM tree with cluster sets). */
+  async navigateToFleetVirtualizationVmList(): Promise<void> {
+    await this.goTo(
+      '/fleet-virtualization/kubevirt.io~v1~VirtualMachine/all-clusters/all-namespaces',
+    );
+    await this.waitForTreeViewReady();
+    await this.clickVmListTab();
   }
 
   async navigateToFolderScopedVirtualMachines(

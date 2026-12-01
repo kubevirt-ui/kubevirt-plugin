@@ -42,6 +42,8 @@ Automated E2E coverage for console routes under `tests/virtual-machines/list/`.
 
 ### vm-tree-filter
 
+### fleet-tree-view-filter
+
 ---
 
 ## 4. Test Case Definitions
