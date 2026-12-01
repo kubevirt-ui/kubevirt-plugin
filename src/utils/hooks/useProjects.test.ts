@@ -98,6 +98,31 @@ describe('useProjects', () => {
     expect(result.current[2]).toBeUndefined();
   });
 
+  it('clears the previous cluster projects when the new cluster project load fails', async () => {
+    mockConsoleFetch.mockResolvedValueOnce(
+      successResponse([{ metadata: { name: 'cluster-a-project' } }]),
+    );
+
+    const { rerender, result } = renderHook(
+      ({ cluster }: { cluster: string }) => useProjects(cluster),
+      { initialProps: { cluster: 'cluster-a' } },
+    );
+
+    await waitFor(() => {
+      expect(result.current[1]).toBe(true);
+    });
+    expect(result.current[0]).toEqual(['cluster-a-project']);
+
+    mockConsoleFetch.mockRejectedValueOnce(new Error('Unable to load cluster-b projects'));
+    rerender({ cluster: 'cluster-b' });
+
+    await waitFor(() => {
+      expect(result.current[2]?.message).toBe('Unable to load cluster-b projects');
+    });
+    expect(result.current[0]).toEqual([]);
+    expect(result.current[1]).toBe(true);
+  });
+
   it('refreshes projects while the hook remains mounted', async () => {
     jest.useFakeTimers();
 

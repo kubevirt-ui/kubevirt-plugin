@@ -64,6 +64,7 @@ const useProjects: UseProjects = (cluster, onlyUserProjects = false) => {
       requestInFlight = true;
 
       if (isInitialLoad) {
+        setProjectsData([]);
         setLoaded(false);
         setError(undefined);
       }
@@ -79,6 +80,7 @@ const useProjects: UseProjects = (cluster, onlyUserProjects = false) => {
       } catch (fetchError) {
         if (canceled) return;
 
+        setProjectsData([]);
         setError(fetchError instanceof Error ? fetchError : new Error(String(fetchError)));
         setLoaded(true);
       } finally {
