@@ -4,6 +4,7 @@ import { PreferenceOption } from '@kubevirt-utils/components/AddBootableVolumeMo
 import { VolumeSnapshotKind } from '@kubevirt-utils/components/SelectSnapshot/types';
 import { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import { Template } from '@kubevirt-utils/resources/template';
+import { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { OperatingSystemType } from '@virtualmachines/wizard/steps/InstanceTypesSteps/GuestOSStep/utils/constants';
 import { VMCreationMethod } from '@virtualmachines/wizard/utils/constants';
 
@@ -26,6 +27,7 @@ type VMWizardUIState = {
   isTemplatesDrawerOpen: boolean;
   lastProcessedTemplateKey: string;
   shouldCheckVMNameProperly: boolean;
+  templateAdditionalObjects: K8sResourceCommon[];
   templateProcessError: null | string;
 };
 
