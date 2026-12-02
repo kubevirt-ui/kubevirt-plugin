@@ -8,7 +8,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/console';
 import useKubevirtHyperconvergeConfiguration from '@kubevirt-utils/hooks/useKubevirtHyperconvergeConfiguration';
 import { getHyperconvergedRoleAggregationStrategy } from '@kubevirt-utils/resources/hyperconverged/selectors';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import {
   type K8sResourceCommon,

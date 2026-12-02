@@ -15,6 +15,7 @@ export {
   getFleetResourceRoute,
   type GetFleetResourceRouteProps,
 } from './urls/fleetResourceRoutes';
+export { isACMPath, isVMWizardURL } from './urls/pathPredicates';
 export {
   buildSpokeConsoleUrl,
   getACMTextSearchURL,
@@ -27,8 +28,6 @@ export {
   getVMListURL,
   getVMURL,
   getVMWizardURL,
-  isACMPath,
   isAllClusters,
-  isVMWizardURL,
   navigateToVMWizard,
 } from './urls/vmUrls';

@@ -5,8 +5,8 @@ import {
   type V1ContainerDiskSource,
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
 import { ROOTDISK } from '@kubevirt-utils/constants/constants';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { getDiskSource } from '@virtualmachines/wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/utils/utils';
 
 type UseDefaultVMSourceResult = {

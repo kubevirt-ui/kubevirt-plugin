@@ -5,8 +5,8 @@ import {
   type V1beta1DataVolumeSourceRef,
   type V1beta1PersistentVolumeClaim,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
 import { type Template } from '@kubevirt-utils/resources/template';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 

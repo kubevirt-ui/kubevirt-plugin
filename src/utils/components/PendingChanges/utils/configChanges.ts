@@ -8,7 +8,7 @@ import {
   getCloudInitData,
   getCloudInitVolume,
 } from '@kubevirt-utils/components/CloudinitModal/utils/cloudinit-utils';
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 export const getChangedCloudInit = (

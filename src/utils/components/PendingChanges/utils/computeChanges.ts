@@ -2,7 +2,6 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
 import {
   getInstanceTypeNameFromAnnotation,
   isInstanceTypeVM,
@@ -10,6 +9,7 @@ import {
 import { getCPU, getCPUSockets, getMemory } from '@kubevirt-utils/resources/vm';
 import { getVMIBootDisk } from '@kubevirt-utils/resources/vmi/utils/discs';
 import { getVMIBootLoader } from '@kubevirt-utils/resources/vmi/utils/selectors';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 import { getBootDisk, getBootloader, getDisks } from '../../../resources/vm/utils/selectors';

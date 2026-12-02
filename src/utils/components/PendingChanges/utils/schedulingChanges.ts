@@ -2,7 +2,6 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
 import {
   getAffinity,
   getEvictionStrategy,
@@ -10,6 +9,7 @@ import {
   getTolerations,
 } from '@kubevirt-utils/resources/vm';
 import { getEvictionStrategy as getVMIEvictionStrategy } from '@kubevirt-utils/resources/vmi';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 export const getChangedEvictionStrategy = (
