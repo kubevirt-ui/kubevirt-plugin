@@ -10,12 +10,9 @@ import {
   ALL_NAMESPACES,
   ALL_NAMESPACES_SESSION_KEY,
 } from '@kubevirt-utils/hooks/constants';
-import { getResourceUrl } from '@kubevirt-utils/resources/shared';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { getNamespacePathSegment, isEmpty } from '@kubevirt-utils/utils/utils';
 import { ExtensionK8sModel, K8sModel } from '@openshift-console/dynamic-plugin-sdk';
 import { ResourceRouteHandler } from '@stolostron/multicluster-sdk';
-
-import { VirtualMachineModel } from '../views/dashboard-extensions/utils';
 
 import {
   FLEET_BASE_PATH,
@@ -97,30 +94,19 @@ export const getConsoleStandaloneURL = (
   return `/k8s${commonPath}`;
 };
 
+const getLocalVMResourceUrl = (namespace?: string, name?: string): string => {
+  const url = `/k8s/${getNamespacePathSegment(namespace)}/${VirtualMachineModelRef}`;
+  return name ? `${url}/${name}` : url;
+};
+
 export const getVMURL = (cluster: string, namespace: string, name: string): string =>
-  cluster
-    ? getACMVMURL(cluster, namespace, name)
-    : getResourceUrl({
-        activeNamespace: namespace,
-        model: VirtualMachineModel,
-        resource: { metadata: { name, namespace } },
-      });
+  cluster ? getACMVMURL(cluster, namespace, name) : getLocalVMResourceUrl(namespace, name);
 
 export const getVMListURL = (cluster?: string, namespace?: string): string =>
-  cluster
-    ? getACMVMListURL(cluster, namespace)
-    : getResourceUrl({
-        activeNamespace: namespace,
-        model: VirtualMachineModel,
-      });
+  cluster ? getACMVMListURL(cluster, namespace) : getLocalVMResourceUrl(namespace);
 
 export const getVMListNamespacesURL = (cluster: string, namespace: string): string =>
-  cluster
-    ? getACMVMListNamespacesURL(cluster, namespace)
-    : getResourceUrl({
-        activeNamespace: namespace,
-        model: VirtualMachineModel,
-      });
+  cluster ? getACMVMListNamespacesURL(cluster, namespace) : getLocalVMResourceUrl(namespace);
 
 export const getACMTextSearchURL = (textSearch: string): string => {
   const encodedTextFilter = encodeURIComponent(textSearch);

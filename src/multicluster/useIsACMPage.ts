@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { PERSPECTIVES } from '@kubevirt-utils/constants/constants';
 import { useActivePerspective } from '@openshift-console/dynamic-plugin-sdk';
 
-import { isACMPath } from './urls';
+import { FLEET_BASE_PATH } from './constants';
 
 const PERSPECTIVE_PARAM = 'perspective';
 
@@ -16,7 +16,7 @@ const useIsACMPage = ({ activePerspectiveSync = true }: UseIsACMPageOptions = {}
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const [activePerspective] = useActivePerspective();
-  const isACMPathResult = useMemo(() => isACMPath(pathname), [pathname]);
+  const isACMPathResult = useMemo(() => pathname.startsWith(FLEET_BASE_PATH), [pathname]);
 
   // Activate the fleet perspective by adding ?perspective= to the URL.
   // The Console's DetectPerspective component reads this param and calls
