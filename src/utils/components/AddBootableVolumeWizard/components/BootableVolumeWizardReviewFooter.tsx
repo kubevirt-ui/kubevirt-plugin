@@ -49,6 +49,7 @@ const BootableVolumeWizardReviewFooter: FC<BootableVolumeWizardReviewFooterProps
           <ActionListGroup>
             <ActionListItem>
               <Button
+                data-test="wizard-back-button"
                 isDisabled={isSubmitting}
                 onClick={() => goToStepById?.(BootableVolumeWizardStep.OPERATING_SYSTEM)}
                 variant={ButtonVariant.secondary}
@@ -58,6 +59,7 @@ const BootableVolumeWizardReviewFooter: FC<BootableVolumeWizardReviewFooterProps
             </ActionListItem>
             <ActionListItem>
               <Button
+                data-test="save-button"
                 isDisabled={isSubmitting || !canSave}
                 isLoading={isSubmitting}
                 onClick={() => void onSave()}
@@ -70,6 +72,7 @@ const BootableVolumeWizardReviewFooter: FC<BootableVolumeWizardReviewFooterProps
           <ActionListGroup>
             <ActionListItem>
               <Button
+                data-test="cancel-button"
                 isDisabled={isSubmitting}
                 onClick={navigation.handleClose}
                 variant={ButtonVariant.link}

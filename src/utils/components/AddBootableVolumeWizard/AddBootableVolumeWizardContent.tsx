@@ -48,7 +48,12 @@ const AddBootableVolumeWizardContent: FC<AddBootableVolumeWizardContentProps> = 
 
   return (
     <>
-      <Modal className="add-bootable-volume-wizard" isOpen variant="large">
+      <Modal
+        className="add-bootable-volume-wizard"
+        data-test="add-bootable-volume-wizard"
+        isOpen
+        variant="large"
+      >
         <ModalBody>
           <Wizard
             header={

@@ -98,12 +98,15 @@ const PreferenceSelect: FC<PreferenceSelectProps> = ({
         selected={selectedPreferenceKey}
         setSelected={handleSelect}
         toggleProps={{
+          'data-test': 'preference-select',
           isDisabled: isDisabled || !!lockedPreference,
           isFullWidth: true,
         }}
       />
       {lockedPreference && (
-        <HelperText>{t('Automatically set by the VM Guest OS selection.')}</HelperText>
+        <HelperText data-test="preference-locked-helper-text">
+          {t('Automatically set by the VM Guest OS selection.')}
+        </HelperText>
       )}
     </FormGroup>
   );

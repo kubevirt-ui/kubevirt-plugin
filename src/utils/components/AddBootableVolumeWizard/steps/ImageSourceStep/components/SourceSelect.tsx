@@ -73,11 +73,12 @@ const SourceSelect: FC = () => {
           selected: getSourceOptionLabel(t, sourceType),
         })}
       >
-        {getSourceOptions(t).map(({ description, label, value }) => {
+        {getSourceOptions(t).map(({ description, label, testId, value }) => {
           const disabled = isOptionDisabled(value);
 
           return (
             <SelectOption
+              data-test={testId}
               description={
                 disabled && value === DROPDOWN_FORM_SELECTION.UPLOAD_VOLUME
                   ? getNoPermissionTooltipContent(t)
