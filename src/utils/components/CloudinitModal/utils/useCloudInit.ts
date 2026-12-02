@@ -7,8 +7,8 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { produceVMDisks } from '@kubevirt-utils/components/DiskModal/utils/helpers';
 import { InterfaceTypes } from '@kubevirt-utils/components/DiskModal/utils/types';
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
 import { getVolumes } from '@kubevirt-utils/resources/vm';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { safeYAMLToJS } from '@kubevirt-utils/utils/yaml';
 

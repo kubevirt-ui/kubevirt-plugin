@@ -4,10 +4,10 @@ import { useImmer } from 'use-immer';
 
 import { type TemplateParameter } from '@kubevirt-ui-ext/kubevirt-api/console';
 import ErrorAlert from '@kubevirt-utils/components/ErrorAlert/ErrorAlert';
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
 import SidebarEditor from '@kubevirt-utils/components/SidebarEditor/SidebarEditor';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getParameters, type Template, updateTemplate } from '@kubevirt-utils/resources/template';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import {
   ActionGroup,

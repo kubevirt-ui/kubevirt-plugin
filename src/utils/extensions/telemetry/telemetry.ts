@@ -1,8 +1,8 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { createVMFlowTypes } from '@kubevirt-utils/extensions/telemetry/utils/constants';
 import { TELEMETRY_UNKNOWN_ERROR_MESSAGE } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
-import { getName } from '@kubevirt-utils/resources/shared';
-import { type Template } from '@kubevirt-utils/resources/template';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
+import { type Template } from '@kubevirt-utils/resources/template/utils/types';
 import { getErrorMessage, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getSegmentAnalytics } from '@openshift-console/dynamic-plugin-sdk-internal';
 

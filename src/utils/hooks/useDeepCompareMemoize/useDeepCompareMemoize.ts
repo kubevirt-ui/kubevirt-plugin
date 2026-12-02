@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 
 const areValuesEqual = <T>(left: T, right: T, stringify?: boolean): boolean =>
   stringify ? JSON.stringify(left) === JSON.stringify(right) : isEqualObject(left, right);

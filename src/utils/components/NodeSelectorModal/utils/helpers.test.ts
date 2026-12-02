@@ -5,7 +5,6 @@ import {
   getNodeSelectorModalSubmitTooltip,
   hasIncompleteSelectorLabels,
   idLabelsToNodeSelector,
-  isEqualObject,
   nodeSelectorToIDLabels,
 } from './helpers';
 import { type IDLabel } from './types';
@@ -90,13 +89,5 @@ describe('getNodeSelectorModalSubmitTooltip', () => {
 
   it('should return undefined when has changed and complete', () => {
     expect(getNodeSelectorModalSubmitTooltip(false, false, t)).toBeUndefined();
-  });
-});
-
-describe('isEqualObject', () => {
-  it('should detect equal and unequal objects', () => {
-    expect(isEqualObject({ a: '1' }, { a: '1' })).toBe(true);
-    expect(isEqualObject({ a: '1' }, { a: '2' })).toBe(false);
-    expect(isEqualObject(null, {})).toBe(false);
   });
 });

@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
 import { logVMLabelsCollectedIfVirtualMachine } from '@kubevirt-utils/extensions/telemetry/labels';
 import { type AutoAppliedLabel } from '@kubevirt-utils/hooks/useAutoAppliedLabels/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getLabels } from '@kubevirt-utils/resources/shared';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import {
   hasDuplicateKeys,
   validateLabelEntry,
