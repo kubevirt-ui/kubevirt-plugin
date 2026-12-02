@@ -13,6 +13,8 @@ import { kubevirtK8sCreate, kubevirtK8sDelete, kubevirtK8sPatch } from '@multicl
 
 import { STATUS_COMPLETION_TIME_STAMP, STATUS_START_TIME_STAMP } from '../../../utils/utils';
 import {
+  LEGACY_WIN_IMAGE_NAME_KEY,
+  SELF_VALIDATION_ACCEPT_WINDOWS_EULA_KEY,
   SELF_VALIDATION_CHECKUP_IMAGE_KEY,
   SELF_VALIDATION_DRY_RUN_KEY,
   SELF_VALIDATION_PVC_SIZE_KEY,
@@ -20,6 +22,7 @@ import {
   SELF_VALIDATION_STORAGE_CLASS_KEY,
   SELF_VALIDATION_TEST_SKIPS_KEY,
   SELF_VALIDATION_TEST_SUITES_KEY,
+  SELF_VALIDATION_WIN_IMAGE_DOWNLOAD_URL_KEY,
 } from '../constants';
 import { getResultsConfigMapName } from '../selfValidationResults';
 
@@ -32,6 +35,7 @@ import { selfValidationConfigMap, selfValidationJob, selfValidationPVC } from '.
 // ===========================
 
 export type CreateSelfValidationCheckupOptions = {
+  acceptWindowsEula?: boolean;
   checkupImage: string;
   cluster: string;
   isDryRun: boolean;
@@ -42,6 +46,7 @@ export type CreateSelfValidationCheckupOptions = {
   storageCapabilities?: string[];
   storageClass?: string;
   testSkips?: string;
+  winImageDownloadUrl?: string;
 };
 
 /**
@@ -118,6 +123,7 @@ const createJobWithPVC = async (
  * @returns The created Job resource
  */
 export const createSelfValidationCheckup = async ({
+  acceptWindowsEula,
   checkupImage,
   cluster,
   isDryRun,
@@ -128,8 +134,10 @@ export const createSelfValidationCheckup = async ({
   storageCapabilities,
   storageClass,
   testSkips,
+  winImageDownloadUrl,
 }: CreateSelfValidationCheckupOptions): Promise<IoK8sApiBatchV1Job> => {
   const jobData = selfValidationJob({
+    acceptWindowsEula,
     checkupImage,
     isDryRun,
     name,
@@ -138,21 +146,24 @@ export const createSelfValidationCheckup = async ({
     storageCapabilities,
     storageClass,
     testSkips,
+    winImageDownloadUrl,
   });
 
   await kubevirtK8sCreate({
     cluster,
-    data: selfValidationConfigMap(
-      namespace,
-      name,
+    data: selfValidationConfigMap({
+      acceptWindowsEula,
       checkupImage,
-      selectedTestSuites,
       isDryRun,
+      name,
+      namespace,
       pvcSize,
+      selectedTestSuites,
+      storageCapabilities,
       storageClass,
       testSkips,
-      storageCapabilities,
-    ),
+      winImageDownloadUrl,
+    }),
     model: ConfigMapModel,
   });
 
@@ -224,6 +235,10 @@ export const rerunSelfValidationCheckup = async (
   const pvcSize = configMap?.data?.[SELF_VALIDATION_PVC_SIZE_KEY];
   const storageCapabilities =
     configMap?.data?.[SELF_VALIDATION_STORAGE_CAPABILITIES_KEY]?.split(',');
+  const acceptWindowsEula = configMap?.data?.[SELF_VALIDATION_ACCEPT_WINDOWS_EULA_KEY] === 'true';
+  const winImageDownloadUrl = acceptWindowsEula
+    ? configMap?.data?.[SELF_VALIDATION_WIN_IMAGE_DOWNLOAD_URL_KEY]
+    : undefined;
 
   if (!imageFromConfigMap) {
     throw new Error('Cannot rerun checkup: no checkup image configured in ConfigMap');
@@ -259,6 +274,11 @@ export const rerunSelfValidationCheckup = async (
     patchOperations.push({ op: 'remove', path: `/data/${STATUS_COMPLETION_TIME_STAMP}` });
   }
 
+  // Drop legacy key from older ConfigMaps — UI no longer passes WIN_IMAGE_NAME
+  if (configMap?.data?.[LEGACY_WIN_IMAGE_NAME_KEY]) {
+    patchOperations.push({ op: 'remove', path: `/data/${LEGACY_WIN_IMAGE_NAME_KEY}` });
+  }
+
   patchOperations.push({
     op: 'replace',
     path: `/data/${STATUS_START_TIME_STAMP}`,
@@ -278,6 +298,7 @@ export const rerunSelfValidationCheckup = async (
 
   // Create new Job and PVC
   const jobData = selfValidationJob({
+    acceptWindowsEula,
     checkupImage: imageFromConfigMap,
     isDryRun,
     name,
@@ -286,6 +307,7 @@ export const rerunSelfValidationCheckup = async (
     storageCapabilities,
     storageClass,
     testSkips,
+    winImageDownloadUrl,
   });
 
   return createJobWithPVC(jobData, cluster, namespace, pvcSize, storageClass);
