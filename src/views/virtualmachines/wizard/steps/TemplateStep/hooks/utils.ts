@@ -2,6 +2,7 @@ import { produce } from 'immer';
 
 import { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { DYNAMIC_CREDENTIALS_SUPPORT } from '@kubevirt-utils/components/DynamicSSHKeyInjection/constants/constants';
+import { initializeRunStrategyFromTemplateSpec } from '@kubevirt-utils/components/RunStrategyModal/utils';
 import { addSecretToVM } from '@kubevirt-utils/components/SSHSecretModal/utils/utils';
 import { getLabel, getName } from '@kubevirt-utils/resources/shared';
 import {
@@ -13,7 +14,6 @@ import {
 } from '@kubevirt-utils/resources/template';
 import { processOpenShiftTemplate } from '@kubevirt-utils/resources/template/utils/processOpenShiftTemplate';
 import { processVirtualMachineTemplate } from '@kubevirt-utils/resources/template/utils/processVirtualMachineTemplate';
-import { getDefaultRunningStrategy } from '@kubevirt-utils/resources/vm';
 import { getDataVolumeSourceHTTP } from '@kubevirt-utils/resources/vm/utils/dataVolumeTemplate/selectors';
 import { ensurePath, isEmpty } from '@kubevirt-utils/utils/utils';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
@@ -99,7 +99,7 @@ export const getVMObjectFromTemplate = ({
 
     draftVM.metadata.name = vmName || getName(draftVM) || draftVM.metadata.labels?.app;
     draftVM.metadata.namespace = namespace;
-    draftVM.spec.runStrategy = getDefaultRunningStrategy();
+    initializeRunStrategyFromTemplateSpec(draftVM.spec);
   });
 
   if (sshSecretName) {
