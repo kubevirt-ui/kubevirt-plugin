@@ -3,6 +3,7 @@ import { type TFunction } from 'i18next';
 import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { type FleetAccessReviewResourceAttributes } from '@stolostron/multicluster-sdk';
 
@@ -10,13 +11,17 @@ export const filterVMsByClusterAndNamespace = (
   vms: V1VirtualMachine[],
   namespace?: string,
   cluster?: string,
+  clusters?: string[],
 ): V1VirtualMachine[] =>
   (vms ?? []).filter((vm) => {
     if (!vm) return false;
     const vmNamespace = getNamespace(vm);
     const vmCluster = getCluster(vm);
 
-    if (cluster && cluster !== vmCluster) return false;
+    const clustersToFilter = cluster ? [cluster] : (clusters ?? []);
+    if (!isEmpty(clustersToFilter) && !clustersToFilter.includes(vmCluster)) {
+      return false;
+    }
 
     if (namespace && namespace !== vmNamespace) return false;
 

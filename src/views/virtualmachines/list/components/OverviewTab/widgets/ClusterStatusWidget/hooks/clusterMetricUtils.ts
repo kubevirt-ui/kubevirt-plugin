@@ -1,3 +1,4 @@
+import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { type PrometheusResult } from '@openshift-console/dynamic-plugin-sdk';
 
 import { type ScoreStatus } from '../../shared/StatusScoreList/StatusScoreList';
@@ -116,14 +117,26 @@ const escapeLabelValue = (value: string): string =>
  * Handles bare metrics (`metric_name` → `metric_name{cluster="X"}`) and metrics with
  * existing labels (`metric_name{a="b"}` → `metric_name{cluster="X",a="b"}`).
  */
-export const injectClusterFilter = (expr: string, cluster: string): string => {
-  if (!cluster) return expr;
-  const filter = `cluster="${escapeLabelValue(cluster)}"`;
-  return expr.replace(
+const injectSelectorFilter = (expr: string, filter: string): string =>
+  expr.replace(
     /([a-zA-Z_:][a-zA-Z0-9_:]*)(\{([^}]*)\})?/g,
     (_match, name: string, _braces: string | undefined, labels: string | undefined) =>
       labels !== undefined ? `${name}{${filter},${labels}}` : `${name}{${filter}}`,
   );
+
+export const injectSingleClusterFilter = (expr: string, cluster: string): string => {
+  if (!cluster) return expr;
+  return injectSelectorFilter(expr, `cluster="${escapeLabelValue(cluster)}"`);
+};
+
+const escapeRegex = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Restricts PromQL to one or more fleet clusters (`cluster=~"a|b"` when multiple). */
+export const injectMultipleClustersFilter = (expr: string, clusters: string[]): string => {
+  if (isEmpty(clusters)) return expr;
+  if (clusters.length === 1) return injectSingleClusterFilter(expr, clusters[0]);
+  const pattern = clusters.map((cluster) => escapeRegex(escapeLabelValue(cluster))).join('|');
+  return injectSelectorFilter(expr, `cluster=~"${pattern}"`);
 };
 
 /** Collects the union of keys from one or more maps. */
