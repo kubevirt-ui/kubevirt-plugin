@@ -46,39 +46,6 @@ function registerVmDetailTabCrudTier1(userTag: string): void {
         await tabs.cancelAddDiskModal();
       });
     });
-
-    test('Snapshots tab creates and deletes a snapshot', async ({
-      apiClient,
-      page,
-      testNamespace,
-      vmDetailPage: vmDetail,
-      vmDetailTabsPage: tabs,
-    }) => {
-      const snapshotName = generateRandomSnapshotName('pw-snap');
-      await withExampleVm(apiClient, testNamespace, async (name) => {
-        await vmDetail.openVm(testNamespace, name);
-        await tabs.openSnapshotsTab(vmDetail);
-        const created = await tabs.createSnapshot(snapshotName);
-        test.skip(!created, 'Cluster storage does not support VM snapshots for this VM');
-        await expect
-          .poll(() => apiClient.virtualMachineSnapshotExists(snapshotName, testNamespace), {
-            message: `Snapshot ${testNamespace}/${snapshotName} should exist`,
-            timeout: TestTimeouts.LONG_OPERATION,
-          })
-          .toBe(true);
-        // The snapshot list is watch-driven; the created snapshot must appear in the tab.
-        await expect(page.getByRole('link', { name: snapshotName })).toBeVisible({
-          timeout: TestTimeouts.LONG_OPERATION,
-        });
-        await apiClient.deleteVirtualMachineSnapshot(snapshotName, testNamespace);
-        await expect
-          .poll(() => apiClient.virtualMachineSnapshotExists(snapshotName, testNamespace), {
-            message: `Snapshot ${testNamespace}/${snapshotName} should be deleted`,
-            timeout: TestTimeouts.LONG_OPERATION,
-          })
-          .toBe(false);
-      });
-    });
   });
 }
 

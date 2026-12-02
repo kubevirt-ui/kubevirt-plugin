@@ -83,26 +83,32 @@ export class VmDetailTabsPage extends BasePage {
     return this.page.getByRole('tabpanel', { name: /Initial run/i }).filter({ visible: true });
   }
 
-  private async selectEnvironmentResource(row: Locator, resourceName: string): Promise<void> {
-    await pollUntil(
-      async () =>
-        !(await row
-          .locator('.co-m-loader, .pf-v6-c-spinner, .pf-c-spinner')
-          .first()
-          .isVisible()
-          .catch(() => false)),
-      {
-        message: 'Environment resource picker should finish loading',
-        timeout: TestTimeouts.LONG_OPERATION,
-      },
-    );
+  private async selectEnvironmentResource(_row: Locator, resourceName: string): Promise<void> {
+    const env = this.environmentEditorScope();
+    const addButton = this.environmentAddButton();
     await pollUntil(
       async () => {
-        const toggle = row.getByRole('button', { name: /Select a resource/i }).first();
-        if (!(await toggle.isVisible().catch(() => false))) {
+        const currentRow = env.locator('.pairs-list__row').last();
+        if (
+          await currentRow
+            .locator('.co-m-loader, .pf-v6-c-spinner, .pf-c-spinner')
+            .first()
+            .isVisible()
+            .catch(() => false)
+        ) {
           return false;
         }
-        await this.robustClick(toggle);
+        const toggle = currentRow.getByRole('button', { name: /Select a resource/i }).first();
+        if (!(await toggle.isVisible().catch(() => false))) {
+          // Watch refresh wiped the empty row — re-add.
+          await addButton
+            .click({ force: true, timeout: TestTimeouts.SHORT_WAIT })
+            .catch(() => undefined);
+          return false;
+        }
+        await toggle
+          .click({ force: true, timeout: TestTimeouts.SHORT_WAIT })
+          .catch(() => undefined);
         const search = this.page.getByRole('searchbox').last();
         if (await search.isVisible().catch(() => false)) {
           await search.fill(resourceName);
@@ -121,13 +127,18 @@ export class VmDetailTabsPage extends BasePage {
           await this.page.keyboard.press('Escape').catch(() => undefined);
           return false;
         }
-        await this.robustClick(option);
-        return true;
+        await option
+          .click({ force: true, timeout: TestTimeouts.SHORT_WAIT })
+          .catch(() => undefined);
+        return (
+          (await currentRow.getByRole('button', { name: new RegExp(resourceName, 'i') }).count()) >
+            0 || (await currentRow.locator(`text=${resourceName}`).count()) > 0
+        );
       },
       {
         intervalMs: 750,
         message: `ConfigMap ${resourceName} should appear in the environment resource list`,
-        timeout: TestTimeouts.ELEMENT_WAIT,
+        timeout: TestTimeouts.LONG_OPERATION,
       },
     );
   }
@@ -282,9 +293,42 @@ export class VmDetailTabsPage extends BasePage {
       const env = this.environmentEditorScope();
       const addButton = this.environmentAddButton();
       await addButton.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
-      await this.robustClick(addButton);
+      await env.scrollIntoViewIfNeeded().catch(() => undefined);
+
+      // VM watch resets temporaryVM and wipes empty rows — keep re-adding until Select is stable.
+      await pollUntil(
+        async () => {
+          const row = env.locator('.pairs-list__row').last();
+          const toggle = row.getByRole('button', { name: /Select a resource/i }).first();
+          if (await toggle.isVisible().catch(() => false)) {
+            return true;
+          }
+          if (
+            await row
+              .locator('.co-m-loader, .pf-v6-c-spinner, .pf-c-spinner')
+              .first()
+              .isVisible()
+              .catch(() => false)
+          ) {
+            return false;
+          }
+          if (!(await addButton.isVisible().catch(() => false))) {
+            return false;
+          }
+          await addButton
+            .click({ force: true, timeout: TestTimeouts.SHORT_WAIT })
+            .catch(() => undefined);
+          await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
+          return false;
+        },
+        {
+          intervalMs: 750,
+          message: 'Environment row with Select a resource should appear after Add',
+          timeout: TestTimeouts.LONG_OPERATION,
+        },
+      );
+
       const row = env.locator('.pairs-list__row').last();
-      await row.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
       await this.selectEnvironmentResource(row, configMapName);
 
       const save = env.getByRole('button', { disabled: false, name: /^Save$/i });
@@ -871,15 +915,49 @@ export class VmDetailTabsPage extends BasePage {
     });
   }
 
+  private nodeSelectorDialog(): Locator {
+    // Prefer #tab-modal — role=dialog alone can miss the footer Save on PF6 remounts.
+    return this.page
+      .locator('#tab-modal')
+      .filter({ hasText: /Node selector/i })
+      .or(this.page.getByRole('dialog').filter({ hasText: /Node selector/i }))
+      .first();
+  }
+
+  private nodeSelectorSaveButton(): Locator {
+    const dialog = this.nodeSelectorDialog();
+    return dialog
+      .locator('[data-test="save-button"]')
+      .or(dialog.getByRole('button', { name: /^Save$/i }))
+      .first();
+  }
+
   async openNodeSelectorModal(): Promise<void> {
     const panel = this.page.getByRole('tabpanel', { name: /^Scheduling$/i });
-    await this.robustClick(
-      panel.locator('[data-test-id="node-selector"]').getByRole('button').first(),
+    await pollUntil(
+      async () => {
+        if (
+          await this.nodeSelectorSaveButton()
+            .isVisible()
+            .catch(() => false)
+        ) {
+          return true;
+        }
+        const trigger = panel.locator('[data-test-id="node-selector"]').getByRole('button').first();
+        if (!(await trigger.isVisible().catch(() => false))) {
+          return false;
+        }
+        await this.robustClick(trigger);
+        return this.nodeSelectorSaveButton()
+          .waitFor({ state: 'visible', timeout: TestTimeouts.UI_ACTION_COMPLETE })
+          .then(() => true)
+          .catch(() => false);
+      },
+      {
+        message: 'Node selector modal should open with Save',
+        timeout: TestTimeouts.LONG_OPERATION,
+      },
     );
-    await this.page
-      .getByRole('dialog')
-      .filter({ hasText: /Node selector/i })
-      .waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
   }
 
   async openSchedulingTab(vmDetail: VmDetailPage): Promise<void> {
@@ -983,9 +1061,25 @@ export class VmDetailTabsPage extends BasePage {
   }
 
   async saveNodeSelectorModal(): Promise<void> {
-    const dialog = this.page.getByRole('dialog').filter({ hasText: /Node selector/i });
-    await this.robustClick(dialog.getByRole('button', { name: /^Save$/i }));
-    await dialog.waitFor({ state: 'hidden', timeout: TestTimeouts.LONG_OPERATION });
+    const dialog = this.nodeSelectorDialog();
+    await pollUntil(
+      async () => {
+        if (!(await dialog.isVisible().catch(() => false))) {
+          await this.openNodeSelectorModal();
+        }
+        const save = this.nodeSelectorSaveButton();
+        if (!(await save.isVisible().catch(() => false))) {
+          return false;
+        }
+        await save.click({ timeout: TestTimeouts.SHORT_WAIT }).catch(() => undefined);
+        await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
+        return !(await dialog.isVisible().catch(() => false));
+      },
+      {
+        message: 'Node selector modal should accept Save and close',
+        timeout: TestTimeouts.LONG_OPERATION,
+      },
+    );
   }
 
   schedulingRequirementsHeading(): Locator {
@@ -1076,15 +1170,25 @@ export class VmDetailTabsPage extends BasePage {
       if (!(await userInput.isVisible().catch(() => false))) {
         return false;
       }
+      const btn = applyBtn();
+      // Clear first so Apply disables — re-enable after fill proves React onChange committed.
+      await userInput.fill('');
+      await pollUntil(async () => !(await btn.isEnabled().catch(() => true)), {
+        message: 'Cloud-init Apply should disable when user is cleared',
+        timeout: TestTimeouts.UI_ACTION_COMPLETE,
+      }).catch(() => undefined);
       await userInput.fill(username);
       await userInput.blur().catch(() => undefined);
-      const btn = applyBtn();
+      if (!(await userInput.inputValue().catch(() => '')).includes(username)) {
+        return false;
+      }
       if (!(await btn.isVisible().catch(() => false))) {
         return false;
       }
-      if (!(await btn.isEnabled().catch(() => false))) {
-        return false;
-      }
+      await pollUntil(async () => await btn.isEnabled(), {
+        message: 'Cloud-init Apply should enable after username fill',
+        timeout: TestTimeouts.UI_ACTION_COMPLETE,
+      });
       await btn
         .click({ force: true, timeout: TestTimeouts.UI_ACTION_COMPLETE })
         .catch(() => undefined);

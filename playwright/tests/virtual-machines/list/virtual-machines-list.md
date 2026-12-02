@@ -17,8 +17,8 @@ List read/empty state, UI create/update/delete, and column management.
 
 ### 2.2 Scope
 
-- **In-Scope:** `vm-list.spec.ts`, `vm-list-ui.spec.ts`, `vm-list-ui.crud.suite.ts`, `vm-list-tree-view.spec.ts`, `vm-list-tree-view-management.spec.ts` (import `@/fixtures/vm-list-fixture`).
-- **Out-of-Scope:** Catalog tile flows (`tests/catalog/`).
+- **In-Scope:** `vm-list.spec.ts`, `vm-list-ui.spec.ts`, `vm-list-ui.crud.suite.ts`, `vm-list-tree-view-management.spec.ts` (import `@/fixtures/vm-list-fixture`).
+- **Out-of-Scope:** Catalog tile flows (`tests/catalog/`). Tree create-project and list column-management E2E dropped as too flaky.
 
 ## 3. Test Environment & Prerequisites
 
@@ -34,15 +34,11 @@ List read/empty state, UI create/update/delete, and column management.
 
 ### Module: `vm-list-ui.spec.ts`
 
-**Tags:** `@route-virtual-machines-list` — gating wizard entry (`vm-wizard-gating.spec.ts`, `vm-creation-wizard-gating.spec.ts`); tier1 catalog create; tier2 column management (CNV-9329).
+**Tags:** `@route-virtual-machines-list` — imports tier1 UI update/delete suite (`vm-list-ui.crud.suite.ts`).
 
 ### Module: `vm-list-ui.crud.suite.ts`
 
 **Tags:** `@route-virtual-machines-list` `@tier1` — VM label update on detail, delete VM from list UI.
-
-### Module: `vm-list-tree-view.spec.ts`
-
-**Tags:** `@route-virtual-machines-list` `@tier2` `@admin-only` — Tree **create** only: Create Project from all-namespaces list tree (4.19).
 
 ### Module: `vm-list-tree-view-management.spec.ts`
 

@@ -56,31 +56,52 @@ export class VmCreationWizardPage extends BasePage {
       return;
     }
 
-    const editBtn = this.page.getByRole('button', { name: 'Edit VM creation location' });
+    const editBtn = this.page
+      .getByRole('button', { name: 'Edit VM creation location' })
+      .or(this.page.locator('[data-test-id="vm-creation-location-edit-btn"]'))
+      .first();
     const toggle = this.page
       .locator('.vm-creation-wizard')
-      .getByTestId('namespace-dropdown-menu-toggle');
-    if (
-      !(await toggle
-        .first()
-        .isVisible()
-        .catch(() => false))
-    ) {
-      await editBtn.click({ force: true });
-    }
-    await toggle.first().waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
-    await this.robustClick(toggle.first());
+      .getByTestId('namespace-dropdown-menu-toggle')
+      .first();
+    await pollUntil(
+      async () => {
+        if (await toggle.isVisible().catch(() => false)) {
+          return true;
+        }
+        if (!(await editBtn.isVisible().catch(() => false))) {
+          return false;
+        }
+        await editBtn
+          .click({ force: true, timeout: TestTimeouts.SHORT_WAIT })
+          .catch(() => undefined);
+        return toggle
+          .waitFor({ state: 'visible', timeout: TestTimeouts.UI_DELAY_LONG })
+          .then(() => true)
+          .catch(() => false);
+      },
+      {
+        message: 'Location edit should show Project namespace dropdown',
+        timeout: TestTimeouts.LONG_OPERATION,
+      },
+    );
+    await toggle.click({ force: true, timeout: TestTimeouts.SHORT_WAIT });
 
     const filter = this.page.getByTestId('dropdown-text-filter');
     await filter.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
     await filter.fill(namespace);
     const option = this.page.getByRole('menuitem', { name: namespace, exact: true });
     await option.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
-    await this.robustClick(option);
-    await toggle
-      .filter({ hasText: namespace })
-      .first()
-      .waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
+    await option.click({ force: true, timeout: TestTimeouts.SHORT_WAIT });
+    await pollUntil(
+      async () =>
+        ((await locationText.textContent().catch(() => '')) ?? '').includes(namespace) ||
+        ((await toggle.textContent().catch(() => '')) ?? '').includes(namespace),
+      {
+        message: `Wizard Location project should be ${namespace}`,
+        timeout: TestTimeouts.ELEMENT_WAIT,
+      },
+    );
   }
 
   async openFromTreeNamespace(vmListPage: VmListPage, namespace: string): Promise<void> {

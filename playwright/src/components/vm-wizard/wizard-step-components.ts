@@ -4,24 +4,34 @@ import { TestTimeouts } from '@/utils/test-config';
 import type { Page } from '@playwright/test';
 
 export class VmCreationWizardLocationComponent extends BaseComponent {
-  private readonly _buttonEditVMCreationLocation = this.locator(
-    'button[aria-label="Edit VM creation location"]',
-  );
+  private editLocationButton() {
+    return this.page
+      .getByRole('button', { name: 'Edit VM creation location' })
+      .or(this.locator('button[aria-label="Edit VM creation location"]'))
+      .or(this.locator('[data-test-id="vm-creation-location-edit-btn"]'))
+      .first();
+  }
+
+  private namespaceDropdownToggle() {
+    return this.locator('.vm-creation-wizard')
+      .getByTestId('namespace-dropdown-menu-toggle')
+      .or(this.locator('.vm-creation-location-form').getByTestId('namespace-dropdown-menu-toggle'))
+      .first();
+  }
 
   constructor(page: Page) {
     super(page);
   }
 
   async closeEditLocationPanel(): Promise<void> {
-    const editBtn = this._buttonEditVMCreationLocation;
-    await this.robustClick(editBtn);
+    const editBtn = this.editLocationButton();
+    await editBtn.click({ force: true }).catch(() => undefined);
     await this.page.waitForTimeout(300);
   }
 
   async getLocationProject(): Promise<string> {
     try {
-      const wizard = this.locator('.vm-creation-wizard');
-      const projectToggle = wizard.getByTestId('namespace-dropdown-menu-toggle').first();
+      const projectToggle = this.namespaceDropdownToggle();
       if (await projectToggle.isVisible({ timeout: TestTimeouts.SHORT_WAIT }).catch(() => false)) {
         return (await projectToggle.textContent())?.trim() ?? '';
       }
@@ -39,9 +49,30 @@ export class VmCreationWizardLocationComponent extends BaseComponent {
   }
 
   async openEditLocationPanel(): Promise<void> {
-    const editBtn = this._buttonEditVMCreationLocation;
-    await this.robustClick(editBtn);
-    await this.page.waitForTimeout(500);
+    const editBtn = this.editLocationButton();
+    const toggle = this.namespaceDropdownToggle();
+    // Edit can miss under wizard remount — retry until the Project dropdown is mounted.
+    await pollUntil(
+      async () => {
+        if (await toggle.isVisible().catch(() => false)) {
+          return true;
+        }
+        if (!(await editBtn.isVisible().catch(() => false))) {
+          return false;
+        }
+        await editBtn
+          .click({ force: true, timeout: TestTimeouts.SHORT_WAIT })
+          .catch(() => undefined);
+        return toggle
+          .waitFor({ state: 'visible', timeout: TestTimeouts.UI_DELAY_LONG })
+          .then(() => true)
+          .catch(() => false);
+      },
+      {
+        message: 'Location edit should show Project namespace dropdown',
+        timeout: TestTimeouts.LONG_OPERATION,
+      },
+    );
   }
 
   async selectLocationProject(namespace: string): Promise<void> {
@@ -57,20 +88,17 @@ export class VmCreationWizardLocationComponent extends BaseComponent {
       return;
     }
 
-    const toggle = this.locator('.vm-creation-wizard').getByTestId(
-      'namespace-dropdown-menu-toggle',
-    );
+    const toggle = this.namespaceDropdownToggle();
     // Empty project auto-opens Location edit (no Edit button); skip open when already editing.
     const alreadyEditing = await toggle
-      .first()
       .isVisible({ timeout: TestTimeouts.SHORT_WAIT })
       .catch(() => false);
     if (!alreadyEditing) {
       await this.openEditLocationPanel();
     }
 
-    await toggle.first().waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
-    await this.robustClick(toggle.first());
+    await toggle.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
+    await toggle.click({ force: true, timeout: TestTimeouts.SHORT_WAIT });
 
     const filter = this.page.getByTestId('dropdown-text-filter');
     await filter.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
@@ -79,12 +107,12 @@ export class VmCreationWizardLocationComponent extends BaseComponent {
 
     const option = this.page.getByRole('menuitem', { name: namespace, exact: true });
     await option.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
-    await this.robustClick(option);
+    await option.click({ force: true, timeout: TestTimeouts.SHORT_WAIT });
 
-    await toggle
-      .filter({ hasText: namespace })
-      .first()
-      .waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
+    await pollUntil(async () => (await this.getLocationProject()).includes(namespace), {
+      message: `Wizard Location project should be ${namespace}`,
+      timeout: TestTimeouts.ELEMENT_WAIT,
+    });
   }
 
   async verifyEditLocationButtonVisible(): Promise<boolean> {

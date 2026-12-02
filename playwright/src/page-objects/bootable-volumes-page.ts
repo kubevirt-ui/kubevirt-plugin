@@ -42,9 +42,14 @@ export class BootableVolumesPage extends ResourceListPage {
   }
 
   private preferenceSelectToggle(modal: Locator): Locator {
+    // Scope to Preference form group — placeholder text alone can miss PF6 MenuToggle naming.
     return modal
-      .getByRole('button', { name: /^Select preference$/i })
-      .or(modal.locator('button.pf-v6-c-menu-toggle', { hasText: /^Select preference$/i }))
+      .locator('.pf-v6-c-form__group, .pf-c-form__group')
+      .filter({ hasText: /Preference/i })
+      .locator('button.pf-v6-c-menu-toggle, button.pf-c-menu-toggle, button[aria-expanded]')
+      .first()
+      .or(modal.getByRole('button', { name: /^Select preference$/i }))
+      .or(modal.locator('button.pf-v6-c-menu-toggle', { hasText: /Select preference/i }))
       .or(
         modal
           .getByRole('button', { name: 'Options menu' })
@@ -154,7 +159,10 @@ export class BootableVolumesPage extends ResourceListPage {
     return false;
   }
 
-  private async selectPreferenceInModal(preferenceName: string): Promise<void> {
+  private async selectPreferenceInModal(
+    preferenceName: string,
+    reopenForm?: () => Promise<boolean>,
+  ): Promise<void> {
     await pollUntil(
       async () => {
         if (
@@ -162,18 +170,50 @@ export class BootableVolumesPage extends ResourceListPage {
             .isVisible()
             .catch(() => false))
         ) {
-          return false;
+          if (reopenForm && !(await reopenForm().catch(() => false))) {
+            return false;
+          }
+          if (
+            !(await this.addVolumeModalHeading()
+              .isVisible()
+              .catch(() => false))
+          ) {
+            return false;
+          }
         }
         const modal = this.addVolumeModal();
+        // PreferenceSelect renders <Loading /> until cluster preferences resolve.
+        if (
+          await modal
+            .locator('.pf-v6-c-spinner, .pf-c-spinner, .co-m-loader')
+            .first()
+            .isVisible()
+            .catch(() => false)
+        ) {
+          return false;
+        }
         await this.closeOpenSelectMenus(modal);
         const toggle = this.preferenceSelectToggle(modal);
         if (!(await toggle.isVisible().catch(() => false))) {
+          await modal
+            .evaluate((el) => {
+              const body = el.querySelector(
+                '.pf-v6-c-modal-box__body, .pf-c-modal-box__body, [class*="modal-box__body"]',
+              );
+              if (body instanceof HTMLElement) {
+                body.scrollTop = body.scrollHeight;
+              }
+            })
+            .catch(() => undefined);
           await toggle.scrollIntoViewIfNeeded().catch(() => undefined);
         }
         if (!(await toggle.isVisible().catch(() => false))) {
           return false;
         }
-        await this.robustClick(toggle);
+        // Short click — robustClick burns the poll budget when the toggle remounts.
+        await toggle
+          .click({ force: true, timeout: TestTimeouts.SHORT_WAIT })
+          .catch(() => undefined);
         if ((await this.visiblePreferenceListbox()) === null) {
           return false;
         }
@@ -380,51 +420,50 @@ export class BootableVolumesPage extends ResourceListPage {
     registryUrl: string;
     volumeName: string;
   }): Promise<void> {
+    const fillRegistryFields = async (): Promise<boolean> => {
+      if (
+        !(await this.addVolumeModalHeading()
+          .isVisible()
+          .catch(() => false))
+      ) {
+        await this.openCreateWithForm().catch(() => undefined);
+        await this.selectSourceTypeDownloadFromRegistry().catch(() => undefined);
+      }
+      const modal = this.addVolumeModal();
+      const registryUrl = this.registryUrlInput(modal);
+      if (!(await registryUrl.isVisible().catch(() => false))) {
+        return false;
+      }
+      await registryUrl.fill(options.registryUrl);
+      const cron = this.cronExpressionInput(modal);
+      await cron
+        .waitFor({ state: 'visible', timeout: TestTimeouts.UI_ACTION_COMPLETE })
+        .catch(() => undefined);
+      if (!(await cron.isVisible().catch(() => false))) {
+        return false;
+      }
+      await cron.fill(options.cronExpression);
+      const nameInput = this.volumeNameInput(this.addVolumeModal());
+      await nameInput
+        .waitFor({ state: 'visible', timeout: TestTimeouts.UI_ACTION_COMPLETE })
+        .catch(() => undefined);
+      if (!(await nameInput.isVisible().catch(() => false))) {
+        return false;
+      }
+      await nameInput.fill(options.volumeName);
+      return (await nameInput.inputValue().catch(() => '')) === options.volumeName;
+    };
+
     await this.openCreateWithForm();
     await this.selectSourceTypeDownloadFromRegistry();
 
     // Re-resolve fields after every remount — Registry switch rebuilds the dialog body.
-    await pollUntil(
-      async () => {
-        if (
-          !(await this.addVolumeModalHeading()
-            .isVisible()
-            .catch(() => false))
-        ) {
-          await this.openCreateWithForm().catch(() => undefined);
-          await this.selectSourceTypeDownloadFromRegistry().catch(() => undefined);
-        }
-        const modal = this.addVolumeModal();
-        const registryUrl = this.registryUrlInput(modal);
-        if (!(await registryUrl.isVisible().catch(() => false))) {
-          return false;
-        }
-        await registryUrl.fill(options.registryUrl);
-        const cron = this.cronExpressionInput(modal);
-        await cron
-          .waitFor({ state: 'visible', timeout: TestTimeouts.UI_ACTION_COMPLETE })
-          .catch(() => undefined);
-        if (!(await cron.isVisible().catch(() => false))) {
-          return false;
-        }
-        await cron.fill(options.cronExpression);
-        const nameInput = this.volumeNameInput(this.addVolumeModal());
-        await nameInput
-          .waitFor({ state: 'visible', timeout: TestTimeouts.UI_ACTION_COMPLETE })
-          .catch(() => undefined);
-        if (!(await nameInput.isVisible().catch(() => false))) {
-          return false;
-        }
-        await nameInput.fill(options.volumeName);
-        return (await nameInput.inputValue().catch(() => '')) === options.volumeName;
-      },
-      {
-        message: 'Add volume registry form fields should accept values',
-        timeout: TestTimeouts.LONG_OPERATION,
-      },
-    );
+    await pollUntil(() => fillRegistryFields(), {
+      message: 'Add volume registry form fields should accept values',
+      timeout: TestTimeouts.LONG_OPERATION,
+    });
 
-    await this.selectPreferenceInModal(options.preferenceName);
+    await this.selectPreferenceInModal(options.preferenceName, fillRegistryFields);
     const saveBtn = this.addVolumeModal().getByRole('button', { name: /^Save$/i });
     await expect(saveBtn).toBeEnabled({ timeout: TestTimeouts.ELEMENT_WAIT });
     await this.robustClick(saveBtn);
