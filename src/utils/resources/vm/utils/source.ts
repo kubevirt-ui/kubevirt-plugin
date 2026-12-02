@@ -15,11 +15,11 @@ import {
 } from '@kubevirt-utils/resources/template';
 import { TemplateBootSource } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
 import {
+  getBootDisk,
   getDataVolumeTemplates,
   getRootDataVolumeTemplateSpec,
-} from '@kubevirt-utils/resources/vm';
-
-import { getBootDisk, getVolumes } from './selectors';
+  getVolumes,
+} from './selectors';
 
 /**
  * A function to get the data source from a vm and its name and namespace

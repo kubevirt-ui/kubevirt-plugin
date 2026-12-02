@@ -28,11 +28,12 @@ import type {
   MultiNamespaceVirtualMachineStorageMigrationPlan,
   StorageMigrationPlanNamespaceStatus,
 } from './migrations/constants';
-import { ANNOTATIONS, TEMPLATE_TYPE_LABEL } from './template';
 import {
   isDataSourceCloning,
   isDataSourceUploading,
 } from './template/hooks/useVmTemplateSource/utils';
+import { ANNOTATIONS } from './template/utils/annotations';
+import { TEMPLATE_TYPE_LABEL } from './template/utils/constants';
 
 /**
  * A selector for a resource's description
