@@ -95,7 +95,7 @@ export const removeSecretFromVM = (vm: V1VirtualMachine, secretName?: string): V
 
     if (filteredAccessCredentials.length === accessCredentials.length) return;
 
-    if (filteredAccessCredentials.length > 0) {
+    if (!isEmpty(filteredAccessCredentials)) {
       vmDraft.spec.template.spec.accessCredentials = filteredAccessCredentials;
       return;
     }
