@@ -35,6 +35,11 @@ type UseCaExchange = {
   state: CclmCaExchangeState;
 };
 
+type RequestedClusterPair = {
+  sourceCluster: string;
+  targetCluster: string;
+};
+
 const CA_EXCHANGE_PATH = '/api/v1/proxy-cclm/ca-exchange';
 
 const getExchangeState = (response: CclmCaExchangeResponse | undefined): CclmCaExchangeState => {
@@ -50,12 +55,15 @@ const useCaExchange = (
   sourceCluster: string,
   targetCluster: string,
 ): UseCaExchange => {
-  const [isRequested, setIsRequested] = useState(false);
+  const [requestedPair, setRequestedPair] = useState<RequestedClusterPair | null>(null);
   const [requestKey, setRequestKey] = useState(0);
   const [routeError, setRouteError] = useState<Error | null>(null);
 
   const url = advisorBaseURL ? `${advisorBaseURL}${CA_EXCHANGE_PATH}` : null;
-  const requestURL = isRequested && sourceCluster && targetCluster ? url : null;
+  const isCurrentRequestedPair =
+    requestedPair?.sourceCluster === sourceCluster &&
+    requestedPair?.targetCluster === targetCluster;
+  const requestURL = isCurrentRequestedPair ? url : null;
 
   const requestInit = useMemo(
     () => ({
@@ -81,7 +89,7 @@ const useCaExchange = (
   );
 
   useEffect(() => {
-    setIsRequested(false);
+    setRequestedPair(null);
     setRequestKey((currentRequestKey) => currentRequestKey + 1);
     setRouteError(null);
   }, [sourceCluster, targetCluster]);
@@ -96,7 +104,7 @@ const useCaExchange = (
     }
 
     setRouteError(null);
-    setIsRequested(true);
+    setRequestedPair({ sourceCluster, targetCluster });
     setRequestKey((currentRequestKey) => currentRequestKey + 1);
   }, [advisorBaseURL, isAdvisorRouteLoaded, sourceCluster, targetCluster]);
 

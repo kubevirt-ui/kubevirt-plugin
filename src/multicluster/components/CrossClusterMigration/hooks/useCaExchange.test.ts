@@ -154,6 +154,12 @@ it('ignores stale exchange results after the cluster pair changes', async () => 
 
   rerender({ targetCluster: 'target-b' });
 
+  expect(mockConsoleFetch).toHaveBeenCalledTimes(1);
+  expect(JSON.parse(mockConsoleFetch.mock.calls[0][1].body as string)).toEqual({
+    clusterA: 'source',
+    clusterB: 'target-a',
+  });
+
   await act(async () => {
     resolveFetch?.(successResponse({ status: 'success' }));
   });
