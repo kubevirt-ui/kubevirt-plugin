@@ -7,8 +7,6 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { TemplateModel } from '@kubevirt-utils/models';
 import { Operator } from '@openshift-console/dynamic-plugin-sdk';
 
-import { TEMPLATE_TYPE_LABEL } from '../template';
-
 import { isDataSourceReady } from '../../../views/datasources/utils';
 import { getDataImportCronFromDataSource } from '../bootableresources/helpers';
 import type {
@@ -19,6 +17,7 @@ import {
   isDataSourceCloning,
   isDataSourceUploading,
 } from '../template/hooks/useVmTemplateSource/utils';
+import { TEMPLATE_TYPE_LABEL } from '../template/utils/constants';
 import { getStatusConditionReason } from './conditions';
 
 export const getVMStatus = (vm: V1VirtualMachine): string | undefined =>

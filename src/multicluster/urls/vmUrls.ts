@@ -1,17 +1,16 @@
 import { type NavigateFunction } from 'react-router';
 
+import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import {
   ALL_CLUSTERS_KEY,
   ALL_NAMESPACES,
   ALL_NAMESPACES_SESSION_KEY,
 } from '@kubevirt-utils/hooks/constants';
-import { getResourceUrl } from '@kubevirt-utils/resources/shared';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { type K8sModel } from '@openshift-console/dynamic-plugin-sdk';
 
 import { FLEET_BASE_PATH, FLEET_VIRTUAL_MACHINES_PATH, FLEET_WIZARD_PATH } from '../constants';
-
-import { VirtualMachineModel } from '../../views/dashboard-extensions/utils';
 
 /**
  * Build a full URL for a spoke cluster console page by joining the spoke's

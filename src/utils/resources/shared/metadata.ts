@@ -1,7 +1,7 @@
 import { getCluster } from '@multicluster/helpers/selectors';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
-import { ANNOTATIONS } from '../template';
+import { ANNOTATIONS } from '../template/utils/annotations';
 
 export const getDescription = (entity: K8sResourceCommon): string | undefined =>
   entity?.metadata?.annotations?.description;
