@@ -960,46 +960,45 @@ export class VmListPage extends ResourceListPage {
       .catch(() => undefined);
   }
 
-  async createProjectFromTree(projectName: string): Promise<void> {
-    await this.ensureTreeViewOpen();
-    await pollUntil(
-      async () => {
-        await this.page.keyboard.press('Escape').catch(() => undefined);
-        const target = this.vmTreeViewPanel()
-          .getByRole('button', { name: /^Local cluster$/i })
-          .first();
-        if (!(await target.isVisible().catch(() => false))) {
-          return false;
-        }
-        await target.click({ button: 'right', force: true });
-        const action = this.treeContextAction('create-project').or(
-          this.page.getByRole('menuitem', { name: /^Create project$/i }),
-        );
-        return (
-          (await action
-            .first()
-            .isVisible()
-            .catch(() => false)) &&
-          (await action
-            .first()
-            .isEnabled()
-            .catch(() => false))
-        );
-      },
-      {
-        message: 'Create project action should appear in tree context menu',
-        timeout: TestTimeouts.ELEMENT_WAIT,
-      },
-    );
-    await this.clickTreeContextMenuAction('create-project');
-    const modal = this.page
-      .getByRole('dialog')
-      .filter({ has: this.page.getByRole('heading', { name: /^Create project$/i }) })
-      .last();
-    await modal.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
-    await modal.locator('#project-name').fill(projectName);
-    await this.robustClick(modal.getByRole('button', { name: /^Create$/i, exact: true }));
-    await modal.waitFor({ state: 'hidden', timeout: TestTimeouts.RESOURCE_CREATION });
+  /**
+   * Product attaches VM contextmenu listeners in onExpand via setTimeout(200).
+   * Search/auto-expand can show leaves without that path — collapse+expand rebinds.
+   */
+  private async rebindProjectTreeListeners(namespace: string): Promise<void> {
+    const escapedNs = namespace.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const projectById = this.treeItemById(this.projectTreeItemId(namespace));
+    const projectByRole = this.vmTreeViewPanel().getByRole('treeitem', {
+      name: new RegExp(`^${escapedNs}(\\s|$)`, 'i'),
+    });
+    const project = (await projectById.isVisible().catch(() => false))
+      ? projectById
+      : projectByRole.first();
+    if (!(await project.isVisible().catch(() => false))) {
+      return;
+    }
+
+    const toggle = async (): Promise<void> => {
+      const chevron = project
+        .locator('button')
+        .filter({ has: this.page.locator('svg') })
+        .first();
+      if (await chevron.isVisible().catch(() => false)) {
+        await chevron.click();
+      } else {
+        await project
+          .getByRole('button', { name: new RegExp(`^${escapedNs}\\s+\\d+`, 'i') })
+          .click()
+          .catch(() => undefined);
+      }
+      await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
+    };
+
+    if ((await project.getAttribute('aria-expanded').catch(() => null)) === 'true') {
+      await toggle();
+    }
+    await toggle();
+    // Match product addListeners delay (200ms) with a little headroom.
+    await this.page.waitForTimeout(300);
   }
 
   async rightClickTreeItem(
@@ -1008,6 +1007,15 @@ export class VmListPage extends ResourceListPage {
   ): Promise<void> {
     await this.waitForTreeItemVisible(treeItemId);
     const target = this.treeItemById(treeItemId);
+    const vmParts = treeItemId.startsWith('projectSelector/')
+      ? null
+      : treeItemId.match(
+          new RegExp(
+            `^${SINGLE_CLUSTER_KEY.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/([^/]+)/([^/]+)$`,
+          ),
+        );
+    const vmNamespace = vmParts?.[1];
+    const vmName = vmParts?.[2];
     if (options?.selectItem) {
       await target.click().catch(() => undefined);
       await this.page.waitForTimeout(300);
@@ -1022,9 +1030,15 @@ export class VmListPage extends ResourceListPage {
         });
         await projectItem.click({ button: 'right', force: true }).catch(() => undefined);
       } else {
-        await this.treeItemById(treeItemId)
-          .click({ button: 'right', force: true })
-          .catch(() => undefined);
+        // Prefer the VM name button — id wrapper can overlap the project row hit-target.
+        const leaf = vmName
+          ? target
+              .getByRole('button', { name: vmName, exact: true })
+              .or(this.vmTreeViewPanel().getByRole('button', { name: vmName, exact: true }))
+              .or(target)
+              .first()
+          : target;
+        await leaf.click({ button: 'right', force: true }).catch(() => undefined);
       }
       const menu = this.page.locator('.right-click-action-menu');
       if (await menu.isVisible().catch(() => false)) {
@@ -1056,6 +1070,11 @@ export class VmListPage extends ResourceListPage {
             .isVisible()
             .catch(() => false))
         ) {
+          // Project menu = VM leaf missing contextmenu listener; rebind then retry.
+          if (vmNamespace) {
+            await this.page.keyboard.press('Escape').catch(() => undefined);
+            await this.rebindProjectTreeListeners(vmNamespace);
+          }
           return false;
         }
         if (options?.waitForActionId) {
@@ -1079,7 +1098,7 @@ export class VmListPage extends ResourceListPage {
       },
       {
         message: `Right-click menu for tree item ${treeItemId}`,
-        timeout: TestTimeouts.ELEMENT_WAIT,
+        timeout: TestTimeouts.LONG_OPERATION,
       },
     );
   }
@@ -1089,7 +1108,7 @@ export class VmListPage extends ResourceListPage {
     await this.showProjectsWithoutVmsInTree();
     // Tree search filters projects only — search namespace, then expand to reveal the VM leaf.
     await this.searchTreeView(namespace);
-    await this.expandProjectTreeNode(namespace);
+    await this.rebindProjectTreeListeners(namespace);
     const vmTreeId = this.vmTreeItemId(namespace, vmName);
     await this.waitForTreeItemVisible(vmTreeId);
     await this.rightClickTreeItem(vmTreeId, {

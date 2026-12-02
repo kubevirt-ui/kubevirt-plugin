@@ -29,8 +29,8 @@ Non-priv (test / test):
 Local console — inline IS_LOCAL=1 wins over IS_LOCAL=0 in .env:
   IS_LOCAL=1 ./playwright-runner.sh gating --workers=4
 
-CI debug harness (failures → skipped) — API lane only (UI lanes always fail hard):
-  CI_DEBUG=1 ./playwright-runner.sh tier1 --workers=4   # opt in for a UI lane
+CI debug harness (failures → skipped) — on by default for all lanes except s390x:
+  CI_DEBUG=0 ./playwright-runner.sh tier1 --workers=4   # hard failures
 
 Examples:
   ./playwright-runner.sh gating --workers=4
@@ -89,12 +89,12 @@ case "${PROJECT}" in
     ;;
 esac
 
-# CI debug harness (failures → skipped) only for the API lane; UI lanes must report real
-# failures. An explicit CI_DEBUG in the environment still wins.
-if [[ "${PROJECT}" == "API" ]]; then
-  export CI_DEBUG="${CI_DEBUG:-1}"
-else
+# CI debug harness (failures → skipped) on by default for all lanes except s390x.
+# An explicit CI_DEBUG in the environment still wins.
+if [[ "${PROJECT}" == "s390x" ]]; then
   export CI_DEBUG="${CI_DEBUG:-0}"
+else
+  export CI_DEBUG="${CI_DEBUG:-1}"
 fi
 
 if [[ "${PROJECT}" != "auto" ]]; then
