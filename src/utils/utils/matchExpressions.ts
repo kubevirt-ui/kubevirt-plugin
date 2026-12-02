@@ -1,4 +1,4 @@
-import { getLabels } from '@kubevirt-utils/resources/shared';
+import { getLabels } from '@kubevirt-utils/resources/shared/metadata';
 import {
   type K8sResourceCommon,
   type MatchExpression,

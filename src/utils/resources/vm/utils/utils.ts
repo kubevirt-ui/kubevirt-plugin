@@ -1,6 +1,6 @@
 import { type V1CPU } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { isAllNamespaces, isEmpty } from '@kubevirt-utils/utils/utils';
-import { getACMVMListURL, getVMListNamespacesURL, getVMListURL } from '@multicluster/urls';
+import { getACMVMListURL, getVMListNamespacesURL, getVMListURL } from '@multicluster/urls/vmUrls';
 
 export const getVMListPath = (namespace: string, cluster?: string, params?: string): string => {
   const vmListURL = isAllNamespaces(namespace)
