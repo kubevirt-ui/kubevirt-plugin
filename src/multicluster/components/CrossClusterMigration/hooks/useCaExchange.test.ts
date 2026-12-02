@@ -41,7 +41,7 @@ describe('useCaExchange', () => {
     );
 
     await act(async () => {
-      await result.current.exchange();
+      result.current.exchange();
     });
 
     expect(mockConsoleFetch).toHaveBeenCalledWith(
@@ -51,6 +51,7 @@ describe('useCaExchange', () => {
         headers: { 'Content-Type': 'application/json' },
         method: 'POST',
       },
+      undefined,
     );
     expect(result.current.state).toBe('success');
     expect(result.current.isReady).toBe(true);
@@ -67,7 +68,7 @@ describe('useCaExchange', () => {
     const { result } = renderHook(() => useCaExchange('/advisor', true, 'source', 'target'));
 
     await act(async () => {
-      await result.current.exchange();
+      result.current.exchange();
     });
 
     expect(result.current.state).toBe('warning');
@@ -81,7 +82,7 @@ describe('useCaExchange', () => {
     const { result } = renderHook(() => useCaExchange('/advisor', true, 'source', 'target'));
 
     await act(async () => {
-      await result.current.exchange();
+      result.current.exchange();
     });
 
     expect(result.current.state).toBe('warning');
@@ -100,7 +101,7 @@ describe('useCaExchange', () => {
     const { result } = renderHook(() => useCaExchange('/advisor', true, 'source', 'target'));
 
     await act(async () => {
-      await result.current.exchange();
+      result.current.exchange();
     });
 
     expect(result.current.state).toBe('failure');
@@ -112,7 +113,7 @@ describe('useCaExchange', () => {
     const { result } = renderHook(() => useCaExchange('/advisor', true, 'source', ''));
 
     await act(async () => {
-      await result.current.exchange();
+      result.current.exchange();
     });
 
     expect(mockConsoleFetch).not.toHaveBeenCalled();
@@ -124,7 +125,7 @@ it('reports an unavailable advisor route after it finishes loading', async () =>
   const { result } = renderHook(() => useCaExchange(null, true, 'source', 'target'));
 
   await act(async () => {
-    await result.current.exchange();
+    result.current.exchange();
   });
 
   expect(mockConsoleFetch).not.toHaveBeenCalled();
@@ -147,16 +148,14 @@ it('ignores stale exchange results after the cluster pair changes', async () => 
     { initialProps: { targetCluster: 'target-a' } },
   );
 
-  let exchangePromise: Promise<void>;
   await act(async () => {
-    exchangePromise = result.current.exchange();
+    result.current.exchange();
   });
 
   rerender({ targetCluster: 'target-b' });
 
   await act(async () => {
     resolveFetch?.(successResponse({ status: 'success' }));
-    await exchangePromise;
   });
 
   expect(result.current.state).toBe('idle');

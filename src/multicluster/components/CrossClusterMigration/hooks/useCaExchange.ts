@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { consoleFetch } from '@openshift-console/dynamic-plugin-sdk';
+import useConsoleFetch from '@kubevirt-utils/hooks/useConsoleFetch';
 
 export type CclmCaExchangeState = 'failure' | 'idle' | 'loading' | 'success' | 'warning';
 
@@ -28,7 +28,7 @@ export type CclmCaExchangeResponse = {
 
 type UseCaExchange = {
   error: Error | null;
-  exchange: () => Promise<void>;
+  exchange: () => void;
   isExchanging: boolean;
   isReady: boolean;
   response: CclmCaExchangeResponse | null;
@@ -37,15 +37,12 @@ type UseCaExchange = {
 
 const CA_EXCHANGE_PATH = '/api/v1/proxy-cclm/ca-exchange';
 
-const getExchangeState = (response: CclmCaExchangeResponse): CclmCaExchangeState => {
+const getExchangeState = (response: CclmCaExchangeResponse | undefined): CclmCaExchangeState => {
   if (response?.status === 'failed') return 'failure';
   if (response?.status === 'partial' || response?.warnings?.length) return 'warning';
   if (response?.status === 'success') return 'success';
   return 'failure';
 };
-
-const getPairKey = (sourceCluster: string, targetCluster: string): string =>
-  `${sourceCluster}:${targetCluster}`;
 
 const useCaExchange = (
   advisorBaseURL: null | string,
@@ -53,88 +50,72 @@ const useCaExchange = (
   sourceCluster: string,
   targetCluster: string,
 ): UseCaExchange => {
-  const [error, setError] = useState<Error | null>(null);
-  const [isExchanging, setIsExchanging] = useState(false);
-  const [response, setResponse] = useState<CclmCaExchangeResponse | null>(null);
-  const [state, setState] = useState<CclmCaExchangeState>('idle');
+  const [isRequested, setIsRequested] = useState(false);
+  const [requestKey, setRequestKey] = useState(0);
+  const [routeError, setRouteError] = useState<Error | null>(null);
 
-  const currentPairRef = useRef(getPairKey(sourceCluster, targetCluster));
-  const requestGenerationRef = useRef(0);
+  const url = advisorBaseURL ? `${advisorBaseURL}${CA_EXCHANGE_PATH}` : null;
+  const requestURL = isRequested && sourceCluster && targetCluster ? url : null;
+
+  const requestInit = useMemo(
+    () => ({
+      body: JSON.stringify({
+        clusterA: sourceCluster,
+        clusterB: targetCluster,
+      }),
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      method: 'POST',
+    }),
+    [sourceCluster, targetCluster],
+  );
+
+  const { data, error, loaded, loading } = useConsoleFetch<CclmCaExchangeResponse>(
+    requestURL,
+    undefined,
+    {
+      ...requestInit,
+      refreshKey: requestKey,
+    },
+  );
 
   useEffect(() => {
-    currentPairRef.current = getPairKey(sourceCluster, targetCluster);
-    requestGenerationRef.current += 1;
-
-    setError(null);
-    setResponse(null);
-    setState('idle');
-    setIsExchanging(false);
+    setIsRequested(false);
+    setRequestKey((currentRequestKey) => currentRequestKey + 1);
+    setRouteError(null);
   }, [sourceCluster, targetCluster]);
 
-  const exchange = useCallback(async () => {
-    if (!sourceCluster || !targetCluster || isExchanging) return;
+  const exchange = useCallback((): void => {
+    if (!sourceCluster || !targetCluster) return;
 
     if (!advisorBaseURL) {
       if (!isAdvisorRouteLoaded) return;
-      setState('failure');
-      setError(new Error('The migration advisor route is not available.'));
+      setRouteError(new Error('The migration advisor route is not available.'));
       return;
     }
 
-    const requestPair = getPairKey(sourceCluster, targetCluster);
-    const requestGeneration = (requestGenerationRef.current += 1);
-    const isCurrentRequest = (): boolean =>
-      requestGenerationRef.current === requestGeneration && currentPairRef.current === requestPair;
+    setRouteError(null);
+    setIsRequested(true);
+    setRequestKey((currentRequestKey) => currentRequestKey + 1);
+  }, [advisorBaseURL, isAdvisorRouteLoaded, sourceCluster, targetCluster]);
 
-    setIsExchanging(true);
-    setError(null);
-    setResponse(null);
-    setState('loading');
+  const requestError = routeError ?? error ?? null;
+  const getState = (): CclmCaExchangeState => {
+    if (routeError) return 'failure';
+    if (loading) return 'loading';
+    if (loaded) return getExchangeState(data);
+    return 'idle';
+  };
 
-    try {
-      const fetchResponse = await consoleFetch(`${advisorBaseURL}${CA_EXCHANGE_PATH}`, {
-        body: JSON.stringify({
-          clusterA: sourceCluster,
-          clusterB: targetCluster,
-        }),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        method: 'POST',
-      });
-
-      const payload = (await fetchResponse.json()) as CclmCaExchangeResponse;
-
-      if (!fetchResponse.ok) {
-        throw new Error(
-          payload?.message ??
-            (fetchResponse.statusText || `Request failed with ${fetchResponse.status}`),
-        );
-      }
-
-      if (!isCurrentRequest()) return;
-
-      setResponse(payload);
-      setState(getExchangeState(payload));
-    } catch (requestError) {
-      if (!isCurrentRequest()) return;
-
-      setResponse(null);
-      setState('failure');
-      setError(requestError instanceof Error ? requestError : new Error(String(requestError)));
-    } finally {
-      if (isCurrentRequest()) {
-        setIsExchanging(false);
-      }
-    }
-  }, [advisorBaseURL, isAdvisorRouteLoaded, isExchanging, sourceCluster, targetCluster]);
+  const state = getState();
 
   return {
-    error,
+    error: requestError,
     exchange,
-    isExchanging,
-    isReady: response?.status === 'success',
-    response,
+    isExchanging: loading,
+    isReady: data?.status === 'success',
+    response: data ?? null,
     state,
   };
 };

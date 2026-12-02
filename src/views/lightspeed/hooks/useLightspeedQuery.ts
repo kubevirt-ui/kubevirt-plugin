@@ -17,7 +17,14 @@ type UseLightspeedQuery = (prompt: string) => {
 };
 
 const useLightspeedQuery: UseLightspeedQuery = (prompt) => {
-  const { data, error, loaded } = useConsoleFetch(QUERY_ENDPOINT, DEFAULT_QUERY_TIMEOUT, {
+  const { data, error, loaded } = useConsoleFetch<{
+    body: string;
+    headers: {
+      accept: string;
+      'Content-Type': string;
+    };
+    method: HTTP_METHODS;
+  }>(QUERY_ENDPOINT, DEFAULT_QUERY_TIMEOUT, {
     body: JSON.stringify({ media_type: 'application/json', query: prompt }),
     headers: {
       accept: 'application/json',

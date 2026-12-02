@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
-import { consoleFetch } from '@openshift-console/dynamic-plugin-sdk';
+import useConsoleFetch from '@kubevirt-utils/hooks/useConsoleFetch';
 
 import { type MigrationTargetResponse } from './useClusterRecommendationTypes';
 
@@ -39,20 +39,8 @@ const useClusterRecommendation = (
   advisorBaseURL: null | string,
   params: VMQueryParams,
 ): UseClusterRecommendation => {
-  const [data, setData] = useState<MigrationTargetResponse | null>(null);
-  const [error, setError] = useState<Error | null>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [triggered, setTriggered] = useState(false);
-
-  const requestGenerationRef = useRef(0);
-  const lastFetchedURLRef = useRef<null | string>(null);
-
-  useEffect(() => {
-    return (): void => {
-      requestGenerationRef.current += 1;
-    };
-  }, []);
+  const [isRequested, setIsRequested] = useState(false);
+  const [requestKey, setRequestKey] = useState(0);
 
   const { cluster, vmName, vmNamespace } = params;
   const url = useMemo(() => {
@@ -60,75 +48,31 @@ const useClusterRecommendation = (
     return buildURL(advisorBaseURL, cluster, vmName, vmNamespace);
   }, [advisorBaseURL, cluster, vmName, vmNamespace]);
 
+  const requestURL = isRequested ? url : null;
+  const { data, error, loaded, loading } = useConsoleFetch<MigrationTargetResponse>(
+    requestURL,
+    undefined,
+    { refreshKey: requestKey },
+  );
+
   const fetchRecommendation = useCallback((): void => {
-    setTriggered(true);
-    if (!url) return;
+    setIsRequested(true);
+    setRequestKey((currentRequestKey) => currentRequestKey + 1);
+  }, []);
 
-    const requestGeneration = (requestGenerationRef.current += 1);
-    lastFetchedURLRef.current = url;
+  const requestError = useMemo(() => {
+    if (error) return error;
+    if (loaded && !data) return new Error('Invalid cluster recommendation response');
+    return null;
+  }, [data, error, loaded]);
 
-    const isCurrentRequest = (): boolean => requestGenerationRef.current === requestGeneration;
-
-    setData(null);
-    setError(null);
-    setLoaded(false);
-    setLoading(true);
-
-    const request = async (): Promise<void> => {
-      try {
-        const response = await consoleFetch(url);
-        const payload = (await response.json().catch(() => undefined)) as
-          | MigrationTargetResponse
-          | undefined;
-
-        if (!isCurrentRequest()) return;
-
-        if (!response.ok) {
-          throw new Error(`Request failed with ${response.status}`);
-        }
-
-        if (!payload) {
-          throw new Error('Invalid cluster recommendation response');
-        }
-
-        setData(payload);
-        setError(null);
-        setLoaded(true);
-      } catch (requestError) {
-        if (!isCurrentRequest()) return;
-
-        setData(null);
-        setError(requestError instanceof Error ? requestError : new Error(String(requestError)));
-        setLoaded(true);
-      } finally {
-        if (isCurrentRequest()) {
-          setLoading(false);
-        }
-      }
-    };
-
-    void request();
-  }, [url]);
-
-  useEffect(() => {
-    if (!triggered) return;
-
-    if (url && lastFetchedURLRef.current !== url) {
-      fetchRecommendation();
-      return;
-    }
-
-    if (!url && lastFetchedURLRef.current !== null) {
-      requestGenerationRef.current += 1;
-      lastFetchedURLRef.current = null;
-      setData(null);
-      setError(null);
-      setLoaded(false);
-      setLoading(false);
-    }
-  }, [fetchRecommendation, triggered, url]);
-
-  return { data, error, fetchRecommendation, loaded, loading };
+  return {
+    data: data ?? null,
+    error: requestError,
+    fetchRecommendation,
+    loaded,
+    loading,
+  };
 };
 
 export default useClusterRecommendation;

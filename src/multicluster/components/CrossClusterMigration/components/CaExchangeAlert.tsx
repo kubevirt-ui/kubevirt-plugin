@@ -6,6 +6,7 @@ import { Alert, AlertVariant, Button, ButtonVariant } from '@patternfly/react-co
 import type useCaExchange from '../hooks/useCaExchange';
 import { type CclmCaExchangeState } from '../hooks/useCaExchange';
 import CaTrustStatusCards from './CaTrustStatusCards';
+import { getCaExchangeAlertTitle } from './utils';
 
 const CA_ALERT_VARIANTS: Record<CclmCaExchangeState, AlertVariant> = {
   failure: AlertVariant.danger,
@@ -35,21 +36,6 @@ const CaExchangeAlert: FC<CaExchangeAlertProps> = ({
   sourceCluster,
 }) => {
   const { t } = useKubevirtTranslation();
-
-  const getAlertTitle = (): string => {
-    switch (caExchange.state) {
-      case 'failure':
-        return t('Peer CA trust exchange failed');
-      case 'success':
-        return t('Peer CA trust configured');
-      case 'warning':
-        return caExchange.isReady
-          ? t('Peer CA trust configured with warnings')
-          : t('Peer CA trust exchange incomplete');
-      default:
-        return t('Peer CA trust exchange required');
-    }
-  };
 
   const getMessage = (): string => {
     if (!advisorBaseURL && isAdvisorRouteLoaded) {
@@ -89,7 +75,11 @@ const CaExchangeAlert: FC<CaExchangeAlertProps> = ({
       : CA_ALERT_VARIANTS[caExchange.state];
 
   return (
-    <Alert isInline title={getAlertTitle()} variant={variant}>
+    <Alert
+      isInline
+      title={getCaExchangeAlertTitle(t, caExchange.state, caExchange.isReady)}
+      variant={variant}
+    >
       <p>{getMessage()}</p>
       {(caExchange.response?.clusterA ?? caExchange.response?.clusterB) && (
         <CaTrustStatusCards

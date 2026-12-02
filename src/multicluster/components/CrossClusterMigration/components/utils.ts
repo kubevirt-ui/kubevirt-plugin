@@ -2,6 +2,8 @@ import { type TFunction } from 'i18next';
 
 import { type LabelProps } from '@patternfly/react-core';
 
+import { type CclmCaExchangeState } from '../hooks/useCaExchange';
+
 export const getScoreColor = (score: number): LabelProps['color'] => {
   if (score >= 70) return 'green';
   if (score >= 40) return 'yellow';
@@ -32,4 +34,23 @@ export const getSubtitleChecks = (
   }
 
   return subtitle.join(', ');
+};
+
+export const getCaExchangeAlertTitle = (
+  t: TFunction,
+  state: CclmCaExchangeState,
+  isReady: boolean,
+): string => {
+  switch (state) {
+    case 'failure':
+      return t('Peer CA trust exchange failed');
+    case 'success':
+      return t('Peer CA trust configured');
+    case 'warning':
+      return isReady
+        ? t('Peer CA trust configured with warnings')
+        : t('Peer CA trust exchange incomplete');
+    default:
+      return t('Peer CA trust exchange required');
+  }
 };

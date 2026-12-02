@@ -82,6 +82,8 @@ describe('useClusterRecommendation', () => {
 
     expect(mockConsoleFetch).toHaveBeenCalledWith(
       '/advisor/api/v1/migration-targets?cluster=source-cluster&vmName=test-vm&vmNamespace=test-namespace',
+      {},
+      undefined,
     );
     expect(result.current.data).toEqual(responseData);
     expect(result.current.error).toBeNull();

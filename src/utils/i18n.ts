@@ -170,10 +170,6 @@
 // t('Warning')
 // t('Error')
 
-// CA exchange verification labels - used in CrossClusterMigration/TargetStep.tsx
-// t('verified')
-// t('not verified')
-
 //numberOperatorInfo
 // t('Equals')
 // t('Greater or equals')
