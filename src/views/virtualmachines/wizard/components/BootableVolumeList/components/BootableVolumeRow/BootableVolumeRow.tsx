@@ -92,6 +92,7 @@ const BootableVolumeRow: FC<BootableVolumeRowProps> = ({
         bootableVolume={volume}
         bootVolumeName={bootVolumeName}
         dataImportCron={dataImportCron}
+        dataVolume={dvSource}
         icon={icon}
       />
       <TableData
