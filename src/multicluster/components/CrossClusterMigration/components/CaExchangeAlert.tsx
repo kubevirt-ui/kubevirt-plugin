@@ -37,20 +37,11 @@ const CaExchangeAlert: FC<CaExchangeAlertProps> = ({
 }) => {
   const { t } = useKubevirtTranslation();
 
+  if (!selectedClusterTarget || !isSourceProxyCclmEnabled || !isTargetProxyCclmEnabled) return null;
+
   const getMessage = (): string => {
     if (!advisorBaseURL && isAdvisorRouteLoaded) {
       return t('The migration advisor route is not available. Install it to exchange trusted CAs.');
-    }
-    if (!isSourceProxyCclmEnabled) {
-      return t(
-        'The source cluster must be labeled acm/proxy-cclm=true before trusted CA exchange.',
-      );
-    }
-    if (!selectedClusterTarget) {
-      return t('Select a target cluster to exchange trusted CAs.');
-    }
-    if (!isTargetProxyCclmEnabled) {
-      return t('The target cluster must be labeled acm/proxy-cclm=true.');
     }
     return t(
       'Exchange the kubevirt-ca trust between {{sourceCluster}} and {{targetCluster}} before migration.',
@@ -69,10 +60,7 @@ const CaExchangeAlert: FC<CaExchangeAlertProps> = ({
     return t('Exchange trusted CA');
   };
 
-  const variant =
-    !isSourceProxyCclmEnabled || !selectedClusterTarget
-      ? AlertVariant.info
-      : CA_ALERT_VARIANTS[caExchange.state];
+  const variant = CA_ALERT_VARIANTS[caExchange.state];
 
   return (
     <Alert
