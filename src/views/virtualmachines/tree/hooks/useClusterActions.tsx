@@ -5,7 +5,7 @@ import CreateProjectModal from '@kubevirt-utils/components/CreateProjectModal/Cr
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { ProjectRequestModel } from '@kubevirt-utils/models';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { useActiveNamespace } from '@openshift-console/dynamic-plugin-sdk';
 
 const useClusterActions = (cluster?: string): ActionDropdownItemType[] => {

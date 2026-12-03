@@ -1,17 +1,18 @@
 import { type NavigateFunction } from 'react-router';
 
+import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import {
   ALL_CLUSTERS_KEY,
   ALL_NAMESPACES,
   ALL_NAMESPACES_SESSION_KEY,
 } from '@kubevirt-utils/hooks/constants';
-import { getResourceUrl } from '@kubevirt-utils/resources/shared';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { type K8sModel } from '@openshift-console/dynamic-plugin-sdk';
 
-import { FLEET_BASE_PATH, FLEET_VIRTUAL_MACHINES_PATH, FLEET_WIZARD_PATH } from '../constants';
+import { FLEET_VIRTUAL_MACHINES_PATH, FLEET_WIZARD_PATH } from '../constants';
 
-import { VirtualMachineModel } from '../../views/dashboard-extensions/utils';
+export { isACMPath, isVMWizardURL } from './pathPredicates';
 
 /**
  * Build a full URL for a spoke cluster console page by joining the spoke's
@@ -24,10 +25,6 @@ export const buildSpokeConsoleUrl = (spokeConsoleURL: string, path: string): str
 };
 
 export const isAllClusters = (cluster: string): boolean => cluster === ALL_CLUSTERS_KEY;
-
-export const isACMPath = (pathname: string): boolean => {
-  return pathname.startsWith(FLEET_BASE_PATH);
-};
 
 export const getACMVMURL = (cluster: string, namespace: string, name: string): string =>
   `${FLEET_VIRTUAL_MACHINES_PATH}/cluster/${cluster}/ns/${namespace}/${name}`;
@@ -47,20 +44,6 @@ export const getACMVMListURL = (cluster?: string, namespace?: string): string =>
 
 export const getACMVMListNamespacesURL = (cluster: string, namespace: string): string =>
   `${FLEET_VIRTUAL_MACHINES_PATH}/cluster/${cluster}/ns/${namespace}`;
-
-const isPathUnderPrefix = (path: string, prefix: string): boolean => {
-  if (!path.startsWith(prefix)) {
-    return false;
-  }
-  if (path.length === prefix.length) {
-    return true;
-  }
-  const boundary = path[prefix.length];
-  return boundary === '/' || boundary === '?' || boundary === '#';
-};
-
-export const isVMWizardURL = (path: string = ''): boolean =>
-  isPathUnderPrefix(path, '/vm-wizard') || isPathUnderPrefix(path, FLEET_WIZARD_PATH);
 
 export const getVMWizardURL = (isACM?: boolean): string =>
   isACM ? FLEET_WIZARD_PATH : '/vm-wizard';

@@ -10,7 +10,7 @@ import {
 } from '@kubevirt-utils/resources/migrations/constants';
 import { doesMTCPlanTargetVM } from '@kubevirt-utils/resources/migrations/mtc';
 import { isMigrationCompleted } from '@kubevirt-utils/resources/migrations/utils';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useK8sListData from '@multicluster/hooks/useK8sListData';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';

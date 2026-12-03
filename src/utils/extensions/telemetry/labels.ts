@@ -1,6 +1,6 @@
 import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getLabels, getName } from '@kubevirt-utils/resources/shared';
+import { getLabels, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 import { eventMonitor } from './telemetry';

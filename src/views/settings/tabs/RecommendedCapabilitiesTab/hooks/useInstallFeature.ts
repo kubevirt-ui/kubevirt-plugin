@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { useSettingsCluster } from '@settings/context/SettingsClusterContext';
 

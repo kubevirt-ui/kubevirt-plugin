@@ -1,4 +1,4 @@
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { type OperatorGroupKind, type SubscriptionKind } from '@kubevirt-utils/types/olm';
 
 import { type UseOperatorResourcesReturn } from '../hooks/useOperatorResources/utils/types';

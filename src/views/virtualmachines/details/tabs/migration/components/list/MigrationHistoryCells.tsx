@@ -5,7 +5,10 @@ import NodeLink from '@kubevirt-utils/components/NodeLink/NodeLink';
 import Timestamp from '@kubevirt-utils/components/Timestamp/Timestamp';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
-import { getStatusIcon } from '@kubevirt-utils/resources/vmim/statusIcon';
+import {
+  getCanonicalMigrationPhase,
+  getStatusIcon,
+} from '@kubevirt-utils/resources/vmim/statusIcon';
 import { formatElapsedTime } from '@kubevirt-utils/utils/elapsedTime';
 import { GenericStatus } from '@openshift-console/dynamic-plugin-sdk';
 
@@ -39,10 +42,11 @@ export const TriggerCell: FC<CellProps> = ({ row }) => {
 };
 
 export const StatusCell: FC<CellProps> = ({ row }) => {
-  const StatusIcon = getStatusIcon(row.phase);
+  const phase = getCanonicalMigrationPhase(row.phase);
+  const StatusIcon = getStatusIcon(phase);
   return (
     <span data-test={`migration-history-status-${row.migrationName}`}>
-      <GenericStatus Icon={StatusIcon} title={row.phase || NO_DATA_DASH} />
+      <GenericStatus Icon={StatusIcon} title={phase || NO_DATA_DASH} />
     </span>
   );
 };
@@ -67,12 +71,15 @@ export const DurationCell: FC<CellProps> = ({ row }) => {
   const { t } = useKubevirtTranslation();
   const { durationSeconds, startTime } = row;
 
-  let content: string = NO_DATA_DASH;
-  if (durationSeconds !== undefined && durationSeconds >= 0) {
-    content = formatElapsedTime(t, Math.round(durationSeconds));
-  } else if (startTime !== undefined) {
-    content = t('Ongoing');
-  }
+  const getContent = (): string => {
+    if (durationSeconds !== undefined && durationSeconds >= 0) {
+      return formatElapsedTime(t, Math.round(durationSeconds));
+    }
+    if (startTime !== undefined) {
+      return t('Ongoing');
+    }
+    return NO_DATA_DASH;
+  };
 
-  return <span data-test={`migration-history-duration-${row.migrationName}`}>{content}</span>;
+  return <span data-test={`migration-history-duration-${row.migrationName}`}>{getContent()}</span>;
 };

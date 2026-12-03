@@ -1,6 +1,7 @@
 import { type V1CPU, type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { SINGLE_CLUSTER_KEY } from '@kubevirt-utils/resources/constants';
-import { getClusterKey, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getClusterKey } from '@kubevirt-utils/resources/shared/maps';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getVCPUCount } from '@kubevirt-utils/resources/vm';
 import { convertToBaseValue } from '@kubevirt-utils/utils/humanize.js';
 import { isEmpty } from '@kubevirt-utils/utils/utils';

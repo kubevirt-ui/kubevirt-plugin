@@ -13,7 +13,7 @@ import { notifyBootableVolumeDeleted } from '@kubevirt-utils/hooks/useInFlightTo
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { deleteDVAndRelatedResources } from '@kubevirt-utils/resources/bootableresources/helpers';
 import { isK8sNotFoundError } from '@kubevirt-utils/resources/errorStatusChecks';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sDelete } from '@multicluster/k8sRequests';
 import { ButtonVariant, Checkbox, Stack, StackItem } from '@patternfly/react-core';

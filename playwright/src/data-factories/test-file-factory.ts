@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import * as fs from 'fs';
 import * as http from 'http';
 import * as https from 'https';
@@ -77,66 +78,7 @@ export class TestFileFactory {
   static async downloadCirrosImage(filename: string, url?: string): Promise<string> {
     const filePath = this.resolveSafeFilePath(filename);
     const cirrosUrl = url || 'https://download.cirros-cloud.net/0.3.0/cirros-0.3.0-x86_64-disk.img';
-
-    // If file already exists, return the path (avoid re-downloading)
-    if (fs.existsSync(filePath)) {
-      return filePath;
-    }
-
-    return new Promise((resolve, reject) => {
-      const file = fs.createWriteStream(filePath);
-      const protocol = cirrosUrl.startsWith('https') ? https : http;
-
-      const req = protocol
-        .get(cirrosUrl, (response) => {
-          if (
-            response.statusCode === 301 ||
-            response.statusCode === 302 ||
-            response.statusCode === 307 ||
-            response.statusCode === 308
-          ) {
-            if (response.headers.location) {
-              file.close();
-              fs.unlinkSync(filePath);
-              const redirectUrl = response.headers.location.startsWith('http')
-                ? response.headers.location
-                : new URL(response.headers.location, cirrosUrl).toString();
-              return this.downloadCirrosImage(filename, redirectUrl).then(resolve).catch(reject);
-            }
-          }
-
-          if (response.statusCode !== 200) {
-            file.close();
-            fs.unlinkSync(filePath);
-            reject(
-              new Error(
-                `Failed to download CirrOS image: ${response.statusCode} ${response.statusMessage}`,
-              ),
-            );
-            return;
-          }
-
-          response.pipe(file);
-
-          file.on('finish', () => {
-            file.close();
-            resolve(filePath);
-          });
-        })
-        .on('error', (err) => {
-          file.close();
-          if (fs.existsSync(filePath)) {
-            fs.unlinkSync(filePath);
-          }
-          reject(err);
-        });
-      req.setTimeout(30_000, () => {
-        req.destroy();
-        file.close();
-        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
-        reject(new Error('CirrOS image download timed out after 30 seconds'));
-      });
-    });
+    return this.downloadUrlToFile(filePath, cirrosUrl, 'CirrOS image');
   }
 
   /**
@@ -159,18 +101,55 @@ export class TestFileFactory {
     const filePath = this.resolveSafeFilePath(filename);
     // Default to CirrOS ISO - a small, commonly used test ISO
     const isoUrl = url || 'https://download.cirros-cloud.net/0.3.0/cirros-0.3.0-x86_64-disk.iso';
+    return this.downloadUrlToFile(filePath, isoUrl, 'ISO file');
+  }
 
-    // If file already exists, return the path (avoid re-downloading)
-    if (fs.existsSync(filePath)) {
+  /** True when path exists and has non-zero size (partial downloads must not be reused). */
+  private static isUsableExistingFile(filePath: string): boolean {
+    try {
+      return fs.statSync(filePath).size > 0;
+    } catch {
+      return false;
+    }
+  }
+
+  private static safeUnlink(filePath: string): void {
+    try {
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+
+  /**
+   * Downloads `url` to `filePath` via a unique `*.part` temp file, then renames.
+   * Avoids the existsSync + in-place unlink race that drops files under parallel workers.
+   */
+  private static async downloadUrlToFile(
+    filePath: string,
+    url: string,
+    label: string,
+  ): Promise<string> {
+    if (this.isUsableExistingFile(filePath)) {
       return filePath;
     }
 
+    const partPath = `${filePath}.${randomUUID()}.part`;
+
     return new Promise((resolve, reject) => {
-      const file = fs.createWriteStream(filePath);
-      const protocol = isoUrl.startsWith('https') ? https : http;
+      const file = fs.createWriteStream(partPath);
+      const protocol = url.startsWith('https') ? https : http;
+
+      const fail = (err: Error): void => {
+        file.close();
+        this.safeUnlink(partPath);
+        reject(err);
+      };
 
       const req = protocol
-        .get(isoUrl, (response) => {
+        .get(url, (response) => {
           if (
             response.statusCode === 301 ||
             response.statusCode === 302 ||
@@ -179,20 +158,19 @@ export class TestFileFactory {
           ) {
             if (response.headers.location) {
               file.close();
-              fs.unlinkSync(filePath);
+              this.safeUnlink(partPath);
               const redirectUrl = response.headers.location.startsWith('http')
                 ? response.headers.location
-                : new URL(response.headers.location, isoUrl).toString();
-              return this.downloadIsoFile(filename, redirectUrl).then(resolve).catch(reject);
+                : new URL(response.headers.location, url).toString();
+              void this.downloadUrlToFile(filePath, redirectUrl, label).then(resolve).catch(reject);
+              return;
             }
           }
 
           if (response.statusCode !== 200) {
-            file.close();
-            fs.unlinkSync(filePath);
-            reject(
+            fail(
               new Error(
-                `Failed to download ISO file: ${response.statusCode} ${response.statusMessage}`,
+                `Failed to download ${label}: ${response.statusCode} ${response.statusMessage}`,
               ),
             );
             return;
@@ -201,22 +179,35 @@ export class TestFileFactory {
           response.pipe(file);
 
           file.on('finish', () => {
-            file.close();
-            resolve(filePath);
+            file.close(() => {
+              try {
+                if (!this.isUsableExistingFile(partPath)) {
+                  this.safeUnlink(partPath);
+                  reject(new Error(`Downloaded ${label} is empty: ${partPath}`));
+                  return;
+                }
+                // Another worker may have finished first — prefer a usable final file.
+                if (this.isUsableExistingFile(filePath)) {
+                  this.safeUnlink(partPath);
+                  resolve(filePath);
+                  return;
+                }
+                fs.renameSync(partPath, filePath);
+                resolve(filePath);
+              } catch (err) {
+                this.safeUnlink(partPath);
+                reject(err instanceof Error ? err : new Error(String(err)));
+              }
+            });
           });
         })
         .on('error', (err) => {
-          file.close();
-          if (fs.existsSync(filePath)) {
-            fs.unlinkSync(filePath);
-          }
-          reject(err);
+          fail(err);
         });
+
       req.setTimeout(30_000, () => {
         req.destroy();
-        file.close();
-        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
-        reject(new Error('ISO file download timed out after 30 seconds'));
+        fail(new Error(`${label} download timed out after 30 seconds`));
       });
     });
   }

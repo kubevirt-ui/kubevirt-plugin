@@ -5,14 +5,11 @@ import {
   type TemplateParameter,
   VirtualMachineTemplateRequestModel,
 } from '@kubevirt-ui-ext/kubevirt-api/console';
-import {
-  getParameters,
-  isOpenShiftTemplate,
-  type Template,
-} from '@kubevirt-utils/resources/template';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
 
 import { replaceTemplateParameters } from './helpers';
+import { getParameters } from './selectors';
+import { isOpenShiftTemplate, type Template } from './types';
 
 export const createProcessedTemplate = <T extends Template>(
   template: T,

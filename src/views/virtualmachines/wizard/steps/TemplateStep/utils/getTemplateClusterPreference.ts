@@ -1,5 +1,5 @@
 import { type V1beta1VirtualMachineClusterPreference } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { type ResourceMap } from '@kubevirt-utils/resources/shared';
+import type { ResourceMap } from '@kubevirt-utils/resources/shared/maps';
 import {
   getTemplateVirtualMachineObject,
   isOpenShiftTemplate,

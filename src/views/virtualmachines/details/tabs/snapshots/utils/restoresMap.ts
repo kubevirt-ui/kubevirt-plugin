@@ -2,7 +2,7 @@ import {
   type V1beta1VirtualMachineRestore,
   type V1beta1VirtualMachineSnapshot,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getName, getUID } from '@kubevirt-utils/resources/shared';
+import { getName, getUID } from '@kubevirt-utils/resources/shared/metadata';
 
 import { getVmRestoreSnapshotName, getVmRestoreTime } from './selectors';
 

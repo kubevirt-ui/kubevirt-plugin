@@ -5,7 +5,7 @@ import {
   type KubevirtFilter,
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
 import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
 

@@ -9,7 +9,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useDebounceCallback } from '@kubevirt-utils/hooks/useDebounceCallback';
 import useDeepCompareMemoize from '@kubevirt-utils/hooks/useDeepCompareMemoize/useDeepCompareMemoize';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getVMIPod } from '@kubevirt-utils/resources/vmi';
 import {
   type ExtPodKind,

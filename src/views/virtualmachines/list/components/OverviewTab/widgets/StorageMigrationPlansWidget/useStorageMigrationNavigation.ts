@@ -6,7 +6,7 @@ import {
   type StorageMigrationAPI,
 } from '@kubevirt-utils/resources/migrations/constants';
 import { StorageMigrationStatusFilterValue } from '@kubevirt-utils/resources/migrations/storageMigrationLifecycle';
-import { getResourceUrl } from '@kubevirt-utils/resources/shared';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { isManagedSpokeCluster } from '@multicluster/helpers/isManagedSpokeCluster';
 import useManagedClusterConsoleURLs from '@multicluster/hooks/useManagedClusterConsoleURLs';
 import { buildSpokeConsoleUrl } from '@multicluster/urls';

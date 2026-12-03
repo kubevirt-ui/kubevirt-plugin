@@ -5,7 +5,7 @@ import {
   type KubevirtFilter,
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { getVMStatus } from '@kubevirt-utils/resources/shared';
+import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import { VM_STATUS } from '@kubevirt-utils/resources/vm/utils/vmStatus';
 import { isVMGuestAgentConnected } from '@kubevirt-utils/resources/vmi/utils/guest-agent';
 import { GuestAgentStatus } from '@search/utils/constants';

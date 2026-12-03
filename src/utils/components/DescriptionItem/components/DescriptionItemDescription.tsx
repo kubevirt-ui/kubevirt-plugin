@@ -6,7 +6,7 @@ import { DescriptionModal } from '@kubevirt-utils/components/DescriptionModal/De
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getAnnotations, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getAnnotations, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sUpdate } from '@multicluster/k8sRequests';
 import { type K8sModel } from '@openshift-console/dynamic-plugin-sdk';

@@ -51,6 +51,7 @@ const ConfirmBulkComputeMigrationModal: FC<ConfirmBulkComputeMigrationModalProps
         isOpen={isOpen}
         onClose={onClose}
         totalCount={vms.length}
+        vms={vms}
       />
     );
   }

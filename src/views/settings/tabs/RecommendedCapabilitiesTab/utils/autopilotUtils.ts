@@ -1,7 +1,7 @@
 import { type TFunction } from 'i18next';
 
 import { modelToGroupVersionKind } from '@kubevirt-ui-ext/kubevirt-api/console';
-import { getAnnotation, getLabel, getName } from '@kubevirt-utils/resources/shared';
+import { getAnnotation, getLabel, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 import {

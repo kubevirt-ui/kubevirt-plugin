@@ -1,5 +1,4 @@
-import { getLabel, getName } from '../shared';
-
+import { getLabel, getName } from '../shared/metadata';
 import { ISO_FILE_EXTENSION, KUBEVIRT_ISO_LABEL } from './constants';
 import { type BootableVolume } from './types';
 

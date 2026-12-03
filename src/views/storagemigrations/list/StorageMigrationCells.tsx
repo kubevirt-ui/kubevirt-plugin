@@ -15,7 +15,8 @@ import {
   getMigrationStartTimestamp,
   getVolumeCountFromMigPlan,
 } from '@kubevirt-utils/resources/migrations/utils';
-import { getName, getNamespace, getResourceUrl } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';

@@ -15,6 +15,8 @@ export type CommonCreateParams = {
 };
 
 export type UploadCreateParams = CommonCreateParams & {
+  onDataSourceCreated?: (dataSource: V1beta1DataSource) => void;
+  onDataSourceDeleted?: (dataSource: V1beta1DataSource) => void;
   onUploadStart?: (uploadKey: string) => void;
   t: TFunction;
   uploadData: CdiUploadDataFn;
@@ -54,7 +56,10 @@ export type SnapshotCreateParams = {
   snapshotNamespace: string;
 };
 
-type UploadCreateExtras = Pick<UploadCreateParams, 'onUploadStart' | 't' | 'uploadData'>;
+type UploadCreateExtras = Pick<
+  UploadCreateParams,
+  'onDataSourceCreated' | 'onDataSourceDeleted' | 'onUploadStart' | 't' | 'uploadData'
+>;
 
 export const createUploadParams = (
   values: BootableVolumeWizardFormValues,

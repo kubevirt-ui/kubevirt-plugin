@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { ManagedClusterModel } from '@multicluster/constants';
 import useK8sListData from '@multicluster/hooks/useK8sListData';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';

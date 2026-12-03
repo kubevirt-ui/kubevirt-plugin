@@ -7,7 +7,7 @@ import { isVncLogLevel } from '@kubevirt-utils/components/Consoles/components/vn
 import Consoles from '@kubevirt-utils/components/Consoles/Consoles';
 import { getConsoleBasePath } from '@kubevirt-utils/components/Consoles/utils/utils';
 import { VirtualMachineModelGroupVersionKind } from '@kubevirt-utils/models';
-import { getLabel, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getLabel, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { isHeadlessMode } from '@kubevirt-utils/resources/vm';
 import { isWindows } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
 import { getCluster } from '@multicluster/helpers/selectors';

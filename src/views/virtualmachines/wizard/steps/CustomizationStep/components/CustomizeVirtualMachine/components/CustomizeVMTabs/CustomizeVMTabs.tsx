@@ -1,5 +1,5 @@
-import { type FC, useEffect, useMemo, useState } from 'react';
-import { useLocation } from 'react-router';
+import { type FC, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 
 import ConfigurationSearch from '@kubevirt-utils/components/ConfigurationSearch/ConfigurationSearch';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
@@ -17,6 +17,8 @@ import './CustomizeVMTabs.scss';
 const CustomizeVMTabs: FC = () => {
   const { t } = useKubevirtTranslation();
   const location = useLocation();
+  const navigate = useNavigate();
+  const appliedHashRef = useRef<string | null>(null);
   const [activeTabKey, setActiveTabKey] = useState<number | string>(
     VirtualMachineDetailsTab.Details,
   );
@@ -26,13 +28,48 @@ const CustomizeVMTabs: FC = () => {
   const searchItems = useMemo(() => (vm ? getSearchItems(vm) : []), [vm]);
 
   useEffect(() => {
+    const { hash } = location;
+    if (!hash) {
+      appliedHashRef.current = null;
+      return;
+    }
+
+    if (appliedHashRef.current === hash) {
+      return;
+    }
+
     const targetTab = getActiveTabFromLocation(location, searchItems, tabs);
     if (!targetTab) {
       return;
     }
 
     setActiveTabKey(targetTab);
+    appliedHashRef.current = hash;
   }, [location, searchItems, tabs]);
+
+  // Strip the hash after the selected tab has committed so it cannot reselect later.
+  // Waits until activeTabKey matches so #tab:elementId can highlight on first paint.
+  useEffect(() => {
+    if (!location.hash || appliedHashRef.current !== location.hash) {
+      return;
+    }
+
+    const targetTab = getActiveTabFromLocation(location, searchItems, tabs);
+    if (!targetTab || targetTab !== activeTabKey) {
+      return;
+    }
+
+    navigate(`${location.pathname}${location.search}`, { replace: true });
+  }, [activeTabKey, location, navigate, searchItems, tabs]);
+
+  const onTabClick = (tabName: string): void => {
+    setActiveTabKey(tabName);
+    if (!location.hash) {
+      return;
+    }
+
+    navigate(`${location.pathname}${location.search}`, { replace: true });
+  };
 
   // Wait for the parent step to initialize the VM draft before rendering
   if (!vm) {
@@ -50,7 +87,7 @@ const CustomizeVMTabs: FC = () => {
               data-test={`vm-configuration-${tab.name}`}
               eventKey={tab.name}
               key={tab.name}
-              onClick={() => setActiveTabKey(tab.name)}
+              onClick={() => onTabClick(tab.name)}
               title={<TabTitleText>{tab.title}</TabTitleText>}
             >
               {activeTabKey === tab.name && <tab.Component />}

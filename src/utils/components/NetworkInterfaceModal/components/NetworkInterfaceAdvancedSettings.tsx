@@ -2,7 +2,7 @@ import { type Dispatch, type FC, type SetStateAction } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { type NetworkInterfaceState } from '@kubevirt-utils/resources/vm/utils/network/types';
 import { ExpandableSection } from '@patternfly/react-core';
 import { isLinkStateEditable } from '@virtualmachines/details/tabs/configuration/network/utils/utils';

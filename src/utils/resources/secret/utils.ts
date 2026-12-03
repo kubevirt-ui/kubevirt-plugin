@@ -12,8 +12,7 @@ import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate, kubevirtK8sDelete } from '@multicluster/k8sRequests';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
-import { getName } from '../shared';
-
+import { getName } from '../shared/metadata';
 import {
   getCloudInitData,
   getCloudInitVolume,

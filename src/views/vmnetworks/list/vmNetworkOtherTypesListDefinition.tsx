@@ -4,7 +4,7 @@ import type { TFunction } from 'i18next';
 import type { ColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { modelToGroupVersionKind, NamespaceModel } from '@kubevirt-utils/models';
-import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import {
   getGroupVersionKindForResource,

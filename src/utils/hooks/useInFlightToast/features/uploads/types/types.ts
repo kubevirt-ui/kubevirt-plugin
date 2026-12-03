@@ -1,22 +1,11 @@
+import { type CdiUploadTrackMetadata } from '@kubevirt-utils/hooks/useCDIUpload/cdiUploadTrackMetadata';
 import { type UPLOAD_STATUS, type UploadError } from '@kubevirt-utils/hooks/useCDIUpload/types';
 import {
   type InFlightToastStoreActions,
-  type ProgressToastState,
   type ProgressToastStateParams,
 } from '@kubevirt-utils/hooks/useInFlightToast/shared/types/types';
 
-export type CdiUploadTrackMetadata = Partial<
-  Pick<
-    ProgressToastState,
-    | 'abortTooltip'
-    | 'contextLinks'
-    | 'dvCluster'
-    | 'dvName'
-    | 'dvNamespace'
-    | 'onCancelCleanup'
-    | 'resourceName'
-  >
->;
+export type { CdiUploadTrackMetadata };
 
 export type SyncCdiUploadParams = {
   expectedGeneration?: number;

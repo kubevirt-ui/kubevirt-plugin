@@ -1,6 +1,6 @@
 import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { asAccessReview } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { useFleetAccessReview } from '@stolostron/multicluster-sdk';
 

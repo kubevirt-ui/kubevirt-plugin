@@ -4,7 +4,7 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { runningTourSignal } from '@kubevirt-utils/components/GuidedTour/utils/guidedTourSignals';
 import useDeepCompareMemoize from '@kubevirt-utils/hooks/useDeepCompareMemoize/useDeepCompareMemoize';
 import { isExpandableSpecVM } from '@kubevirt-utils/resources/instancetype/helper';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import useInstanceTypeSpecURL from '@multicluster/hooks/useInstanceTypeSpecURL';
 import { consoleFetch } from '@openshift-console/dynamic-plugin-sdk';

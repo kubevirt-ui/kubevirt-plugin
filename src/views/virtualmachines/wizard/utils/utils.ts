@@ -7,11 +7,11 @@ import {
   DEFAULT_PREFERENCE_KIND_LABEL,
   DEFAULT_PREFERENCE_LABEL,
 } from '@kubevirt-utils/constants/instancetypes-and-preferences';
-import { cancelAllWizardPendingUploads } from '@kubevirt-utils/hooks/useInFlightToast';
+import { cancelAllWizardPendingUploads } from '@kubevirt-utils/hooks/useInFlightToast/cancel/cancelPendingVmUploads';
 import { isBootableVolumeUploadKey } from '@kubevirt-utils/hooks/useInFlightToast/keys/uploadKeys';
 import { detectBootableVolumeIsIso } from '@kubevirt-utils/resources/bootableresources/isoHelpers';
 import { getDiskSize } from '@kubevirt-utils/resources/bootableresources/selectors';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import CloneIcon from '@virtualmachines/wizard/steps/DeploymentDetailsStep/components/CreationMethodTileGroup/components/CreationMethodTile/components/CloneIcon';
 import { InstanceTypeIcon } from '@virtualmachines/wizard/steps/DeploymentDetailsStep/components/CreationMethodTileGroup/components/CreationMethodTile/components/InstanceTypeIcon';
 import TemplateIcon from '@virtualmachines/wizard/steps/DeploymentDetailsStep/components/CreationMethodTileGroup/components/CreationMethodTile/components/TemplateIcon';

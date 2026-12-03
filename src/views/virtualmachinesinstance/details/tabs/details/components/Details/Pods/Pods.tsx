@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import type { V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { usePods } from '@kubevirt-utils/hooks/usePods';
 import { modelToGroupVersionKind, PodModel } from '@kubevirt-utils/models';
-import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm';
 import { getVMIPod } from '@kubevirt-utils/resources/vmi';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';

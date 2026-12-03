@@ -8,7 +8,7 @@ import { applyCPUMemoryToVM } from '@kubevirt-utils/components/CPUMemoryModal/ut
 import MemoryLimitsWarning from '@kubevirt-utils/components/MemoryLimitsWarning/MemoryLimitsWarning';
 import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import { getCPU, getMemory, VM_TEMPLATE_ANNOTATION } from '@kubevirt-utils/resources/vm';
 import { type QuantityUnit } from '@kubevirt-utils/utils/unitConstants';
 import { toQuantity } from '@kubevirt-utils/utils/units';

@@ -1,6 +1,6 @@
 import { getClusterOnlyArchitecture } from '@kubevirt-utils/components/FirmwareBootloaderModal/utils/utils';
 import { ARCHITECTURES } from '@kubevirt-utils/constants/constants';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getArchitecture } from '@kubevirt-utils/utils/architecture';
 
 import { type VirtualMachinePreference } from './types';

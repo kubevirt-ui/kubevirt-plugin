@@ -494,227 +494,281 @@ export class BootableVolumesRowActionsComponent extends BaseComponent {
 }
 
 /**
- * Add-volume (create bootable volume) form interactions — upload, PVC, snapshot, registry, HTTP.
+ * Add-volume (create bootable volume) wizard interactions —
+ * Project & volume → Image source → Operating system → Review.
  */
 export class BootableVolumesCreateFormsComponent extends BaseComponent {
-  /** Add volume modal (data-test="dialog-modal", id="tab-modal") */
-  private readonly _addVolumeDialog = this.locator('#tab-modal');
+  /** Add bootable volume wizard modal */
+  protected readonly _wizard = this.testId('add-bootable-volume-wizard');
 
-  /** Volume name input (#name) in the Add volume form */
-  private readonly _createFormNameInput = this._addVolumeDialog.locator('#volume-name, #name');
+  /** Volume name input on Project & volume step */
+  protected readonly _volumeNameInput = this._wizard.getByTestId('volume-name');
 
-  /** Save button in the Add volume form footer */
-  private readonly _createFormSaveButton = this._addVolumeDialog.locator(
-    '[data-test="save-button"]',
-  );
+  /** Next button in wizard footer */
+  protected readonly _nextButton = this._wizard.getByTestId('wizard-next-button');
 
-  private readonly _roleOption = this.locator('[role="option"]');
-  private readonly _selectInlineFilterInput = this.locator('#select-inline-filter input');
+  /** Save button on Review step */
+  protected readonly _saveButton = this._wizard.getByTestId('save-button');
+
+  protected readonly _selectInlineFilterInput = this.locator('#select-inline-filter input');
 
   constructor(page: Page) {
     super(page);
   }
 
-  private async _waitForSnapshotSizeAndContinue(
-    volumeName: string,
-    options: CreateBootableVolumeFormOptions,
-  ): Promise<void> {
-    const { preference = 'alpine', instanceType = 'nano' } = options;
-
-    // Wait for snapshot size to populate in the form (disk size is determined by the volume snapshot).
-    // The UI shows "Size cannot be zero" until the snapshot size is available.
-    const sizeCannotBeZero = this._addVolumeDialog.getByText('Size cannot be zero');
-    await sizeCannotBeZero.waitFor({
-      state: 'hidden',
-      timeout: TestTimeouts.DATA_VOLUME_STATUS,
-    });
-
-    await this._createFormNameInput.waitFor({
+  protected async waitForWizard(): Promise<void> {
+    await this._wizard.waitFor({
       state: 'visible',
       timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
     });
-    await this._createFormNameInput.fill(volumeName);
+  }
 
-    const selectPreferenceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select preference")',
-    );
-    await selectPreferenceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectPreferenceButton);
-
-    const searchPreferenceInput = this._selectInlineFilterInput;
-    await searchPreferenceInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await searchPreferenceInput.fill(preference);
-
-    const preferenceOption = this.locator(
-      `#select-inline-filter-VirtualMachineClusterPreference-${preference}`,
-    );
-    await this.robustClick(preferenceOption);
-
-    const selectInstanceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select InstanceType")',
-    );
-    await selectInstanceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectInstanceButton);
-
-    const redHatProvided = this._addVolumeDialog
-      .locator('button:has-text("Red Hat provided")')
-      .first();
-    await this.robustClick(redHatProvided);
-
-    const uSeries = this._addVolumeDialog.locator('button:has-text("U series")').first();
-    await this.robustClick(uSeries);
-
-    const instanceTypeOption = this.locator(`#u1 button:has-text("${instanceType}:")`).first();
-    await this.robustClick(instanceTypeOption);
-
-    await this._createFormSaveButton.waitFor({
+  protected async clickWizardNext(): Promise<void> {
+    await this._nextButton.waitFor({
       state: 'visible',
       timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
     });
     await expect(
-      this._createFormSaveButton,
-      'Create volume form Save button should be enabled after selecting volume snapshot source and instance type',
-    ).toBeEnabled({
-      timeout: TestTimeouts.FILE_UPLOAD,
-    });
-    await this.robustClick(this._createFormSaveButton);
+      this._nextButton,
+      'Wizard Next button should be enabled before advancing',
+    ).toBeEnabled({ timeout: TestTimeouts.UI_ACTION_COMPLETE });
+    await this.robustClick(this._nextButton);
   }
 
-  /**
-   * Fills and submits the Add volume (create Bootable Volume) form.
-   * Call after clickCreateAndSelectOption('With form').
-   * Uploads the given image file, fills volume name, selects preference and instance type,
-   * then clicks Save once the button is enabled.
-   *
-   * @param volumeName - Name for the bootable volume
-   * @param imageFilePath - Absolute path to the image file to upload (e.g. from TestFileFactory.downloadCirrosImage)
-   * @param options - Optional preference and instance type (defaults: alpine, nano)
-   */
-  async fillCreateBootableVolumeFormAndSave(
-    volumeName: string,
-    imageFilePath: string,
-    options: CreateBootableVolumeFormOptions = {},
-  ): Promise<void> {
-    const { preference = 'alpine', instanceType = 'nano' } = options;
-
-    await this._addVolumeDialog.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-
-    const createFormFileInput = this._addVolumeDialog.locator('input[type="file"]');
-    await createFormFileInput.waitFor({
-      state: 'attached',
-      timeout: TestTimeouts.FILE_UPLOAD,
-    });
-    await createFormFileInput.setInputFiles(imageFilePath);
-
-    await this._createFormNameInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this._createFormNameInput.fill(volumeName);
-
-    const selectPreferenceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select preference")',
-    );
-    await selectPreferenceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectPreferenceButton);
-
-    const searchPreferenceInput = this._selectInlineFilterInput;
-    await searchPreferenceInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await searchPreferenceInput.fill(preference);
-
-    const preferenceOption = this.locator(
-      `#select-inline-filter-VirtualMachineClusterPreference-${preference}`,
-    );
-    await this.robustClick(preferenceOption);
-
-    const selectInstanceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select InstanceType")',
-    );
-    await selectInstanceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectInstanceButton);
-
-    const redHatProvided = this._addVolumeDialog
-      .locator('button:has-text("Red Hat provided")')
-      .first();
-    await this.robustClick(redHatProvided);
-
-    const uSeries = this._addVolumeDialog.locator('button:has-text("U series")').first();
-    await this.robustClick(uSeries);
-
-    const instanceTypeOption = this.locator(`#u1 button:has-text("${instanceType}:")`).first();
-    await this.robustClick(instanceTypeOption);
-
-    await this._createFormSaveButton.waitFor({
+  protected async clickWizardSave(): Promise<void> {
+    await this._saveButton.waitFor({
       state: 'visible',
       timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
     });
     await expect(
-      this._createFormSaveButton,
-      'Create volume form Save button should be enabled after selecting instance type',
+      this._saveButton,
+      'Wizard Save button should be enabled on Review',
     ).toBeEnabled({
       timeout: TestTimeouts.FILE_UPLOAD,
     });
-    await this.robustClick(this._createFormSaveButton);
+    await this.robustClick(this._saveButton);
+    await this._wizard
+      .waitFor({ state: 'hidden', timeout: TestTimeouts.UI_ACTION_COMPLETE })
+      .catch(() => undefined);
   }
 
-  /**
-   * Fills and submits the Add volume form using an existing volume as source.
-   * Call after clickCreateAndSelectOption('With form').
-   * Selects source type "Volume", then Volume project and Volume name, fills destination
-   * volume name, preference and instance type, then saves.
-   *
-   * @param volumeName - Name for the new bootable volume
-   * @param existingVolumeName - Name of the existing DataVolume to use as source
-   * @param projectNamespace - Namespace (project) where the existing volume lives
-   * @param options - Optional preference and instance type (defaults: alpine, nano)
-   */
-  async fillCreateBootableVolumeFormFromExistingAndSave(
-    volumeName: string,
-    existingVolumeName: string,
-    projectNamespace: string,
-    options: CreateBootableVolumeFormOptions = {},
-  ): Promise<void> {
-    const { preference = 'alpine', instanceType = 'nano' } = options;
-
-    await this._addVolumeDialog.waitFor({
+  protected async fillProjectAndVolumeStep(volumeName: string): Promise<void> {
+    await this._volumeNameInput.waitFor({
       state: 'visible',
       timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
     });
+    await this._volumeNameInput.fill(volumeName);
+  }
 
-    const sourceTypeSelect = this._addVolumeDialog.getByTestId('source-type-select');
+  protected async selectSourceType(
+    sourceTestId:
+      | 'use-upload-volume'
+      | 'use-existing-volume'
+      | 'use-snapshot'
+      | 'use-registry'
+      | 'use-http',
+  ): Promise<void> {
+    const sourceTypeSelect = this._wizard.getByTestId('source-type-select');
     await sourceTypeSelect.waitFor({
       state: 'visible',
       timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
     });
+
+    if (sourceTestId === 'use-registry') {
+      await selectRegistrySourceTypeInAddVolumeModal(
+        this as unknown as RegistrySelectHost,
+        this._wizard,
+      );
+      return;
+    }
+
     await this.robustClick(sourceTypeSelect);
     await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
 
-    const useExistingVolume = this.testId('use-existing-volume').locator('button');
-    await this.robustClick(useExistingVolume, { force: true });
+    const option = this.testId(sourceTestId);
+    await option.waitFor({
+      state: 'visible',
+      timeout: TestTimeouts.UI_ACTION_COMPLETE,
+    });
+    if (await option.isDisabled().catch(() => false)) {
+      throw new Error(`Source option ${sourceTestId} is disabled`);
+    }
+    await this.robustClick(option);
     await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
+  }
 
-    const volumeProjectToggle = this._addVolumeDialog.locator('#pvc-project-select button');
+  private async readArchitectureToggleText(
+    archToggle: Locator,
+  ): Promise<string> {
+    return ((await archToggle.textContent()) ?? '').trim();
+  }
+
+  private parseSelectedArchitectures(toggleText: string): string[] {
+    return toggleText
+      .split(',')
+      .map((part) => part.trim())
+      .filter((part) => /^(amd64|arm64|s390x)$/i.test(part));
+  }
+
+  private async deselectArchitectures(
+    archToggle: Locator,
+    selectedArches: string[],
+  ): Promise<void> {
+    if (selectedArches.length === 0) {
+      return;
+    }
+
+    await this.robustClick(archToggle);
+
+    for (let i = 0; i < selectedArches.length; i++) {
+      const arch = selectedArches[i];
+      // Select options portal outside the wizard modal.
+      const option = this.page
+        .locator('[role="option"], button.pf-v6-c-select__menu-item, .pf-v6-c-menu__item')
+        .filter({ hasText: new RegExp(`^${arch}$`, 'i') })
+        .first();
+      await option.waitFor({
+        state: 'visible',
+        timeout: TestTimeouts.UI_ACTION_COMPLETE,
+      });
+      await this.robustClick(option);
+      // ArchitectureSelect closes on each select; reopen if more remain.
+      if (i < selectedArches.length - 1) {
+        await this.robustClick(archToggle);
+      }
+    }
+  }
+
+  /**
+   * Clears Architecture selections so create keeps the entered volume name
+   * (selected arches append `-{arch}` via setDataSourceMetadata).
+   *
+   * Waits for HCO workload-architecture defaults to settle before clearing —
+   * otherwise defaults can re-apply after an early return on "Select architecture".
+   */
+  protected async clearArchitectureSelections(): Promise<void> {
+    const archToggle = this._wizard
+      .locator('button.pf-v6-c-menu-toggle')
+      .filter({ hasText: /amd64|arm64|s390x|Select architecture/i })
+      .first();
+
+    const toggleVisible = await archToggle
+      .isVisible({ timeout: TestTimeouts.UI_ACTION_COMPLETE })
+      .catch(() => false);
+    if (!toggleVisible) {
+      return;
+    }
+
+    // Wait until defaults have either applied (arch labels) or settled empty.
+    await expect
+      .poll(
+        async () => {
+          const text = await this.readArchitectureToggleText(archToggle);
+          if (this.parseSelectedArchitectures(text).length > 0) {
+            return 'selected';
+          }
+          if (/^select architecture$/i.test(text)) {
+            return 'empty';
+          }
+          return 'pending';
+        },
+        {
+          timeout: TestTimeouts.UI_ACTION_COMPLETE,
+          intervals: [TestTimeouts.UI_DELAY_SHORT],
+          message: 'Architecture toggle did not settle after HCO defaults',
+        },
+      )
+      .not.toBe('pending');
+
+    let selectedArches = this.parseSelectedArchitectures(
+      await this.readArchitectureToggleText(archToggle),
+    );
+    await this.deselectArchitectures(archToggle, selectedArches);
+
+    // Defaults can race in after the first clear — clear once more if they reappear.
+    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
+    selectedArches = this.parseSelectedArchitectures(
+      await this.readArchitectureToggleText(archToggle),
+    );
+    await this.deselectArchitectures(archToggle, selectedArches);
+  }
+
+  protected async selectPreferenceAndOptionalInstanceType(
+    options: CreateBootableVolumeFormOptions = {},
+  ): Promise<void> {
+    const { preference = 'alpine', instanceType = 'nano' } = options;
+
+    const preferenceToggle = this._wizard.getByTestId('preference-select');
+    await preferenceToggle.waitFor({
+      state: 'visible',
+      timeout: TestTimeouts.UI_ACTION_COMPLETE,
+    });
+
+    const locked = await preferenceToggle.isDisabled().catch(() => false);
+    if (!locked) {
+      await this.robustClick(preferenceToggle);
+      const searchPreferenceInput = this._selectInlineFilterInput;
+      await searchPreferenceInput.waitFor({
+        state: 'visible',
+        timeout: TestTimeouts.UI_ACTION_COMPLETE,
+      });
+      await searchPreferenceInput.fill(preference);
+
+      const preferenceOption = this.locator(
+        `#select-inline-filter-VirtualMachineClusterPreference-${preference}`,
+      );
+      await this.robustClick(preferenceOption);
+    }
+
+    // Defaults from HCO would suffix the volume name with -amd64 / -arm64, etc.
+    await this.clearArchitectureSelections();
+
+    // Instance type is optional under Advanced
+    const advancedToggle = this._wizard.getByRole('button', { name: /Advanced \(optional\)/i });
+    if (await advancedToggle.isVisible().catch(() => false)) {
+      const expanded = (await advancedToggle.getAttribute('aria-expanded')) === 'true';
+      if (!expanded) {
+        await this.robustClick(advancedToggle);
+      }
+    }
+
+    const selectInstanceButton = this._wizard.locator(
+      'button:has-text("Select InstanceType")',
+    );
+    const instanceVisible = await selectInstanceButton
+      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
+      .catch(() => false);
+    if (!instanceVisible) {
+      return;
+    }
+
+    await this.robustClick(selectInstanceButton);
+
+    // InstanceType drilldown menus append to #tab-modal or document.body — outside the
+    // wizard modal — so query the page, not _wizard.
+    const redHatProvided = this.page.locator('button:has-text("Red Hat provided")').first();
+    await this.robustClick(redHatProvided);
+
+    const uSeries = this.page.locator('button:has-text("U series")').first();
+    await this.robustClick(uSeries);
+
+    const instanceTypeOption = this.page.locator(`#u1 button:has-text("${instanceType}:")`).first();
+    await this.robustClick(instanceTypeOption);
+  }
+
+  protected async completeOperatingSystemAndSave(
+    options: CreateBootableVolumeFormOptions = {},
+  ): Promise<void> {
+    await this.selectPreferenceAndOptionalInstanceType(options);
+    await this.clickWizardNext(); // → Review
+    await this.clickWizardSave();
+  }
+
+  protected async selectPvcProjectAndName(
+    projectNamespace: string,
+    existingVolumeName: string,
+  ): Promise<void> {
+    const volumeProjectToggle = this._wizard.locator('#pvc-project-select button');
     await volumeProjectToggle.waitFor({
       state: 'visible',
       timeout: TestTimeouts.UI_ACTION_COMPLETE,
@@ -723,10 +777,7 @@ export class BootableVolumesCreateFormsComponent extends BaseComponent {
     await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
 
     const projectFilterInput = this._selectInlineFilterInput;
-    const projectFilterVisible = await projectFilterInput
-      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
-      .catch(() => false);
-    if (projectFilterVisible) {
+    if (await projectFilterInput.isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM }).catch(() => false)) {
       await projectFilterInput.fill(projectNamespace);
       await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
     }
@@ -735,7 +786,7 @@ export class BootableVolumesCreateFormsComponent extends BaseComponent {
     await projectOption.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ACTION_COMPLETE });
     await this.robustClick(projectOption);
 
-    const volumeNameToggle = this._addVolumeDialog.locator('#pvc-name-select button');
+    const volumeNameToggle = this._wizard.locator('#pvc-name-select button');
     await volumeNameToggle.waitFor({
       state: 'visible',
       timeout: TestTimeouts.UI_ACTION_COMPLETE,
@@ -744,10 +795,11 @@ export class BootableVolumesCreateFormsComponent extends BaseComponent {
     await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
 
     const volumeNameFilterInput = this._selectInlineFilterInput;
-    const volumeFilterVisible = await volumeNameFilterInput
-      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
-      .catch(() => false);
-    if (volumeFilterVisible) {
+    if (
+      await volumeNameFilterInput
+        .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
+        .catch(() => false)
+    ) {
       await volumeNameFilterInput.fill(existingVolumeName);
       await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
     }
@@ -758,102 +810,14 @@ export class BootableVolumesCreateFormsComponent extends BaseComponent {
       timeout: TestTimeouts.UI_ACTION_COMPLETE,
     });
     await this.robustClick(existingVolumeOption);
-
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    await this._createFormNameInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this._createFormNameInput.fill(volumeName);
-
-    const selectPreferenceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select preference")',
-    );
-    await selectPreferenceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectPreferenceButton);
-
-    const searchPreferenceInput = this._selectInlineFilterInput;
-    await searchPreferenceInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await searchPreferenceInput.fill(preference);
-
-    const preferenceOption = this.locator(
-      `#select-inline-filter-VirtualMachineClusterPreference-${preference}`,
-    );
-    await this.robustClick(preferenceOption);
-
-    const selectInstanceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select InstanceType")',
-    );
-    await selectInstanceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectInstanceButton);
-
-    const redHatProvided = this._addVolumeDialog
-      .locator('button:has-text("Red Hat provided")')
-      .first();
-    await this.robustClick(redHatProvided);
-
-    const uSeries = this._addVolumeDialog.locator('button:has-text("U series")').first();
-    await this.robustClick(uSeries);
-
-    const instanceTypeOption = this.locator(`#u1 button:has-text("${instanceType}:")`).first();
-    await this.robustClick(instanceTypeOption);
-
-    await this._createFormSaveButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await expect(
-      this._createFormSaveButton,
-      'Create volume form Save button should be enabled after selecting existing volume source and instance type',
-    ).toBeEnabled({
-      timeout: TestTimeouts.FILE_UPLOAD,
-    });
-    await this.robustClick(this._createFormSaveButton);
   }
 
-  /**
-   * Fills and submits the Add volume form using "Volume snapshot" and the first snapshot in the namespace.
-   * Same as fillCreateBootableVolumeFormFromSnapshotAndSave but selects the first available snapshot
-   * in the VolumeSnapshot name dropdown instead of a specific name.
-   */
-  async fillCreateBootableVolumeFormFromFirstSnapshotInNamespaceAndSave(
-    volumeName: string,
+  protected async selectSnapshotProjectAndName(
     projectNamespace: string,
-    options: CreateBootableVolumeFormOptions = {},
+    snapshotName?: string,
   ): Promise<void> {
-    await this._addVolumeDialog.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-
-    const sourceTypeSelect = this._addVolumeDialog.getByTestId('source-type-select');
-    await sourceTypeSelect.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this.robustClick(sourceTypeSelect);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const useSnapshot = this._roleOption.filter({ hasText: 'Volume snapshot' });
-    await useSnapshot.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(useSnapshot);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const snapshotProjectToggle = this._addVolumeDialog.locator(
-      'button.pf-v6-c-menu-toggle:has-text("--- Select VolumeSnapshot project ---")',
+    const snapshotProjectToggle = this._wizard.locator(
+      'button.pf-v6-c-menu-toggle:has-text("Select VolumeSnapshot project")',
     );
     await snapshotProjectToggle.waitFor({
       state: 'visible',
@@ -863,10 +827,11 @@ export class BootableVolumesCreateFormsComponent extends BaseComponent {
     await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
 
     const snapshotProjectFilterInput = this._selectInlineFilterInput;
-    const snapshotProjectFilterVisible = await snapshotProjectFilterInput
-      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
-      .catch(() => false);
-    if (snapshotProjectFilterVisible) {
+    if (
+      await snapshotProjectFilterInput
+        .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
+        .catch(() => false)
+    ) {
       await snapshotProjectFilterInput.fill(projectNamespace);
       await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
     }
@@ -878,8 +843,8 @@ export class BootableVolumesCreateFormsComponent extends BaseComponent {
     });
     await this.robustClick(snapshotProjectOption);
 
-    const snapshotNameToggle = this._addVolumeDialog.locator(
-      'button.pf-v6-c-menu-toggle:has-text("--- Select VolumeSnapshot name ---")',
+    const snapshotNameToggle = this._wizard.locator(
+      'button.pf-v6-c-menu-toggle:has-text("Select VolumeSnapshot name")',
     );
     await snapshotNameToggle.waitFor({
       state: 'visible',
@@ -888,135 +853,140 @@ export class BootableVolumesCreateFormsComponent extends BaseComponent {
     await this.robustClick(snapshotNameToggle);
     await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
 
-    const firstSnapshotOption = this.locator('[id^="select-inline-filter-vmsnapshot-"]').first();
-    await firstSnapshotOption.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(firstSnapshotOption);
+    if (snapshotName) {
+      const snapshotNameFilterInput = this._selectInlineFilterInput;
+      if (
+        await snapshotNameFilterInput
+          .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
+          .catch(() => false)
+      ) {
+        await snapshotNameFilterInput.fill(snapshotName);
+        await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
+      }
 
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
+      const snapshotOption = this.locator(
+        `[id^="select-inline-filter-${snapshotName}"], button:has-text("${snapshotName}")`,
+      ).first();
+      await snapshotOption.waitFor({
+        state: 'visible',
+        timeout: TestTimeouts.UI_ACTION_COMPLETE,
+      });
+      await this.robustClick(snapshotOption);
+    } else {
+      // Prefer VolumeSnapshot option ids; never match SelectList (#select-inline-filter-listbox).
+      const byId = this.locator('[id^="select-inline-filter-vmsnapshot-"]').first();
+      const byRole = this.page.locator('[role="listbox"] [role="option"]').first();
+      const option = (await byId.count()) > 0 ? byId : byRole;
+      await option.waitFor({
+        state: 'visible',
+        timeout: TestTimeouts.UI_ACTION_COMPLETE,
+      });
+      await this.robustClick(option);
+    }
 
-    await this._waitForSnapshotSizeAndContinue(volumeName, options);
+    const sizeCannotBeZero = this._wizard.getByText('Size cannot be zero');
+    await sizeCannotBeZero
+      .waitFor({
+        state: 'hidden',
+        timeout: TestTimeouts.DATA_VOLUME_STATUS,
+      })
+      .catch(() => undefined);
   }
 
   /**
-   * Fills and submits the Add volume form using HTTP/URL as source.
+   * Upload source: Project → Source (upload) → OS → Review → Save.
    * Call after clickCreateAndSelectOption('With form').
-   * Selects source type "HTTP" ([data-test="use-http"]), fills Image URL in .disk-source-form-group,
-   * then volume name, preference and instance type, then saves.
-   *
-   * @param volumeName - Name for the bootable volume
-   * @param imageUrl - HTTP(S) URL of the disk image (e.g. https://download.cirros-cloud.net/0.5.2/cirros-0.5.2-x86_64-disk.img)
-   * @param options - Optional preference and instance type (defaults: alpine, nano)
+   */
+  async fillCreateBootableVolumeFormAndSave(
+    volumeName: string,
+    imageFilePath: string,
+    options: CreateBootableVolumeFormOptions = {},
+  ): Promise<void> {
+    await this.waitForWizard();
+    await this.fillProjectAndVolumeStep(volumeName);
+    await this.clickWizardNext();
+
+    // Default source is Upload
+    const createFormFileInput = this._wizard.locator('input[type="file"]');
+    await createFormFileInput.waitFor({
+      state: 'attached',
+      timeout: TestTimeouts.FILE_UPLOAD,
+    });
+    await createFormFileInput.setInputFiles(imageFilePath);
+    await this.clickWizardNext();
+
+    await this.completeOperatingSystemAndSave(options);
+  }
+
+  /**
+   * Existing PVC source wizard flow.
+   */
+  async fillCreateBootableVolumeFormFromExistingAndSave(
+    volumeName: string,
+    existingVolumeName: string,
+    projectNamespace: string,
+    options: CreateBootableVolumeFormOptions = {},
+  ): Promise<void> {
+    await this.waitForWizard();
+    await this.fillProjectAndVolumeStep(volumeName);
+    await this.clickWizardNext();
+
+    await this.selectSourceType('use-existing-volume');
+    await this.selectPvcProjectAndName(projectNamespace, existingVolumeName);
+    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
+    await this.clickWizardNext();
+
+    await this.completeOperatingSystemAndSave(options);
+  }
+
+  /**
+   * First snapshot in namespace wizard flow.
+   */
+  async fillCreateBootableVolumeFormFromFirstSnapshotInNamespaceAndSave(
+    volumeName: string,
+    projectNamespace: string,
+    options: CreateBootableVolumeFormOptions = {},
+  ): Promise<void> {
+    await this.waitForWizard();
+    await this.fillProjectAndVolumeStep(volumeName);
+    await this.clickWizardNext();
+
+    await this.selectSourceType('use-snapshot');
+    await this.selectSnapshotProjectAndName(projectNamespace);
+    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
+    await this.clickWizardNext();
+
+    await this.completeOperatingSystemAndSave(options);
+  }
+
+  /**
+   * HTTP/URL source wizard flow.
    */
   async fillCreateBootableVolumeFormFromHttpAndSave(
     volumeName: string,
     imageUrl: string,
     options: CreateBootableVolumeFormOptions = {},
   ): Promise<void> {
-    const { preference = 'alpine', instanceType = 'nano' } = options;
+    await this.waitForWizard();
+    await this.fillProjectAndVolumeStep(volumeName);
+    await this.clickWizardNext();
 
-    await this._addVolumeDialog.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-
-    const sourceTypeSelect = this._addVolumeDialog.getByTestId('source-type-select');
-    await sourceTypeSelect.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this.robustClick(sourceTypeSelect);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const useHttp = this.testId('use-http');
-    await useHttp.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(useHttp);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const imageUrlInput = this._addVolumeDialog.locator(
-      'input[aria-label="Image URL"], .disk-source-form-group input[type="text"]',
-    );
+    await this.selectSourceType('use-http');
+    const imageUrlInput = this._wizard
+      .getByTestId('image-url')
+      .or(this._wizard.locator('#image-url'));
     await imageUrlInput.first().waitFor({
       state: 'visible',
       timeout: TestTimeouts.UI_ACTION_COMPLETE,
     });
     await imageUrlInput.first().fill(imageUrl);
+    await this.clickWizardNext();
 
-    await this._createFormNameInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this._createFormNameInput.fill(volumeName);
-
-    const selectPreferenceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select preference")',
-    );
-    await selectPreferenceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectPreferenceButton);
-
-    const searchPreferenceInput = this._selectInlineFilterInput;
-    await searchPreferenceInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await searchPreferenceInput.fill(preference);
-
-    const preferenceOption = this.locator(
-      `#select-inline-filter-VirtualMachineClusterPreference-${preference}`,
-    );
-    await this.robustClick(preferenceOption);
-
-    const selectInstanceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select InstanceType")',
-    );
-    await selectInstanceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectInstanceButton);
-
-    const redHatProvided = this._addVolumeDialog
-      .locator('button:has-text("Red Hat provided")')
-      .first();
-    await this.robustClick(redHatProvided);
-
-    const uSeries = this._addVolumeDialog.locator('button:has-text("U series")').first();
-    await this.robustClick(uSeries);
-
-    const instanceTypeOption = this.locator(`#u1 button:has-text("${instanceType}:")`).first();
-    await this.robustClick(instanceTypeOption);
-
-    await this._createFormSaveButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await expect(
-      this._createFormSaveButton,
-      'Create volume form Save button should be enabled after selecting HTTP source and instance type',
-    ).toBeEnabled({
-      timeout: TestTimeouts.FILE_UPLOAD,
-    });
-    await this.robustClick(this._createFormSaveButton);
+    await this.completeOperatingSystemAndSave(options);
   }
 
   /**
-   * Fills and submits the Add volume form using Registry as source.
-   * Call after clickCreateAndSelectOption('With form').
-   * Selects source type "Registry" ([data-test="use-registry"]), fills container image URL,
-   * optional cron expression for retain, volume name, preference and instance type, then saves.
-   *
-   * @param volumeName - Name for the bootable volume
-   * @param registryUrl - Container image URL (e.g. quay.io/containerdisks/centos:7-2009)
-   * @param cronExpression - Cron expression for retain (e.g. '0 0 * * 2')
-   * @param options - Optional preference and instance type (defaults: alpine, nano)
+   * Registry source wizard flow.
    */
   async fillCreateBootableVolumeFormFromRegistryAndSave(
     volumeName: string,
@@ -1024,26 +994,20 @@ export class BootableVolumesCreateFormsComponent extends BaseComponent {
     cronExpression: string,
     options: CreateBootableVolumeFormOptions = {},
   ): Promise<void> {
-    const { preference = 'alpine', instanceType = 'nano' } = options;
+    await this.waitForWizard();
+    await this.fillProjectAndVolumeStep(volumeName);
+    await this.clickWizardNext();
 
-    await this._addVolumeDialog.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
+    await this.selectSourceType('use-registry');
 
-    await selectRegistrySourceTypeInAddVolumeModal(
-      this as unknown as RegistrySelectHost,
-      this._addVolumeDialog,
-    );
-
-    const containerImageInput = this._addVolumeDialog.getByTestId(
+    const containerImageInput = this._wizard.getByTestId(
       'volume-registry-container-source-input',
     );
     await containerImageInput.fill(registryUrl);
 
-    const cronExpInput = this._addVolumeDialog
+    const cronExpInput = this._wizard
       .locator('[data-test="volume-registry-retain-cron-expression"]')
-      .or(this._addVolumeDialog.locator('#volume-registry-retain-cron-expression'));
+      .or(this._wizard.locator('#volume-registry-retain-cron-expression'));
     await cronExpInput.scrollIntoViewIfNeeded();
     await cronExpInput.waitFor({
       state: 'visible',
@@ -1052,80 +1016,12 @@ export class BootableVolumesCreateFormsComponent extends BaseComponent {
     await cronExpInput.clear();
     await cronExpInput.fill(cronExpression);
 
-    await this._createFormNameInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this._createFormNameInput.fill(volumeName);
-
-    const selectPreferenceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select preference")',
-    );
-    await selectPreferenceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectPreferenceButton);
-
-    const searchPreferenceInput = this._selectInlineFilterInput;
-    await searchPreferenceInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await searchPreferenceInput.fill(preference);
-
-    const preferenceOption = this.locator(
-      `#select-inline-filter-VirtualMachineClusterPreference-${preference}`,
-    );
-    await this.robustClick(preferenceOption);
-
-    const selectInstanceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select InstanceType")',
-    );
-    await selectInstanceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectInstanceButton);
-
-    const redHatProvided = this._addVolumeDialog
-      .locator('button:has-text("Red Hat provided")')
-      .first();
-    await this.robustClick(redHatProvided);
-
-    const uSeries = this._addVolumeDialog.locator('button:has-text("U series")').first();
-    await this.robustClick(uSeries);
-
-    const instanceTypeOption = this.locator(`#u1 button:has-text("${instanceType}:")`).first();
-    await this.robustClick(instanceTypeOption);
-
-    await this._createFormSaveButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await expect(
-      this._createFormSaveButton,
-      'Create volume form Save button should be enabled after selecting registry source and instance type',
-    ).toBeEnabled({
-      timeout: TestTimeouts.FILE_UPLOAD,
-    });
-    await this.robustClick(this._createFormSaveButton);
-    await this._addVolumeDialog.waitFor({
-      state: 'hidden',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
+    await this.clickWizardNext();
+    await this.completeOperatingSystemAndSave(options);
   }
 
   /**
-   * Fills and submits the Add volume form using a Volume snapshot as source.
-   * Call after clickCreateAndSelectOption('With form').
-   * Selects source type "Volume snapshot" from the source type dropdown, then snapshot project and
-   * snapshot name, fills destination volume name, preference and instance type, then saves.
-   *
-   * @param volumeName - Name for the new bootable volume
-   * @param snapshotName - Name of the VolumeSnapshot to use as source
-   * @param projectNamespace - Namespace (project) where the snapshot lives
-   * @param options - Optional preference and instance type (defaults: alpine, nano)
+   * Named snapshot source wizard flow.
    */
   async fillCreateBootableVolumeFormFromSnapshotAndSave(
     volumeName: string,
@@ -1133,171 +1029,23 @@ export class BootableVolumesCreateFormsComponent extends BaseComponent {
     projectNamespace: string,
     options: CreateBootableVolumeFormOptions = {},
   ): Promise<void> {
-    await this._addVolumeDialog.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
+    await this.waitForWizard();
+    await this.fillProjectAndVolumeStep(volumeName);
+    await this.clickWizardNext();
 
-    const sourceTypeSelect = this._addVolumeDialog.getByTestId('source-type-select');
-    await sourceTypeSelect.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this.robustClick(sourceTypeSelect);
+    await this.selectSourceType('use-snapshot');
+    await this.selectSnapshotProjectAndName(projectNamespace, snapshotName);
     await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
+    await this.clickWizardNext();
 
-    const useSnapshot = this._roleOption.filter({ hasText: 'Volume snapshot' });
-    await useSnapshot.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(useSnapshot);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const snapshotProjectToggle = this._addVolumeDialog.locator(
-      'button.pf-v6-c-menu-toggle:has-text("--- Select VolumeSnapshot project ---")',
-    );
-    await snapshotProjectToggle.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(snapshotProjectToggle);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-
-    const snapshotProjectFilterInput = this._selectInlineFilterInput;
-    const snapshotProjectFilterVisible = await snapshotProjectFilterInput
-      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
-      .catch(() => false);
-    if (snapshotProjectFilterVisible) {
-      await snapshotProjectFilterInput.fill(projectNamespace);
-      await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-    }
-
-    const snapshotProjectOption = this.locator(`#select-inline-filter-${projectNamespace}`);
-    await snapshotProjectOption.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(snapshotProjectOption);
-
-    const snapshotNameToggle = this._addVolumeDialog.locator(
-      'button.pf-v6-c-menu-toggle:has-text("--- Select VolumeSnapshot name ---")',
-    );
-    await snapshotNameToggle.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(snapshotNameToggle);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-
-    const snapshotNameFilterInput = this._selectInlineFilterInput;
-    const snapshotNameFilterVisible = await snapshotNameFilterInput
-      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
-      .catch(() => false);
-    if (snapshotNameFilterVisible) {
-      await snapshotNameFilterInput.fill(snapshotName);
-      await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-    }
-
-    const snapshotOption = this.locator(
-      `[id^="select-inline-filter-${snapshotName}"], button:has-text("${snapshotName}")`,
-    ).first();
-    await snapshotOption.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(snapshotOption);
-
-    await this._waitForSnapshotSizeAndContinue(volumeName, options);
+    await this.completeOperatingSystemAndSave(options);
   }
 }
 
-export class BootableVolumesCreateComponent extends BaseComponent {
-  private readonly _addVolumeDialog = this.locator('#tab-modal');
-  private readonly _createFormNameInput = this._addVolumeDialog.locator('#volume-name, #name');
-  private readonly _createFormSaveButton = this._addVolumeDialog.locator(
-    '[data-test="save-button"]',
-  );
-
-  private readonly _roleOption = this.locator('[role="option"]');
-
-  private readonly _selectInlineFilterInput = this.locator('#select-inline-filter input');
-
-  constructor(page: Page) {
-    super(page);
-  }
-  private async _waitForSnapshotSizeAndContinue(
-    volumeName: string,
-    options: CreateBootableVolumeFormOptions,
-  ): Promise<void> {
-    const { preference = 'alpine', instanceType = 'nano' } = options;
-
-    const sizeCannotBeZero = this._addVolumeDialog.getByText('Size cannot be zero');
-    await sizeCannotBeZero.waitFor({
-      state: 'hidden',
-      timeout: TestTimeouts.DATA_VOLUME_STATUS,
-    });
-
-    await this._createFormNameInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this._createFormNameInput.fill(volumeName);
-
-    const selectPreferenceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select preference")',
-    );
-    await selectPreferenceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectPreferenceButton);
-
-    const searchPreferenceInput = this._selectInlineFilterInput;
-    await searchPreferenceInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await searchPreferenceInput.fill(preference);
-
-    const preferenceOption = this.locator(
-      `#select-inline-filter-VirtualMachineClusterPreference-${preference}`,
-    );
-    await this.robustClick(preferenceOption);
-
-    const selectInstanceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select InstanceType")',
-    );
-    await selectInstanceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectInstanceButton);
-
-    const redHatProvided = this._addVolumeDialog
-      .locator('button:has-text("Red Hat provided")')
-      .first();
-    await this.robustClick(redHatProvided);
-
-    const uSeries = this._addVolumeDialog.locator('button:has-text("U series")').first();
-    await this.robustClick(uSeries);
-
-    const instanceTypeOption = this.locator(`#u1 button:has-text("${instanceType}:")`).first();
-    await this.robustClick(instanceTypeOption);
-
-    await this._createFormSaveButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await expect(
-      this._createFormSaveButton,
-      'Create volume form Save button should be enabled after selecting volume snapshot source and instance type',
-    ).toBeEnabled({
-      timeout: TestTimeouts.FILE_UPLOAD,
-    });
-    await this.robustClick(this._createFormSaveButton);
-  }
-
+/**
+ * Create page helpers — extends wizard create forms with open/select utilities.
+ */
+export class BootableVolumesCreateComponent extends BootableVolumesCreateFormsComponent {
   override async clickCreateAndSelectOption(option: 'With form' | 'With YAML') {
     const optionSelectors = {
       'With form': 'button[role="menuitem"]:has-text("With form")',
@@ -1306,508 +1054,19 @@ export class BootableVolumesCreateComponent extends BaseComponent {
     await super.clickCreateAndSelectOption(this.testId('item-create'), optionSelectors[option]);
   }
 
-  async fillCreateBootableVolumeFormAndSave(
-    volumeName: string,
-    imageFilePath: string,
-    options: CreateBootableVolumeFormOptions = {},
-  ): Promise<void> {
-    const { preference = 'alpine', instanceType = 'nano' } = options;
-
-    await this._addVolumeDialog.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-
-    const createFormFileInput = this._addVolumeDialog.locator('input[type="file"]');
-    await createFormFileInput.waitFor({
-      state: 'attached',
-      timeout: TestTimeouts.FILE_UPLOAD,
-    });
-    await createFormFileInput.setInputFiles(imageFilePath);
-
-    await this._createFormNameInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this._createFormNameInput.fill(volumeName);
-
-    const selectPreferenceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select preference")',
-    );
-    await selectPreferenceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectPreferenceButton);
-
-    const searchPreferenceInput = this._selectInlineFilterInput;
-    await searchPreferenceInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await searchPreferenceInput.fill(preference);
-
-    const preferenceOption = this.locator(
-      `#select-inline-filter-VirtualMachineClusterPreference-${preference}`,
-    );
-    await this.robustClick(preferenceOption);
-
-    const selectInstanceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select InstanceType")',
-    );
-    await selectInstanceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectInstanceButton);
-
-    const redHatProvided = this._addVolumeDialog
-      .locator('button:has-text("Red Hat provided")')
-      .first();
-    await this.robustClick(redHatProvided);
-
-    const uSeries = this._addVolumeDialog.locator('button:has-text("U series")').first();
-    await this.robustClick(uSeries);
-
-    const instanceTypeOption = this.locator(`#u1 button:has-text("${instanceType}:")`).first();
-    await this.robustClick(instanceTypeOption);
-
-    await this._createFormSaveButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await expect(
-      this._createFormSaveButton,
-      'Create volume form Save button should be enabled after selecting instance type',
-    ).toBeEnabled({
-      timeout: TestTimeouts.FILE_UPLOAD,
-    });
-    await this.robustClick(this._createFormSaveButton);
-  }
-
-  async fillCreateBootableVolumeFormFromExistingAndSave(
-    volumeName: string,
-    existingVolumeName: string,
-    projectNamespace: string,
-    options: CreateBootableVolumeFormOptions = {},
-  ): Promise<void> {
-    const { preference = 'alpine', instanceType = 'nano' } = options;
-
-    await this._addVolumeDialog.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-
-    const sourceTypeSelect = this._addVolumeDialog.getByTestId('source-type-select');
-    await sourceTypeSelect.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this.robustClick(sourceTypeSelect);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const useExistingVolume = this.testId('use-existing-volume').locator('button');
-    await this.robustClick(useExistingVolume, { force: true });
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const volumeProjectToggle = this._addVolumeDialog.locator('#pvc-project-select button');
-    await volumeProjectToggle.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(volumeProjectToggle);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-
-    const projectFilterInput = this._selectInlineFilterInput;
-    const projectFilterVisible = await projectFilterInput
-      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
-      .catch(() => false);
-    if (projectFilterVisible) {
-      await projectFilterInput.fill(projectNamespace);
-      await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-    }
-
-    const projectOption = this.testId(`select-option-${projectNamespace}`);
-    await projectOption.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ACTION_COMPLETE });
-    await this.robustClick(projectOption);
-
-    const volumeNameToggle = this._addVolumeDialog.locator('#pvc-name-select button');
-    await volumeNameToggle.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(volumeNameToggle);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-
-    const volumeNameFilterInput = this._selectInlineFilterInput;
-    const volumeFilterVisible = await volumeNameFilterInput
-      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
-      .catch(() => false);
-    if (volumeFilterVisible) {
-      await volumeNameFilterInput.fill(existingVolumeName);
-      await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-    }
-
-    const existingVolumeOption = this.locator('[role="listbox"]').getByTestId(existingVolumeName);
-    await existingVolumeOption.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(existingVolumeOption);
-
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    await this._createFormNameInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this._createFormNameInput.fill(volumeName);
-
-    const selectPreferenceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select preference")',
-    );
-    await selectPreferenceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectPreferenceButton);
-
-    const searchPreferenceInput = this._selectInlineFilterInput;
-    await searchPreferenceInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await searchPreferenceInput.fill(preference);
-
-    const preferenceOption = this.locator(
-      `#select-inline-filter-VirtualMachineClusterPreference-${preference}`,
-    );
-    await this.robustClick(preferenceOption);
-
-    const selectInstanceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select InstanceType")',
-    );
-    await selectInstanceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectInstanceButton);
-
-    const redHatProvided = this._addVolumeDialog
-      .locator('button:has-text("Red Hat provided")')
-      .first();
-    await this.robustClick(redHatProvided);
-
-    const uSeries = this._addVolumeDialog.locator('button:has-text("U series")').first();
-    await this.robustClick(uSeries);
-
-    const instanceTypeOption = this.locator(`#u1 button:has-text("${instanceType}:")`).first();
-    await this.robustClick(instanceTypeOption);
-
-    await this._createFormSaveButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await expect(
-      this._createFormSaveButton,
-      'Create volume form Save button should be enabled after selecting existing volume source and instance type',
-    ).toBeEnabled({
-      timeout: TestTimeouts.FILE_UPLOAD,
-    });
-    await this.robustClick(this._createFormSaveButton);
-  }
-
-  async fillCreateBootableVolumeFormFromFirstSnapshotInNamespaceAndSave(
-    volumeName: string,
-    projectNamespace: string,
-    options: CreateBootableVolumeFormOptions = {},
-  ): Promise<void> {
-    await this._addVolumeDialog.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-
-    const sourceTypeSelect = this._addVolumeDialog.getByTestId('source-type-select');
-    await sourceTypeSelect.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this.robustClick(sourceTypeSelect);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const useSnapshot = this._roleOption.filter({ hasText: 'Volume snapshot' });
-    await useSnapshot.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(useSnapshot);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const snapshotProjectToggle = this._addVolumeDialog.locator(
-      'button.pf-v6-c-menu-toggle:has-text("--- Select VolumeSnapshot project ---")',
-    );
-    await snapshotProjectToggle.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(snapshotProjectToggle);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-
-    const snapshotProjectFilterInput = this._selectInlineFilterInput;
-    const snapshotProjectFilterVisible = await snapshotProjectFilterInput
-      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
-      .catch(() => false);
-    if (snapshotProjectFilterVisible) {
-      await snapshotProjectFilterInput.fill(projectNamespace);
-      await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-    }
-
-    const snapshotProjectOption = this.locator(`#select-inline-filter-${projectNamespace}`);
-    await snapshotProjectOption.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(snapshotProjectOption);
-
-    const snapshotNameToggle = this._addVolumeDialog.locator(
-      'button.pf-v6-c-menu-toggle:has-text("--- Select VolumeSnapshot name ---")',
-    );
-    await snapshotNameToggle.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(snapshotNameToggle);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-
-    const firstSnapshotOption = this.locator('[id^="select-inline-filter-vmsnapshot-"]').first();
-    await firstSnapshotOption.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(firstSnapshotOption);
-
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    await this._waitForSnapshotSizeAndContinue(volumeName, options);
-  }
-
-  async fillCreateBootableVolumeFormFromHttpAndSave(
-    volumeName: string,
-    imageUrl: string,
-    options: CreateBootableVolumeFormOptions = {},
-  ): Promise<void> {
-    const { preference = 'alpine', instanceType = 'nano' } = options;
-
-    await this._addVolumeDialog.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-
-    const sourceTypeSelect = this._addVolumeDialog.getByTestId('source-type-select');
-    await sourceTypeSelect.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this.robustClick(sourceTypeSelect);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const useHttp = this.testId('use-http');
-    await useHttp.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(useHttp);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const imageUrlInput = this._addVolumeDialog.locator(
-      'input[aria-label="Image URL"], .disk-source-form-group input[type="text"]',
-    );
-    await imageUrlInput.first().waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await imageUrlInput.first().fill(imageUrl);
-
-    await this._createFormNameInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this._createFormNameInput.fill(volumeName);
-
-    const selectPreferenceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select preference")',
-    );
-    await selectPreferenceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectPreferenceButton);
-
-    const searchPreferenceInput = this._selectInlineFilterInput;
-    await searchPreferenceInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await searchPreferenceInput.fill(preference);
-
-    const preferenceOption = this.locator(
-      `#select-inline-filter-VirtualMachineClusterPreference-${preference}`,
-    );
-    await this.robustClick(preferenceOption);
-
-    const selectInstanceButton = this._addVolumeDialog.locator(
-      'button:has-text("Select InstanceType")',
-    );
-    await selectInstanceButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(selectInstanceButton);
-
-    const redHatProvided = this._addVolumeDialog
-      .locator('button:has-text("Red Hat provided")')
-      .first();
-    await this.robustClick(redHatProvided);
-
-    const uSeries = this._addVolumeDialog.locator('button:has-text("U series")').first();
-    await this.robustClick(uSeries);
-
-    const instanceTypeOption = this.locator(`#u1 button:has-text("${instanceType}:")`).first();
-    await this.robustClick(instanceTypeOption);
-
-    await this._createFormSaveButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await expect(
-      this._createFormSaveButton,
-      'Create volume form Save button should be enabled after selecting HTTP source and instance type',
-    ).toBeEnabled({
-      timeout: TestTimeouts.FILE_UPLOAD,
-    });
-    await this.robustClick(this._createFormSaveButton);
-  }
-
-  async fillCreateBootableVolumeFormFromSnapshotAndSave(
-    volumeName: string,
-    snapshotName: string,
-    projectNamespace: string,
-    options: CreateBootableVolumeFormOptions = {},
-  ): Promise<void> {
-    await this._addVolumeDialog.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-
-    const sourceTypeSelect = this._addVolumeDialog.getByTestId('source-type-select');
-    await sourceTypeSelect.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this.robustClick(sourceTypeSelect);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const useSnapshot = this._roleOption.filter({ hasText: 'Volume snapshot' });
-    await useSnapshot.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(useSnapshot);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const snapshotProjectToggle = this._addVolumeDialog.locator(
-      'button.pf-v6-c-menu-toggle:has-text("--- Select VolumeSnapshot project ---")',
-    );
-    await snapshotProjectToggle.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(snapshotProjectToggle);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-
-    const snapshotProjectFilterInput = this._selectInlineFilterInput;
-    const snapshotProjectFilterVisible = await snapshotProjectFilterInput
-      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
-      .catch(() => false);
-    if (snapshotProjectFilterVisible) {
-      await snapshotProjectFilterInput.fill(projectNamespace);
-      await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-    }
-
-    const snapshotProjectOption = this.locator(`#select-inline-filter-${projectNamespace}`);
-    await snapshotProjectOption.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(snapshotProjectOption);
-
-    const snapshotNameToggle = this._addVolumeDialog.locator(
-      'button.pf-v6-c-menu-toggle:has-text("--- Select VolumeSnapshot name ---")',
-    );
-    await snapshotNameToggle.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(snapshotNameToggle);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-
-    const snapshotNameFilterInput = this._selectInlineFilterInput;
-    const snapshotNameFilterVisible = await snapshotNameFilterInput
-      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
-      .catch(() => false);
-    if (snapshotNameFilterVisible) {
-      await snapshotNameFilterInput.fill(snapshotName);
-      await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-    }
-
-    const snapshotOption = this.locator(
-      `[id^="select-inline-filter-${snapshotName}"], button:has-text("${snapshotName}")`,
-    ).first();
-    await snapshotOption.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(snapshotOption);
-
-    await this._waitForSnapshotSizeAndContinue(volumeName, options);
-  }
-
   async selectSourceTypeInAddVolumeModal(
-    sourceType: 'URL' | 'Registry' | 'Volume' | 'Volume snapshot',
+    sourceType: 'URL' | 'Registry' | 'Volume' | 'Volume snapshot' | 'Upload',
   ): Promise<void> {
-    await this._addVolumeDialog.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
+    await this.waitForWizard();
 
-    if (sourceType === 'Registry') {
-      await selectRegistrySourceTypeInAddVolumeModal(
-        this as unknown as RegistrySelectHost,
-        this._addVolumeDialog,
-      );
-      return;
-    }
-
-    const sourceTypeLocators: Record<string, Locator> = {
-      URL: this.testId('use-http'),
-      Volume: this.locator('button[role="option"]:has-text("Volume"):not(:has-text("snapshot"))'),
-      'Volume snapshot': this.locator('button[role="option"]:has-text("Volume snapshot")'),
+    const sourceTestIdByLabel: Record<string, Parameters<BootableVolumesCreateFormsComponent['selectSourceType']>[0]> = {
+      Upload: 'use-upload-volume',
+      URL: 'use-http',
+      Registry: 'use-registry',
+      Volume: 'use-existing-volume',
+      'Volume snapshot': 'use-snapshot',
     };
 
-    const sourceTypeSelect = this._addVolumeDialog.getByTestId('source-type-select');
-    await sourceTypeSelect.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this.robustClick(sourceTypeSelect);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
-
-    const option = sourceTypeLocators[sourceType];
-    await option.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ACTION_COMPLETE,
-    });
-    await this.robustClick(option);
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
+    await this.selectSourceType(sourceTestIdByLabel[sourceType]);
   }
 }

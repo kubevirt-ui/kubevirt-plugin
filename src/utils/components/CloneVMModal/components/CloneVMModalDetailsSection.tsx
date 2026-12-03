@@ -8,7 +8,7 @@ import CPUMemory from '@kubevirt-utils/components/CPUMemory/CPUMemory';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getInstanceTypeMatcher, getVMSSHSecretName } from '@kubevirt-utils/resources/vm';
 import {
   getOperatingSystem,

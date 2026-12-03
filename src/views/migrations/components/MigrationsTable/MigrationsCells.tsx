@@ -8,7 +8,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/console';
 import NodeLink from '@kubevirt-utils/components/NodeLink/NodeLink';
 import Timestamp from '@kubevirt-utils/components/Timestamp/Timestamp';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import {
   getMigrationPhase,

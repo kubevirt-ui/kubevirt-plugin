@@ -7,11 +7,8 @@ import {
   DEFAULT_PREFERENCE_LABEL,
 } from '@kubevirt-utils/constants/instancetypes-and-preferences';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import {
-  convertResourceArrayToMap,
-  getDescription,
-  getLabel,
-} from '@kubevirt-utils/resources/shared';
+import { convertResourceArrayToMap } from '@kubevirt-utils/resources/shared/maps';
+import { getDescription, getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import { ANNOTATIONS } from '@kubevirt-utils/resources/template';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';

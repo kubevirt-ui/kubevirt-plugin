@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { modelToGroupVersionKind } from '@kubevirt-ui-ext/kubevirt-api/console';
 import useKubevirtWatchResource from '@kubevirt-utils/hooks/useKubevirtWatchResource/useKubevirtWatchResource';
-import { getLabel, getName } from '@kubevirt-utils/resources/shared';
+import { getLabel, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { ManagedClusterModel } from '@multicluster/constants';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';

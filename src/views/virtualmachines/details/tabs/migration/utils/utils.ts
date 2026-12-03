@@ -1,5 +1,6 @@
 import { type TFunction } from 'i18next';
 
+import { getCanonicalMigrationPhase } from '@kubevirt-utils/resources/vmim/statusIcon';
 import {
   type PrometheusResponse,
   type PrometheusResult,
@@ -9,7 +10,7 @@ import {
 import {
   MIGRATION_INFO_LABELS,
   MIGRATION_REASON_NONE,
-  MIGRATION_TIME_MIGRATION_NAME_LABEL,
+  MIGRATION_TIME_LABELS,
   MIGRATION_TRIGGER,
 } from './constants';
 import { type MigrationHistoryRow } from './types';
@@ -36,7 +37,7 @@ const buildTimeByMigrationName = (
 ): Record<string, number> => {
   const result: Record<string, number> = {};
   for (const series of response?.data?.result ?? []) {
-    const migrationName = series?.metric?.[MIGRATION_TIME_MIGRATION_NAME_LABEL];
+    const migrationName = series?.metric?.[MIGRATION_TIME_LABELS.migrationName];
     const value = Number(getLatestSample(series)?.[1]);
     if (migrationName && Number.isFinite(value)) {
       result[migrationName] = value;
@@ -85,7 +86,7 @@ export const buildMigrationHistoryRows = (
       durationSeconds,
       endTime: Number.isFinite(endTime) ? endTime : undefined,
       migrationName,
-      phase: metric?.[MIGRATION_INFO_LABELS.phase] ?? '',
+      phase: getCanonicalMigrationPhase(metric?.[MIGRATION_INFO_LABELS.phase] ?? ''),
       reason: metric?.[MIGRATION_INFO_LABELS.reason] ?? '',
       result: metric?.[MIGRATION_INFO_LABELS.result] ?? '',
       sourceNode: metric?.[MIGRATION_INFO_LABELS.sourceNode] ?? '',

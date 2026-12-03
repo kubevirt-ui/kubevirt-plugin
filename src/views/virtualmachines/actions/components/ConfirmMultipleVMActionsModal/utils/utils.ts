@@ -3,7 +3,7 @@ import {
   logVMBulkActionPerformed,
   type VMActionTelemetry,
 } from '@kubevirt-utils/extensions/telemetry';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 

@@ -8,7 +8,7 @@ import ErrorAlert from '@kubevirt-utils/components/ErrorAlert/ErrorAlert';
 import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useSelectedCluster from '@kubevirt-utils/hooks/useSelectedCluster';
-import { getLabels, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getLabels, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { kubevirtK8sCreate, kubevirtK8sDelete } from '@multicluster/k8sRequests';
 import { getFleetBootableVolumesURL } from '@multicluster/urls';

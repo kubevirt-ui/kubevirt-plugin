@@ -1,6 +1,7 @@
 import { type V1beta1DataVolume } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import { UploadTokenRequestModel } from '@kubevirt-utils/models';
-import { getAPIVersionForModel, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getAPIVersionForModel } from '@kubevirt-utils/resources/shared/accessReview';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getDataVolume } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';

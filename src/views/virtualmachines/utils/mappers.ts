@@ -7,7 +7,8 @@ import {
 import { VirtualMachineInstancetypeModel } from '@kubevirt-utils/models';
 import { SINGLE_CLUSTER_KEY } from '@kubevirt-utils/resources/constants';
 import { type InstanceTypeUnion } from '@kubevirt-utils/resources/instancetype/types';
-import { getClusterKey, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getClusterKey } from '@kubevirt-utils/resources/shared/maps';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getInstanceTypeMatcher, getVolumes } from '@kubevirt-utils/resources/vm';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 

@@ -5,7 +5,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type PreferenceOption } from '@kubevirt-utils/components/AddBootableVolumeModal/types';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getTemplateOSAnnotation,
   getTemplatePVCName,

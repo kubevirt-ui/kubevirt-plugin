@@ -1,6 +1,6 @@
 import { PlanModel, ProviderModel, type V1beta1Plan } from '@forklift-ui/types';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { getRandomChars } from '@kubevirt-utils/utils/utils';
 
 import { CCLM_LABEL_KEY, CCLM_LABEL_VALUE, MTV_MIGRATION_NAMESPACE } from './constants';

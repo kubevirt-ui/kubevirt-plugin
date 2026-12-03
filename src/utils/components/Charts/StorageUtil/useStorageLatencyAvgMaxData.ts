@@ -1,6 +1,6 @@
 import { type V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type ChartPoint } from '@kubevirt-utils/components/Charts/MetricChartUtils/hooks/types';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { PrometheusEndpoint, type PrometheusValue } from '@openshift-console/dynamic-plugin-sdk';
 import { chart_color_orange_300 } from '@patternfly/react-tokens';

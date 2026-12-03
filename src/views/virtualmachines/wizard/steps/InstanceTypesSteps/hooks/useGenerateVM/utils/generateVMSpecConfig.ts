@@ -3,7 +3,7 @@ import { DEFAULT_INSTANCETYPE_LABEL } from '@kubevirt-utils/constants/instancety
 import { VirtualMachineInstancetypeModel } from '@kubevirt-utils/models';
 import { detectBootableVolumeIsIso } from '@kubevirt-utils/resources/bootableresources/isoHelpers';
 import { getPVCStorageClassName } from '@kubevirt-utils/resources/bootableresources/selectors';
-import { getLabels } from '@kubevirt-utils/resources/shared';
+import { getLabels } from '@kubevirt-utils/resources/shared/metadata';
 import { getDefaultRunningStrategy } from '@kubevirt-utils/resources/vm';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 

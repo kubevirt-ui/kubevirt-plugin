@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import useHyperConvergeConfiguration from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
-import { getAnnotation } from '@kubevirt-utils/resources/shared';
+import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
 import useKubevirtWatchResources from '@multicluster/hooks/useKubevirtWatchResources';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 

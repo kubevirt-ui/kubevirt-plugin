@@ -1,29 +1,13 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { createVMFlowTypes } from '@kubevirt-utils/extensions/telemetry/utils/constants';
 import { TELEMETRY_UNKNOWN_ERROR_MESSAGE } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
-import { getName } from '@kubevirt-utils/resources/shared';
-import { type Template } from '@kubevirt-utils/resources/template';
-import { getErrorMessage, kubevirtConsole } from '@kubevirt-utils/utils/utils';
-import { getSegmentAnalytics } from '@openshift-console/dynamic-plugin-sdk-internal';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
+import { type Template } from '@kubevirt-utils/resources/template/utils/types';
+import { getErrorMessage } from '@kubevirt-utils/utils/utils';
 
-export const eventMonitor = (eventType: string, properties?: Record<string, unknown>): void => {
-  if (typeof getSegmentAnalytics !== 'function') {
-    return;
-  }
+import { eventMonitor } from './eventMonitor';
 
-  const segmentAnalytics = getSegmentAnalytics();
-
-  if (!segmentAnalytics?.analyticsEnabled) {
-    kubevirtConsole.warn('Analytics not enabled, ignoring telemetry event', eventType, properties);
-    return;
-  }
-
-  const payload = properties
-    ? Object.fromEntries(Object.entries(properties).filter(([, value]) => value !== undefined))
-    : undefined;
-
-  segmentAnalytics.analytics.track(eventType, payload);
-};
+export { eventMonitor };
 
 export const getTelemetryErrorMessage = (error: unknown): string =>
   getErrorMessage(error) ?? TELEMETRY_UNKNOWN_ERROR_MESSAGE;

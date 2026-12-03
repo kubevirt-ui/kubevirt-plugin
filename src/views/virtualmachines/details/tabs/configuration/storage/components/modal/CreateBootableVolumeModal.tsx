@@ -21,7 +21,8 @@ import {
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { modelToGroupVersionKind, PersistentVolumeClaimModel } from '@kubevirt-utils/models';
 import { getPVCSize } from '@kubevirt-utils/resources/bootableresources/selectors';
-import { getName, getNamespace, getResourceUrl } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { getInstanceTypeMatcher, getPreferenceMatcher } from '@kubevirt-utils/resources/vm';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { type DiskRowDataLayout } from '@kubevirt-utils/resources/vm/utils/disk/constants';

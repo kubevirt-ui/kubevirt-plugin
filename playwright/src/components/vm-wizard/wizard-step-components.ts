@@ -328,9 +328,9 @@ export class VmCreationWizardComputeComponent extends BaseComponent {
 }
 
 export class VmCreationWizardBootSourceComponent extends BaseComponent {
-  private readonly _dialogModalTabModal = this.testId('dialog-modal').or(
-    this.locator('#tab-modal'),
-  );
+  private readonly _dialogModalTabModal = this.testId('add-bootable-volume-wizard').or(
+    this.testId('dialog-modal'),
+  ).or(this.locator('#tab-modal'));
 
   private readonly _noBootSource = this.locator('text=No boot source');
   private readonly _pfV6CWizardAddVolumeBtn = this.locator(
@@ -348,6 +348,15 @@ export class VmCreationWizardBootSourceComponent extends BaseComponent {
     const cancelButton = dialog.locator('[data-test="cancel-button"]');
     await cancelButton.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
     await this.robustClick(cancelButton);
+
+    const exitWithoutSaving = this.page.getByRole('button', { name: 'Exit without saving' });
+    if (
+      await exitWithoutSaving
+        .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
+        .catch(() => false)
+    ) {
+      await this.robustClick(exitWithoutSaving);
+    }
   }
 
   async clickAddVolumeButton(): Promise<void> {
@@ -359,7 +368,7 @@ export class VmCreationWizardBootSourceComponent extends BaseComponent {
   }
 
   /**
-   * Returns the text of the Save button in the Add Volume modal (CNV-82477).
+   * Returns the text of the Save button on the Add Volume wizard Review step (CNV-82477).
    */
   async getAddVolumeModalSaveButtonText(): Promise<string> {
     const dialog = this._dialogModalTabModal;
@@ -370,27 +379,29 @@ export class VmCreationWizardBootSourceComponent extends BaseComponent {
 
   async getAddVolumePreferenceHelperText(): Promise<string> {
     const dialog = this._dialogModalTabModal;
-    const labels = dialog.locator('.pf-v6-c-form__label');
-    const prefLabel = labels.filter({ hasText: 'Preference' });
-    const group = prefLabel.locator('..').locator('..');
-    const helperText = group.locator('.pf-v6-c-helper-text');
+    const lockedHelper = dialog.getByTestId('preference-locked-helper-text');
     try {
-      await helperText.first().waitFor({ state: 'visible', timeout: TestTimeouts.SHORT_WAIT });
-      return (await helperText.first().textContent())?.trim() ?? '';
+      await lockedHelper.waitFor({ state: 'visible', timeout: TestTimeouts.SHORT_WAIT });
+      return (await lockedHelper.textContent())?.trim() ?? '';
     } catch {
-      return '';
+      const helperText = dialog.locator('.pf-v6-c-helper-text').filter({
+        hasText: /Guest OS|Automatically set/i,
+      });
+      try {
+        await helperText.first().waitFor({ state: 'visible', timeout: TestTimeouts.SHORT_WAIT });
+        return (await helperText.first().textContent())?.trim() ?? '';
+      } catch {
+        return '';
+      }
     }
   }
 
   async getAddVolumePreferenceValue(): Promise<string> {
     const dialog = this._dialogModalTabModal;
-    const labels = dialog.locator('.pf-v6-c-form__label');
-    const prefLabel = labels.filter({ hasText: 'Preference' });
-    const group = prefLabel.locator('..').locator('..');
-    const toggle = group.locator('.pf-v6-c-menu-toggle');
+    const toggle = dialog.getByTestId('preference-select');
     try {
-      await toggle.first().waitFor({ state: 'visible', timeout: TestTimeouts.SHORT_WAIT });
-      return (await toggle.first().textContent())?.trim() ?? '';
+      await toggle.waitFor({ state: 'visible', timeout: TestTimeouts.SHORT_WAIT });
+      return (await toggle.textContent())?.trim() ?? '';
     } catch {
       return '';
     }
@@ -446,7 +457,7 @@ export class VmCreationWizardBootSourceComponent extends BaseComponent {
   }
 
   /**
-   * Returns whether the Save button is disabled in the Add Volume modal (CNV-82477).
+   * Returns whether the Save button is disabled on the Add Volume wizard Review step (CNV-82477).
    */
   async isAddVolumeModalSaveButtonDisabled(): Promise<boolean> {
     const dialog = this._dialogModalTabModal;
@@ -457,14 +468,14 @@ export class VmCreationWizardBootSourceComponent extends BaseComponent {
 
   async isAddVolumePreferenceDisabled(): Promise<boolean> {
     const dialog = this._dialogModalTabModal;
-    const labels = dialog.locator('.pf-v6-c-form__label');
-    const prefLabel = labels.filter({ hasText: 'Preference' });
-    const group = prefLabel.locator('..').locator('..');
-    const toggle = group.locator('.pf-v6-c-menu-toggle');
+    const toggle = dialog.getByTestId('preference-select');
     try {
-      await toggle.first().waitFor({ state: 'visible', timeout: TestTimeouts.SHORT_WAIT });
-      const isDisabled = await toggle.first().getAttribute('class');
-      return isDisabled?.includes('pf-m-disabled') ?? false;
+      await toggle.waitFor({ state: 'visible', timeout: TestTimeouts.SHORT_WAIT });
+      if (await toggle.isDisabled().catch(() => false)) {
+        return true;
+      }
+      const className = await toggle.getAttribute('class');
+      return className?.includes('pf-m-disabled') ?? false;
     } catch {
       return false;
     }

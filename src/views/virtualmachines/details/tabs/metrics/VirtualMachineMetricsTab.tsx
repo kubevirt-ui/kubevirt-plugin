@@ -7,7 +7,7 @@ import {
 } from '@kubevirt-utils/hooks/useAlerts/utils/useMCOInstalled';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { usePrometheusAvailability } from '@kubevirt-utils/hooks/usePrometheusAvailability';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import useVMI from '@kubevirt-utils/resources/vm/hooks/useVMI';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';

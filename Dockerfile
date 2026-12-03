@@ -5,7 +5,7 @@ FROM registry.access.redhat.com/ubi10/ubi:latest AS policy
 #       the `:latest` is updated.
 #
 # Image info: https://catalog.redhat.com/en/software/containers/ubi10/nodejs-22/677d3d3e5fdd0fab2f7ad136
-FROM registry.access.redhat.com/ubi10/nodejs-22:1795483880 AS builder
+FROM registry.access.redhat.com/ubi10/nodejs-22:1796244750 AS builder
 USER root
 
 COPY . /opt/app-root/src
@@ -17,7 +17,7 @@ RUN npm config set fetch-timeout 1200000 && \
     npm run build
 
 # Image info: https://catalog.redhat.com/en/software/containers/ubi10/nginx-126/677d3735607921b4d7503cf3
-FROM registry.access.redhat.com/ubi10/nginx-126:1795479895
+FROM registry.access.redhat.com/ubi10/nginx-126:1796246212
 
 COPY --from=policy /etc/crypto-policies /etc/crypto-policies
 COPY --from=builder /opt/app-root/src/dist /usr/share/nginx/html

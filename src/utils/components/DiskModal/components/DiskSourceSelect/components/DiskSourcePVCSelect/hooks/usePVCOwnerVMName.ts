@@ -7,7 +7,7 @@ import {
   modelToGroupVersionKind,
   VirtualMachineModel,
 } from '@kubevirt-utils/models';
-import { findOwnerRefByKind } from '@kubevirt-utils/resources/shared';
+import { findOwnerRefByKind } from '@kubevirt-utils/resources/shared/metadata';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 
 type UsePVCOwnerVMName = (

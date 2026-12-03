@@ -5,7 +5,8 @@ import { type V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containeri
 import { type V1beta1VirtualMachineClusterPreference } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getCPUMemoryTitle } from '@kubevirt-utils/components/CPUMemory/utils';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getUID, type ResourceMap } from '@kubevirt-utils/resources/shared';
+import type { ResourceMap } from '@kubevirt-utils/resources/shared/maps';
+import { getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { getTemplateName, type Template } from '@kubevirt-utils/resources/template';
 import { ARCHITECTURE_ID, ARCHITECTURE_TITLE } from '@kubevirt-utils/utils/architecture';
 import { Table, TableVariant, Tbody, Th, Thead, Tr } from '@patternfly/react-table';

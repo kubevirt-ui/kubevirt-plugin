@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import type { V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import type { KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getAnnotation } from '@kubevirt-utils/resources/shared';
+import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
 import { ANNOTATIONS, OS_NAME_LABELS } from '@kubevirt-utils/resources/template';
 import { getMatchingOSLabel } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
 import { vmiStatuses } from '@kubevirt-utils/resources/vmi';

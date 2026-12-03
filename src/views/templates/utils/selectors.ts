@@ -2,8 +2,8 @@ import {
   type K8sIoApiCoreV1Affinity,
   type K8sIoApiCoreV1Toleration,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getAnnotation } from '@kubevirt-utils/resources/shared';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getTemplateVirtualMachineObject,
   type Template,

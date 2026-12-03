@@ -32,7 +32,7 @@ export const documentationURL = {
   FREE_PAGE_REPORTING:
     'https://developers.redhat.com/articles/2024/03/13/save-memory-openshift-virtualization-using-free-page-reporting',
   HIGHLIGHTS: `${REDHAT_DOC_URL}/html/virtualization/release-notes`,
-  HUGEPAGES: `${RH_DOC_URL}/openshift_container_platform/4.19/html/scalability_and_performance/what-huge-pages-do-and-how-they-are-consumed`,
+  HUGEPAGES: `${REDHAT_DOC_URL}/html/scalability_and_performance/what-huge-pages-do-and-how-they-are-consumed`,
   INSTANCE_TYPES_USER_GUIDE: `${KV_UG_URL}/user-guide/virtual_machines/instancetypes#virtualmachinepreference`,
   LABELS: `${K8_DOC_OBJ_URL}/labels/`,
   METADATA:
@@ -54,7 +54,7 @@ export const documentationURL = {
   OS_IMAGE_WINDOWS: 'https://www.microsoft.com/en-us/software-download/windows10ISO',
   PASST: `${KV_UG_URL}/user-guide/network/net_binding_plugins/passt/#vm-passt-network-interface`,
   PIPELINES_INSTALL: `${RH_DOC_URL}/red_hat_openshift_pipelines/latest/html/installing_and_configuring/installing-pipelines`,
-  PROJECTS: 'https://docs.okd.io/latest/applications/projects/working-with-projects.html',
+  PROJECTS: `${REDHAT_DOC_URL}/html/building_applications/projects#working-with-projects`,
   REDHAT_BLOG: `${REDHAT_BASE_URL}/blog/channel/red-hat-openshift`,
   RHACM: RHACM_DOC_URL,
   SNAPSHOT: `${REDHAT_DOC_URL}/html/storage/using-container-storage-interface-csi#persistent-storage-csi-snapshots`,

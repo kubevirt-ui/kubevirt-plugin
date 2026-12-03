@@ -4,7 +4,7 @@ import { TemplateModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import CloneTemplateModal from '@kubevirt-utils/components/CloneTemplateModal/CloneTemplateModal';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
 import { type ModalComponentProps } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
-import { asAccessReview } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 import { type Action } from '@openshift-console/dynamic-plugin-sdk';
 
 import { EDIT_TEMPLATE_ID } from '../constants';

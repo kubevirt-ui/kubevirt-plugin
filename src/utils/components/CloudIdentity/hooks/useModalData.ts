@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import { type IoK8sApiCoreV1ServiceAccount } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
 import { type CloudIdentityFormValues, type CloudIdentityProvider } from '../types/types';
 import { getDefaultValues } from '../utils/getDefaultValues';

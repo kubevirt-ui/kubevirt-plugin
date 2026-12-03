@@ -1,7 +1,10 @@
 import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { isAllNamespaces } from '@kubevirt-utils/utils/utils';
 import { FLEET_TEMPLATES_PATH } from '@multicluster/constants';
-import { getFleetTemplateURL, getFleetVMTemplateURL } from '@multicluster/urls';
+import {
+  getFleetTemplateURL,
+  getFleetVMTemplateURL,
+} from '@multicluster/urls/fleetDetailsPageUrls';
 import { VM_TEMPLATES_PATH_SEGMENT, VMT_PATH_SEGMENT } from '@templates/constants';
 
 export const getTemplateURL = (name: string, namespace: string, cluster?: string): string =>

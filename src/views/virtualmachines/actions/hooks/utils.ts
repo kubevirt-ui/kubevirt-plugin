@@ -1,6 +1,6 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type VirtualMachineStorageMigrationPlan } from '@kubevirt-utils/resources/migrations/constants';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { vmimStatuses } from '@kubevirt-utils/resources/vmim/statuses';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { printableVMStatus } from '@virtualmachines/utils';

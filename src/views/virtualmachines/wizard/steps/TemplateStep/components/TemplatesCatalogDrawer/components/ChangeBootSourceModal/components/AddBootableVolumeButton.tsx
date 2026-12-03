@@ -16,6 +16,7 @@ type AddBootableVolumeButtonProps = {
   lockedPreference?: PreferenceOption;
   namespace?: string;
   onCreateVolume: (volume: BootableVolume) => void;
+  onDeleteVolume: (volume: BootableVolume) => void;
 };
 
 const AddBootableVolumeButton: FC<AddBootableVolumeButtonProps> = ({
@@ -24,6 +25,7 @@ const AddBootableVolumeButton: FC<AddBootableVolumeButtonProps> = ({
   lockedPreference,
   namespace,
   onCreateVolume,
+  onDeleteVolume,
 }) => {
   const { t } = useKubevirtTranslation();
   const { createModal } = useModal();
@@ -34,6 +36,7 @@ const AddBootableVolumeButton: FC<AddBootableVolumeButtonProps> = ({
         initialValues={{ cluster, lockedPreference, namespace }}
         onClose={onClose}
         onCreateVolume={onCreateVolume}
+        onDeleteVolume={onDeleteVolume}
       />
     ));
   };

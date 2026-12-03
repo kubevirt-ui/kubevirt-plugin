@@ -1,4 +1,6 @@
+/** Convenience re-exports for in-app imports only — not an MF exposed entry. */
 export { enableKubevirtDynamicFlag } from './enableKubevirtDynamicFlag';
-export { default as useEnableKubevirtMenuFlags } from './useEnableKubevirtMenuFlags';
-export { default as useShowMigrationSectionFLag } from './useShowMigrationSectionFlag';
-export { default as useVirtualizationNavVisibilityFlag } from './useVirtualizationNavVisibilityFlag';
+export { useEnableKubevirtMenuFlags } from './useEnableKubevirtMenuFlags';
+export { useShowMigrationSectionFLag } from './useShowMigrationSectionFlag';
+export { useShowResourceSeparatorFlag } from './useShowResourceSeparatorFlag';
+export { useVirtualizationNavVisibilityFlag } from './useVirtualizationNavVisibilityFlag';

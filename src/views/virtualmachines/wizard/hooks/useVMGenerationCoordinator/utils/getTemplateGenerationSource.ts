@@ -1,6 +1,6 @@
 import cloneDeep from 'lodash/cloneDeep';
 
-import { getResourceKey } from '@kubevirt-utils/resources/shared';
+import { getResourceKey } from '@kubevirt-utils/resources/shared/metadata';
 import { type Template } from '@kubevirt-utils/resources/template';
 import { type VMWizardFormValues } from '@virtualmachines/wizard/form/types';
 

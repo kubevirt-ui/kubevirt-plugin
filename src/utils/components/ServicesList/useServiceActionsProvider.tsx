@@ -4,7 +4,8 @@ import { useNavigate } from 'react-router';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { modelToRef, ServiceModel } from '@kubevirt-utils/models';
-import { asAccessReview, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import {
   type Action,
   type ExtensionHook,

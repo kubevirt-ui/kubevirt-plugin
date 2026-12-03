@@ -15,7 +15,7 @@ import {
   type InstanceTypeSizeName,
   type InstanceTypeUnion,
 } from '@kubevirt-utils/resources/instancetype/types';
-import { getAnnotation, getName } from '@kubevirt-utils/resources/shared';
+import { getAnnotation, getName } from '@kubevirt-utils/resources/shared/metadata';
 
 import { type InstanceTypeRecord, type MappedInstanceTypes } from './types';
 

@@ -9,7 +9,7 @@ import MoveVMToFolderModal from '@kubevirt-utils/components/MoveVMToFolderModal/
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getAnnotation, getLabel, getName } from '@kubevirt-utils/resources/shared';
+import { getAnnotation, getLabel, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { DESCRIPTION_ANNOTATION, getHostname } from '@kubevirt-utils/resources/vm';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';

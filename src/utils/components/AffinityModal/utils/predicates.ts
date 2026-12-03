@@ -1,4 +1,4 @@
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 
 import { type AffinityLabel } from './types';
 

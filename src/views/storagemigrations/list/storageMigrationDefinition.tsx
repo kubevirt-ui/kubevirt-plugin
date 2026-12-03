@@ -7,7 +7,7 @@ import {
   getMigrationStartTimestamp,
   getVolumeCountFromMigPlan,
 } from '@kubevirt-utils/resources/migrations/utils';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
 import { getMigrationPercentage } from './components/utils';
 import { STORAGE_MIGRATION_COLUMN_KEYS } from './constants';

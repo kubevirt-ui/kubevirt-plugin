@@ -17,8 +17,8 @@ import OwnerDetailsItem from '@kubevirt-utils/components/OwnerDetailsItem/OwnerD
 import SSHAccess from '@kubevirt-utils/components/SSHAccess/SSHAccess';
 import useSSHService from '@kubevirt-utils/components/SSHAccess/useSSHService';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getMachineType } from '@kubevirt-utils/resources/vm';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { OLSPromptType } from '@lightspeed/utils/prompts';

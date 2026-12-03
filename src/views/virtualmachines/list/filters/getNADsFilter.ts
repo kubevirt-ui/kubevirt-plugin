@@ -5,7 +5,7 @@ import {
   type KubevirtFilter,
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getNetworks } from '@kubevirt-utils/resources/vm/utils/selectors';
 import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
 

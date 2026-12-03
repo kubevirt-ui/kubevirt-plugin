@@ -5,7 +5,7 @@ import { AnnotationsModal } from '@kubevirt-utils/components/AnnotationsModal/An
 import DeleteModal from '@kubevirt-utils/components/DeleteModal/DeleteModal';
 import { LabelsModal } from '@kubevirt-utils/components/LabelsModal/LabelsModal';
 import { type ModalComponentProps } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
-import { asAccessReview } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 import { type Action } from '@openshift-console/dynamic-plugin-sdk';
 
 import {

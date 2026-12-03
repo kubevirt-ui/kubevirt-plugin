@@ -5,7 +5,7 @@ import useInstanceTypesAndPreferences from '@kubevirt-utils/hooks/useInstanceTyp
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getInstanceTypeCPUMemoryDisplayText } from '@kubevirt-utils/resources/instancetype/selectors';
 import { type InstanceTypeUnion } from '@kubevirt-utils/resources/instancetype/types';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import {
   findInstanceTypeForTemplate,
   getTemplateVirtualMachineObject,

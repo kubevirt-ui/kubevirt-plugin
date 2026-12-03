@@ -7,10 +7,10 @@ import {
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { produceVMDevices } from '@kubevirt-utils/components/DiskModal/utils/helpers';
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
 import ModalPendingChangesAlert from '@kubevirt-utils/components/PendingChanges/ModalPendingChangesAlert/ModalPendingChangesAlert';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
 import { generatePrettyName, isEmpty } from '@kubevirt-utils/utils/utils';
 import { Button, ButtonVariant, FormGroup, Grid, GridItem } from '@patternfly/react-core';

@@ -3,7 +3,7 @@ import { type Dispatch, type SetStateAction, useMemo, useState } from 'react';
 import { isRedHatInstanceType } from '@kubevirt-utils/components/AddBootableVolumeModal/components/VolumeMetadata/components/InstanceTypeDrilldownSelect/utils/utils';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type InstanceTypeUnion } from '@kubevirt-utils/resources/instancetype/types';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
 import {
   getInstanceTypeFromSeriesAndSize,

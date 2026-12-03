@@ -6,7 +6,7 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import InstanceTypeModal from '@kubevirt-utils/components/InstanceTypeModal/InstanceTypeModal';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getAnnotation } from '@kubevirt-utils/resources/shared';
+import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
 import {
   createTemplateInstanceTypeSubmit,
   type Template,

@@ -3,7 +3,8 @@ import type { TFunction } from 'i18next';
 
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import type { ColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
-import { getName, getNamespace, getUID, getVMStatus } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
+import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import type { ClusterUserDefinedNetworkKind } from '@kubevirt-utils/resources/udn/types';
 import type { Action } from '@openshift-console/dynamic-plugin-sdk/lib/extensions/actions';
 

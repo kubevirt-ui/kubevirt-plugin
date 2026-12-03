@@ -8,7 +8,7 @@ import { type PreferenceOption } from '@kubevirt-utils/components/AddBootableVol
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { type NamespacedResourceMap, type ResourceMap } from '@kubevirt-utils/resources/shared';
+import type { NamespacedResourceMap, ResourceMap } from '@kubevirt-utils/resources/shared/maps';
 import { Skeleton } from '@patternfly/react-core';
 import { type ThSortType } from '@patternfly/react-table/dist/esm/components/Table/base/types';
 import {
@@ -36,6 +36,7 @@ type BootableVolumeListContentProps = {
   loadError?: Error;
   lockedPreference?: PreferenceOption;
   onCreateVolume: (volume: BootableVolume) => void;
+  onDeleteVolume?: (volume: BootableVolume) => void;
   onSelectBootableVolume: OnSelectBootableVolume;
   onUploadStart?: (uploadKey: string) => void;
   preferenceName?: string;
@@ -62,6 +63,7 @@ const BootableVolumeListContent: FC<BootableVolumeListContentProps> = ({
   loadError,
   lockedPreference,
   onCreateVolume,
+  onDeleteVolume,
   onSelectBootableVolume,
   onUploadStart,
   preferenceName,
@@ -98,6 +100,7 @@ const BootableVolumeListContent: FC<BootableVolumeListContentProps> = ({
           lockedPreference={lockedPreference}
           namespace={addVolumeNamespace}
           onCreateVolume={onCreateVolume}
+          onDeleteVolume={onDeleteVolume}
           onUploadStart={onUploadStart}
           preferenceName={preferenceName}
           showNoBootSourceHint={showNoBootSourceHint}

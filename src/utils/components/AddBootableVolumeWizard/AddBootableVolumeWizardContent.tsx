@@ -26,6 +26,7 @@ type AddBootableVolumeWizardContentProps = BootableVolumeWizardCallbacks & {
 const AddBootableVolumeWizardContent: FC<AddBootableVolumeWizardContentProps> = ({
   onClose,
   onCreateVolume,
+  onDeleteVolume,
   onUploadStart,
 }) => {
   const { t } = useKubevirtTranslation();
@@ -33,8 +34,13 @@ const AddBootableVolumeWizardContent: FC<AddBootableVolumeWizardContentProps> = 
   const navigation = useBootableVolumeWizardNavigation({ onClose });
 
   const steps = useMemo(
-    () => getBootableVolumeWizardSteps(t, navigation, { onCreateVolume, onUploadStart }),
-    [navigation, onCreateVolume, onUploadStart, t],
+    () =>
+      getBootableVolumeWizardSteps(t, navigation, {
+        onCreateVolume,
+        onDeleteVolume,
+        onUploadStart,
+      }),
+    [navigation, onCreateVolume, onDeleteVolume, onUploadStart, t],
   );
 
   const onStepChange = useCallback(
@@ -48,7 +54,12 @@ const AddBootableVolumeWizardContent: FC<AddBootableVolumeWizardContentProps> = 
 
   return (
     <>
-      <Modal className="add-bootable-volume-wizard" isOpen variant="large">
+      <Modal
+        className="add-bootable-volume-wizard"
+        data-test="add-bootable-volume-wizard"
+        isOpen
+        variant="large"
+      >
         <ModalBody>
           <Wizard
             header={

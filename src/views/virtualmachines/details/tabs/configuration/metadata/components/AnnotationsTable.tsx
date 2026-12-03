@@ -4,7 +4,7 @@ import { useCallback, useMemo } from 'react';
 import { AnnotationsModal } from '@kubevirt-utils/components/AnnotationsModal/AnnotationsModal';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getAnnotations } from '@kubevirt-utils/resources/shared';
+import { getAnnotations } from '@kubevirt-utils/resources/shared/metadata';
 import { isSystemKey } from '@kubevirt-utils/utils/labelValidation/labelValidation';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { Truncate } from '@patternfly/react-core';

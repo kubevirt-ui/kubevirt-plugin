@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 
 /**
  * Captures the initial value of `currentState` on first render and returns `true`

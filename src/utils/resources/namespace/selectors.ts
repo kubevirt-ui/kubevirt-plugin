@@ -1,4 +1,4 @@
-import { getAnnotation } from '@kubevirt-utils/resources/shared';
+import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 import {

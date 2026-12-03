@@ -14,7 +14,7 @@ import {
   sysprepVolume,
   UNATTEND,
 } from '@kubevirt-utils/components/SysprepModal/sysprep-utils';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
 import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
 import { ensurePath, isEmpty } from '@kubevirt-utils/utils/utils';

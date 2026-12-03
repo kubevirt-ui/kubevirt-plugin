@@ -8,7 +8,7 @@ import {
   isNodeSchedulable,
   nodeMatchesNodeSelector,
 } from '@kubevirt-utils/resources/node/utils/utils';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import useVMIForVM from '@kubevirt-utils/resources/vm/hooks/useVMIForVM';
 import {
   getVMIArchitecture,

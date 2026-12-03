@@ -1,7 +1,7 @@
 import { type FC } from 'react';
 import { useParams } from 'react-router';
 
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { ResourceYAMLEditor } from '@openshift-console/dynamic-plugin-sdk';
 
 import useCheckupsStorageData from '../../../components/hooks/useCheckupsStorageData';

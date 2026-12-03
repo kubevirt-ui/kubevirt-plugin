@@ -2,7 +2,8 @@ import type { TFunction } from 'i18next';
 import produce from 'immer';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { buildOwnerReference, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { buildOwnerReference } from '@kubevirt-utils/resources/shared/ownerReferences';
 import { ensurePath, getErrorMessage, isEmpty, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';

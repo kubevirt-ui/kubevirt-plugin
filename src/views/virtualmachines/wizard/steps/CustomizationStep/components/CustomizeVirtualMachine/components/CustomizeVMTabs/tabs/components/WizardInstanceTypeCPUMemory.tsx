@@ -11,7 +11,7 @@ import useInstanceTypesAndPreferences from '@kubevirt-utils/hooks/useInstanceTyp
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getInstanceTypeCPUMemoryDisplayText } from '@kubevirt-utils/resources/instancetype/selectors';
 import { type InstanceTypeUnion } from '@kubevirt-utils/resources/instancetype/types';
-import { getAnnotation, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getAnnotation, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Skeleton } from '@patternfly/react-core';

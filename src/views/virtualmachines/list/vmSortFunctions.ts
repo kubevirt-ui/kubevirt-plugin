@@ -3,7 +3,7 @@ import {
   getInstanceTypeCPU,
   getInstanceTypeMemory,
 } from '@kubevirt-utils/resources/instancetype/selectors';
-import { getDescription } from '@kubevirt-utils/resources/shared';
+import { getDescription } from '@kubevirt-utils/resources/shared/metadata';
 import { vCPUCount } from '@kubevirt-utils/resources/template';
 import { getCPU, getMemory } from '@kubevirt-utils/resources/vm';
 import { getVMINodeName } from '@kubevirt-utils/resources/vmi';

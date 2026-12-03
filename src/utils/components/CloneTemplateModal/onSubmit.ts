@@ -2,7 +2,12 @@ import produce from 'immer';
 
 import type { V1Template } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { TemplateModel } from '@kubevirt-ui-ext/kubevirt-api/console';
-import { getAnnotations, getLabels, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import {
+  getAnnotations,
+  getLabels,
+  getName,
+  getNamespace,
+} from '@kubevirt-utils/resources/shared/metadata';
 import {
   ANNOTATIONS,
   APP_NAME_LABEL,

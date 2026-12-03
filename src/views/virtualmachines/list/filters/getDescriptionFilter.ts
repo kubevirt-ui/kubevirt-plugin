@@ -5,7 +5,7 @@ import {
   type KubevirtFilter,
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { getDescription } from '@kubevirt-utils/resources/shared';
+import { getDescription } from '@kubevirt-utils/resources/shared/metadata';
 import { fuzzyCaseInsensitive } from '@kubevirt-utils/utils/utils';
 import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
 

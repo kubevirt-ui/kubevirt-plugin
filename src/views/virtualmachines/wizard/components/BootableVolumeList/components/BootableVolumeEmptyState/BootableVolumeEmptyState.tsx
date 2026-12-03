@@ -18,6 +18,7 @@ type BootableVolumeEmptyStateProps = {
   lockedPreference?: PreferenceOption;
   namespace?: string;
   onCreateVolume: (volume: BootableVolume) => void;
+  onDeleteVolume?: (volume: BootableVolume) => void;
   onUploadStart?: (uploadKey: string) => void;
   preferenceName?: string;
   showNoBootSourceHint?: boolean;
@@ -30,6 +31,7 @@ const BootableVolumeEmptyState: FC<BootableVolumeEmptyStateProps> = ({
   lockedPreference,
   namespace,
   onCreateVolume,
+  onDeleteVolume,
   onUploadStart,
   preferenceName,
   showNoBootSourceHint = true,
@@ -48,6 +50,7 @@ const BootableVolumeEmptyState: FC<BootableVolumeEmptyStateProps> = ({
       lockedPreference={lockedPreference}
       namespace={namespace}
       onCreateVolume={onCreateVolume}
+      onDeleteVolume={onDeleteVolume}
       onUploadStart={onUploadStart}
     />
   );

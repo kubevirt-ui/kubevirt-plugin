@@ -8,12 +8,12 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type ColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { ACTIONS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
+import { getStatusPhase } from '@kubevirt-utils/resources/shared/conditions';
 import {
   getCreationTimestamp,
   getName,
   getNamespace,
-  getStatusPhase,
-} from '@kubevirt-utils/resources/shared';
+} from '@kubevirt-utils/resources/shared/metadata';
 import {
   getIPAddressesDisplayValue,
   getVMINodeName,

@@ -2,12 +2,12 @@ import { type FC, useCallback, useMemo } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { createSSHSecret, getInitialSSHDetails } from '@kubevirt-utils/resources/secret/utils';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getVMSSHSecretName } from '@kubevirt-utils/resources/vm';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { useDynamicSSHInjection } from '@virtualmachines/details/tabs/configuration/ssh/hooks/useDynamicSSHInjection';
 
-import { isEqualObject } from '../NodeSelectorModal/utils/helpers';
 import SSHSecretModal from '../SSHSecretModal/SSHSecretModal';
 import { SecretSelectionOption, type SSHSecretDetails } from '../SSHSecretModal/utils/types';
 import { addSecretToVM, removeSecretFromVM } from '../SSHSecretModal/utils/utils';

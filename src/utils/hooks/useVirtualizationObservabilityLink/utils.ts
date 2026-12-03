@@ -1,4 +1,4 @@
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 import { OBSERVABILITY_CMA_NAMES } from './constants';

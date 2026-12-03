@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { useWizardContext, WizardFooter } from '@patternfly/react-core';
+import { useWizardContext, WizardFooter, type WizardFooterProps } from '@patternfly/react-core';
 
 import {
   BOOTABLE_VOLUME_WIZARD_STEPS,
@@ -22,6 +22,7 @@ type BootableVolumeWizardFooterProps = BootableVolumeWizardCallbacks & {
 const BootableVolumeWizardFooter: FC<BootableVolumeWizardFooterProps> = ({
   navigation,
   onCreateVolume,
+  onDeleteVolume,
   onUploadStart,
 }) => {
   const { t } = useKubevirtTranslation();
@@ -30,6 +31,7 @@ const BootableVolumeWizardFooter: FC<BootableVolumeWizardFooterProps> = ({
     goToStepById,
     onClose: navigation.onDismiss,
     onCreateVolume,
+    onDeleteVolume,
     onUploadStart,
     setIsSubmitting: navigation.setIsSubmitting,
   });
@@ -58,10 +60,17 @@ const BootableVolumeWizardFooter: FC<BootableVolumeWizardFooterProps> = ({
   return (
     <WizardFooter
       activeStep={activeStep}
+      backButtonProps={
+        { 'data-test': 'wizard-back-button' } as WizardFooterProps['backButtonProps']
+      }
       backButtonText={t('Back')}
+      cancelButtonProps={{ 'data-test': 'cancel-button' } as WizardFooterProps['cancelButtonProps']}
       cancelButtonText={t('Cancel')}
       isBackDisabled={isBackDisabled}
       isNextDisabled={isNextDisabled}
+      nextButtonProps={
+        { 'data-test': 'wizard-next-button' } as WizardFooterProps['nextButtonProps']
+      }
       nextButtonText={t('Next')}
       onBack={() => {
         if (previous) void navigation.handleNavItemClick(previous, activeStep, goToStepByIndex);

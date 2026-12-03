@@ -7,7 +7,7 @@ import {
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { cancelPendingVmUploads } from '@kubevirt-utils/hooks/useInFlightToast/cancel/cancelPendingVmUploads';
-import { buildOwnerReference } from '@kubevirt-utils/resources/shared';
+import { buildOwnerReference } from '@kubevirt-utils/resources/shared/ownerReferences';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sDelete } from '@multicluster/k8sRequests';

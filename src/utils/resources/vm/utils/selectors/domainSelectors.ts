@@ -15,12 +15,10 @@ import {
 import { DYNAMIC_CREDENTIALS_SUPPORT } from '@kubevirt-utils/components/DynamicSSHKeyInjection/constants/constants';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import {
-  getAnnotation,
-  getLabel,
-  getLabels,
   getStatusConditions as getResourceStatusConditions,
   getStatusConditionsByType as getResourceStatusConditionsByType,
-} from '@kubevirt-utils/resources/shared';
+} from '@kubevirt-utils/resources/shared/conditions';
+import { getAnnotation, getLabel, getLabels } from '@kubevirt-utils/resources/shared/metadata';
 import { type WORKLOADS } from '@kubevirt-utils/resources/template';
 import { getVMIDevices } from '@kubevirt-utils/resources/vmi/utils/selectors';
 import { isVM } from '@kubevirt-utils/utils/typeGuards';

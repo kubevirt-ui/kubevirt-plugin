@@ -24,8 +24,8 @@ describe('buildMigrationHistoryRows', () => {
     const info = response([
       infoSeries(
         {
-          migration_name: 'mig-1',
-          phase: 'Running',
+          name: 'mig-1',
+          phase: 'running',
           reason: 'none',
           result: 'in_progress',
           source_node: 'node-a',
@@ -38,8 +38,8 @@ describe('buildMigrationHistoryRows', () => {
       // Same migration, later phase -> should win as representative.
       infoSeries(
         {
-          migration_name: 'mig-1',
-          phase: 'Succeeded',
+          name: 'mig-1',
+          phase: 'succeeded',
           reason: 'none',
           result: 'succeeded',
           source_node: 'node-a',
@@ -74,8 +74,8 @@ describe('buildMigrationHistoryRows', () => {
     const info = response([
       infoSeries(
         {
-          migration_name: 'mig-2',
-          phase: 'Running',
+          name: 'mig-2',
+          phase: 'running',
           reason: 'none',
           result: 'in_progress',
           source_node: 'node-a',
@@ -99,8 +99,8 @@ describe('buildMigrationHistoryRows', () => {
     const info = response([
       infoSeries(
         {
-          migration_name: 'mig-3',
-          phase: 'Failed',
+          name: 'mig-3',
+          phase: 'failed',
           reason: 'timeout',
           result: 'failed',
           source_node: 'node-a',
@@ -118,8 +118,8 @@ describe('buildMigrationHistoryRows', () => {
     expect(rows[0].reason).toBe('timeout');
   });
 
-  it('ignores series missing a migration_name', () => {
-    const info = response([infoSeries({ phase: 'Running' }, [[100, '1']])]);
+  it('ignores series missing a name label', () => {
+    const info = response([infoSeries({ phase: 'running' }, [[100, '1']])]);
     expect(buildMigrationHistoryRows(info, response([]), response([]))).toEqual([]);
   });
 });

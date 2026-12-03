@@ -111,6 +111,12 @@ export default class VirtualMachineDetailNavigationComponent extends BaseCompone
     await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
   }
 
+  async navigateToMigration() {
+    const byTestId = this.testId('horizontal-link-Migrations');
+    const byHref = this.locator('a[href*="/migration"]').filter({ hasText: 'Migrations' });
+    await this.navigateToTab(byTestId.or(byHref).first());
+  }
+
   async navigateToNetworks(): Promise<void> {
     await this.navigateToTab(this.testId('horizontal-link-Network interfaces'));
   }

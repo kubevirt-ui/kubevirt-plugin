@@ -10,7 +10,7 @@ import type {
 import { modelToGroupVersionKind } from '@kubevirt-utils/models';
 import { getPreferenceRevisionName } from '@kubevirt-utils/resources/instancetype/selectors';
 import { getPreferenceModelFromMatcher } from '@kubevirt-utils/resources/preference/helper';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getPreferenceMatcher } from '@kubevirt-utils/resources/vm';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';

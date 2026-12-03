@@ -5,7 +5,8 @@ import { type V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containeri
 import { DEFAULT_INSTANCETYPE_LABEL } from '@kubevirt-utils/constants/instancetypes-and-preferences';
 import { appendBootableVolumeContext } from '@kubevirt-utils/resources/bootableresources/constants';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { getLabel, getResourceUrl } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { getFieldRequiredMessage } from '@kubevirt-utils/utils/validation';
 
 export const formatRegistryURL = (registryURL: string): string =>

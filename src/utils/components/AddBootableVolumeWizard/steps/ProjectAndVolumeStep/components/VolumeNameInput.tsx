@@ -20,6 +20,7 @@ const VolumeNameInput: FC = () => {
   return (
     <FormGroup fieldId="volume-name" isRequired label={t('Volume name')}>
       <TextInput
+        data-test="volume-name"
         id="volume-name"
         {...field}
         onChange={(_event, value) => field.onChange(value)}

@@ -16,7 +16,7 @@ import PageCommons from '../page-commons';
 export type { CreateBootableVolumeFormOptions } from '@/components/create-vm/bootable-volumes-create-components';
 
 export default class BootableVolumesPage extends PageCommons {
-  private readonly _addVolumeDialog = this.locator('#tab-modal');
+  private readonly _addVolumeDialog = this.testId('add-bootable-volume-wizard');
   private readonly _closeFilterLabelGroup = this.locator(
     '[aria-label="Close label group"]',
   ).first();
@@ -219,6 +219,51 @@ export default class BootableVolumesPage extends PageCommons {
 
   async expectErrorUploadToastVisible(fileName?: string, timeout?: number): Promise<void> {
     return this.uploadToast.expectErrorToastVisible(fileName, timeout);
+  }
+
+  async cancelAddVolumeWizard(): Promise<void> {
+    const cancel = this._addVolumeDialog.getByTestId('cancel-button');
+    await cancel.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
+    await this.robustClick(cancel);
+
+    // Dirty form / filled volume name opens ExitWizardModal confirmation
+    const exitWithoutSaving = this.page.getByRole('button', { name: 'Exit without saving' });
+    if (
+      await exitWithoutSaving
+        .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
+        .catch(() => false)
+    ) {
+      await this.robustClick(exitWithoutSaving);
+    }
+
+    await this._addVolumeDialog
+      .waitFor({ state: 'hidden', timeout: TestTimeouts.UI_ACTION_COMPLETE })
+      .catch(() => undefined);
+  }
+
+  async clickWizardNext(): Promise<void> {
+    const next = this._addVolumeDialog.getByTestId('wizard-next-button');
+    await next.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
+    await this.robustClick(next);
+  }
+
+  async isAddVolumeWizardVisible(timeout = TestTimeouts.UI_ELEMENT_VISIBILITY): Promise<boolean> {
+    return this._addVolumeDialog
+      .waitFor({ state: 'visible', timeout })
+      .then(() => true)
+      .catch(() => false);
+  }
+
+  async isWizardNextDisabled(): Promise<boolean> {
+    const next = this._addVolumeDialog.getByTestId('wizard-next-button');
+    await next.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
+    return next.isDisabled();
+  }
+
+  async fillWizardVolumeName(volumeName: string): Promise<void> {
+    const input = this._addVolumeDialog.getByTestId('volume-name');
+    await input.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
+    await input.fill(volumeName);
   }
 
   async fillCreateBootableVolumeFormAndSave(
@@ -466,24 +511,31 @@ export default class BootableVolumesPage extends PageCommons {
     await option.click();
   }
   async selectSourceTypeInAddVolumeModal(
-    sourceType: 'URL' | 'Registry' | 'Volume' | 'Volume snapshot',
+    sourceType: 'URL' | 'Registry' | 'Volume' | 'Volume snapshot' | 'Upload',
   ): Promise<void> {
     await this._addVolumeDialog.waitFor({
       state: 'visible',
       timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
     });
+    // Source type lives on the Image source step — advance from Project & volume if needed.
     const sourceTypeSelect = this._addVolumeDialog.getByTestId('source-type-select');
-    await sourceTypeSelect.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
+    if (!(await sourceTypeSelect.isVisible().catch(() => false))) {
+      const next = this._addVolumeDialog.getByTestId('wizard-next-button');
+      await next.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
+      await this.robustClick(next);
+      await sourceTypeSelect.waitFor({
+        state: 'visible',
+        timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
+      });
+    }
     await this.robustClick(sourceTypeSelect);
     await this.page.waitForTimeout(TestTimeouts.UI_DELAY_MEDIUM);
     const sourceTypeLocatorMap: Record<string, ReturnType<typeof this.locator>> = {
+      Upload: this.testId('use-upload-volume'),
       URL: this.testId('use-http'),
       Registry: this.testId('use-registry'),
-      Volume: this.locator('button[role="option"]:has-text("Volume"):not(:has-text("snapshot"))'),
-      'Volume snapshot': this.locator('button[role="option"]:has-text("Volume snapshot")'),
+      Volume: this.testId('use-existing-volume'),
+      'Volume snapshot': this.testId('use-snapshot'),
     };
     const opt = sourceTypeLocatorMap[sourceType];
     await opt.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ACTION_COMPLETE });

@@ -5,7 +5,7 @@ import {
   ProjectModel,
   SecretModel,
 } from '@kubevirt-ui-ext/kubevirt-api/console';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import { checkAccess, type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';

@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import useProjectResources from '@kubevirt-utils/hooks/useProjectResources';
 import { isSystemNamespace } from '@kubevirt-utils/resources/namespace/helper';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
 type UseProjects = (
   cluster?: string,

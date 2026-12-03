@@ -5,7 +5,7 @@ import {
   type FilterableObject,
   type KubevirtFilter,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { fuzzyCaseInsensitive, isEmpty } from '@kubevirt-utils/utils/utils';
 
 export const getNameFilter = (t: TFunction): KubevirtFilter<FilterableObject> => ({

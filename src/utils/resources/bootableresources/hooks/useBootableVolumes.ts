@@ -21,10 +21,8 @@ import useKubevirtWatchResource from '@kubevirt-utils/hooks/useKubevirtWatchReso
 import useListMulticlusterFilters from '@kubevirt-utils/hooks/useListMulticlusterFilters';
 import { getProvisioningDataSources } from '@kubevirt-utils/resources/bootableresources/hooks/getProvisioningDataSources';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import {
-  convertResourceArrayToMapWithCluster,
-  getReadyOrCloningOrUploadingDataSources,
-} from '@kubevirt-utils/resources/shared';
+import { convertResourceArrayToMapWithCluster } from '@kubevirt-utils/resources/shared/maps';
+import { getReadyOrCloningOrUploadingDataSources } from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { Operator } from '@openshift-console/dynamic-plugin-sdk';
 import { type UseBootableVolumesValues } from '@virtualmachines/wizard/utils/types';

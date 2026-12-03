@@ -1,6 +1,6 @@
 import { JobModel, PersistentVolumeClaimModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type IoK8sApiBatchV1Job } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { getUID } from '@kubevirt-utils/resources/shared';
+import { getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { kubevirtK8sCreate, kubevirtK8sDelete } from '@multicluster/k8sRequests';
 

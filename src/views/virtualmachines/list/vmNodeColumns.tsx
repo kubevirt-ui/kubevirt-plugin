@@ -3,7 +3,7 @@ import { type TFunction } from 'i18next';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import Timestamp from '@kubevirt-utils/components/Timestamp/Timestamp';
-import { getDescription } from '@kubevirt-utils/resources/shared';
+import { getDescription } from '@kubevirt-utils/resources/shared/metadata';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { getIPAddressesDisplayValue, getVMINodeName } from '@kubevirt-utils/resources/vmi';
 import { Truncate } from '@patternfly/react-core';

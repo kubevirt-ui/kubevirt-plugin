@@ -1,5 +1,5 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { universalComparator } from '@kubevirt-utils/utils/utils';
 
 import { SYSTEM_NAMESPACES, SYSTEM_NAMESPACES_PREFIX } from './constants';

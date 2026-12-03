@@ -10,7 +10,7 @@ import { LabelsModal } from '@kubevirt-utils/components/LabelsModal/LabelsModal'
 import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import BulkSnapshotModal from '@kubevirt-utils/components/SnapshotModal/BulkSnapshotModal';
 import SnapshotModal from '@kubevirt-utils/components/SnapshotModal/SnapshotModal';
-import { getLabels } from '@kubevirt-utils/resources/shared';
+import { getLabels } from '@kubevirt-utils/resources/shared/metadata';
 import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import DeleteAllVMsConfirmationModal from '@virtualmachines/actions/components/DeleteAllConfirmationModal/DeleteAllVMsConfirmationModal';

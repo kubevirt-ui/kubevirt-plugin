@@ -12,7 +12,7 @@ import {
   buildKubeVirtShapedSpecFromMigrations,
   normalizeMTCPlan,
 } from '@kubevirt-utils/resources/migrations/mtc';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getRandomChars, kubevirtConsole, truncateToK8sName } from '@kubevirt-utils/utils/utils';
 import { kubevirtK8sCreate, kubevirtK8sDelete } from '@multicluster/k8sRequests';
 

@@ -11,7 +11,7 @@ import {
   getOrCreateTLSCertConfigMapName,
   type TLSCertSourceType,
 } from '@kubevirt-utils/components/TLSCertificateSection';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtK8sCreate, kubevirtK8sDelete } from '@multicluster/k8sRequests';
 
 import { type DataVolumeSpecFields, getDataVolumeWithSource } from './dataVolumeHelpers';

@@ -6,7 +6,7 @@ import NewLabelsModal from '@kubevirt-utils/components/LabelsModal/NewLabelsModa
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import useAutoAppliedLabels from '@kubevirt-utils/hooks/useAutoAppliedLabels/useAutoAppliedLabels';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getLabels, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getLabels, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { isSystemKey } from '@kubevirt-utils/utils/labelValidation/labelValidation';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getVMListURL } from '@multicluster/urls';

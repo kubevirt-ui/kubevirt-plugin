@@ -11,11 +11,8 @@ import {
   getPreference,
 } from '@kubevirt-utils/resources/bootableresources/helpers';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import {
-  getName,
-  type NamespacedResourceMap,
-  type ResourceMap,
-} from '@kubevirt-utils/resources/shared';
+import type { NamespacedResourceMap, ResourceMap } from '@kubevirt-utils/resources/shared/maps';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { type UseBootableVolumesValues } from '@virtualmachines/wizard/utils/types';
 
 import { type BootableVolumeRowData } from '../types';

@@ -13,7 +13,7 @@ import useRHELAutomaticSubscription from '@kubevirt-utils/hooks/useRHELAutomatic
 import { ENABLE_MULTI_ARCH_BOOT_IMAGE_IMPORT_FEATURE_GATE } from '@kubevirt-utils/resources/hyperconverged/constants';
 import { isFeatureGateEnabled } from '@kubevirt-utils/resources/hyperconverged/selectors';
 import useProjectDefaultNad from '@kubevirt-utils/resources/namespace/hooks/useProjectDefaultNad';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import useNamespaceUDN from '@kubevirt-utils/resources/udn/hooks/useNamespaceUDN';
 import { addWinDriverVolume } from '@kubevirt-utils/resources/vm/utils/disk/drivers';
 import { useDriversImage } from '@kubevirt-utils/resources/vm/utils/disk/useDriversImage';

@@ -3,7 +3,7 @@ import { type TFunction } from 'i18next';
 import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { isConflictError } from '@kubevirt-utils/errors/errorTypes';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { updateVM as persistVM } from '@kubevirt-utils/resources/vm/utils/update';
 import { kubevirtK8sGet } from '@multicluster/k8sRequests';
 

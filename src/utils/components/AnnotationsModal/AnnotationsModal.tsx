@@ -1,9 +1,9 @@
 import { type FC, type ReactNode, useState } from 'react';
 
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getAnnotations } from '@kubevirt-utils/resources/shared';
+import { getAnnotations } from '@kubevirt-utils/resources/shared/metadata';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { isSystemKey } from '@kubevirt-utils/utils/labelValidation/labelValidation';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';

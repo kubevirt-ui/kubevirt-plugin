@@ -1,4 +1,4 @@
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import type { Template } from '@kubevirt-utils/resources/template';
 import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template';
 import type { DiskRowDataLayout } from '@kubevirt-utils/resources/vm/utils/disk/constants';

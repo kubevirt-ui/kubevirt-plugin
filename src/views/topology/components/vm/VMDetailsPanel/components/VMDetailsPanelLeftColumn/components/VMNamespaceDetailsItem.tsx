@@ -4,7 +4,7 @@ import { NamespaceModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getNamespace, getUID } from '@kubevirt-utils/resources/shared';
+import { getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { getGroupVersionKindForModel, ResourceLink } from '@openshift-console/dynamic-plugin-sdk';
 
 import '../../../TopologyVMDetailsPanel.scss';

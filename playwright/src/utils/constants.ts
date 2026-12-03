@@ -43,6 +43,7 @@ export enum VmTabTestId {
   Events = 'horizontal-link-Events',
   Metadata = 'horizontal-link-Metadata',
   Metrics = 'horizontal-link-Metrics',
+  Migrations = 'horizontal-link-Migrations',
   Networks = 'horizontal-link-Network interfaces',
   Overview = 'horizontal-link-Overview',
   Parameters = 'horizontal-link-Parameters',

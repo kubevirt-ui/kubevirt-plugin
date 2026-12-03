@@ -1,4 +1,4 @@
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { type Template } from '@kubevirt-utils/resources/template';
 
 import { eventMonitor } from './telemetry';

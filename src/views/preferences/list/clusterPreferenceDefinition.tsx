@@ -6,7 +6,7 @@ import { type V1beta1VirtualMachineClusterPreference } from '@kubevirt-ui-ext/ku
 import RedHatLabel from '@kubevirt-utils/components/RedHatLabel/RedHatLabel';
 import { VENDOR_LABEL } from '@kubevirt-utils/constants/constants';
 import { type ColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
-import { getLabel, getName } from '@kubevirt-utils/resources/shared';
+import { getLabel, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';
 import { getCluster } from '@multicluster/helpers/selectors';

@@ -5,7 +5,7 @@ import {
   type KubevirtFilter,
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { getCreationTimestamp } from '@kubevirt-utils/resources/shared';
+import { getCreationTimestamp } from '@kubevirt-utils/resources/shared/metadata';
 import {
   DateSelectOption,
   dateSelectOptions,

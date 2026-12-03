@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import { Link } from 'react-router';
 
 import type { ApplicationAwareQuota } from '@kubevirt-utils/resources/quotas/types';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
 import { getQuotaDetailsURL } from '../../utils/url';
 

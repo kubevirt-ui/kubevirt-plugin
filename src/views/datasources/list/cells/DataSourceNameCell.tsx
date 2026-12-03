@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import { DataSourceModel, modelToGroupVersionKind } from '@kubevirt-ui-ext/kubevirt-api/console';
 import type { V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { ResourceLink } from '@openshift-console/dynamic-plugin-sdk';
 
 type DataSourceNameCellProps = {

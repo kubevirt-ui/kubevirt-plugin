@@ -6,7 +6,8 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/console';
 import type { K8sModel } from '@openshift-console/dynamic-plugin-sdk';
 
-// relative import: this module is loaded by the rspack config, which does not resolve tsconfig paths
+// relative imports: this module is loaded by the rspack config, which does not resolve tsconfig paths
+import { COMPUTE_MIGRATIONS_PAGE_PATH } from '../views/migrations/constants';
 import { VM_TEMPLATES_PATH_SEGMENT } from '../views/templates/constants';
 
 export const BASE_K8S_API_PATH = '/api/kubernetes';
@@ -23,12 +24,15 @@ export const FLEET_BOOTABLE_VOLUMES_PATH = `${FLEET_BASE_PATH}/bootablevolumes`;
 export const FLEET_INSTANCETYPES_PATH = `${FLEET_BASE_PATH}/${VirtualMachineClusterInstancetypeModelRef}`;
 export const FLEET_NS_INSTANCETYPES_PATH = `${FLEET_BASE_PATH}/${VirtualMachineInstancetypeModelRef}`;
 export const FLEET_MIGRATION_POLICIES_PATH = `${FLEET_BASE_PATH}/${MigrationPolicyModelRef}`;
+export const FLEET_COMPUTE_MIGRATIONS_PATH = `${FLEET_BASE_PATH}/${COMPUTE_MIGRATIONS_PAGE_PATH}`;
 export const FLEET_CHECKUPS_PATH = `${FLEET_BASE_PATH}/checkups`;
 export const FLEET_SETTINGS_PATH = `${FLEET_BASE_PATH}/virtualization-settings`;
 export const FLEET_WIZARD_PATH = `${FLEET_BASE_PATH}/vm-wizard`;
 
-export const FLAG_KUBEVIRT_DYNAMIC_ACM = 'KUBEVIRT_DYNAMIC_ACM';
-export const FLAG_DISALLOWED_KUBEVIRT_DYNAMIC_ACM = 'DISALLOWED_KUBEVIRT_DYNAMIC_ACM';
+export {
+  FLAG_DISALLOWED_KUBEVIRT_DYNAMIC_ACM,
+  FLAG_KUBEVIRT_DYNAMIC_ACM,
+} from './acmFlagConstants';
 
 export const CROSS_CLUSTER_MIGRATION_ACTION_ID = 'cross-cluster-migration';
 

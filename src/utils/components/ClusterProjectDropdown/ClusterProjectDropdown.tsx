@@ -17,6 +17,7 @@ import { useFleetClusterNames, useHubClusterName } from '@stolostron/multicluste
 import { useDisabledClusterRedirect } from './hooks/useDisabledClusterRedirect';
 import { useInitialClusterSelection } from './hooks/useInitialClusterSelection';
 import { useInitialProjectSelection } from './hooks/useInitialProjectSelection';
+import { replacePathSegment } from './utils';
 
 import './ClusterProjectDropdown.scss';
 
@@ -55,16 +56,16 @@ const ClusterProjectDropdown: FC<ClusterProjectDropdownProps> = memo(
     const onClusterChange = useCallback(
       (newCluster: string): void => {
         const clusterReplaceKey =
-          newCluster === ALL_CLUSTERS_KEY ? '/all-clusters/' : `/cluster/${newCluster}/`;
-        let newPathname = location.pathname
-          .replace(`/cluster/${cluster}/`, clusterReplaceKey)
-          .replace('/all-clusters/', clusterReplaceKey);
+          newCluster === ALL_CLUSTERS_KEY ? '/all-clusters' : `/cluster/${newCluster}`;
+        const clusterPath = cluster === ALL_CLUSTERS_KEY ? '/all-clusters' : `/cluster/${cluster}`;
+        let newPathname = replacePathSegment(location.pathname, clusterPath, clusterReplaceKey);
 
         // Reset project to "all projects" or default project when cluster changes
         if (namespace) {
-          newPathname = newPathname.replace(
-            `/ns/${namespace}/`,
-            includeAllProjects ? '/all-namespaces/' : `/ns/${DEFAULT_NAMESPACE}/`,
+          newPathname = replacePathSegment(
+            newPathname,
+            `/ns/${namespace}`,
+            includeAllProjects ? '/all-namespaces' : `/ns/${DEFAULT_NAMESPACE}`,
           );
         }
 
@@ -76,10 +77,9 @@ const ClusterProjectDropdown: FC<ClusterProjectDropdownProps> = memo(
     const onProjectChange = useCallback(
       (newProject: string): void => {
         const projectReplaceKey =
-          newProject === ALL_PROJECTS ? '/all-namespaces/' : `/ns/${newProject}/`;
-        const newPathname = location.pathname
-          .replace(`/ns/${namespace}/`, projectReplaceKey)
-          .replace('/all-namespaces/', projectReplaceKey);
+          newProject === ALL_PROJECTS ? '/all-namespaces' : `/ns/${newProject}`;
+        const projectPath = namespace ? `/ns/${namespace}` : '/all-namespaces';
+        const newPathname = replacePathSegment(location.pathname, projectPath, projectReplaceKey);
         navigate(newPathname);
       },
       [location.pathname, namespace, navigate],

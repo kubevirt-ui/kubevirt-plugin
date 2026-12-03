@@ -7,6 +7,11 @@ import {
   getStartAfterCreationLabel,
   START_AFTER_CREATION_CHECKBOX_ID,
 } from '@kubevirt-utils/components/RunStrategyModal/utils';
+import VirtIORecommendationAlert from '@kubevirt-utils/components/VirtIORecommendationAlert/VirtIORecommendationAlert';
+import {
+  hasNonVirtioDisk,
+  hasNonVirtioInterface,
+} from '@kubevirt-utils/components/VirtIORecommendationAlert/virtioUtils';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 import { Checkbox, Stack, StackItem, Title, TitleSizes } from '@patternfly/react-core';
@@ -14,6 +19,7 @@ import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvid
 import { useWizardReviewVM } from '@virtualmachines/wizard/hooks/useWizardReviewVM';
 import { useWizardVMDraft } from '@virtualmachines/wizard/hooks/useWizardVMDraft';
 import ReviewGrid from '@virtualmachines/wizard/steps/ReviewAndCreateStep/components/ReviewGrid/ReviewGrid';
+import useNavigateToCustomizationTab from '@virtualmachines/wizard/steps/ReviewAndCreateStep/hooks/useNavigateToCustomizationTab';
 import { isCloneCreationMethod } from '@virtualmachines/wizard/utils/utils';
 
 const ReviewAndCreateStep: FC = () => {
@@ -23,6 +29,9 @@ const ReviewAndCreateStep: FC = () => {
   const creationMethod = useWatch({ control, name: 'creationMethod' });
   const vm = useWizardReviewVM();
   const isCloneMethod = isCloneCreationMethod(creationMethod);
+  const { goToNetwork, goToStorage } = useNavigateToCustomizationTab();
+  const showVirtIORecommendations =
+    !isCloneMethod && vm && (hasNonVirtioDisk(vm) || hasNonVirtioInterface(vm));
 
   const { isStartChecked, onToggle } = useRunStrategyToggle(vm ?? undefined);
   return (
@@ -39,6 +48,22 @@ const ReviewAndCreateStep: FC = () => {
             )
           : t('Before you create your VirtualMachine, review its configuration.')}
       </StackItem>
+      {showVirtIORecommendations && vm ? (
+        <StackItem>
+          <VirtIORecommendationAlert
+            kind="disk"
+            primaryAction={{ label: t('Review storage'), onClick: goToStorage }}
+            titleHeadingLevel="h2"
+            vm={vm}
+          />
+          <VirtIORecommendationAlert
+            kind="network"
+            primaryAction={{ label: t('Review network'), onClick: goToNetwork }}
+            titleHeadingLevel="h2"
+            vm={vm}
+          />
+        </StackItem>
+      ) : null}
       <StackItem>
         <ReviewGrid />
       </StackItem>

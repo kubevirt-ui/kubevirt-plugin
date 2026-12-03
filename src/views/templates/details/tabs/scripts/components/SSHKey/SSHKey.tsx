@@ -6,7 +6,6 @@ import { type IoK8sApiCoreV1Secret } from '@kubevirt-ui-ext/kubevirt-api/kuberne
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import LinuxLabel from '@kubevirt-utils/components/Labels/LinuxLabel';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
-import { isEqualObject } from '@kubevirt-utils/components/NodeSelectorModal/utils/helpers';
 import SecretNameLabel from '@kubevirt-utils/components/SSHSecretModal/components/SecretNameLabel';
 import SSHSecretModal from '@kubevirt-utils/components/SSHSecretModal/SSHSecretModal';
 import {
@@ -15,7 +14,7 @@ import {
 } from '@kubevirt-utils/components/SSHSecretModal/utils/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { createSSHSecret, getInitialSSHDetails } from '@kubevirt-utils/resources/secret/utils';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getTemplateModel,
   getTemplateVirtualMachineObject,
@@ -23,6 +22,7 @@ import {
   type Template,
 } from '@kubevirt-utils/resources/template';
 import { getVMSSHSecretName } from '@kubevirt-utils/resources/vm';
+import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sUpdate } from '@multicluster/k8sRequests';

@@ -6,8 +6,10 @@
 - **Route folder:** `tests/bootable-volumes/`
 - **Feature Area:** Tier1 / Tier2 — Bootable volumes
 - **Latest version:** CNV 5.1.0
-- **Latest update:** 2026-10-07
+- **Latest update:** 2026-12-01
 - **Document Status:** Approved
+
+> **Note (2026-12-01):** Add volume UI is a 4-step wizard (`add-bootable-volume-wizard`). Playwright create helpers fill Project → Source → OS → Review → Save.
 
 ## 2. Introduction
 
@@ -31,6 +33,8 @@ Automated E2E coverage for console routes under `tests/bootable-volumes/`.
 ### bootable-volumes-upload-to-registry
 
 ### bootable-volumes-upload
+
+### bootable-volumes-wizard
 
 ### bootable-volumes
 
@@ -62,6 +66,31 @@ Automated E2E coverage for console routes under `tests/bootable-volumes/`.
 | 4    | Verify bootable volume is removed from the list          | Step completes without assertion failure |
 
 ---
+
+---
+
+### Module: `bootable-volumes-wizard.spec.ts`
+
+**Spec file:** `tests/bootable-volumes/bootable-volumes-wizard.spec.ts`
+**Describe:** `Tier1 Bootable Volumes - Add volume wizard` — **Tags:** @tier1
+**Allure:** suite `Test Virtualization Bootable volumes page`, feature `Tier 1`
+
+---
+
+### `001`: Opens the Add volume wizard, validates Project step, and cancels
+
+- **Objective:** Verify the Add bootable volume wizard opens, Next stays disabled until volume name is set, Image source is reachable, and Cancel dismisses the wizard
+- **Target version:** CNV 5.1.0
+- **Jira References:** —
+- **Pre-conditions:** See spec `beforeEach` / `beforeAll` hooks when present
+- **Tags:** @tier1
+
+| Step | Action                          | Expected Result                            |
+| :--- | :------------------------------ | :----------------------------------------- |
+| 1    | Open Add volume via With form   | Wizard modal is visible                    |
+| 2    | Leave volume name empty         | Next is disabled                           |
+| 3    | Fill volume name and click Next | Image source step shows source type select |
+| 4    | Click Cancel                    | Wizard closes                              |
 
 ---
 

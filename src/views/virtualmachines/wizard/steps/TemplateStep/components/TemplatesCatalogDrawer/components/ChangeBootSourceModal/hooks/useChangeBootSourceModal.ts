@@ -11,7 +11,7 @@ import useInstanceTypesAndPreferences from '@kubevirt-utils/hooks/useInstanceTyp
 import useBootableVolumes from '@kubevirt-utils/resources/bootableresources/hooks/useBootableVolumes';
 import useCanCreateBootableVolume from '@kubevirt-utils/resources/bootableresources/hooks/useCanCreateBootableVolume';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getEffectiveVolumeNamespace } from '@virtualmachines/wizard/components/BootableVolumeList/utils/utils';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 import { useVMWizardState } from '@virtualmachines/wizard/state/useVMWizardState';
@@ -31,8 +31,13 @@ type UseChangeBootSourceModal = (
   props: ChangeBootSourceModalProps,
 ) => UseChangeBootSourceModalValues;
 
+type BootableVolumeSelection = {
+  preference?: PreferenceRef;
+  volume: BootableVolume;
+};
+
 const useChangeBootSourceModal: UseChangeBootSourceModal = ({ isOpen, onClose, vm }) => {
-  const { control, setValue } = useVMWizardForm();
+  const { control, getValues, setValue } = useVMWizardForm();
   const { invalidateTemplateGeneration } = useVMWizardState();
   const { template } = useDrawerContext();
   const canListAllNamespaces = useCanListNamespaces();
@@ -43,18 +48,14 @@ const useChangeBootSourceModal: UseChangeBootSourceModal = ({ isOpen, onClose, v
   });
 
   const [volumeListNamespace, setVolumeListNamespace] = useState('');
-  const [selectedBootableVolume, setSelectedBootableVolume] = useState<BootableVolume | undefined>(
-    undefined,
-  );
-  const [selectedPreference, setSelectedPreference] = useState<PreferenceRef | undefined>(
-    undefined,
-  );
+  const [selection, setSelection] = useState<BootableVolumeSelection | null>(null);
+  const selectedBootableVolume = selection?.volume;
+  const selectedPreference = selection?.preference;
 
   // Reset the pending selection each time the modal opens
   useEffect(() => {
     if (isOpen) {
-      setSelectedBootableVolume(undefined);
-      setSelectedPreference(undefined);
+      setSelection(null);
     }
   }, [isOpen]);
 
@@ -88,8 +89,7 @@ const useChangeBootSourceModal: UseChangeBootSourceModal = ({ isOpen, onClose, v
   };
 
   const onSelectBootableVolume: OnSelectBootableVolume = (args) => {
-    setSelectedBootableVolume(args.selectedVolume);
-    setSelectedPreference(args.preferenceRef);
+    setSelection({ preference: args.preferenceRef, volume: args.selectedVolume });
     logTemplateFlowEvent(BOOTABLE_VOLUME_SELECTED, template, {
       selectedBootableVolume: getName(args.selectedVolume),
     });
@@ -101,8 +101,40 @@ const useChangeBootSourceModal: UseChangeBootSourceModal = ({ isOpen, onClose, v
   // state — but don't close this modal out from under them.
   const onCreateVolume = (volume: BootableVolume): void => {
     applyBootSourceOverride(volume);
-    setSelectedBootableVolume(volume);
-    setSelectedPreference(undefined);
+    setSelection({ volume });
+  };
+
+  const onDeleteVolume = (volume: BootableVolume): void => {
+    const isCurrentCluster = cluster === getValues('deployment.cluster');
+
+    if (!isCurrentCluster) return;
+
+    const deletedSource = buildBootSourceOverride(volume);
+
+    setSelection((current) => {
+      if (!current) {
+        return null;
+      }
+
+      const isSameName = getName(current.volume) === deletedSource.name;
+      const isSameNamespace = getNamespace(current.volume) === deletedSource.namespace;
+
+      if (isSameName && isSameNamespace) {
+        return null;
+      }
+
+      return current;
+    });
+
+    const bootSourceOverride = getValues('template.bootSourceOverride');
+
+    if (
+      bootSourceOverride?.name === deletedSource.name &&
+      bootSourceOverride.namespace === deletedSource.namespace
+    ) {
+      setValue('template.bootSourceOverride', null);
+      invalidateTemplateGeneration();
+    }
   };
 
   const addVolumeNamespace =
@@ -119,6 +151,7 @@ const useChangeBootSourceModal: UseChangeBootSourceModal = ({ isOpen, onClose, v
     lockedPreference,
     onConfirm,
     onCreateVolume,
+    onDeleteVolume,
     onSelectBootableVolume,
     preferenceName,
     selectedBootableVolume,

@@ -5,7 +5,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { PodModel } from '@kubevirt-utils/models';
 import { createUserPasswordSecret } from '@kubevirt-utils/resources/secret/utils';
-import { getResourceUrl } from '@kubevirt-utils/resources/shared';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { getRandomChars } from '@kubevirt-utils/utils/utils';
 import { Alert, AlertVariant, Stack } from '@patternfly/react-core';
 

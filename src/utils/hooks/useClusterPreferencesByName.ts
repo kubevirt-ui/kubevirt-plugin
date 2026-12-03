@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { type V1beta1VirtualMachineClusterPreference } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import useClusterPreferences from '@kubevirt-utils/hooks/useClusterPreferences';
-import { convertResourceArrayToMap, type ResourceMap } from '@kubevirt-utils/resources/shared';
+import { convertResourceArrayToMap, type ResourceMap } from '@kubevirt-utils/resources/shared/maps';
 
 type UseClusterPreferencesByName = (
   cluster?: string,

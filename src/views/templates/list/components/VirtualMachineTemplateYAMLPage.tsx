@@ -11,7 +11,7 @@ import {
 } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
 import { logResourceCreated } from '@kubevirt-utils/extensions/telemetry/yaml-vs-ui';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getTemplateURL } from '@kubevirt-utils/resources/template';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
 import { ResourceYAMLEditor } from '@openshift-console/dynamic-plugin-sdk';

@@ -1,6 +1,6 @@
 import { dump as dumpYAML } from 'js-yaml';
 
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { DEFAULT_MAX_EVENTS, OLS_SUBMIT_BUTTON_ELEMENT_CLASS } from '@lightspeed/utils/constants';
 import { type OLSAttachment, OLSAttachmentTypes } from '@lightspeed/utils/types';

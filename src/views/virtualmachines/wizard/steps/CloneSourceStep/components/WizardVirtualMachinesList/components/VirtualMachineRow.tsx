@@ -4,7 +4,7 @@ import { useWatch } from 'react-hook-form';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type ColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { renderColumnCell } from '@kubevirt-utils/hooks/useDataViewTableSort/utils';
-import { getDescription } from '@kubevirt-utils/resources/shared';
+import { getDescription } from '@kubevirt-utils/resources/shared/metadata';
 import { INTERACTIVE_SELECTOR } from '@kubevirt-utils/utils/constants';
 import { Radio } from '@patternfly/react-core';
 import { Td, Tr } from '@patternfly/react-table';

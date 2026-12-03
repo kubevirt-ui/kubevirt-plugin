@@ -2,7 +2,7 @@ import type { TFunction } from 'i18next';
 
 import type { V1beta1VirtualMachineSnapshot } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import type { KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { getStatusPhase } from '@kubevirt-utils/resources/shared';
+import { getStatusPhase } from '@kubevirt-utils/resources/shared/conditions';
 
 import { snapshotStatuses } from './consts';
 

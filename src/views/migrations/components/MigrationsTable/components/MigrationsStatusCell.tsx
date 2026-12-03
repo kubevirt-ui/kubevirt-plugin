@@ -1,6 +1,6 @@
 import { type FC } from 'react';
 
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getMigrationPhase } from '@kubevirt-utils/resources/vmim/selectors';
 import { vmimStatuses } from '@kubevirt-utils/resources/vmim/statuses';
 import { getStatusIcon } from '@kubevirt-utils/resources/vmim/statusIcon';

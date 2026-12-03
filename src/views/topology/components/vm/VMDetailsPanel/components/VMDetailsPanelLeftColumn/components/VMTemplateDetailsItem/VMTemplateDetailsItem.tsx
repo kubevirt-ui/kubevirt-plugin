@@ -6,7 +6,7 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import VMTemplateLink from '@kubevirt-utils/components/VMTemplateLink/VMTemplateLink';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import {
   LABEL_USED_TEMPLATE_NAME,
   LABEL_USED_TEMPLATE_NAMESPACE,

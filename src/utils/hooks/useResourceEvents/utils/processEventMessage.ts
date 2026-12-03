@@ -1,7 +1,7 @@
 import omit from 'lodash/omit';
 
 import { type EventMessage, EventType } from '@kubevirt-utils/hooks/useResourceEvents/utils/types';
-import { getUID } from '@kubevirt-utils/resources/shared';
+import { getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { type EventKind } from '@openshift-console/dynamic-plugin-sdk/lib/api/internal-types';
 

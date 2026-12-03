@@ -6,7 +6,7 @@ import { type V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kub
 import ServicesList from '@kubevirt-utils/components/ServicesList/ServicesList';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { usePods } from '@kubevirt-utils/hooks/usePods';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getServicesForVmi } from '@kubevirt-utils/resources/vmi';
 import { getVMIPod } from '@kubevirt-utils/resources/vmi/utils/pod';
 import { getCluster } from '@multicluster/helpers/selectors';

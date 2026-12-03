@@ -9,7 +9,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import useLocalStorage from '@kubevirt-utils/hooks/useLocalStorage';
 import { fetchProjectNetworkSettings } from '@kubevirt-utils/resources/namespace/fetchProjectNetworkSettings';
 import { applyProjectPodNetworkPolicy } from '@kubevirt-utils/resources/namespace/podNetworkPolicy';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import useNamespaceUDN from '@kubevirt-utils/resources/udn/hooks/useNamespaceUDN';
 import { getErrorMessage, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
@@ -21,6 +21,7 @@ import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvid
 import { useWizardNavigationGuard } from '@virtualmachines/wizard/state/useWizardNavigationGuard';
 
 import { SELECTED_CLUSTER } from '../utils/constants';
+import { releaseWizardPendingUploadsForVolume } from '../utils/pendingUploads';
 import { isTemplateCreationMethod } from '../utils/utils';
 import { createTemplateAdditionalObjects } from './utils/templateAdditionalObjects';
 import {
@@ -38,7 +39,7 @@ type UseCreateCustomizedVM = () => {
 const useCreateCustomizedVM: UseCreateCustomizedVM = () => {
   const { t } = useKubevirtTranslation();
   const { pathname } = useLocation();
-  const { control, setValue } = useVMWizardForm();
+  const { control, getValues, setValue } = useVMWizardForm();
   const { completeWizardAndNavigate } = useWizardNavigationGuard();
   const [cluster, vmNamespaceTarget] = useWatch({
     control,
@@ -91,6 +92,17 @@ const useCreateCustomizedVM: UseCreateCustomizedVM = () => {
         data: vmToCreate,
         model: VirtualMachineModel,
       });
+
+      const selectedBootableVolume = values.instanceType.bootVolume?.volume;
+
+      if (selectedBootableVolume) {
+        releaseWizardPendingUploadsForVolume(
+          getValues,
+          setValue,
+          selectedBootableVolume,
+          deployment.cluster,
+        );
+      }
 
       logSuccessfulVMCreation(createdVM, creationMethod, template.selectedTemplate);
 

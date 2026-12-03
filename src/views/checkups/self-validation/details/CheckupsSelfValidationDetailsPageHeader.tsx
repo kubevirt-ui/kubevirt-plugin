@@ -7,7 +7,7 @@ import type {
 import DetailsPageTitle from '@kubevirt-utils/components/DetailsPageTitle/DetailsPageTitle';
 import PaneHeading from '@kubevirt-utils/components/PaneHeading/PaneHeading';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { Flex, FlexItem, Title } from '@patternfly/react-core';
 
 import CheckupsDetailsPageBreadcrumb from '../../components/CheckupsDetailsPageBreadcrumb';

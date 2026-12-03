@@ -4,15 +4,19 @@ import { type TFunction } from 'i18next';
 import { type V1Template } from '@kubevirt-ui-ext/kubevirt-api/console';
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import {
-  getTemplateCPUMemoryDisplayValue,
-  getTemplateVirtualMachineObject,
-  isVirtualMachineTemplateRequest,
-  type Template,
   TEMPLATE_TYPE_BASE,
   TEMPLATE_TYPE_LABEL,
+} from '@kubevirt-utils/resources/template/utils/constants';
+import {
+  getTemplateCPUMemoryDisplayValue,
   type TemplateCPUMemoryDisplayOptions,
+} from '@kubevirt-utils/resources/template/utils/flavor';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import {
+  isVirtualMachineTemplateRequest,
+  type Template,
   type TemplateOrRequest,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/types';
 import { getArchitecture as getVMArchitecture, getCPU } from '@kubevirt-utils/resources/vm';
 import { getArchitecture } from '@kubevirt-utils/utils/architecture';
 

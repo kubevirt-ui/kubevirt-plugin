@@ -2,7 +2,7 @@ import { type TFunction } from 'i18next';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { tourGuideVM } from '@kubevirt-utils/components/GuidedTour/utils/constants';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { type TreeViewDataItem } from '@patternfly/react-core';
 
 import { createAllClustersTreeItem } from '../cluster/utils/clusterTreeItems';

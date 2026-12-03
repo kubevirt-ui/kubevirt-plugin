@@ -1,6 +1,6 @@
 import produce from 'immer';
 
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getDataVolumeName } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
 
 import type { V1DiskFormState } from './types';

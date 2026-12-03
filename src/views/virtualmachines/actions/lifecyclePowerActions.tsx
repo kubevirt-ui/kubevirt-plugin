@@ -5,7 +5,7 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type ActionDropdownItemType } from '@kubevirt-utils/components/ActionsDropdown/constants';
 import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { VirtualMachineSubresourcesModel } from '@kubevirt-utils/models';
-import { asAccessReview } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 
 import { isRestoring, isSnapshotting, printableVMStatus } from '../utils';
 

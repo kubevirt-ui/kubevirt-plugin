@@ -5,7 +5,7 @@ import { type IoK8sApiStorageV1StorageClass } from '@kubevirt-ui-ext/kubevirt-ap
 import { type EnhancedSelectOptionProps } from '@kubevirt-utils/components/FilterSelect/utils/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { modelToGroupVersionKind, StorageClassModel } from '@kubevirt-utils/models';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
 import { getStorageDestinationSelectValue } from '../mappingDisplayUtils';
 

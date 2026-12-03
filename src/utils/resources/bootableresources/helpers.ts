@@ -36,17 +36,14 @@ import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sDelete } from '@multicluster/k8sRequests';
 import { type K8sGroupVersionKind } from '@openshift-console/dynamic-plugin-sdk';
 
+import { type VirtualMachinePreference } from '../preference/types';
 import {
   type ClusterNamespacedResourceMap,
   getClusterKey,
-  getLabel,
-  getName,
-  getNamespace,
   type NamespacedResourceMap,
   type ResourceMap,
-} from '../shared';
-
-import { type VirtualMachinePreference } from '../preference/types';
+} from '../shared/maps';
+import { getLabel, getName, getNamespace } from '../shared/metadata';
 import { deprecatedOSNames } from './constants';
 import { type BootableVolume } from './types';
 

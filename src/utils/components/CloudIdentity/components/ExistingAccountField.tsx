@@ -4,7 +4,7 @@ import { Controller } from 'react-hook-form';
 import { type IoK8sApiCoreV1ServiceAccount } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import FormPFSelect from '@kubevirt-utils/components/FormPFSelect/FormPFSelect';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { FormGroup, SelectOption } from '@patternfly/react-core';
 
 import useFormContext from '../hooks/useFormContext';

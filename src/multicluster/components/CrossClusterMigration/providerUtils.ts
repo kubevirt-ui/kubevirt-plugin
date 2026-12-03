@@ -1,5 +1,5 @@
 import { type V1beta1Provider } from '@forklift-ui/types';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
 export const getClusterMajorMinorVersion = (clusterVersion: string): null | string => {
   if (!clusterVersion) return null;

@@ -1,11 +1,15 @@
+import { randomUUID } from 'crypto';
+
 import { T1, T1_TAG } from '@/data-models/allure-constants';
 import { expect, test } from '@/fixtures/bootable-volumes-fixture';
 import { setupTestNamespace } from '@/utils/test-setup-helpers';
 import { ROUTE_BOOTABLE_VOLUMES_TAG } from '@/data-models/route-tags';
 
 const SUITE = 'Test Virtualization Bootable volumes page';
-const TAB_MODAL = '#tab-modal';
-const UPLOAD_IMAGE_FILENAME = 'bv-upload-cirros.img';
+const ADD_VOLUME_WIZARD = '[data-test="add-bootable-volume-wizard"]';
+
+/** Unique Cirros basename per test invocation to avoid parallel download races. */
+const cirrosUploadFilename = (): string => `bv-upload-cirros-${randomUUID()}.img`;
 
 test.describe('Tier1 Bootable Volumes - Upload experience', { tag: [ROUTE_BOOTABLE_VOLUMES_TAG, T1_TAG] }, () => {
   test(
@@ -14,9 +18,10 @@ test.describe('Tier1 Bootable Volumes - Upload experience', { tag: [ROUTE_BOOTAB
     async ({ bootableVolumesPage, apiClient, utils }) => {
       await utils.withAllure({ suite: SUITE, feature: T1, tags: [T1_TAG] });
 
+      const uploadImageFilename = cirrosUploadFilename();
       const ns = await setupTestNamespace(apiClient, 'bv-upload-ok');
       const volumeName = utils.generateRandomDataVolumeName('bv-upload');
-      const imagePath = await utils.TestFileFactory.downloadCirrosImage(UPLOAD_IMAGE_FILENAME);
+      const imagePath = await utils.TestFileFactory.downloadCirrosImage(uploadImageFilename);
       apiClient.trackResource('DataVolume', volumeName, ns);
 
       await bootableVolumesPage.navigateToNamespaceBootableVolumesViaUI(ns);
@@ -28,7 +33,7 @@ test.describe('Tier1 Bootable Volumes - Upload experience', { tag: [ROUTE_BOOTAB
 
       await test.step('Uploading toast appears', async () => {
         await bootableVolumesPage.expectUploadingToastVisible(
-          UPLOAD_IMAGE_FILENAME,
+          uploadImageFilename,
           utils.TestTimeouts.UI_ELEMENT_VISIBILITY,
         );
       });
@@ -69,9 +74,10 @@ test.describe('Tier1 Bootable Volumes - Upload experience', { tag: [ROUTE_BOOTAB
     async ({ bootableVolumesPage, apiClient, utils }) => {
       await utils.withAllure({ suite: SUITE, feature: T1, tags: [T1_TAG] });
 
+      const uploadImageFilename = cirrosUploadFilename();
       const ns = await setupTestNamespace(apiClient, 'bv-upload-bg');
       const volumeName = utils.generateRandomDataVolumeName('bv-upload-bg');
-      const imagePath = await utils.TestFileFactory.downloadCirrosImage(UPLOAD_IMAGE_FILENAME);
+      const imagePath = await utils.TestFileFactory.downloadCirrosImage(uploadImageFilename);
       apiClient.trackResource('DataVolume', volumeName, ns);
 
       await bootableVolumesPage.navigateToNamespaceBootableVolumesViaUI(ns);
@@ -83,21 +89,21 @@ test.describe('Tier1 Bootable Volumes - Upload experience', { tag: [ROUTE_BOOTAB
 
       await test.step('Modal is closed while the upload continues in the background', async () => {
         const modalClosed = await bootableVolumesPage.waitForElementHidden(
-          TAB_MODAL,
+          ADD_VOLUME_WIZARD,
           utils.TestTimeouts.ELEMENT_WAIT,
         );
         expect(modalClosed, 'Add volume modal should close on submit').toBe(true);
 
         await bootableVolumesPage.expectUploadingToastVisible(
-          UPLOAD_IMAGE_FILENAME,
+          uploadImageFilename,
           utils.TestTimeouts.UI_ELEMENT_VISIBILITY,
         );
       });
 
       await test.step('Abort the upload to clean up', async () => {
-        await bootableVolumesPage.clickAbortUpload(UPLOAD_IMAGE_FILENAME);
+        await bootableVolumesPage.clickAbortUpload(uploadImageFilename);
         await bootableVolumesPage.expectAbortedUploadToastVisible(
-          UPLOAD_IMAGE_FILENAME,
+          uploadImageFilename,
           utils.TestTimeouts.UI_ELEMENT_VISIBILITY,
         );
 
@@ -117,9 +123,10 @@ test.describe('Tier1 Bootable Volumes - Upload experience', { tag: [ROUTE_BOOTAB
     async ({ bootableVolumesPage, apiClient, utils }) => {
       await utils.withAllure({ suite: SUITE, feature: T1, tags: [T1_TAG] });
 
+      const uploadImageFilename = cirrosUploadFilename();
       const ns = await setupTestNamespace(apiClient, 'bv-upload-abort');
       const volumeName = utils.generateRandomDataVolumeName('bv-upload-abort');
-      const imagePath = await utils.TestFileFactory.downloadCirrosImage(UPLOAD_IMAGE_FILENAME);
+      const imagePath = await utils.TestFileFactory.downloadCirrosImage(uploadImageFilename);
       apiClient.trackResource('DataVolume', volumeName, ns);
 
       await bootableVolumesPage.navigateToNamespaceBootableVolumesViaUI(ns);
@@ -128,7 +135,7 @@ test.describe('Tier1 Bootable Volumes - Upload experience', { tag: [ROUTE_BOOTAB
         await bootableVolumesPage.clickCreateAndSelectOption('With form');
         await bootableVolumesPage.fillCreateBootableVolumeFormAndSave(volumeName, imagePath);
         await bootableVolumesPage.expectUploadingToastVisible(
-          UPLOAD_IMAGE_FILENAME,
+          uploadImageFilename,
           utils.TestTimeouts.UI_ELEMENT_VISIBILITY,
         );
       });
@@ -136,21 +143,21 @@ test.describe('Tier1 Bootable Volumes - Upload experience', { tag: [ROUTE_BOOTAB
       await test.step('Click "Cancel upload" in the toast', async () => {
         const abortButtonVisible = await bootableVolumesPage.isAbortUploadButtonVisible(
           utils.TestTimeouts.UI_ELEMENT_VISIBILITY,
-          UPLOAD_IMAGE_FILENAME,
+          uploadImageFilename,
         );
         expect(abortButtonVisible, 'Abort button should be visible while uploading').toBe(true);
-        await bootableVolumesPage.clickAbortUpload(UPLOAD_IMAGE_FILENAME);
+        await bootableVolumesPage.clickAbortUpload(uploadImageFilename);
       });
 
       await test.step('Aborted toast is shown and the upload stops', async () => {
         await bootableVolumesPage.expectAbortedUploadToastVisible(
-          UPLOAD_IMAGE_FILENAME,
+          uploadImageFilename,
           utils.TestTimeouts.UI_ELEMENT_VISIBILITY,
         );
 
         const stillAbortable = await bootableVolumesPage.isAbortUploadButtonVisible(
           utils.TestTimeouts.UI_DELAY_MEDIUM,
-          UPLOAD_IMAGE_FILENAME,
+          uploadImageFilename,
         );
         expect(stillAbortable, 'Abort button should no longer be visible once aborted').toBe(
           false,
@@ -169,12 +176,13 @@ test.describe('Tier1 Bootable Volumes - Upload experience', { tag: [ROUTE_BOOTAB
   test(
     'Closing the VM creation wizard does not cancel an unrelated bootable volume upload',
     { tag: [ROUTE_BOOTABLE_VOLUMES_TAG, '@nonpriv'] },
-    async ({ bootableVolumesPage, vmWizardNavigationPage, apiClient, utils }) => {
+    async ({ bootableVolumesPage, vmListPage, vmWizardNavigationPage, apiClient, utils }) => {
       await utils.withAllure({ suite: SUITE, feature: T1, tags: [T1_TAG] });
 
+      const uploadImageFilename = cirrosUploadFilename();
       const ns = await setupTestNamespace(apiClient, 'bv-upload-wizard-isolation');
       const volumeName = utils.generateRandomDataVolumeName('bv-wizard-iso');
-      const imagePath = await utils.TestFileFactory.downloadCirrosImage(UPLOAD_IMAGE_FILENAME);
+      const imagePath = await utils.TestFileFactory.downloadCirrosImage(uploadImageFilename);
       apiClient.trackResource('DataVolume', volumeName, ns);
 
       await bootableVolumesPage.navigateToNamespaceBootableVolumesViaUI(ns);
@@ -183,12 +191,18 @@ test.describe('Tier1 Bootable Volumes - Upload experience', { tag: [ROUTE_BOOTAB
         await bootableVolumesPage.clickCreateAndSelectOption('With form');
         await bootableVolumesPage.fillCreateBootableVolumeFormAndSave(volumeName, imagePath);
         await bootableVolumesPage.expectUploadingToastVisible(
-          UPLOAD_IMAGE_FILENAME,
+          uploadImageFilename,
           utils.TestTimeouts.UI_ELEMENT_VISIBILITY,
         );
       });
 
       await test.step('Open and cancel the VM creation wizard', async () => {
+        // item-create on Bootable volumes is "Add volume"; open Create VM from the VM list.
+        await vmListPage.switchToVirtualizationPerspective();
+        await vmListPage.navigateToVirtualMachinesViaUI();
+        await expect(vmListPage.page).toHaveURL(/VirtualMachine/, {
+          timeout: utils.TestTimeouts.NAVIGATION,
+        });
         await vmWizardNavigationPage.openWizardFromCreateDropdown();
 
         const wizardVisible = await vmWizardNavigationPage.verifyWizardVisible();
@@ -199,7 +213,7 @@ test.describe('Tier1 Bootable Volumes - Upload experience', { tag: [ROUTE_BOOTAB
 
       await test.step('Bootable volume upload is still active after closing the wizard', async () => {
         const state = await bootableVolumesPage.expectUploadingOrTerminalToastVisible(
-          UPLOAD_IMAGE_FILENAME,
+          uploadImageFilename,
           utils.TestTimeouts.UI_ELEMENT_VISIBILITY,
         );
         expect(
@@ -211,14 +225,14 @@ test.describe('Tier1 Bootable Volumes - Upload experience', { tag: [ROUTE_BOOTAB
       await test.step('Abort the upload to clean up when still in progress', async () => {
         const abortVisible = await bootableVolumesPage.isAbortUploadButtonVisible(
           utils.TestTimeouts.UI_DELAY_MEDIUM,
-          UPLOAD_IMAGE_FILENAME,
+          uploadImageFilename,
         );
         if (!abortVisible) {
           return;
         }
-        await bootableVolumesPage.clickAbortUpload(UPLOAD_IMAGE_FILENAME);
+        await bootableVolumesPage.clickAbortUpload(uploadImageFilename);
         await bootableVolumesPage.expectAbortedUploadToastVisible(
-          UPLOAD_IMAGE_FILENAME,
+          uploadImageFilename,
           utils.TestTimeouts.UI_ELEMENT_VISIBILITY,
         );
       });

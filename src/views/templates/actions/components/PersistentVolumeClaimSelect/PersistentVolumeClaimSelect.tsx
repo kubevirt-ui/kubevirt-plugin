@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 
 import useProjects from '@kubevirt-utils/hooks/useProjects';
 import usePVCs from '@kubevirt-utils/hooks/usePVCs';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
 import { PersistentVolumeClainSelectSkeleton } from './PersistentVolumeClainSelectSkeleton';
 import { PersistentVolumeSelectName } from './PersistentVolumeSelectName';

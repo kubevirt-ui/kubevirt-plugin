@@ -20,7 +20,7 @@ import { type WorkloadTypeTelemetry } from '@kubevirt-utils/extensions/telemetry
 import { logVMWorkloadCollected } from '@kubevirt-utils/extensions/telemetry/workload';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type InstanceTypeUnion } from '@kubevirt-utils/resources/instancetype/types';
-import { getAnnotation } from '@kubevirt-utils/resources/shared';
+import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
 import { type WORKLOADS, WORKLOADS_LABELS } from '@kubevirt-utils/resources/template';
 import {
   getCPU,

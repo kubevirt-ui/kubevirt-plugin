@@ -4,7 +4,7 @@ import type { DropdownMenuFooterComponentProps } from '@kubevirt-utils/component
 import CreateProjectModal from '@kubevirt-utils/components/CreateProjectModal/CreateProjectModal';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { Button } from '@patternfly/react-core';
 
 const CreateProjectFromDropdownFooter: FC<DropdownMenuFooterComponentProps> = ({

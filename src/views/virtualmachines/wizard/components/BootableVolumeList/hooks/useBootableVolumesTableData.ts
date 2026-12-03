@@ -15,7 +15,7 @@ import useKubevirtDataViewFilters from '@kubevirt-utils/hooks/useKubevirtDataVie
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import type { PaginationState } from '@kubevirt-utils/hooks/usePagination/utils/types';
 import type { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { type NamespacedResourceMap, type ResourceMap } from '@kubevirt-utils/resources/shared';
+import type { NamespacedResourceMap, ResourceMap } from '@kubevirt-utils/resources/shared/maps';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import type { ColumnLayout } from '@openshift-console/dynamic-plugin-sdk';
 import type { ThSortType } from '@patternfly/react-table/dist/esm/components/Table/base/types';

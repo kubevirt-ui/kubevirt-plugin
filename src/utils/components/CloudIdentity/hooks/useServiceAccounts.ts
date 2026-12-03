@@ -15,6 +15,8 @@ type UseServiceAccountsResult = {
   serviceAccounts: IoK8sApiCoreV1ServiceAccount[];
 };
 
+const EMPTY_SERVICE_ACCOUNTS: IoK8sApiCoreV1ServiceAccount[] = [];
+
 const useServiceAccounts = (namespace: string, cluster?: string): UseServiceAccountsResult => {
   const [canRead, listPermissionLoading] = useFleetAccessReview({
     cluster,
@@ -45,7 +47,7 @@ const useServiceAccounts = (namespace: string, cluster?: string): UseServiceAcco
     canRead,
     error: watchError,
     loaded: !listPermissionLoading && (!canRead || watchLoaded),
-    serviceAccounts: watchedServiceAccounts ?? [],
+    serviceAccounts: watchedServiceAccounts ?? EMPTY_SERVICE_ACCOUNTS,
   };
 };
 

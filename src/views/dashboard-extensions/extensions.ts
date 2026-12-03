@@ -18,9 +18,6 @@ export const exposedModules: ConsolePluginBuildMetadata['exposedModules'] = {
 
 export const extensions: EncodedExtension[] = [
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       mapper: { $codeRef: 'dashboardInventory.getVMStatusGroups' },
       model: { $codeRef: 'dashboardActivityUtils.VirtualMachineModel' },
@@ -28,9 +25,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.dashboards/overview/inventory/item',
   } as EncodedExtension<DashboardsOverviewInventoryItem>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       mapper: { $codeRef: 'dashboardInventory.getVMStatusGroups' },
       model: { $codeRef: 'dashboardActivityUtils.VirtualMachineModel' },
@@ -38,9 +32,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.dashboards/project/overview/item',
   } as EncodedExtension<DashboardsProjectOverviewInventoryItem>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       icon: { $codeRef: 'dashboardInventory.VMOffGroupIcon' },
       id: 'vm-stopped',
@@ -48,9 +39,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.dashboards/overview/inventory/item/group',
   } as EncodedExtension<DashboardsInventoryItemGroup>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       component: { $codeRef: 'dashboardActivity.DiskImportActivity' },
       getTimestamp: { $codeRef: 'dashboardActivityUtils.getTimestamp' },

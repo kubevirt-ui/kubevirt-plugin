@@ -14,7 +14,7 @@ import { NodeInventoryItem } from './NodeInventoryItem';
 
 const mockUseParams = jest.fn();
 
-jest.mock('@kubevirt-utils/resources/shared', () => ({
+jest.mock('@kubevirt-utils/resources/shared/metadata', () => ({
   getName: (obj: { metadata?: { name?: string } }): string | undefined => obj?.metadata?.name,
 }));
 

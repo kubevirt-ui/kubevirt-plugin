@@ -1,6 +1,6 @@
 import { VirtualMachineTemplateModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1beta1VirtualMachineTemplate } from '@kubevirt-ui-ext/kubevirt-api/virt-template';
-import { getLabels } from '@kubevirt-utils/resources/shared';
+import { getLabels } from '@kubevirt-utils/resources/shared/metadata';
 import { escapeJsonPointerToken, isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';

@@ -4,7 +4,7 @@ import {
   RoleModel,
   SubscriptionModel,
 } from '@kubevirt-utils/models';
-import { getAPIVersionForModel } from '@kubevirt-utils/resources/shared';
+import { getAPIVersionForModel } from '@kubevirt-utils/resources/shared/accessReview';
 import {
   InstallModeType,
   type InstallPlanApproval,

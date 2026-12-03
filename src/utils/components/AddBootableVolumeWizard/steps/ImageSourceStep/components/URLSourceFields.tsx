@@ -80,6 +80,7 @@ const URLSourceFields: FC = () => {
     <>
       <FormGroup fieldId="image-url" isRequired label={t('Image URL')}>
         <TextInput
+          data-test="image-url"
           id="image-url"
           {...imageUrlField}
           onChange={(_event, value) => onImageUrlChange(value)}

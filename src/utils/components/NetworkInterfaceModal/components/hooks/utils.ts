@@ -8,7 +8,7 @@ import {
 } from '@kubevirt-utils/constants/constants';
 import { NADRole, PRIMARY_UDN_KUBEVIRT_BINDING } from '@kubevirt-utils/resources/nad/constants';
 import { type NetworkAttachmentDefinitionKind } from '@kubevirt-utils/resources/nad/types';
-import { getLabel, getName } from '@kubevirt-utils/resources/shared';
+import { getLabel, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { UDN_LABEL } from '@kubevirt-utils/resources/udn/constants';
 import { type WatchK8sResource } from '@openshift-console/dynamic-plugin-sdk';
 import { type FleetWatchK8sResource } from '@stolostron/multicluster-sdk';

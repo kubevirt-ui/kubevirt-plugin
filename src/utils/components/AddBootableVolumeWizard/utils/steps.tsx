@@ -23,6 +23,7 @@ const getDefaultFooter = (
   createElement(BootableVolumeWizardFooter, {
     navigation,
     onCreateVolume: callbacks?.onCreateVolume,
+    onDeleteVolume: callbacks?.onDeleteVolume,
     onUploadStart: callbacks?.onUploadStart,
   });
 

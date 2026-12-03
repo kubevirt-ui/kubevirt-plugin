@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { GreenRunningIcon } from '@kubevirt-utils/icons/GreenRunningIcon';
-import { getVMStatus } from '@kubevirt-utils/resources/shared';
+import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import { VM_ERROR_STATUSES, VM_STATUS } from '@kubevirt-utils/resources/vm/utils/vmStatus';
 import { sumObjectValues } from '@kubevirt-utils/utils/utils';
 import { RedExclamationCircleIcon } from '@openshift-console/dynamic-plugin-sdk';

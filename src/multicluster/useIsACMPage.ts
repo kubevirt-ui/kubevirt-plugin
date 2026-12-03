@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { PERSPECTIVES } from '@kubevirt-utils/constants/constants';
 import { useActivePerspective } from '@openshift-console/dynamic-plugin-sdk';
 
-import { isACMPath } from './urls';
+import { isACMPath } from './urls/pathPredicates';
 
 const PERSPECTIVE_PARAM = 'perspective';
 

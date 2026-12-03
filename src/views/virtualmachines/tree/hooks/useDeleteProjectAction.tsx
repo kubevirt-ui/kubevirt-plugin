@@ -4,7 +4,10 @@ import { ProjectModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import type { ActionDropdownItemType } from '@kubevirt-utils/components/ActionsDropdown/constants';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { asAccessReview, getAPIVersionForModel } from '@kubevirt-utils/resources/shared';
+import {
+  asAccessReview,
+  getAPIVersionForModel,
+} from '@kubevirt-utils/resources/shared/accessReview';
 import { type FleetK8sResourceCommon } from '@stolostron/multicluster-sdk';
 import DeleteProjectModal from '@virtualmachines/tree/components/DeleteProjectModal/DeleteProjectModal';
 
