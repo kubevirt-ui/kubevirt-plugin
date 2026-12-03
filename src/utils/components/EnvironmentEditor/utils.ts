@@ -1,7 +1,7 @@
 import { V1VirtualMachine, V1Volume } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
 
-import { EnvironmentKind, EnvironmentVariable } from './constants';
+import { ENVIRONMENT_DISK_PREFIX, EnvironmentKind, EnvironmentVariable } from './constants';
 
 const getKindFromEnvVolume = (volume: V1Volume): EnvironmentKind | null => {
   if (volume.configMap) return EnvironmentKind.configMap;
@@ -14,9 +14,10 @@ const getKindFromEnvVolume = (volume: V1Volume): EnvironmentKind | null => {
 export const getVMEnvironmentsVariables = (vm: V1VirtualMachine): EnvironmentVariable[] => {
   const disks = getDisks(vm) ?? [];
 
-  return (getVolumes(vm) ?? []).reduce((acc, volume) => {
+  return (getVolumes(vm) ?? []).reduce<EnvironmentVariable[]>((acc, volume) => {
     const kind = getKindFromEnvVolume(volume);
-    if (!kind) return acc;
+    const isDraft = !kind && volume.name?.startsWith(ENVIRONMENT_DISK_PREFIX);
+    if (!kind && !isDraft) return acc;
 
     const matchingDisk = disks.find((disk) => disk.name === volume.name);
 
