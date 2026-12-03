@@ -7,6 +7,7 @@ import { DocumentTitle, ListPageBody } from '@openshift-console/dynamic-plugin-s
 import { useSignals } from '@preact/signals-react/runtime';
 import { vmsSignal } from '@virtualmachines/tree/utils/signals';
 
+import useOverviewScopeClusters from './components/OverviewTab/hooks/useOverviewScopeClusters';
 import VirtualMachinesListBody from './components/VirtualMachinesListBody';
 import { useVMDataSource } from './hooks/useVMDataSource';
 import useVMMetrics from './hooks/useVMMetrics';
@@ -25,13 +26,14 @@ const VirtualMachinesList: FC<VirtualMachinesListProps> = ({
   useVMMetrics();
   const { t } = useKubevirtTranslation();
 
+  const scopeClusters = useOverviewScopeClusters(cluster);
   const { error, isSoftError, refresh, vms, vmsLoaded } = useVMDataSource(namespace, cluster);
   const vmsToShow = useMemo(() => (runningTourSignal.value ? [tourGuideVM] : vms), [vms]);
 
   const allVMsInNamespace = useMemo(
-    () => filterVMsByClusterAndNamespace(vmsSignal.value, namespace, cluster),
+    () => filterVMsByClusterAndNamespace(vmsSignal.value, namespace, undefined, scopeClusters),
     /* eslint-disable-next-line react-hooks/exhaustive-deps */
-    [vmsSignal.value, namespace, cluster],
+    [vmsSignal.value, namespace, scopeClusters],
   );
   const hasNoVMs = !allVMsInNamespace.length;
 
