@@ -10,7 +10,7 @@ import {
   type V1VirtualMachineInstance,
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getDataVolumeTemplates, getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
 import { getVMIDevices } from '@kubevirt-utils/resources/vmi';
 import { ensurePath, isEmpty } from '@kubevirt-utils/utils/utils';

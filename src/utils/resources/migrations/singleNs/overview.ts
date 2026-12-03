@@ -1,4 +1,4 @@
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 
 import type {
   MultiNamespaceVirtualMachineStorageMigrationPlan,

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { logTemplateCreated } from '@kubevirt-utils/extensions/telemetry/templates';
 import useIsHyperConvergedV1Available from '@kubevirt-utils/resources/hyperconverged/hooks/useIsHyperConvergedV1Available';
-import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getACMTemplateListURL,
   getTemplateListURL,

@@ -1,7 +1,8 @@
 import type { V1Template } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { ProcessedTemplatesModel } from '@kubevirt-utils/models';
-import { NAME_PARAMETER } from '@kubevirt-utils/resources/template';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
+
+import { NAME_PARAMETER } from './constants';
 
 const applyNameParameter = (template: V1Template, vmName?: string): V1Template => {
   if (!vmName || !template.parameters) return template;

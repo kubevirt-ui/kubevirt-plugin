@@ -10,7 +10,12 @@ import {
   type V1Network,
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getAnnotation, getLabel, getLabels, getName } from '@kubevirt-utils/resources/shared';
+import {
+  getAnnotation,
+  getLabel,
+  getLabels,
+  getName,
+} from '@kubevirt-utils/resources/shared/metadata';
 import { getCPU } from '@kubevirt-utils/resources/vm';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';

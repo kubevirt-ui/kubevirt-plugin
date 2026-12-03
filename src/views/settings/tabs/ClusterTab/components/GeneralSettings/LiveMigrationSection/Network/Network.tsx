@@ -5,7 +5,7 @@ import FormPFSelect from '@kubevirt-utils/components/FormPFSelect/FormPFSelect';
 import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type NetworkAttachmentDefinitionKind } from '@kubevirt-utils/resources/nad/types';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import {

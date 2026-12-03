@@ -1,6 +1,6 @@
 import { type V1beta1VirtualMachineTemplate } from '@kubevirt-ui-ext/kubevirt-api/virt-template';
 import { VirtualMachineTemplateModel } from '@kubevirt-utils/models';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getKubevirtBaseAPIPath } from '@multicluster/k8sRequests';
 import { consoleFetch } from '@openshift-console/dynamic-plugin-sdk';
 

@@ -9,7 +9,7 @@ import BootOrderModal from '@kubevirt-utils/components/BootOrderModal/BootOrderM
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { updateBootOrder } from '@virtualmachines/details/tabs/configuration/details/utils/utils';
 
 import '../../../TopologyVMDetailsPanel.scss';

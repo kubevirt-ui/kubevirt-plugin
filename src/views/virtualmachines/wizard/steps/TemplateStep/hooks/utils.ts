@@ -4,7 +4,7 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { DYNAMIC_CREDENTIALS_SUPPORT } from '@kubevirt-utils/components/DynamicSSHKeyInjection/constants/constants';
 import { initializeRunStrategyFromTemplateSpec } from '@kubevirt-utils/components/RunStrategyModal/utils';
 import { addSecretToVM } from '@kubevirt-utils/components/SSHSecretModal/utils/utils';
-import { getLabel, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getLabel, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getTemplateAdditionalObjects,
   getTemplateVirtualMachineObject,

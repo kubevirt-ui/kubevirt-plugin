@@ -5,7 +5,7 @@ import { type IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubev
 import CapacityInput from '@kubevirt-utils/components/CapacityInput/CapacityInput';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getPVCSize } from '@kubevirt-utils/resources/bootableresources/selectors';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { formatQuantityString } from '@kubevirt-utils/utils/units';
 
 import { type V1DiskFormState } from '../../utils/types';

@@ -3,7 +3,8 @@ import type {
   V1VirtualMachineInstance,
   V1VirtualMachineInstanceGuestAgentInfo,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getVMStatus, isStatusConditionTrue } from '@kubevirt-utils/resources/shared';
+import { isStatusConditionTrue } from '@kubevirt-utils/resources/shared/conditions';
+import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import { VirtualMachineStatusConditionTypes } from '@kubevirt-utils/resources/vm/utils/constants';
 import { VM_STATUS } from '@kubevirt-utils/resources/vm/utils/vmStatus';
 

@@ -1,5 +1,5 @@
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getHostname } from '@kubevirt-utils/resources/vm';
 
 export const createURL = (append: string, url: string): string =>

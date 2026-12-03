@@ -5,7 +5,7 @@ import HidableTooltip from '@kubevirt-utils/components/HidableTooltip/HidableToo
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import useActiveNamespace from '@kubevirt-utils/hooks/useActiveNamespace';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getNoPermissionTooltipContent, isAllNamespaces } from '@kubevirt-utils/utils/utils';
 import { useAccessReview } from '@openshift-console/dynamic-plugin-sdk';
 import { Button, ButtonSize, ButtonVariant } from '@patternfly/react-core';

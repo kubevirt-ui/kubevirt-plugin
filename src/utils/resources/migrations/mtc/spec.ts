@@ -1,5 +1,5 @@
 import { MigPlanModel } from '@kubevirt-utils/models';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 
 import { type MigPlan, type MultiNamespaceVirtualMachineStorageMigrationPlan } from '../constants';
 

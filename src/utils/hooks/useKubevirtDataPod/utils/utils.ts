@@ -1,4 +1,4 @@
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import {
   type K8sResourceCommon,

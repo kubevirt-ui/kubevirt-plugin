@@ -4,7 +4,7 @@ import { load } from 'js-yaml';
 
 import ErrorAlert from '@kubevirt-utils/components/ErrorAlert/ErrorAlert';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import type { Template } from '@kubevirt-utils/resources/template';
 import { updateTemplate } from '@kubevirt-utils/resources/template';
 import { ResourceYAMLEditor } from '@openshift-console/dynamic-plugin-sdk';

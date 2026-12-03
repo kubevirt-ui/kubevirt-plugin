@@ -9,7 +9,7 @@ import DeprecatedBadge from '@kubevirt-utils/components/badges/DeprecatedBadge/D
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { isDeprecated } from '@kubevirt-utils/resources/bootableresources/helpers';
 import type { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { isDataImportCronProgressing } from '@kubevirt-utils/resources/shared';
+import { isDataImportCronProgressing } from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import {
   isDataSourceCloning,
   isDataSourceUploading,

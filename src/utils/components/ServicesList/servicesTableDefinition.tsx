@@ -5,7 +5,12 @@ import { type TFunction } from 'i18next';
 import { type IoK8sApiCoreV1Service } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { type ColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { modelToGroupVersionKind, NamespaceModel, ServiceModel } from '@kubevirt-utils/models';
-import { getLabels, getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared';
+import {
+  getLabels,
+  getName,
+  getNamespace,
+  getUID,
+} from '@kubevirt-utils/resources/shared/metadata';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';
 import { getCluster } from '@multicluster/helpers/selectors';
 

@@ -9,7 +9,7 @@ import { completeBootableVolumeUpload } from '@kubevirt-utils/hooks/useInFlightT
 import { getBootableVolumeContextLink } from '@kubevirt-utils/hooks/useInFlightToast/completion/uploadLinks';
 import { getBootableVolumeUploadKey } from '@kubevirt-utils/hooks/useInFlightToast/keys/uploadKeys';
 import { isK8sNotFoundError } from '@kubevirt-utils/resources/errorStatusChecks';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { kubevirtK8sCreate, kubevirtK8sDelete } from '@multicluster/k8sRequests';
 

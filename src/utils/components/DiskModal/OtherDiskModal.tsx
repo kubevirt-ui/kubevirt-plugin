@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { isRunning } from '@virtualmachines/utils';
 

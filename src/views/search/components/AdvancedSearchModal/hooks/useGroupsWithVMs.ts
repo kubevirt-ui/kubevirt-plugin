@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import { universalComparator } from '@kubevirt-utils/utils/utils';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
 

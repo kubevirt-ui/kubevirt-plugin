@@ -7,8 +7,8 @@ import type {
 import type { V1beta1VirtualMachineClusterPreference } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import type { TableExportColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { ACTIONS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
-import type { ClusterNamespacedResourceMap } from '@kubevirt-utils/resources/shared';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import type { ClusterNamespacedResourceMap } from '@kubevirt-utils/resources/shared/maps';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { ANNOTATIONS } from '@kubevirt-utils/resources/template';
 import { ARCHITECTURE_ID, ARCHITECTURE_LABEL } from '@kubevirt-utils/utils/architecture';
 import { getCluster } from '@multicluster/helpers/selectors';

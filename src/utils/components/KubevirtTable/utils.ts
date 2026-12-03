@@ -6,7 +6,7 @@ import {
   getClusterNamespaceNameKey,
   getName,
   getNamespace,
-} from '@kubevirt-utils/resources/shared';
+} from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 

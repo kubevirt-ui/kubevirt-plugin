@@ -16,7 +16,7 @@ import {
 import { diskModalTitle, getOS } from '@kubevirt-utils/components/DiskModal/utils/helpers';
 import { submit } from '@kubevirt-utils/components/DiskModal/utils/submit';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { isRunning } from '@virtualmachines/utils';
 

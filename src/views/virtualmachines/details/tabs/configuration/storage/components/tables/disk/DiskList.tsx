@@ -15,7 +15,8 @@ import useIsWindowsSupportedArchitecture from '@kubevirt-utils/hooks/useIsWindow
 import useKubevirtDataViewFilters from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/useKubevirtDataViewFilters';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { VirtualMachineSubresourcesModel } from '@kubevirt-utils/models';
-import { asAccessReview, getNamespace } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import useDisksTableData from '@kubevirt-utils/resources/vm/hooks/disk/useDisksTableData';
 import useProvisioningPercentage from '@kubevirt-utils/resources/vm/hooks/useProvisioningPercentage';
 import type { K8sVerb } from '@openshift-console/dynamic-plugin-sdk';

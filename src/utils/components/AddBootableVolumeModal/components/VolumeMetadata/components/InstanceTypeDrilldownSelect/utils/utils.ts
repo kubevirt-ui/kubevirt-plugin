@@ -4,7 +4,7 @@ import { parseSize } from 'xbytes';
 import { type V1beta1VirtualMachineClusterInstancetype } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { VENDOR_LABEL } from '@kubevirt-utils/constants/constants';
 import { type InstanceTypeUnion } from '@kubevirt-utils/resources/instancetype/types';
-import { getAnnotation, getLabel, getName } from '@kubevirt-utils/resources/shared';
+import { getAnnotation, getLabel, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { readableSizeUnit } from '@kubevirt-utils/utils/units';
 import { isEmpty } from '@kubevirt-utils/utils/utils';

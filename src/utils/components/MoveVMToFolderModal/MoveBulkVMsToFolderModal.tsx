@@ -8,7 +8,7 @@ import { PROJECT_ROOT_FOLDER_VALUE } from '@kubevirt-utils/components/FolderSele
 import { isValidFolderName } from '@kubevirt-utils/components/FolderSelect/utils/validation';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Stack, StackItem } from '@patternfly/react-core';
 

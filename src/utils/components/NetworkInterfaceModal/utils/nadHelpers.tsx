@@ -7,7 +7,7 @@ import {
   type NetworkAttachmentDefinitionConfig,
   type NetworkAttachmentDefinitionKind,
 } from '@kubevirt-utils/resources/nad/types';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getInterface, getInterfaces, getNetworks } from '@kubevirt-utils/resources/vm';
 import { NAD_TYPE_OVN_K8S_CNI_OVERLAY } from '@kubevirt-utils/resources/vm/utils/constants';
 import {

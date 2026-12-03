@@ -3,7 +3,7 @@ import { type TFunction } from 'i18next';
 import { getK8sRowId } from '@kubevirt-utils/components/KubevirtTable/utils';
 import { type ColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { ACTIONS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getMigrationPhase,
   getMigrationSourceNode,

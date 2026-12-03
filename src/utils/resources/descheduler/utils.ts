@@ -5,7 +5,7 @@ import {
   KUBE_DESCHEDULER_NAME,
   KUBE_DESCHEDULER_NAMESPACE,
 } from '@kubevirt-utils/resources/descheduler/constants';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtK8sUpdate } from '@multicluster/k8sRequests';
 
 import {

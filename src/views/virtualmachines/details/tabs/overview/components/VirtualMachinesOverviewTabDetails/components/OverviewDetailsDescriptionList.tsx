@@ -16,7 +16,7 @@ import useCurrentTime from '@kubevirt-utils/hooks/useCurrentTime';
 import { TREE_VIEW_FOLDERS } from '@kubevirt-utils/hooks/useFeatures/constants';
 import { useFeatures } from '@kubevirt-utils/hooks/useFeatures/useFeatures';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getDescription } from '@kubevirt-utils/resources/shared';
+import { getDescription } from '@kubevirt-utils/resources/shared/metadata';
 import { getInstanceTypeMatcher, hasNUMAConfiguration } from '@kubevirt-utils/resources/vm';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { getOSLabel } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';

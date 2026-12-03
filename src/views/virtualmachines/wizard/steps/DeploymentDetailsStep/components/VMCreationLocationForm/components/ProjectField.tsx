@@ -6,7 +6,7 @@ import NamespaceDropdown, {
 } from '@kubevirt-utils/components/ClusterProjectDropdown/NamespaceDropdown';
 import FormGroupHelperText from '@kubevirt-utils/components/FormGroupHelperText/FormGroupHelperText';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { FormGroup, ValidatedOptions } from '@patternfly/react-core';

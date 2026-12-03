@@ -12,7 +12,7 @@ import {
   getTargetNamespace,
   getTargetProviderName,
 } from '@kubevirt-utils/resources/plan/selectors';
-import { getResourceUrl } from '@kubevirt-utils/resources/shared';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import {
   Alert,

@@ -5,7 +5,7 @@ import BootOrder from 'src/views/virtualmachinesinstance/details/tabs/details/co
 
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import type { Template } from '@kubevirt-utils/resources/template';
 import {
   getTemplateDisks,

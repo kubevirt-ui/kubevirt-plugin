@@ -4,7 +4,7 @@ import { useWatch } from 'react-hook-form';
 import useActiveNamespace from '@kubevirt-utils/hooks/useActiveNamespace';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type PaginationState } from '@kubevirt-utils/hooks/usePagination/utils/types';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { isAllNamespaces, isEmpty } from '@kubevirt-utils/utils/utils';
 import { ActionList, ActionListItem, Pagination, SearchInput } from '@patternfly/react-core';
 import { type UserInstanceTypeKind } from '@virtualmachines/wizard/form/types';

@@ -5,7 +5,7 @@ import { type IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubev
 import {
   type ClusterNamespacedResourceMap,
   convertResourceArrayToMapWithCluster,
-} from '@kubevirt-utils/resources/shared';
+} from '@kubevirt-utils/resources/shared/maps';
 import { useSingleClusterAvailableSources } from '@kubevirt-utils/resources/template/hooks/useSingleClusterAvailableSources';
 import useMulticlusterAvailableSources from '@multicluster/hooks/useMulticlusterAvailableSources';
 import useIsACMPage from '@multicluster/useIsACMPage';

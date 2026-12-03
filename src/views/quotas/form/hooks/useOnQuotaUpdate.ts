@@ -1,6 +1,6 @@
 import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
 import { type ApplicationAwareResourceQuota } from '@kubevirt-utils/resources/quotas/types';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 
 type UseOnQuotaUpdate = (
   formData: ApplicationAwareResourceQuota,

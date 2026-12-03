@@ -8,7 +8,7 @@ import {
   VirtualMachineInstanceSubresourcesModel,
   VirtualMachineSubresourcesModel,
 } from '@kubevirt-utils/models';
-import { asAccessReview } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 
 import { isRestoring, isRunning, isSnapshotting, printableVMStatus } from '../utils';
 

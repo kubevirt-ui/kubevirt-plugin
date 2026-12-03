@@ -4,7 +4,7 @@ import {
   ConfigMapModel,
   modelToGroupVersionKind,
 } from '@kubevirt-utils/models';
-import { getAnnotation } from '@kubevirt-utils/resources/shared';
+import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 

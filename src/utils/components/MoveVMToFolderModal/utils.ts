@@ -2,7 +2,7 @@ import { type TFunction } from 'i18next';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getFolderNameValidationError } from '@kubevirt-utils/components/FolderSelect/utils/validation';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
 
 export const isVMInGroup =

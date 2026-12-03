@@ -8,7 +8,7 @@ import {
   getCreatedBootableVolumeUrl,
 } from '@kubevirt-utils/components/AddBootableVolumeModal/utils';
 import { isBootableVolumeISO } from '@kubevirt-utils/resources/bootableresources/isoHelpers';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 export const showBootableVolumeImportStartedToast = (

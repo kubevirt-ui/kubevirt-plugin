@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { ResourceIcon } from '@openshift-console/dynamic-plugin-sdk';
 import { Checkbox, Flex, FlexItem, Label, StackItem, Tooltip } from '@patternfly/react-core';

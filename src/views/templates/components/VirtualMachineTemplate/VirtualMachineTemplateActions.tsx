@@ -9,7 +9,8 @@ import { LabelsModal } from '@kubevirt-utils/components/LabelsModal/LabelsModal'
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { K8S_OPS } from '@kubevirt-utils/constants/constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { asAccessReview, getLabels } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
+import { getLabels } from '@kubevirt-utils/resources/shared/metadata';
 import { getTemplateCategory, updateTemplateCategory } from '@kubevirt-utils/resources/template';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sDelete, kubevirtK8sPatch } from '@multicluster/k8sRequests';

@@ -2,7 +2,8 @@ import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { ALL_NAMESPACES } from '@kubevirt-utils/hooks/constants';
 import { ResourceQuotaModel } from '@kubevirt-utils/models';
 import type { ApplicationAwareQuota } from '@kubevirt-utils/resources/quotas/types';
-import { getName, getNamespace, getResourceUrl } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 
 import { isNamespacedQuota } from './utils';
 

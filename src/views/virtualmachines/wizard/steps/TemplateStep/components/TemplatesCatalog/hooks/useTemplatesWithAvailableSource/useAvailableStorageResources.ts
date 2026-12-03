@@ -4,11 +4,8 @@ import { PersistentVolumeClaimModel } from '@kubevirt-ui-ext/kubevirt-api/consol
 import { DataSourceModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import { type IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import {
-  convertResourceArrayToMapWithCluster,
-  getName,
-  getNamespace,
-} from '@kubevirt-utils/resources/shared';
+import { convertResourceArrayToMapWithCluster } from '@kubevirt-utils/resources/shared/maps';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { BOOT_SOURCE, type Template } from '@kubevirt-utils/resources/template';
 import {
   getTemplateBootSourceType,

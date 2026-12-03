@@ -4,7 +4,7 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { VirtualMachineModel } from '@kubevirt-utils/models';
-import { asAccessReview } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 import { type Action } from '@openshift-console/dynamic-plugin-sdk';
 
 import DisconnectVMModal from '../actions/components/DisconnectVMModal';

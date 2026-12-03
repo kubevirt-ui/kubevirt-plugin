@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { OPENSHIFT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { useCanListNamespaces } from '@kubevirt-utils/hooks/useCanListNamespaces';
 import { modelToGroupVersionKind, ProjectModel } from '@kubevirt-utils/models';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';

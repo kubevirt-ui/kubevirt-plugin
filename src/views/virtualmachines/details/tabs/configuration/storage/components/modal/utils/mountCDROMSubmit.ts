@@ -11,7 +11,7 @@ import {
   runVmCdromBackgroundUpload,
 } from '@kubevirt-utils/components/DiskModal/utils/vmCdromBackgroundUpload';
 import type { CdiUploadDataFn } from '@kubevirt-utils/hooks/useCDIUpload/types';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getDataVolumeName,
   getPVCClaimName,

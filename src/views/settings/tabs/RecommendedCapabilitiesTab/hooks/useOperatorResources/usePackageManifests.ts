@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import useDeepCompareMemoize from '@kubevirt-utils/hooks/useDeepCompareMemoize/useDeepCompareMemoize';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { type PackageManifestKind } from '@kubevirt-utils/types/olm';
 import useKubevirtWatchResources from '@multicluster/hooks/useKubevirtWatchResources';
 

@@ -23,7 +23,8 @@ import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate, kubevirtK8sDelete, kubevirtK8sUpdate } from '@multicluster/k8sRequests';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
-import { buildOwnerReference, getName, getNamespace } from './../../resources/shared';
+import { getName, getNamespace } from './../../resources/shared/metadata';
+import { buildOwnerReference } from './../../resources/shared/ownerReferences';
 import { PORT, type SERVICE_TYPES, SSH_PORT } from './constants';
 
 const buildSSHServiceFromVM = (

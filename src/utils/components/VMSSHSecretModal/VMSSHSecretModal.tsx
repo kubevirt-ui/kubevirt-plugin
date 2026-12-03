@@ -2,7 +2,7 @@ import { type FC, useCallback, useMemo } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { createSSHSecret, getInitialSSHDetails } from '@kubevirt-utils/resources/secret/utils';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getVMSSHSecretName } from '@kubevirt-utils/resources/vm';
 import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { isEmpty } from '@kubevirt-utils/utils/utils';

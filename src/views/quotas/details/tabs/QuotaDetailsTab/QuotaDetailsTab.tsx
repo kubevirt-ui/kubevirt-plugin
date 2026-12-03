@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import StandardResourceQuotaAlert from 'src/views/quotas/components/StandardResourceQuotaAlert';
 
 import type { ApplicationAwareResourceQuota } from '@kubevirt-utils/resources/quotas/types';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { Loading } from '@patternfly/quickstarts';
 import { Bullseye, Flex, PageSection, Stack } from '@patternfly/react-core';
 

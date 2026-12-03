@@ -7,7 +7,7 @@ import {
   getPVCSize,
 } from '@kubevirt-utils/resources/bootableresources/selectors';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 
 import { type GenerateVMSpecDataVolumeTemplates } from '../types';
 

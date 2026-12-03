@@ -5,14 +5,14 @@ import ArchitectureLabel from '@kubevirt-utils/components/ArchitectureLabel/Arch
 import { getCPUMemoryTitle } from '@kubevirt-utils/components/CPUMemory/utils';
 import { type TableExportColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { ACTIONS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { getTemplateCategory } from '@kubevirt-utils/resources/template/utils/selectors';
 import {
-  getTemplateCategory,
   isOpenShiftTemplate,
   isVirtualMachineTemplate,
   isVirtualMachineTemplateRequest,
   type TemplateOrRequest,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/types';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm';
 import { ARCHITECTURE_ID } from '@kubevirt-utils/utils/architecture';
 import { getCluster } from '@multicluster/helpers/selectors';

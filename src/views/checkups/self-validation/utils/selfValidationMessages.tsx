@@ -5,7 +5,7 @@ import { extractConfigMapName } from 'src/views/checkups/utils/utils';
 
 import { type IoK8sApiBatchV1Job } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { getSelfValidationCheckupURL } from '@kubevirt-utils/resources/checkups/urls';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 
 export const getRunningCheckupErrorMessage = (

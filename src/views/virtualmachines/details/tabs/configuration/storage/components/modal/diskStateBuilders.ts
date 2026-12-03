@@ -9,7 +9,7 @@ import {
   InterfaceTypes,
   type V1DiskFormState,
 } from '@kubevirt-utils/components/DiskModal/utils/types';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { generateUploadDiskName } from '@kubevirt-utils/utils/utils';
 
 export const buildDiskState = (

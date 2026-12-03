@@ -1,4 +1,4 @@
-import { getAnnotations } from '@kubevirt-utils/resources/shared';
+import { getAnnotations } from '@kubevirt-utils/resources/shared/metadata';
 import { isOpenShiftTemplate, type Template } from '@kubevirt-utils/resources/template';
 import { NAME_OS_TEMPLATE_ANNOTATION } from '@kubevirt-utils/resources/vm';
 

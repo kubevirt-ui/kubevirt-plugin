@@ -1,6 +1,10 @@
+/**
+ * Early MF flag expose: keep this module free of shared barrels and cross-expose imports.
+ * Side effects that need heavy deps must use dynamic import() only.
+ */
 import { useMemo } from 'react';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   isNavSection,
   type SetFeatureFlag,
@@ -9,7 +13,8 @@ import {
 
 import { FLAG_SHOW_MIGRATION_SECTION, KUBEVIRT_PLUGIN_NAME, MIGRATION_SECTION_ID } from './consts';
 
-const useShowMigrationSectionFlag = (setFeatureFlag: SetFeatureFlag): void => {
+/** Export name keeps historical spelling expected by console codeRefs. */
+export const useShowMigrationSectionFLag = (setFeatureFlag: SetFeatureFlag): void => {
   const [navSectionExtensions, navSectionResolved] = useResolvedExtensions(isNavSection);
 
   const noMigrationSectionExtension = useMemo(
@@ -28,5 +33,3 @@ const useShowMigrationSectionFlag = (setFeatureFlag: SetFeatureFlag): void => {
     setFeatureFlag(FLAG_SHOW_MIGRATION_SECTION, noMigrationSectionExtension);
   }
 };
-
-export default useShowMigrationSectionFlag;

@@ -1,7 +1,7 @@
 import { type FC, type JSX } from 'react';
 import { useParams } from 'react-router';
 
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { Divider, PageSection } from '@patternfly/react-core';
 
 import CheckupsDetailsPageHistory from '../../../../CheckupsDetailsPageHistory';

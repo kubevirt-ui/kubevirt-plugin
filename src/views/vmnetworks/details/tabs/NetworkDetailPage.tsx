@@ -9,7 +9,7 @@ import Loading from '@kubevirt-utils/components/Loading/Loading';
 import OwnerReferences from '@kubevirt-utils/components/OwnerReferences/OwnerReferences';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { ClusterUserDefinedNetworkModel } from '@kubevirt-utils/models';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { type ClusterUserDefinedNetworkKind } from '@kubevirt-utils/resources/udn/types';
 import { useAccessReview } from '@openshift-console/dynamic-plugin-sdk';
 import { DescriptionList, Grid, GridItem, PageSection, Title } from '@patternfly/react-core';

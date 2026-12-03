@@ -6,7 +6,7 @@ import TitleChartLabel from '@kubevirt-utils/components/Charts/ChartLabels/Title
 import ComponentReady from '@kubevirt-utils/components/Charts/ComponentReady/ComponentReady';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useVMQueries from '@kubevirt-utils/hooks/useVMQueries';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCPU, getVCPUCount } from '@kubevirt-utils/resources/vm';
 import { humanizeCpuCores } from '@kubevirt-utils/utils/humanize.js';
 import { getCluster } from '@multicluster/helpers/selectors';

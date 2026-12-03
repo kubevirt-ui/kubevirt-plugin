@@ -3,7 +3,7 @@ import { type FC, useState } from 'react';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { TELEMETRY_VM_ACTION } from '@kubevirt-utils/extensions/telemetry';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { Modal, ModalBody, ModalHeader, Stack, StackItem } from '@patternfly/react-core';
 import { deleteVM } from '@virtualmachines/actions/actions';

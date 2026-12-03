@@ -6,7 +6,8 @@ import useCanExport from '@kubevirt-utils/components/ExportModal/hooks/useCanExp
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { deleteDVAndRelatedResources } from '@kubevirt-utils/resources/bootableresources/helpers';
-import { asAccessReview, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getNoPermissionTooltipContent } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import type { Action, K8sVerb } from '@openshift-console/dynamic-plugin-sdk';

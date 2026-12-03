@@ -3,7 +3,7 @@ import { useForm, type UseFormReturn } from 'react-hook-form';
 import { type V1Template } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { OPENSHIFT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { type Template } from '@kubevirt-utils/resources/template';
 
 import { cloneTemplateSubmit } from '../onSubmit';

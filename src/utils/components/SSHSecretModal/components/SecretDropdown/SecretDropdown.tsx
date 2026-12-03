@@ -7,7 +7,7 @@ import { generateValidSecretName } from '@kubevirt-utils/components/SSHSecretMod
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
 import { decodeSecret } from '@kubevirt-utils/resources/secret/utils';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 import { SSH_SECRET_TOUCH_VALIDATE_SET_VALUE_OPTIONS } from '../../utils/sshSecretFormHelpers';

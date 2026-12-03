@@ -7,7 +7,7 @@ import {
   getVMRestoringStatus,
   getVMSnapshottingStatus,
   getVMStatus,
-} from '@kubevirt-utils/resources/shared';
+} from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import { ERROR_STATUS, VM_ERROR_STATUSES } from '@kubevirt-utils/resources/vm';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import {

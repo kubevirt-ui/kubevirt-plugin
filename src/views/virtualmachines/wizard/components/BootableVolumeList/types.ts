@@ -12,11 +12,11 @@ import { type VolumeSnapshotKind } from '@kubevirt-utils/components/SelectSnapsh
 import { type TableColumnWithOptionalIndex } from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettingsTableColumns';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import { type VirtualMachinePreference } from '@kubevirt-utils/resources/preference/types';
-import {
-  type ClusterNamespacedResourceMap,
-  type NamespacedResourceMap,
-  type ResourceMap,
-} from '@kubevirt-utils/resources/shared';
+import type {
+  ClusterNamespacedResourceMap,
+  NamespacedResourceMap,
+  ResourceMap,
+} from '@kubevirt-utils/resources/shared/maps';
 import {
   type BootVolumeTableRow,
   type OnSelectBootableVolume,

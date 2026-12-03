@@ -10,7 +10,7 @@ import {
   type V1VolumeSnapshotStatus,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { VolumeRestorePolicy } from '@kubevirt-utils/components/SnapshotModal/utils/constants';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getVolumeSnapshotStatuses } from '@kubevirt-utils/resources/vm';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 

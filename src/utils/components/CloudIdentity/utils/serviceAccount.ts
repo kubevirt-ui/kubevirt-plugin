@@ -1,5 +1,5 @@
 import { type IoK8sApiCoreV1ServiceAccount } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { getAnnotation, getName } from '@kubevirt-utils/resources/shared';
+import { getAnnotation, getName } from '@kubevirt-utils/resources/shared/metadata';
 
 import { type CloudIdentityFormValues, type CloudIdentityProvider } from '../types/types';
 import { annotationProviderMap } from './annotationProviderMap';

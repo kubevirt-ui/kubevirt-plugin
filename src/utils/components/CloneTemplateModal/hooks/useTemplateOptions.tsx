@@ -7,7 +7,7 @@ import {
 } from '@kubevirt-utils/components/FilterSelect/utils/constants';
 import { type EnhancedSelectOptionProps } from '@kubevirt-utils/components/FilterSelect/utils/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { sortTemplates, type Template } from '@kubevirt-utils/resources/template';
 import { TemplateModelGroupVersionKind } from '@kubevirt-utils/resources/template/hooks/constants';
 import { isEmpty } from '@kubevirt-utils/utils/utils';

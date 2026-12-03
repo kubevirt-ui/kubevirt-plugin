@@ -7,20 +7,21 @@ import { type IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubev
 import {
   type ClusterNamespacedResourceMap,
   convertResourceArrayToMapWithCluster,
-  getName,
-  getNamespace,
-} from '@kubevirt-utils/resources/shared';
-import { BOOT_SOURCE, type Template } from '@kubevirt-utils/resources/template';
-import {
-  getTemplateBootSourceType,
-  isDataSourceCloning,
-  isDataSourceReady,
-} from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
+} from '@kubevirt-utils/resources/shared/maps';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getGroupVersionKindForModel,
   useK8sWatchResources,
   type WatchK8sResource,
 } from '@openshift-console/dynamic-plugin-sdk';
+
+import { BOOT_SOURCE } from '../utils/constants';
+import { type Template } from '../utils/types';
+import {
+  getTemplateBootSourceType,
+  isDataSourceCloning,
+  isDataSourceReady,
+} from './useVmTemplateSource/utils';
 
 type UniqueSourceType = {
   [key in string]: WatchK8sResource;

@@ -4,15 +4,11 @@ import {
   type V1DataVolumeTemplateSpec,
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { type CdiUploadTrackMetadata } from '@kubevirt-utils/hooks/useInFlightToast';
+import { type CdiUploadTrackMetadata } from '@kubevirt-utils/hooks/useCDIUpload/cdiUploadTrackMetadata';
 import { getVmDiskUploadSuccessLinks } from '@kubevirt-utils/hooks/useInFlightToast/completion/uploadLinks';
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import {
-  buildOwnerReference,
-  getName,
-  getNamespace,
-  getUID,
-} from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
+import { buildOwnerReference } from '@kubevirt-utils/resources/shared/ownerReferences';
 import { getRandomChars } from '@kubevirt-utils/utils/utils';
 import { isDNS1123Label } from '@kubevirt-utils/utils/validation';
 import { getCluster } from '@multicluster/helpers/selectors';

@@ -7,7 +7,7 @@ import useDisabledInstanceTypeFamiliesData from '@kubevirt-utils/hooks/useInstan
 import { isInstanceTypeSeries } from '@kubevirt-utils/hooks/useInstanceTypeFamilyAvailability/utils';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getInstanceTypePrefix } from '@kubevirt-utils/resources/bootableresources/helpers';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Label, Skeleton } from '@patternfly/react-core';

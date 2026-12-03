@@ -9,7 +9,7 @@ import {
 } from '@kubevirt-utils/resources/bootableresources/constants';
 import { isDeprecated } from '@kubevirt-utils/resources/bootableresources/helpers';
 import { isBootableVolumeISO } from '@kubevirt-utils/resources/bootableresources/isoHelpers';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { OS_NAMES } from '@kubevirt-utils/resources/template';
 import {
   ARCHITECTURE_ID,

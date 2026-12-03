@@ -12,7 +12,7 @@ import {
 import {
   getStatusConditions as getResourceStatusConditions,
   getStatusConditionsByType as getResourceStatusConditionsByType,
-} from '@kubevirt-utils/resources/shared';
+} from '@kubevirt-utils/resources/shared/conditions';
 
 /**
  * A selector for the virtual machine instance's volumes

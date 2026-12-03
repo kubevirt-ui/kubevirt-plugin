@@ -1,5 +1,5 @@
 import { type V1beta1VirtualMachineClusterPreference } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getDisplayName } from '@kubevirt-utils/resources/shared';
+import { getDisplayName } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getTemplateOSAnnotation,
   type Template,

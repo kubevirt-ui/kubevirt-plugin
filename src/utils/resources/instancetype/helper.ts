@@ -9,8 +9,7 @@ import { isVM } from '@kubevirt-utils/utils/typeGuards';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { type K8sModel } from '@openshift-console/dynamic-plugin-sdk';
 
-import { getAnnotation } from '../shared';
-
+import { getAnnotation } from '../shared/metadata';
 import {
   CLUSTER_INSTANCE_TYPE_NAME_ANNOTATION,
   CLUSTER_PREFERENCE_NAME_ANNOTATION,

@@ -1,5 +1,5 @@
 import { type IoK8sApiStorageV1StorageClass } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { type StorageProfile } from '@kubevirt-utils/types/storage';
 
 export const getReadyStorageClasses = (

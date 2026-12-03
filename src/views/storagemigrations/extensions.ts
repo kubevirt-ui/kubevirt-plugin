@@ -19,7 +19,9 @@ export const exposedModules: ConsolePluginBuildMetadata['exposedModules'] = {
 
 export const extensions: EncodedExtension[] = [
   {
-    properties: { handler: { $codeRef: 'kubevirtFlags.useShowMigrationSectionFLag' } },
+    properties: {
+      handler: { $codeRef: 'useShowMigrationSectionFLag.useShowMigrationSectionFLag' },
+    },
     type: 'console.flag/hookProvider',
   } as EncodedExtension<FeatureFlagHookProvider>,
   {

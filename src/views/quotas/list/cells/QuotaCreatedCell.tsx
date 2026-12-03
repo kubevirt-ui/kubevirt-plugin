@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import Timestamp from '@kubevirt-utils/components/Timestamp/Timestamp';
 import type { ApplicationAwareQuota } from '@kubevirt-utils/resources/quotas/types';
-import { getCreationTimestamp } from '@kubevirt-utils/resources/shared';
+import { getCreationTimestamp } from '@kubevirt-utils/resources/shared/metadata';
 
 type QuotaCreatedCellProps = {
   row: ApplicationAwareQuota;

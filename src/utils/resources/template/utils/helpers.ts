@@ -10,12 +10,12 @@ import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type V1beta1VirtualMachineTemplateSpecParameters } from '@kubevirt-ui-ext/kubevirt-api/virt-template';
 import { logTemplateEdited } from '@kubevirt-utils/extensions/telemetry/templates';
-import { getAnnotation, getLabels, getName, getNamespace } from '@kubevirt-utils/resources/shared';
 import {
-  isOpenShiftTemplate,
-  isVirtualMachineTemplate,
-  type Template,
-} from '@kubevirt-utils/resources/template';
+  getAnnotation,
+  getLabels,
+  getName,
+  getNamespace,
+} from '@kubevirt-utils/resources/shared/metadata';
 import { vmBootDiskSourceIsRegistry } from '@kubevirt-utils/resources/vm/utils/source';
 import { generatePrettyName } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
@@ -29,6 +29,7 @@ import {
   TEMPLATE_TYPE_LABEL,
 } from './constants';
 import { getParameters, getTemplatePVCName, getTemplateVirtualMachineObject } from './selectors';
+import { isOpenShiftTemplate, isVirtualMachineTemplate, type Template } from './types';
 
 // Only used for replacing parameters in the template, do not use for anything else
 export const poorManProcess = (template: V1Template): V1Template => {

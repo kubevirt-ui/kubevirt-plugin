@@ -7,7 +7,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getVolumeSnapshotSize } from '@kubevirt-utils/resources/bootableresources/selectors';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { Content, FormGroup } from '@patternfly/react-core';
 
 import { initialBootableVolumeState } from '../AddBootableVolumeModal/consts';

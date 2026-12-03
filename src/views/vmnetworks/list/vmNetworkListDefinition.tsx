@@ -4,7 +4,7 @@ import { type TFunction } from 'i18next';
 
 import { type ColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName, getUID } from '@kubevirt-utils/resources/shared';
+import { getName, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { getLocalnet, getMTU, getVLANID } from '@kubevirt-utils/resources/udn/selectors';
 import { type ClusterUserDefinedNetworkKind } from '@kubevirt-utils/resources/udn/types';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';

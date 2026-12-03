@@ -1,4 +1,4 @@
-import { asAccessReview } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 import {
   type K8sModel,
   type K8sResourceCommon,

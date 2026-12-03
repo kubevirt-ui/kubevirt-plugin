@@ -2,7 +2,8 @@ import { type FC, useMemo } from 'react';
 
 import { type V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import { type V1beta1VirtualMachineClusterPreference } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getUID, type ResourceMap } from '@kubevirt-utils/resources/shared';
+import type { ResourceMap } from '@kubevirt-utils/resources/shared/maps';
+import { getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { getTemplateName, sortTemplates, type Template } from '@kubevirt-utils/resources/template';
 import { Gallery, StackItem } from '@patternfly/react-core';
 

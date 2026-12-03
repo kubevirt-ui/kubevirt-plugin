@@ -9,7 +9,7 @@ import { modelToGroupVersionKind, PersistentVolumeClaimModel } from '@kubevirt-u
 import {
   type ClusterNamespacedResourceMap,
   convertResourceArrayToMapWithCluster,
-} from '@kubevirt-utils/resources/shared';
+} from '@kubevirt-utils/resources/shared/maps';
 import { isDataSourceCloning } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { useFleetSearchPoll } from '@stolostron/multicluster-sdk';

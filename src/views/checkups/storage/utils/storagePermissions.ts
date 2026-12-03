@@ -5,7 +5,7 @@ import {
   ServiceAccountModel,
 } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type IoK8sApiRbacV1ClusterRoleBinding } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { kubevirtK8sDelete, kubevirtK8sPatch } from '@multicluster/k8sRequests';
 import { checkAccess } from '@stolostron/multicluster-sdk/lib/internal/checkAccess';

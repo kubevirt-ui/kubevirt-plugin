@@ -4,7 +4,7 @@ import { modelToGroupVersionKind, NodeModel } from '@kubevirt-ui-ext/kubevirt-ap
 import type { IoK8sApiCoreV1Node } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName, getUID } from '@kubevirt-utils/resources/shared';
+import { getName, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { GreenCheckCircleIcon } from '@openshift-console/dynamic-plugin-sdk';

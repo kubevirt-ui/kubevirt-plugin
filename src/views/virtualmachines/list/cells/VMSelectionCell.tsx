@@ -1,7 +1,7 @@
 import { type FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { Checkbox } from '@patternfly/react-core';
 import { useSignals } from '@preact/signals-react/runtime';
 

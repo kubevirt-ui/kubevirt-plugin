@@ -1,7 +1,7 @@
 import { type IoK8sApiCoreV1Pod } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { UPLOAD_PROGRESS_STATUS } from '@kubevirt-utils/hooks/useInFlightToast/constants';
 import { type UploadsActionsParamsWithStoreSlice } from '@kubevirt-utils/hooks/useInFlightToast/shared/types/types';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 
 import { type ExportDiskContext, type StartExportDiskUploadParams } from '../types/types';
 

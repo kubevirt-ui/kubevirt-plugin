@@ -6,7 +6,7 @@ import { ALL_PROJECTS } from '@kubevirt-utils/hooks/constants';
 import useDisabledInstanceTypeFamilies from '@kubevirt-utils/hooks/useInstanceTypeFamilyAvailability/useDisabledInstanceTypeFamilies';
 import useCanCreateBootableVolume from '@kubevirt-utils/resources/bootableresources/hooks/useCanCreateBootableVolume';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 import { clearDeletedBootableVolumeSelection } from '@virtualmachines/wizard/utils/pendingUploads';
 import { type OnSelectBootableVolume } from '@virtualmachines/wizard/utils/types';

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import useWebSocket from 'react-use-websocket';
 
 import { type IoK8sApiCoreV1Pod } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useK8sBaseAPIPath from '@multicluster/hooks/useK8sBaseAPIPath';

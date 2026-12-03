@@ -5,7 +5,7 @@ import {
   DEFAULT_PREFERENCE_LABEL,
 } from '@kubevirt-utils/constants/instancetypes-and-preferences';
 import type { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { getLabel, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getLabel, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getArchitecture } from '@kubevirt-utils/utils/architecture';
 import { getPreferenceVariantName } from '@virtualmachines/wizard/steps/InstanceTypesSteps/GuestOSStep/components/PreferenceSelectMenu/hooks/usePreferenceSelectOptions/utils/utils';
 import { type BootVolumeTableRow, type PreferenceRef } from '@virtualmachines/wizard/utils/types';

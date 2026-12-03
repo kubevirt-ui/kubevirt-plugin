@@ -13,13 +13,10 @@ import {
   isDeprecated,
 } from '@kubevirt-utils/resources/bootableresources/helpers';
 import { isBootableVolumeISO } from '@kubevirt-utils/resources/bootableresources/isoHelpers';
-import {
-  getName,
-  getNamespace,
-  getResourceFromClusterMap,
-  getResourceUrl,
-  isDataImportCronProgressing,
-} from '@kubevirt-utils/resources/shared';
+import { getResourceFromClusterMap } from '@kubevirt-utils/resources/shared/maps';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
+import { isDataImportCronProgressing } from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import {
   isDataSourceCloning,
   isDataSourceReady,

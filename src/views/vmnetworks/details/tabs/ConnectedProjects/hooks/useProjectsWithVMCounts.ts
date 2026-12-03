@@ -1,6 +1,6 @@
 import useVMNetworkMatchedProjects from 'src/views/vmnetworks/hooks/useVMNetworkMatchedProjects';
 
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import type { ClusterUserDefinedNetworkKind } from '@kubevirt-utils/resources/udn/types';
 
 import useConnectedVMsWithNamespace from '../../../hooks/useConnectedVMsWithNamespace';

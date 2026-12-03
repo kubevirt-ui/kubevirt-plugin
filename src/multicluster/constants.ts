@@ -29,8 +29,10 @@ export const FLEET_CHECKUPS_PATH = `${FLEET_BASE_PATH}/checkups`;
 export const FLEET_SETTINGS_PATH = `${FLEET_BASE_PATH}/virtualization-settings`;
 export const FLEET_WIZARD_PATH = `${FLEET_BASE_PATH}/vm-wizard`;
 
-export const FLAG_KUBEVIRT_DYNAMIC_ACM = 'KUBEVIRT_DYNAMIC_ACM';
-export const FLAG_DISALLOWED_KUBEVIRT_DYNAMIC_ACM = 'DISALLOWED_KUBEVIRT_DYNAMIC_ACM';
+export {
+  FLAG_DISALLOWED_KUBEVIRT_DYNAMIC_ACM,
+  FLAG_KUBEVIRT_DYNAMIC_ACM,
+} from './acmFlagConstants';
 
 export const CROSS_CLUSTER_MIGRATION_ACTION_ID = 'cross-cluster-migration';
 

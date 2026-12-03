@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import type { ApplicationAwareResourceQuota } from '@kubevirt-utils/resources/quotas/types';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { Alert, AlertActionCloseButton } from '@patternfly/react-core';
 
 import { getQuotaCreateFormYAMLURL, getQuotaEditFormYAMLURL } from '../utils/url';

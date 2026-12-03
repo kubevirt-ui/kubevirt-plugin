@@ -13,7 +13,7 @@ import {
   pickLatestMigMigrationForPlan,
 } from '@kubevirt-utils/resources/migrations/mtc';
 import { isMigrationCompleted } from '@kubevirt-utils/resources/migrations/utils';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sGet, kubevirtK8sListItems } from '@multicluster/k8sRequests';
 

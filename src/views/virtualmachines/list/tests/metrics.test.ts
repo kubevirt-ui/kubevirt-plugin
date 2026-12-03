@@ -29,8 +29,10 @@ const ONE_GIB_IN_BYTES = 1073741824;
 const TWO_GIB_IN_BYTES = 2147483648;
 const ONE_MIB_IN_BYTES = 1048576;
 
-jest.mock('@kubevirt-utils/resources/shared', () => ({
+jest.mock('@kubevirt-utils/resources/shared/maps', () => ({
   getClusterKey: (obj: { cluster?: string }) => obj?.cluster ?? SINGLE_CLUSTER_KEY,
+}));
+jest.mock('@kubevirt-utils/resources/shared/metadata', () => ({
   getName: (obj: { metadata?: { name?: string } }) => obj?.metadata?.name,
   getNamespace: (obj: { metadata?: { namespace?: string } }) => obj?.metadata?.namespace,
 }));

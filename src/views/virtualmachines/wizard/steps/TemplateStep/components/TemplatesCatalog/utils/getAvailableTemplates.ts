@@ -3,7 +3,7 @@ import { type IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubev
 import {
   type ClusterNamespacedResourceMap,
   getResourceFromClusterMap,
-} from '@kubevirt-utils/resources/shared';
+} from '@kubevirt-utils/resources/shared/maps';
 import { BOOT_SOURCE, type Template } from '@kubevirt-utils/resources/template';
 import { getTemplateBootSourceType } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
 import { getCluster } from '@multicluster/helpers/selectors';

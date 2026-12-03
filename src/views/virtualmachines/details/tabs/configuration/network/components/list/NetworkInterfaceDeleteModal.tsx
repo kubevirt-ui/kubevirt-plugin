@@ -5,7 +5,7 @@ import ConfirmActionMessage from '@kubevirt-utils/components/ConfirmActionMessag
 import DeleteModal from '@kubevirt-utils/components/DeleteModal/DeleteModal';
 import { deleteNetworkInterface } from '@kubevirt-utils/components/NetworkInterfaceModal/utils/helpers';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { type NetworkPresentation } from '@kubevirt-utils/resources/vm/utils/network/constants';
 import { Alert, AlertVariant } from '@patternfly/react-core';
 import { isRunning } from '@virtualmachines/utils';

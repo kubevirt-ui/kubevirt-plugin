@@ -10,7 +10,7 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { buildOwnerReference } from '@kubevirt-utils/resources/shared';
+import { buildOwnerReference } from '@kubevirt-utils/resources/shared/ownerReferences';
 import {
   getServicesForVmi,
   getVMILabelForServiceSelector,

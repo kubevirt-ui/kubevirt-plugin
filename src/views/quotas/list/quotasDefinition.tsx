@@ -4,7 +4,11 @@ import type { TableExportColumnConfig } from '@kubevirt-utils/hooks/useDataViewT
 import { ACTIONS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
 import type { ApplicationAwareQuota } from '@kubevirt-utils/resources/quotas/types';
 import { CalculationMethod } from '@kubevirt-utils/resources/quotas/types';
-import { getCreationTimestamp, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import {
+  getCreationTimestamp,
+  getName,
+  getNamespace,
+} from '@kubevirt-utils/resources/shared/metadata';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 
 import { getAdditionalQuotaDisplayValue } from '../utils/getAdditionalQuotaDisplayValue';

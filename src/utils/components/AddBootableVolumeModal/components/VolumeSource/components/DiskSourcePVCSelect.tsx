@@ -6,7 +6,7 @@ import usePVCs from '@kubevirt-utils/hooks/usePVCs';
 import { filterResourcesByAllowedPreferences } from '@kubevirt-utils/resources/bootableresources/preferenceLabelFilter';
 import { getPVCSize } from '@kubevirt-utils/resources/bootableresources/selectors';
 import { getCloneSourceFleetAccessReview } from '@kubevirt-utils/resources/cdi/pvcClonePermission';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { formatQuantityString } from '@kubevirt-utils/utils/units';
 import { type FleetAccessReviewResourceAttributes } from '@stolostron/multicluster-sdk';
 

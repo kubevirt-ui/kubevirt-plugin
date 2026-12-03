@@ -8,7 +8,7 @@ import {
 import KubevirtTable from '@kubevirt-utils/components/KubevirtTable/KubevirtTable';
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import useNamespaceUDN from '@kubevirt-utils/resources/udn/hooks/useNamespaceUDN';
 import { Card, CardBody, CardTitle, Divider } from '@patternfly/react-core';
 

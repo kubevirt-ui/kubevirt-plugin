@@ -1,7 +1,7 @@
 import { type V1Network, type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { deleteNetworkInterface } from '@kubevirt-utils/components/NetworkInterfaceModal/utils/helpers';
 import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { updateNetwork } from '@kubevirt-utils/resources/vm/utils/network/patch';
 import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
 import { getInterfaces, getNetworks } from '@kubevirt-utils/resources/vm/utils/selectors';

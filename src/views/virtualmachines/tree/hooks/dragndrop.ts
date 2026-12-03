@@ -2,7 +2,7 @@ import { VirtualMachineModel } from 'src/views/dashboard-extensions/utils';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { SINGLE_CLUSTER_KEY } from '@kubevirt-utils/resources/constants';
-import { getLabel, getLabels, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getLabel, getLabels, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { escapeJsonPointerToken, isEmpty, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';

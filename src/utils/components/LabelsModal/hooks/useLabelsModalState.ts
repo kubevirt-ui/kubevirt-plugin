@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { logVMLabelsCollectedIfVirtualMachine } from '@kubevirt-utils/extensions/telemetry/labels';
 import { type AutoAppliedLabel } from '@kubevirt-utils/hooks/useAutoAppliedLabels/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getLabels } from '@kubevirt-utils/resources/shared';
+import { getLabels } from '@kubevirt-utils/resources/shared/metadata';
 import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import {
   hasDuplicateKeys,

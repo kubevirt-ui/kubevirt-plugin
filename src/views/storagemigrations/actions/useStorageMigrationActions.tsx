@@ -7,7 +7,8 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { modelToRef } from '@kubevirt-utils/models';
 import { getStorageMigrationPlanModelForKind } from '@kubevirt-utils/resources/migrations/backends';
 import { type MultiNamespaceVirtualMachineStorageMigrationPlan } from '@kubevirt-utils/resources/migrations/constants';
-import { asAccessReview, getResourceUrl } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import {
   type Action,
   type ExtensionHook,

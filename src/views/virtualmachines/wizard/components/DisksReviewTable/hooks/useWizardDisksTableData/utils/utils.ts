@@ -11,7 +11,7 @@ import {
   getPVCSize,
   getPVCStorageClassName,
 } from '@kubevirt-utils/resources/bootableresources/selectors';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getBootDisk,
   getDataVolumeTemplates,

@@ -5,7 +5,7 @@ import { type SimplifiedAlerts } from '@kubevirt-utils/components/AlertsCard/uti
 import { createAlertKey } from '@kubevirt-utils/components/AlertsCard/utils/utils';
 import { KUBEVIRT } from '@kubevirt-utils/constants/constants';
 import { getAlertsBasePath } from '@kubevirt-utils/constants/prometheus';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { type PrometheusRulesResponse } from '@kubevirt-utils/types/prometheus';
 import { generateAlertId, labelsToParams } from '@kubevirt-utils/utils/prometheus';
 import {

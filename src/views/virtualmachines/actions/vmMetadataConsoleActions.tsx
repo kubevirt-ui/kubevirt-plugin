@@ -7,7 +7,8 @@ import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/Mo
 import { logVMConsoleOpened } from '@kubevirt-utils/extensions/telemetry/dashboard';
 import { TELEMETRY_CONSOLE_SESSION_TYPE } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
 import { VirtualMachineInstanceSubresourcesModel } from '@kubevirt-utils/models';
-import { asAccessReview, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getVMSSHSecretName } from '@kubevirt-utils/resources/vm';
 import { isEmpty, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';

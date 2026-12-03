@@ -8,7 +8,8 @@ import {
   type V1beta1VirtualMachineClusterInstancetype,
   type V1beta1VirtualMachineInstancetype,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getClusterKey, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getClusterKey } from '@kubevirt-utils/resources/shared/maps';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { useAccessibleResources } from '@virtualmachines/search/hooks/useAccessibleResources';
 import { type InstanceTypeMapper } from '@virtualmachines/utils/mappers';
 

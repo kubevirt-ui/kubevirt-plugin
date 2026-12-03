@@ -8,7 +8,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/console';
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getVMStatuses, vmStatusIcon } from '@kubevirt-utils/resources/vm/vmStatuses/utils/utils';
 import { getVMINodeName } from '@kubevirt-utils/resources/vmi';
 import { isEmpty } from '@kubevirt-utils/utils/utils';

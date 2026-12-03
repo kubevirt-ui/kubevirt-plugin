@@ -8,7 +8,7 @@ import SidebarEditorSwitch from '@kubevirt-utils/components/SidebarEditor/Sideba
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { useLastNamespacePath } from '@kubevirt-utils/hooks/useLastNamespacePath';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getACMTemplateListURL,
   isDeprecatedTemplate,

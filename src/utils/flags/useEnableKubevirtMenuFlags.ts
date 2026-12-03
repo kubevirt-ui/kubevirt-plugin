@@ -1,3 +1,7 @@
+/**
+ * Early MF flag expose: keep this module free of shared barrels and cross-expose imports.
+ * Side effects that need heavy deps must use dynamic import() only.
+ */
 import { VirtualMachineClusterInstancetypeModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { VirtualMachineClusterPreferenceModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { VirtualMachineInstancetypeModel } from '@kubevirt-ui-ext/kubevirt-api/console';
@@ -17,7 +21,7 @@ import {
   FLAG_KUBEVIRT_QUOTAS,
 } from './consts';
 
-const useEnableKubevirtMenuFlags = (setFeatureFlag: SetFeatureFlag): void => {
+export const useEnableKubevirtMenuFlags = (setFeatureFlag: SetFeatureFlag): void => {
   const [namespace] = useActiveNamespace();
 
   const [canShowClusterInstancetypes] = useAccessReview({
@@ -54,5 +58,3 @@ const useEnableKubevirtMenuFlags = (setFeatureFlag: SetFeatureFlag): void => {
   setFeatureFlag(FLAG_KUBEVIRT_INSTANCETYPES, canShowInstancetypes || canShowClusterInstancetypes);
   setFeatureFlag(FLAG_KUBEVIRT_QUOTAS, canShowQuotas);
 };
-
-export default useEnableKubevirtMenuFlags;

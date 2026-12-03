@@ -7,7 +7,7 @@ import {
 import type { V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import { DEFAULT_PREFERENCE_LABEL } from '@kubevirt-utils/constants/instancetypes-and-preferences';
 import { hasUserPreference } from '@kubevirt-utils/resources/bootableresources/helpers';
-import { getLabel, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getLabel, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { ResourceLink } from '@openshift-console/dynamic-plugin-sdk';
 
 type DataSourcePreferenceLinkProps = {

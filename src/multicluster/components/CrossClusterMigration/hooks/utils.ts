@@ -8,7 +8,7 @@ import {
   type V1beta1StorageMap,
 } from '@forklift-ui/types';
 import { type modelToGroupVersionKind } from '@kubevirt-utils/models';
-import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { getRandomChars, isEmpty, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { kubevirtK8sDelete } from '@multicluster/k8sRequests';
 

@@ -2,8 +2,10 @@ import { useCallback } from 'react';
 import produce from 'immer';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getTemplateVirtualMachineObject, type Template } from '@kubevirt-utils/resources/template';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
+
+import { getTemplateVirtualMachineObject } from '../utils/selectors';
+import { type Template } from '../utils/types';
 
 const useTemplateVMSubmit = (
   template: Template,
