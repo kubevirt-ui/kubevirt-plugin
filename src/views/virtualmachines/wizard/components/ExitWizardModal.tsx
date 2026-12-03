@@ -30,14 +30,20 @@ const ExitWizardModal: FC<ExitWizardModalProps> = ({
   const { t } = useKubevirtTranslation();
 
   return (
-    <Modal className={className} isOpen={isOpen} onClose={onClose} variant={ModalVariant.small}>
+    <Modal
+      className={className}
+      data-test="exit-wizard-modal"
+      isOpen={isOpen}
+      onClose={onClose}
+      variant={ModalVariant.small}
+    >
       <ModalHeader title={title ?? t('Exit VirtualMachine creation?')} titleIconVariant="warning" />
       <ModalBody>{t("If you leave now, any information you've entered won't be saved.")}</ModalBody>
       <ModalFooter>
-        <Button onClick={onExit} variant="primary">
+        <Button data-test="exit-wizard-exit-without-saving" onClick={onExit} variant="primary">
           {t('Exit without saving')}
         </Button>
-        <Button onClick={onClose} variant="link">
+        <Button data-test="exit-wizard-continue-creating" onClick={onClose} variant="link">
           {continueButtonText ?? t('Continue creating')}
         </Button>
       </ModalFooter>

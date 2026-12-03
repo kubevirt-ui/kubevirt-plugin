@@ -46,16 +46,26 @@ export default class VmWizardNavigationComponent extends BaseComponent {
 
   // ── Exit wizard modal ──────────────────────────────────────────────
   private readonly _exitModal = this.page
-    .locator('.pf-v6-c-modal-box')
-    .filter({ hasText: 'Exit VirtualMachine creation?' });
+    .getByTestId('exit-wizard-modal')
+    .or(
+      this.page
+        .locator('.pf-v6-c-modal-box')
+        .filter({ hasText: 'Exit VirtualMachine creation?' }),
+    );
 
-  private readonly _exitModalExitButton = this._exitModal.getByRole('button', {
-    name: 'Exit without saving',
-  });
+  private readonly _exitModalExitButton = this._exitModal
+    .getByTestId('exit-wizard-exit-without-saving')
+    .or(this._exitModal.getByRole('button', { name: 'Exit without saving' }));
 
-  private readonly _exitModalContinueButton = this._exitModal.getByRole('button', {
-    name: 'Continue creating',
-  });
+  private readonly _exitModalContinueButton = this._exitModal
+    .getByTestId('exit-wizard-continue-creating')
+    .or(this._exitModal.getByRole('button', { name: 'Continue creating' }));
+
+  private readonly _wizardCancelButton = this.locator(
+    '.vm-creation-wizard [data-test="wizard-cancel-button"]',
+  ).or(
+    this.locator('.pf-v6-c-wizard button.pf-v6-c-button.pf-m-link:has-text("Cancel")').first(),
+  );
 
   constructor(page: Page) {
     super(page);
@@ -81,9 +91,10 @@ export default class VmWizardNavigationComponent extends BaseComponent {
   }
 
   async cancelWizard(): Promise<void> {
-    await this.robustClick(
-      this.locator('.pf-v6-c-wizard button.pf-v6-c-button.pf-m-link:has-text("Cancel")').first(),
-    );
+    await this.clickCancelButton();
+    if (await this.isExitModalVisible()) {
+      await this.clickExitWithoutSaving();
+    }
     await this._wizardContainer.first().waitFor({
       state: 'hidden',
       timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
@@ -91,9 +102,67 @@ export default class VmWizardNavigationComponent extends BaseComponent {
   }
 
   async clickCancelButton(): Promise<void> {
-    await this.robustClick(
-      this.locator('.pf-v6-c-wizard button.pf-v6-c-button.pf-m-link:has-text("Cancel")').first(),
-    );
+    await this.robustClick(this._wizardCancelButton.first());
+  }
+
+  /**
+   * Clicks a Virtualization-perspective sidebar nav item without waiting for URL change
+   * (exit modal may block). Expands the Cluster section when targeting Overview.
+   */
+  async clickSidebarNavExpectingExitModal(
+    navTestId: 'cluster-overview-nav-item' | 'bootablevolumes-nav-item',
+  ): Promise<void> {
+    const sidebarToggle = this.page.getByRole('button', { name: 'Side navigation toggle' });
+    if (await sidebarToggle.isVisible().catch(() => false)) {
+      const sidebar = this.locator('.pf-v6-c-page__sidebar');
+      const collapsed = await sidebar.evaluate((el) => el.classList.contains('pf-m-collapsed'));
+      if (collapsed) {
+        await this.robustClick(sidebarToggle);
+      }
+    }
+
+    if (navTestId === 'cluster-overview-nav-item') {
+      const clusterSection = this.testId('cluster-virt-perspective-nav-item');
+      const sectionVisible = await clusterSection
+        .waitFor({ state: 'visible', timeout: TestTimeouts.DEFAULT })
+        .then(() => true)
+        .catch(() => false);
+      if (sectionVisible) {
+        const overviewAlreadyVisible = await this.testId(navTestId)
+          .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
+          .catch(() => false);
+        if (!overviewAlreadyVisible) {
+          await this.robustClick(clusterSection);
+        }
+      }
+    }
+
+    const navItem = this.testId(navTestId);
+    await navItem.waitFor({ state: 'visible', timeout: TestTimeouts.DEFAULT });
+    await navItem.scrollIntoViewIfNeeded().catch(() => undefined);
+    await this.robustClick(navItem);
+  }
+
+  async verifyRedirectedToOverview(): Promise<boolean> {
+    try {
+      await this.page.waitForURL(/\/dashboards(?:\?|$)|virtualization-overview/i, {
+        timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async verifyRedirectedToBootableVolumes(): Promise<boolean> {
+    try {
+      await this.page.waitForURL(/\/bootablevolumes(?:\?|$)/i, {
+        timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
+      });
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   async clickContinueCreating(): Promise<void> {

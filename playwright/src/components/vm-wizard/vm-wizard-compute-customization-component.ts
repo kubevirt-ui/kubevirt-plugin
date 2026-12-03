@@ -5,7 +5,7 @@ import {
   setVsockSwitchEnabled,
 } from '@/utils/vsock-switch';
 import { TestTimeouts } from '@/utils/test-config';
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 type VirtIORecommendationKind = 'disk' | 'network';
 
@@ -1088,6 +1088,24 @@ export default class VmWizardComputeCustomizationComponent extends BaseComponent
       .catch(() => false);
   }
 
+  /** Returns the value cell text for a labels-table row keyed by `key`, or null if missing. */
+  async getLabelValueFromTable(key: string): Promise<string | null> {
+    const table = this._roleTabpanel.getByTestId('labels-card-table');
+    await table.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
+
+    const row = table.locator('tbody tr').filter({
+      has: this.page.locator('td').filter({ hasText: key }).first(),
+    });
+    const visible = await row
+      .first()
+      .isVisible({ timeout: TestTimeouts.SHORT_WAIT })
+      .catch(() => false);
+    if (!visible) return null;
+
+    const value = await row.first().locator('td').nth(1).textContent();
+    return value?.trim() ?? null;
+  }
+
   async isLabelTableDeleteDisabled(key: string): Promise<boolean> {
     const deleteButton = this._roleTabpanel.getByTestId(`delete-labels-${key}`);
     await deleteButton.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
@@ -1110,6 +1128,45 @@ export default class VmWizardComputeCustomizationComponent extends BaseComponent
     await this.robustClick(addButton);
     await this.metadataDialog().waitFor({
       state: 'visible',
+      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
+    });
+  }
+
+  /** Opens Labels modal, fills the empty row (or adds one), and saves. */
+  async addLabelInModalAndSave(key: string, value: string): Promise<void> {
+    await this.selectCustomizationTab('Labels and annotations');
+    await this.openLabelsModal();
+
+    const dialog = this.metadataDialog();
+    // Modal opens with one empty row when there are no labels — do not add another
+    // empty row or Save stays disabled (hasEmptyKeys).
+    let keyInput = dialog.getByTestId('label-key-input').last().locator('input');
+    const keyInputVisible = await keyInput
+      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
+      .catch(() => false);
+    if (!keyInputVisible) {
+      await this.robustClick(dialog.getByRole('button', { exact: true, name: 'Add label' }));
+      keyInput = dialog.getByTestId('label-key-input').last().locator('input');
+    }
+
+    await keyInput.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
+    await keyInput.fill(key);
+
+    const valueInput = dialog.getByLabel('label value').last();
+    await valueInput.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
+    await valueInput.fill(value);
+
+    const saveButton = dialog.getByTestId('save-button');
+    await expect
+      .poll(async () => !(await saveButton.isDisabled()), {
+        message: 'Labels modal Save should enable after filling key and value',
+        timeout: TestTimeouts.UI_ACTION_COMPLETE,
+      })
+      .toBe(true);
+
+    await this.robustClick(saveButton);
+    await dialog.waitFor({
+      state: 'hidden',
       timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
     });
   }

@@ -6,7 +6,7 @@
 - **Route folder:** `tests/vm-wizard/`
 - **Feature Area:** Tier1 / Tier2 — VM creation wizard
 - **Latest version:** CNV 5.1.0
-- **Latest update:** 2026-10-14
+- **Latest update:** 2026-12-03
 - **Document Status:** Approved
 
 ## 2. Introduction
@@ -61,6 +61,10 @@ Automated E2E coverage for console routes under `tests/vm-wizard/`.
 ### create-vm-wizard-step-navigation-persistence
 
 ### create-vm-wizard-exit-modal
+
+### create-vm-wizard-exit-modal-dirty-triggers
+
+### create-vm-wizard-exit-sidebar-navigation
 
 ---
 
@@ -910,15 +914,30 @@ Automated E2E coverage for console routes under `tests/vm-wizard/`.
 
 **Spec file:** `tests/vm-wizard/create-vm-wizard-exit-modal.spec.ts`
 **Describe:** `VM Creation Wizard — Exit modal guards unsaved changes` — **Tags:** @tier1, @catalog-wizard, @adminOnly, @route-vm-wizard
-**Allure:** suite `VM Creation Wizard`, feature `Tier 1`
+**Allure:** suite `VM Creation Wizard`, feature `Tier 1`, tags include `@CNV-97287`
 
 ---
 
-### `001`: No exit modal when navigating away from a clean wizard
+### `001`: Wizard header close button is hidden
+
+- **Objective:** Verify the PatternFly wizard header close (X) control is hidden so users exit via Cancel (and the exit modal when dirty).
+- **Target version:** CNV 5.1.0
+- **Jira References:** CNV-97287, CNV-97288
+- **Pre-conditions:** None
+- **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
+
+| Step | Action                                         | Expected Result                  |
+| :--- | :--------------------------------------------- | :------------------------------- |
+| 1    | Navigate to VMs list, open the creation wizard | Wizard opens                     |
+| 2    | Assert the wizard header close button          | Close (X) control is not visible |
+
+---
+
+### `002`: No exit modal when navigating away from a clean wizard
 
 - **Objective:** Verify that cancelling the wizard without modifying any fields does not trigger the exit confirmation modal.
 - **Target version:** CNV 5.1.0
-- **Jira References:** CNV-97288
+- **Jira References:** CNV-97287, CNV-97288
 - **Pre-conditions:** None
 - **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
 
@@ -930,11 +949,11 @@ Automated E2E coverage for console routes under `tests/vm-wizard/`.
 
 ---
 
-### `002`: Exit modal appears when cancelling a dirty wizard
+### `003`: Exit modal appears when cancelling a dirty wizard
 
 - **Objective:** Verify that the exit confirmation modal is displayed when cancelling the wizard after modifying a field.
 - **Target version:** CNV 5.1.0
-- **Jira References:** CNV-97288
+- **Jira References:** CNV-97287, CNV-97288
 - **Pre-conditions:** None
 - **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
 
@@ -947,11 +966,11 @@ Automated E2E coverage for console routes under `tests/vm-wizard/`.
 
 ---
 
-### `003`: Clicking "Exit without saving" discards changes and navigates away
+### `004`: Clicking "Exit without saving" discards changes and navigates away
 
 - **Objective:** Verify that clicking "Exit without saving" in the exit modal discards form data and navigates the user back to the VM list.
 - **Target version:** CNV 5.1.0
-- **Jira References:** CNV-97288
+- **Jira References:** CNV-97287, CNV-97288
 - **Pre-conditions:** None
 - **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
 
@@ -964,11 +983,11 @@ Automated E2E coverage for console routes under `tests/vm-wizard/`.
 
 ---
 
-### `004`: Clicking "Continue creating" keeps the wizard open with changes intact
+### `005`: Clicking "Continue creating" keeps the wizard open with changes intact
 
 - **Objective:** Verify that clicking "Continue creating" dismisses the exit modal and preserves the entered form data.
 - **Target version:** CNV 5.1.0
-- **Jira References:** CNV-97288
+- **Jira References:** CNV-97287, CNV-97288
 - **Pre-conditions:** None
 - **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
 
@@ -981,11 +1000,11 @@ Automated E2E coverage for console routes under `tests/vm-wizard/`.
 
 ---
 
-### `005`: Browser reload shows native beforeunload dialog on a dirty wizard
+### `006`: Browser reload shows native beforeunload dialog on a dirty wizard
 
 - **Objective:** Verify that reloading the page while the wizard has unsaved changes triggers the browser's native "Changes you made may not be saved" dialog.
 - **Target version:** CNV 5.1.0
-- **Jira References:** CNV-97288
+- **Jira References:** CNV-97287, CNV-97288
 - **Pre-conditions:** None
 - **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
 
@@ -997,11 +1016,11 @@ Automated E2E coverage for console routes under `tests/vm-wizard/`.
 
 ---
 
-### `006`: Browser back button triggers exit modal on a dirty wizard
+### `007`: Browser back button triggers exit modal on a dirty wizard
 
 - **Objective:** Verify that pressing the browser back button while the wizard has unsaved changes displays the exit confirmation modal.
 - **Target version:** CNV 5.1.0
-- **Jira References:** CNV-97288
+- **Jira References:** CNV-97287, CNV-97288
 - **Pre-conditions:** None
 - **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
 
@@ -1013,11 +1032,11 @@ Automated E2E coverage for console routes under `tests/vm-wizard/`.
 
 ---
 
-### `007`: Successful VM creation completes without showing the exit modal
+### `008`: Successful VM creation completes without showing the exit modal
 
 - **Objective:** Verify that completing the wizard flow and creating a VM does not trigger the exit modal.
 - **Target version:** CNV 5.1.0
-- **Jira References:** CNV-97288
+- **Jira References:** CNV-97287, CNV-97288
 - **Pre-conditions:** The `rhel9-server-small` template is available in the catalog.
 - **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
 
@@ -1028,5 +1047,101 @@ Automated E2E coverage for console routes under `tests/vm-wizard/`.
 | 3    | Click through remaining steps and click Create VirtualMachine             | VM creation starts                                  |
 | 4    | Verify redirect to VM details page                                        | User is on the VM details page, no exit modal shown |
 | 5    | Verify the VM exists via API                                              | VM resource exists in the namespace                 |
+
+---
+
+### Module: `create-vm-wizard-exit-modal-dirty-triggers.spec.ts`
+
+**Spec file:** `tests/vm-wizard/create-vm-wizard-exit-modal-dirty-triggers.spec.ts`
+**Describe:** `VM Creation Wizard — Exit modal dirty triggers` — **Tags:** @tier1, @catalog-wizard, @adminOnly, @route-vm-wizard
+**Allure:** suite `VM Creation Wizard`, feature `Tier 1`, tags include `@CNV-97287`
+
+---
+
+### `001`: Exit modal appears after generating a VM name
+
+- **Objective:** Verify generating a VM name (NameInput `shouldDirty` path) marks the form dirty and Cancel shows the exit modal.
+- **Target version:** CNV 5.1.0
+- **Jira References:** CNV-97287
+- **Pre-conditions:** None
+- **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
+
+| Step | Action                   | Expected Result         |
+| :--- | :----------------------- | :---------------------- |
+| 1    | Open the creation wizard | Wizard opens            |
+| 2    | Click Generate name      | Name field is populated |
+| 3    | Click Cancel             | Exit modal appears      |
+
+---
+
+### `002`: Exit modal appears after selecting a clone source VM
+
+- **Objective:** Verify selecting a clone source VM marks the form dirty and Cancel shows the exit modal.
+- **Target version:** CNV 5.1.0
+- **Jira References:** CNV-97287
+- **Pre-conditions:** A halted source VM exists in the test namespace.
+- **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
+
+| Step | Action                                       | Expected Result    |
+| :--- | :------------------------------------------- | :----------------- |
+| 1    | Open wizard, select Clone, go to Source step | Source step opens  |
+| 2    | Select the source VM                         | Form becomes dirty |
+| 3    | Click Cancel                                 | Exit modal appears |
+
+---
+
+### `003`: Continue creating preserves customization folder label after exit modal
+
+- **Objective:** Verify editing the folder label on Labels and annotations (shouldDirty metadata path), then Continue creating, keeps the wizard open with the label intact.
+- **Target version:** CNV 5.1.0
+- **Jira References:** CNV-97287
+- **Pre-conditions:** None
+- **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
+
+| Step | Action                                        | Expected Result                         |
+| :--- | :-------------------------------------------- | :-------------------------------------- |
+| 1    | Advance Custom configuration to Customization | Customization step visible              |
+| 2    | Add `vm.openshift.io/folder` label and save   | Label appears in the labels table       |
+| 3    | Cancel → Continue creating                    | Wizard stays open; folder label remains |
+
+---
+
+### Module: `create-vm-wizard-exit-sidebar-navigation.spec.ts`
+
+**Spec file:** `tests/vm-wizard/create-vm-wizard-exit-sidebar-navigation.spec.ts`
+**Describe:** `VM Creation Wizard — Exit modal on sidebar navigation` — **Tags:** @tier2, @catalog-wizard, @adminOnly, @route-vm-wizard
+**Allure:** suite `VM Creation Wizard`, feature `Tier 2`, tags include `@CNV-97287`
+
+---
+
+### `001`: Sidebar leave shows exit modal and Continue creating keeps the wizard
+
+- **Objective:** Verify in-app sidebar navigation (`pushState`) while dirty shows the exit modal, and Continue creating preserves form data.
+- **Target version:** CNV 5.1.0
+- **Jira References:** CNV-97287
+- **Pre-conditions:** None
+- **Tags:** `@tier2`, `@catalog-wizard`, `@adminOnly`
+
+| Step | Action                                            | Expected Result                      |
+| :--- | :------------------------------------------------ | :----------------------------------- |
+| 1    | Open wizard, fill VM name                         | Form is dirty                        |
+| 2    | Expand Virtualization nav, click Bootable volumes | Exit modal appears                   |
+| 3    | Click Continue creating                           | Wizard stays open; name is preserved |
+
+---
+
+### `002`: Sidebar leave Exit without saving navigates to Bootable volumes
+
+- **Objective:** Verify confirming exit after a sidebar leave closes the wizard and lands on Bootable volumes.
+- **Target version:** CNV 5.1.0
+- **Jira References:** CNV-97287
+- **Pre-conditions:** None
+- **Tags:** `@tier2`, `@catalog-wizard`, `@adminOnly`
+
+| Step | Action                                            | Expected Result                           |
+| :--- | :------------------------------------------------ | :---------------------------------------- |
+| 1    | Open wizard, fill VM name                         | Form is dirty                             |
+| 2    | Expand Virtualization nav, click Bootable volumes | Exit modal appears                        |
+| 3    | Click Exit without saving                         | Wizard closes; Bootable volumes URL loads |
 
 ---

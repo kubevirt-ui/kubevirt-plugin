@@ -11,6 +11,7 @@ dist
 # Playwright - ignore all test results (artifacts, traces, reports)
 playwright/test-results/
 allure-results/
+junit-results/
 playwright/.auth/
 .playwright-mcp
 .playwright-cli/
