@@ -8,11 +8,11 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type VolumeSnapshotKind } from '@kubevirt-utils/components/SelectSnapshot/types';
 import { type PaginationState } from '@kubevirt-utils/hooks/usePagination/utils/types';
-import {
-  type ClusterNamespacedResourceMap,
-  type NamespacedResourceMap,
-  type ResourceMap,
-} from '@kubevirt-utils/resources/shared';
+import type {
+  ClusterNamespacedResourceMap,
+  NamespacedResourceMap,
+  ResourceMap,
+} from '@kubevirt-utils/resources/shared/maps';
 import { type ThSortType } from '@patternfly/react-table/dist/esm/components/Table/base/types';
 import {
   type BootableVolumeSortCriterion,

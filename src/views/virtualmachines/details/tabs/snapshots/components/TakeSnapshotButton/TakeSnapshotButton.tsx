@@ -6,7 +6,7 @@ import HidableTooltip from '@kubevirt-utils/components/HidableTooltip/HidableToo
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import SnapshotModal from '@kubevirt-utils/components/SnapshotModal/SnapshotModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { asAccessReview } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 import { getNoPermissionTooltipContent } from '@kubevirt-utils/utils/utils';
 import { ListPageCreateButton } from '@openshift-console/dynamic-plugin-sdk';
 import { Button, ButtonVariant } from '@patternfly/react-core';

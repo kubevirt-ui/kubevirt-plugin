@@ -5,7 +5,7 @@ import { Link } from 'react-router';
 import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import type { V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getResourceUrl } from '@kubevirt-utils/resources/shared';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import type { PrometheusResponse } from '@openshift-console/dynamic-plugin-sdk';
 import { Button, ButtonVariant, Content, ContentVariants, Popover } from '@patternfly/react-core';
 

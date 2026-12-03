@@ -8,7 +8,7 @@ import { type PreferenceOption } from '@kubevirt-utils/components/AddBootableVol
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { type NamespacedResourceMap, type ResourceMap } from '@kubevirt-utils/resources/shared';
+import type { NamespacedResourceMap, ResourceMap } from '@kubevirt-utils/resources/shared/maps';
 import { Skeleton } from '@patternfly/react-core';
 import { type ThSortType } from '@patternfly/react-table/dist/esm/components/Table/base/types';
 import {

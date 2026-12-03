@@ -4,7 +4,7 @@ import { useFormContext } from 'react-hook-form';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useProjectResources from '@kubevirt-utils/hooks/useProjectResources';
 import { modelToGroupVersionKind, ProjectModel } from '@kubevirt-utils/models';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { ResourceIcon } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Alert,

@@ -6,7 +6,7 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getDisplayName } from '@kubevirt-utils/resources/shared';
+import { getDisplayName } from '@kubevirt-utils/resources/shared/metadata';
 import { type Template, updateTemplate } from '@kubevirt-utils/resources/template';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 

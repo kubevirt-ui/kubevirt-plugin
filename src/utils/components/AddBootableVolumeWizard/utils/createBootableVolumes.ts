@@ -20,7 +20,7 @@ import {
 } from '@kubevirt-utils/components/AddBootableVolumeModal/consts';
 import type { CdiUploadDataFn } from '@kubevirt-utils/hooks/useCDIUpload/types';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 import type { BootableVolumeWizardFormValues } from '../form/types';

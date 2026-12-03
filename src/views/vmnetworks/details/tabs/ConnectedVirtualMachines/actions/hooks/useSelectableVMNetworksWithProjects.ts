@@ -5,7 +5,7 @@ import { getVMNetworkProjects } from 'src/views/vmnetworks/utils';
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import useProjectResources from '@kubevirt-utils/hooks/useProjectResources';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 
 import type { VMNetworkWithProjects } from '../types';
 

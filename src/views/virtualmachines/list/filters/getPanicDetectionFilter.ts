@@ -5,7 +5,7 @@ import {
   type KubevirtFilter,
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { getVMStatus } from '@kubevirt-utils/resources/shared';
+import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import { OS_NAME_LABELS } from '@kubevirt-utils/resources/template';
 import { hasConfiguredPanicDevices } from '@kubevirt-utils/resources/vm';
 import { getOSLabel } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';

@@ -10,7 +10,7 @@ import {
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getDescription, getName } from '@kubevirt-utils/resources/shared';
+import { getDescription, getName } from '@kubevirt-utils/resources/shared/metadata';
 
 import { updateDescription } from '../utils/utils';
 

@@ -5,7 +5,8 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getAnnotations, getLabels, getName, getVMStatus } from '@kubevirt-utils/resources/shared';
+import { getAnnotations, getLabels, getName } from '@kubevirt-utils/resources/shared/metadata';
+import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import { VM_TEMPLATE_ANNOTATION } from '@kubevirt-utils/resources/vm';
 import { type K8sResourceKind } from '@openshift-console/dynamic-plugin-sdk';
 import {

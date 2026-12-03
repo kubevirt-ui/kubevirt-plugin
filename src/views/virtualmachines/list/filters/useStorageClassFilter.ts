@@ -6,7 +6,7 @@ import {
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getVMStorageClasses } from '@kubevirt-utils/resources/vm/utils/getVMStorageClasses';
 import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
 import type { PVCMapper } from '@virtualmachines/utils/mappers';

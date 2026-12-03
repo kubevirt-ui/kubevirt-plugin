@@ -1,6 +1,6 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getLabel, getLabels } from '@kubevirt-utils/resources/shared';
+import { getLabel, getLabels } from '@kubevirt-utils/resources/shared/metadata';
 import { updateLabels } from '@virtualmachines/details/tabs/configuration/details/utils/utils';
 
 import { VM_DELETION_PROTECTION_LABEL } from './constants';

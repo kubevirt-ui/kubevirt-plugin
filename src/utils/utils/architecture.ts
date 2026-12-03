@@ -1,5 +1,5 @@
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 export const ARCHITECTURE_ID = 'architecture';

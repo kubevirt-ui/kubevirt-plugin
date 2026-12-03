@@ -11,7 +11,7 @@ import {
   type OnSetFilters,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import useKubevirtDataViewFilters from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/useKubevirtDataViewFilters';
-import { type ResourceMap } from '@kubevirt-utils/resources/shared';
+import type { ResourceMap } from '@kubevirt-utils/resources/shared/maps';
 import {
   OS_NAME_TYPES,
   type Template,

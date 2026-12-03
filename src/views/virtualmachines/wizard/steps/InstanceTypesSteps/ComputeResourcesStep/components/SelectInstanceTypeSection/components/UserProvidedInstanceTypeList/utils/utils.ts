@@ -2,7 +2,7 @@ import { type V1beta1VirtualMachineClusterInstancetype } from '@kubevirt-ui-ext/
 import { INSTANCETYPE_DESCRIPTION_ANNOTATION } from '@kubevirt-utils/components/AddBootableVolumeModal/components/VolumeMetadata/components/InstanceTypeDrilldownSelect/utils/constants';
 import { isRedHatInstanceType } from '@kubevirt-utils/components/AddBootableVolumeModal/components/VolumeMetadata/components/InstanceTypeDrilldownSelect/utils/utils';
 import { VirtualMachineInstancetypeModelRef } from '@kubevirt-utils/models';
-import { getAnnotation, getDescription } from '@kubevirt-utils/resources/shared';
+import { getAnnotation, getDescription } from '@kubevirt-utils/resources/shared/metadata';
 import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 
 import { type InstanceTypes } from './types';

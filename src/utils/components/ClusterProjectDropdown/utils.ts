@@ -1,5 +1,5 @@
 import { isSystemNamespace } from '@kubevirt-utils/resources/namespace/helper';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 export const extractName = (resource: K8sResourceCommon): string => getName(resource);

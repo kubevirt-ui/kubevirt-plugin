@@ -6,7 +6,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import type { TableExportColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { ACTIONS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 
 import { CHECKUPS_COLUMN_KEYS } from '../../utils/constants';

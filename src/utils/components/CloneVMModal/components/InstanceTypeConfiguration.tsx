@@ -5,7 +5,7 @@ import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getInstanceTypeModelFromMatcher } from '@kubevirt-utils/resources/instancetype/helper';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getInstanceTypeMatcher } from '@kubevirt-utils/resources/vm';
 import useInstanceType from '@kubevirt-utils/resources/vm/hooks/useInstanceType';
 import { getCluster } from '@multicluster/helpers/selectors';

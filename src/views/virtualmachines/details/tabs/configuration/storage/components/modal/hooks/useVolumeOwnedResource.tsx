@@ -1,11 +1,11 @@
 import { type V1VirtualMachine, type V1Volume } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type VolumeTypes } from '@kubevirt-utils/components/DiskModal/utils/types';
 import { modelToGroupVersionKind } from '@kubevirt-utils/models';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import {
   buildOwnerReference,
   compareOwnerReferences,
-  getNamespace,
-} from '@kubevirt-utils/resources/shared';
+} from '@kubevirt-utils/resources/shared/ownerReferences';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import { type K8sModel } from '@openshift-console/dynamic-plugin-sdk';

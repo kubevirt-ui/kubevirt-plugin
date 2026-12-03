@@ -1,9 +1,8 @@
-import type { Template } from '@kubevirt-utils/resources/template';
-import {
-  getTemplateVirtualMachineObject,
-  replaceTemplateVM,
-} from '@kubevirt-utils/resources/template';
 import { mountWinDriversToVM } from '@kubevirt-utils/resources/vm/utils/disk/drivers';
+
+import { replaceTemplateVM } from './helpers';
+import { getTemplateVirtualMachineObject } from './selectors';
+import { type Template } from './types';
 
 export const mountWinDriversToTemplate = async (template: Template): Promise<Template> => {
   const virtualMachine = getTemplateVirtualMachineObject(template);

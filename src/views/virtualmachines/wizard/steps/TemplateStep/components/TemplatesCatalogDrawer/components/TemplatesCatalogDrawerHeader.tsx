@@ -1,6 +1,6 @@
 import { type FC } from 'react';
 
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getTemplateName } from '@kubevirt-utils/resources/template/utils/selectors';
 import { CatalogItemHeader } from '@patternfly/react-catalog-view-extension';
 import { DrawerActions, DrawerCloseButton, DrawerHead } from '@patternfly/react-core';

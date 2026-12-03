@@ -3,7 +3,7 @@ import {
   ENACTMENT_STATE_NNCP_LABEL,
   ENACTMENT_STATE_NODE_LABEL,
 } from '@kubevirt-utils/resources/nnce/utils/constants';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 
 export const getEnactmentStatus = (
   nnce: V1beta1NodeNetworkConfigurationEnactment,

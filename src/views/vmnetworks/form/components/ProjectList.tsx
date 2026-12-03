@@ -4,7 +4,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import MultiSelectTypeahead from '@kubevirt-utils/components/MultiSelectTypeahead/MultiSelectTypeahead';
 import { PROJECT_NAME_LABEL_KEY } from '@kubevirt-utils/constants/constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import {
   type K8sResourceCommon,
   type MatchExpression,

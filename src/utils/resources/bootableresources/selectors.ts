@@ -5,7 +5,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import { type IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { type VolumeSnapshotKind } from '@kubevirt-utils/components/SelectSnapshot/types';
-import { getAnnotation } from '@kubevirt-utils/resources/shared';
+import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
 
 import { ADVISED_RESTORE_SIZE_ANNOTATION } from './constants';
 

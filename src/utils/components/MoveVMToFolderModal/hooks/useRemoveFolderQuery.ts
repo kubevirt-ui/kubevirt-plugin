@@ -4,7 +4,7 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import useQuery from '@kubevirt-utils/hooks/useQuery';
 import { useQueryParamsMethods } from '@kubevirt-utils/hooks/useQueryParamsMethods';
 import useVMsInNamespace from '@kubevirt-utils/hooks/useVMsInNamespace';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
 

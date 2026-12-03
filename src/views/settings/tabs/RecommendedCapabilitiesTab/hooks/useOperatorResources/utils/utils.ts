@@ -4,7 +4,7 @@ import {
   PackageManifestModel,
   SubscriptionModel,
 } from '@kubevirt-utils/models';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import {
   type OperatorGroupKind,
   type PackageManifestKind,

@@ -3,7 +3,7 @@ import {
   DEFAULT_PREFERENCE_LABEL,
 } from '@kubevirt-utils/constants/instancetypes-and-preferences';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import { type VMWizardFormValues } from '@virtualmachines/wizard/form/types';
 
 type PreferenceFormValue = VMWizardFormValues['instanceType']['preference'];

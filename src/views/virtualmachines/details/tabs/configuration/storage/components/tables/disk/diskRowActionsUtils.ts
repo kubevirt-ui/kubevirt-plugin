@@ -4,7 +4,7 @@ import {
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { produceVMDisks } from '@kubevirt-utils/components/DiskModal/utils/helpers';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getDataVolumeTemplates, getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
 import {
   hasContainerDisk,

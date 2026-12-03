@@ -1,4 +1,4 @@
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import type { Template } from '@kubevirt-utils/resources/template';
 import { getTemplateModel, isOpenShiftTemplate } from '@kubevirt-utils/resources/template';
 import { getCluster } from '@multicluster/helpers/selectors';

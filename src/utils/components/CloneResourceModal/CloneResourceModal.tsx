@@ -2,7 +2,7 @@ import { type FC, useState } from 'react';
 import produce from 'immer';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { truncateToK8sName } from '@kubevirt-utils/utils/nameGenerators';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
 import { type K8sModel } from '@openshift-console/dynamic-plugin-sdk';

@@ -1,7 +1,7 @@
 import { VirtualMachineModel } from 'src/views/dashboard-extensions/utils';
 
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 
 import useK8sBaseAPIPath from './useK8sBaseAPIPath';

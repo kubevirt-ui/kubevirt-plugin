@@ -4,7 +4,7 @@ import isEqual from 'lodash/isEqual';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type InstanceTypeUnion } from '@kubevirt-utils/resources/instancetype/types';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
 import { getCluster } from '@multicluster/helpers/selectors';
 

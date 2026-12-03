@@ -15,10 +15,14 @@ import type {
 export const exposedModules: ConsolePluginBuildMetadata['exposedModules'] = {
   ConsoleStandAlone: './utils/components/Consoles/ConsoleStandAlone.tsx',
   dashboardExtensions: './utils/extensions/dashboard/index.ts',
+  enableKubevirtDynamicFlag: './utils/flags/enableKubevirtDynamicFlag.ts',
   HardwareDevicesPage: './utils/components/HardwareDevices/HardwareDevicesPage.tsx',
   icons: './utils/icons.tsx',
-  kubevirtFlags: './utils/flags',
   modalProvider: './utils/components/ModalProvider/ModalProvider.tsx',
+  useEnableKubevirtMenuFlags: './utils/flags/useEnableKubevirtMenuFlags.ts',
+  useShowMigrationSectionFLag: './utils/flags/useShowMigrationSectionFlag.ts',
+  useShowResourceSeparatorFlag: './utils/flags/useShowResourceSeparatorFlag.ts',
+  useVirtualizationNavVisibilityFlag: './utils/flags/useVirtualizationNavVisibilityFlag.ts',
 };
 
 export const extensions: EncodedExtension[] = [
@@ -31,20 +35,28 @@ export const extensions: EncodedExtension[] = [
   } as EncodedExtension<ContextProvider>,
   {
     properties: {
-      handler: { $codeRef: 'kubevirtFlags.enableKubevirtDynamicFlag' },
+      handler: { $codeRef: 'enableKubevirtDynamicFlag.enableKubevirtDynamicFlag' },
     },
     type: 'console.flag',
   } as EncodedExtension<FeatureFlag>,
   {
-    properties: { handler: { $codeRef: 'kubevirtFlags.useEnableKubevirtMenuFlags' } },
+    properties: {
+      handler: { $codeRef: 'useEnableKubevirtMenuFlags.useEnableKubevirtMenuFlags' },
+    },
     type: 'console.flag/hookProvider',
   } as EncodedExtension<FeatureFlagHookProvider>,
   {
-    properties: { handler: { $codeRef: 'kubevirtFlags.useVirtualizationNavVisibilityFlag' } },
+    properties: {
+      handler: {
+        $codeRef: 'useVirtualizationNavVisibilityFlag.useVirtualizationNavVisibilityFlag',
+      },
+    },
     type: 'console.flag/hookProvider',
   } as EncodedExtension<FeatureFlagHookProvider>,
   {
-    properties: { handler: { $codeRef: 'kubevirtFlags.useShowResourceSeparatorFlag' } },
+    properties: {
+      handler: { $codeRef: 'useShowResourceSeparatorFlag.useShowResourceSeparatorFlag' },
+    },
     type: 'console.flag/hookProvider',
   } as EncodedExtension<FeatureFlagHookProvider>,
   {

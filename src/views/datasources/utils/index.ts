@@ -2,7 +2,7 @@ import {
   type V1beta1DataImportCron,
   type V1beta1DataSource,
 } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 
 const DATA_SOURCE_CRONJOB_LABEL = 'cdi.kubevirt.io/dataImportCron';
 const DATA_SOURCE_PRIMARY_RESOURCE_LABEL = 'operator-sdk/primary-resource';

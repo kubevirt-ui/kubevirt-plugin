@@ -6,7 +6,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { type EventMessage } from '@kubevirt-utils/hooks/useResourceEvents/utils/types';
 import { getFieldSelector, watchURL } from '@kubevirt-utils/hooks/useResourceEvents/utils/utils';
 import { EventModel } from '@kubevirt-utils/models';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { type EventKind } from '@openshift-console/dynamic-plugin-sdk/lib/api/internal-types';
 import { WSFactory } from '@openshift-console/dynamic-plugin-sdk/lib/utils/k8s/ws-factory';

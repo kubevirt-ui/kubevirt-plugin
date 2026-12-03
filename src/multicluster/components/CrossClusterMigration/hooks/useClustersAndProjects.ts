@@ -5,7 +5,7 @@ import { type EnhancedSelectOptionProps } from '@kubevirt-utils/components/Filte
 import { type ConvertAnyToK8sApiError } from '@kubevirt-utils/errors/errorTypes';
 import useProjects from '@kubevirt-utils/hooks/useProjects';
 import { modelToGroupVersionKind, ProjectModel } from '@kubevirt-utils/models';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { ManagedClusterModel } from '@multicluster/constants';
 import { useFleetClusterNames } from '@stolostron/multicluster-sdk';
 

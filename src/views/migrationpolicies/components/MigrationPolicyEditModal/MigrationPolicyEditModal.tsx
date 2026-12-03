@@ -6,7 +6,7 @@ import { type V1alpha1MigrationPolicy } from '@kubevirt-ui-ext/kubevirt-api/kube
 import FormGroupHelperText from '@kubevirt-utils/components/FormGroupHelperText/FormGroupHelperText';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
 import useClusterParam from '@multicluster/hooks/useClusterParam';

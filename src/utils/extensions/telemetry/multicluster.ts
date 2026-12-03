@@ -1,4 +1,4 @@
-import { eventMonitor } from './telemetry';
+import { eventMonitor } from './eventMonitor';
 import {
   CONSOLE_USED,
   MULTI_CLUSTER_MANAGEMENT_DETECTED,

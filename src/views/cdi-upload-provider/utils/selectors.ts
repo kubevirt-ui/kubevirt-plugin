@@ -8,7 +8,7 @@ import {
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type V1Template } from '@kubevirt-utils/models';
-import { getAnnotations, getLabel, getLabels } from '@kubevirt-utils/resources/shared';
+import { getAnnotations, getLabel, getLabels } from '@kubevirt-utils/resources/shared/metadata';
 import {
   TEMPLATE_BASE_IMAGE_NAME_PARAMETER,
   TEMPLATE_BASE_IMAGE_NAMESPACE_PARAMETER,

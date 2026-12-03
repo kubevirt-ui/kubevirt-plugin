@@ -10,7 +10,7 @@ import {
   filterPreferencesByClusterArchitecture,
   getPreferenceArchitecture,
 } from '@kubevirt-utils/resources/preference/architecture';
-import { getAnnotation, getName } from '@kubevirt-utils/resources/shared';
+import { getAnnotation, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { LINUX, OS_NAME_TYPES, RHEL, WINDOWS } from '@kubevirt-utils/resources/template';
 import { VM_OS_ANNOTATION } from '@kubevirt-utils/resources/vm';
 import { isEmpty } from '@kubevirt-utils/utils/utils';

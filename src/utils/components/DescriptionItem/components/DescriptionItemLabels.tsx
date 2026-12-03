@@ -6,7 +6,7 @@ import MetadataLabels from '@kubevirt-utils/components/MetadataLabels/MetadataLa
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { documentationURL } from '@kubevirt-utils/constants/documentation';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getLabels, getName } from '@kubevirt-utils/resources/shared';
+import { getLabels, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';

@@ -7,7 +7,7 @@ import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getAnnotation, getName } from '@kubevirt-utils/resources/shared';
+import { getAnnotation, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { DESCRIPTION_ANNOTATION } from '@kubevirt-utils/resources/vm';
 import { updateDescription } from '@virtualmachines/details/tabs/configuration/details/utils/utils';
 

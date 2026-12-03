@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 
 import { type V1VirtualMachine } from '@forklift-ui/types';
 import { VirtualMachineModel, VirtualMachineModelGroupVersionKind } from '@kubevirt-utils/models';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import { isHeadlessMode } from '@kubevirt-utils/resources/vm';
 import useVMI from '@kubevirt-utils/resources/vm/hooks/useVMI';
 import { isWindows } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';

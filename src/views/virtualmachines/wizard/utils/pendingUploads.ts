@@ -3,7 +3,7 @@ import type { UseFormGetValues, UseFormSetValue } from 'react-hook-form';
 import { ARCHITECTURES } from '@kubevirt-utils/constants/constants';
 import { getBootableVolumeUploadKey } from '@kubevirt-utils/hooks/useInFlightToast/keys/uploadKeys';
 import type { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getArchitecture } from '@kubevirt-utils/utils/architecture';
 
 import type { VMWizardFormValues } from '../form/types';

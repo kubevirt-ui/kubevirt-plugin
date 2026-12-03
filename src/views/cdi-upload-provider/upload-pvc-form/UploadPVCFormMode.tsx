@@ -3,7 +3,7 @@ import { type Dispatch, type FC, type SetStateAction } from 'react';
 import { type IoK8sApiStorageV1StorageClass } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { initialAccessModes } from '@kubevirt-utils/components/DiskModal/components/utils/modesMapping';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
 import UploadPVCFormAccessMode from './UploadPVCFormAccessMode';
 import UploadPVCFormModeVolumeMode from './UploadPVCFormVolumeMode';

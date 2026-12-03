@@ -1,7 +1,7 @@
 import { DataVolumeModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { notifyDataVolumeDeleted } from '@kubevirt-utils/hooks/useInFlightToast/cancel/notifyDeletedUploadResources';
 import { isK8sNotFoundError } from '@kubevirt-utils/resources/errorStatusChecks';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 import {
   k8sDelete,

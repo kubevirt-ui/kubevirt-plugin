@@ -5,7 +5,7 @@ import {
   queriesToLink,
 } from '@kubevirt-utils/components/Charts/utils/utils';
 import useVMQueries from '@kubevirt-utils/hooks/useVMQueries';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 import type { PrometheusResult } from '@openshift-console/dynamic-plugin-sdk';
 import { PrometheusEndpoint } from '@openshift-console/dynamic-plugin-sdk';

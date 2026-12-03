@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 
 import StateHandler from '@kubevirt-utils/components/StateHandler/StateHandler';
 import useHideYamlTab, { removeYamlTabs } from '@kubevirt-utils/hooks/useHideYamlTab';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { HorizontalNav } from '@openshift-console/dynamic-plugin-sdk';
 
 import CheckupsNotFound from '../../components/CheckupsNotFound';

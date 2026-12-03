@@ -12,12 +12,16 @@ import {
 import { ALL_NAMESPACES, ALL_NAMESPACES_SESSION_KEY } from '@kubevirt-utils/hooks/constants';
 import { k8sBasePath } from '@openshift-console/dynamic-plugin-sdk/lib/utils/k8s/k8s';
 
+import { isEmpty } from './isEmpty';
+
 export * from './errorUtils';
 export * from './ipUtils';
 export * from './matchExpressions';
 export * from './nameGenerators';
 export * from './sessionStorage';
 export * from './sortingUtils';
+
+export { isEmpty };
 
 // JSON Pointer (RFC 6901) requires `/` in keys to be escaped as `~1`
 export const escapeJsonPointerToken = (token: string): string => token.replace(/\//g, '~1');
@@ -34,10 +38,6 @@ export const getValidNamespace = (activeNamespace: string): string =>
 
 export const getNamespacePathSegment = (namespace: string | undefined): string =>
   isAllNamespaces(namespace) ? ALL_NAMESPACES : `ns/${namespace}`;
-
-export const isEmpty = (obj: unknown): boolean =>
-  [Array, Object].includes(((obj || {}) as object).constructor as ArrayConstructor) &&
-  !Object.entries((obj || {}) as object).length;
 
 export const sumObjectValues = (obj: Record<string, number | undefined>): number =>
   Object.values(obj).reduce((acc, val) => acc + (val ?? 0), 0);

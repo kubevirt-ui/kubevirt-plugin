@@ -1,4 +1,4 @@
-import { getAnnotation } from '@kubevirt-utils/resources/shared';
+import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
 import { get } from '@kubevirt-utils/utils/utils';
 import {
   type K8sResourceCommon,

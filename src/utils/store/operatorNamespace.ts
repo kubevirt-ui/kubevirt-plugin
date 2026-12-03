@@ -5,7 +5,7 @@ import {
   OPENSHIFT_CNV,
   OPENSHIFT_OS_IMAGES_NS,
 } from '@kubevirt-utils/constants/constants';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { DEFAULT_OPERATOR_NAMESPACE } from '@kubevirt-utils/utils/utils';
 import { k8sList, type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { signal } from '@preact/signals-react';

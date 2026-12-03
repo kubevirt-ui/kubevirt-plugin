@@ -13,7 +13,7 @@ import KebabToggle from '@kubevirt-utils/components/toggles/KebabToggle';
 import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getStorageCheckupURL } from '@kubevirt-utils/resources/checkups/urls';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { Dropdown, DropdownItem, DropdownList } from '@patternfly/react-core';
 
 import { CHECKUP_URLS } from '../../utils/constants';

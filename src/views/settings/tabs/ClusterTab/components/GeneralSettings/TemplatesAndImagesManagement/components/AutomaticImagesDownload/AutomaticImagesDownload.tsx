@@ -14,7 +14,7 @@ import {
   getEnableCommonBootImageImport,
   getSpecDataImportCronTemplates,
 } from '@kubevirt-utils/resources/hyperconverged/selectors';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 import { Divider, Stack } from '@patternfly/react-core';

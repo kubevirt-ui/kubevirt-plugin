@@ -2,7 +2,7 @@ import { type FC, memo, useState } from 'react';
 
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getDisplayName } from '@kubevirt-utils/resources/shared';
+import { getDisplayName } from '@kubevirt-utils/resources/shared/metadata';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk-internal/lib/extensions/console-types';
 import { TextArea } from '@patternfly/react-core';

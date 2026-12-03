@@ -5,7 +5,8 @@ import { DataVolumeModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1beta1DataVolume } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { PersistentVolumeClaimModel } from '@kubevirt-utils/models';
-import { buildOwnerReference, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { buildOwnerReference } from '@kubevirt-utils/resources/shared/ownerReferences';
 import { getPVC } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
@@ -16,12 +17,13 @@ import { ProgressVariant } from '@patternfly/react-core';
 import { t } from '../useKubevirtTranslation';
 
 import { CDI_BIND_REQUESTED_ANNOTATION } from './consts';
-import { type CDIConfig, UPLOAD_STATUS } from './types';
+import { UPLOAD_STATUS } from './types';
 import { PVCInitError } from './uploadConstants';
 import { createUploadToken, waitForUploadReady } from './uploadHelpers';
 
 export type { CDIConfig } from './types';
 export { UPLOAD_STATUS } from './types';
+export { getUploadProxyURL, getUploadURL } from './uploadProxy';
 
 export const UPLOAD_STATUS_LABELS = {
   [UPLOAD_STATUS.ALLOCATING]: t('Allocating resources, please wait for upload to start.'),
@@ -40,12 +42,6 @@ export const uploadStatusToProgressVariant = {
 };
 
 export { delay, PVCInitError } from './uploadConstants';
-
-export const getUploadProxyURL = (config: CDIConfig): string | undefined =>
-  config?.status?.uploadProxyURL;
-
-export const getUploadURL = (uploadProxyURL: string): string =>
-  `https://${uploadProxyURL}/v1beta1/upload-form-async`;
 
 export const cancelUploadPVC = async (
   name: string,

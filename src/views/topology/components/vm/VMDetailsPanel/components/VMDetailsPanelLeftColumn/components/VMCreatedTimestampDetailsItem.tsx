@@ -5,7 +5,7 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import { timestampFor } from '@kubevirt-utils/components/Timestamp/utils/datetime';
 import useCurrentTime from '@kubevirt-utils/hooks/useCurrentTime';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getCreationTimestamp } from '@kubevirt-utils/resources/shared';
+import { getCreationTimestamp } from '@kubevirt-utils/resources/shared/metadata';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { Timestamp } from '@openshift-console/dynamic-plugin-sdk';
 import { pluralize } from '@patternfly/react-core';

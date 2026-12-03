@@ -3,7 +3,7 @@ import {
   PROXY_ALLOWED_NAMESPACES_PATH,
   PROXY_KUBEVIRT_URL,
 } from '@kubevirt-utils/hooks/useKubevirtDataPod/utils/constants';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { consoleFetch, type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { type FleetAccessReviewResourceAttributes } from '@stolostron/multicluster-sdk';
 

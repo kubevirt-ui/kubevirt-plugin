@@ -5,7 +5,7 @@ import {
   getMaxSuffixLength,
   getMaxVMNameLength,
 } from '@kubevirt-utils/components/SnapshotModal/utils/utils';
-import { getLongestNameLength } from '@kubevirt-utils/resources/shared';
+import { getLongestNameLength } from '@kubevirt-utils/resources/shared/metadata';
 import { isDNS1123Label } from '@kubevirt-utils/utils/validation';
 
 type UseSuffixValidationResult = {

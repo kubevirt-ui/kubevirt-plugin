@@ -4,7 +4,8 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { VirtualMachineModel } from '@kubevirt-utils/models';
-import { asAccessReview, getName } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { type ClusterUserDefinedNetworkKind } from '@kubevirt-utils/resources/udn/types';
 import { type Action } from '@openshift-console/dynamic-plugin-sdk';
 

@@ -5,7 +5,8 @@ import { useNavigate } from 'react-router';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
-import { getName, getResourceUrl } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import {
   getGroupVersionKindForResource,
   type K8sResourceCommon,

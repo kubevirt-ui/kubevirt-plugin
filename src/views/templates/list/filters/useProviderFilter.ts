@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import type { KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import type { TemplateOrRequest } from '@kubevirt-utils/resources/template';
 import {
   isOpenShiftTemplate,

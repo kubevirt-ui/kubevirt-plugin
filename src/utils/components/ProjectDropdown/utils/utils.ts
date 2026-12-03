@@ -5,7 +5,7 @@ import { type EnhancedSelectOptionProps } from '@kubevirt-utils/components/Filte
 import { type ConsoleBookmarks } from '@kubevirt-utils/hooks/consoleUserSettings/types';
 import { ALL_PROJECTS } from '@kubevirt-utils/hooks/constants';
 import { isSystemNamespace } from '@kubevirt-utils/resources/namespace/helper';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 type UpdateBookmarks = (bookmarks: ConsoleBookmarks) => Promise<ConsoleBookmarks>;

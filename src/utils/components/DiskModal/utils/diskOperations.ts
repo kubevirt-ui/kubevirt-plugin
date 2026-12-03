@@ -5,7 +5,7 @@ import {
   type V1DataVolumeTemplateSpec,
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sGet } from '@multicluster/k8sRequests';
 import { updateDisks } from '@virtualmachines/details/tabs/configuration/details/utils/utils';

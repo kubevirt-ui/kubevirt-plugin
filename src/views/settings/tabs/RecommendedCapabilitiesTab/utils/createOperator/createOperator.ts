@@ -5,7 +5,7 @@ import {
   OperatorGroupModel,
   SubscriptionModel,
 } from '@kubevirt-utils/models';
-import { getLabels, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getLabels, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import {
   InstallPlanApproval,
   type K8sResourceKind,

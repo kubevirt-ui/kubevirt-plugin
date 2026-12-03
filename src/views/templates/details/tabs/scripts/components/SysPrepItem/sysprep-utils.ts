@@ -10,8 +10,8 @@ import {
   removeSysprepConfig,
   UNATTEND,
 } from '@kubevirt-utils/components/SysprepModal/sysprep-utils';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getTemplateVirtualMachineObject,
   isOpenShiftTemplate,

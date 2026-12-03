@@ -10,7 +10,7 @@ import {
   convertResourceArrayToMap,
   type NamespacedResourceMap,
   type ResourceMap,
-} from '@kubevirt-utils/resources/shared';
+} from '@kubevirt-utils/resources/shared/maps';
 
 type UsePreferencesData = (
   cluster: string | undefined,

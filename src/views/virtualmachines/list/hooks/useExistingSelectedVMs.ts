@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { SINGLE_CLUSTER_KEY } from '@kubevirt-utils/resources/constants';
-import { convertResourceArrayToMapWithCluster } from '@kubevirt-utils/resources/shared';
+import { convertResourceArrayToMapWithCluster } from '@kubevirt-utils/resources/shared/maps';
 import { useSignals } from '@preact/signals-react/runtime';
 
 import { selectedVMs } from '../selectedVMs';

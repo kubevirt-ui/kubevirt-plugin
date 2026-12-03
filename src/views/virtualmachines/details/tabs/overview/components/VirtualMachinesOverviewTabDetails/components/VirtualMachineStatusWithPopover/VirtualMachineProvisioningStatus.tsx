@@ -2,7 +2,7 @@ import type { FC, ReactNode } from 'react';
 
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getVMStatus } from '@kubevirt-utils/resources/shared';
+import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import { Content, Popover, PopoverPosition, Progress, ProgressSize } from '@patternfly/react-core';
 
 import useProvisioningPercentage from '../../../../../../../../../utils/resources/vm/hooks/useProvisioningPercentage';

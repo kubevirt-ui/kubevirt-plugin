@@ -1,6 +1,6 @@
 import { VirtualMachineInstancetypeModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { getInstanceTypeModelFromMatcher } from '@kubevirt-utils/resources/instancetype/helper';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getTemplateVirtualMachineObject, type Template } from '@kubevirt-utils/resources/template';
 import { getInstanceTypeMatcher } from '@kubevirt-utils/resources/vm';
 

@@ -8,7 +8,7 @@ import {
   getPVCStorageClassName,
   getVolumeSnapshotStorageClass,
 } from '@kubevirt-utils/resources/bootableresources/selectors';
-import { getAnnotation, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getAnnotation, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { ANNOTATIONS } from '@kubevirt-utils/resources/template';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { ARCHITECTURE_ID } from '@kubevirt-utils/utils/architecture';

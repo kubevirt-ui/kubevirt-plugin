@@ -7,7 +7,7 @@ import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/Mo
 import MoveBulkVMToFolderModal from '@kubevirt-utils/components/MoveVMToFolderModal/MoveBulkVMsToFolderModal';
 import RunStrategyModal from '@kubevirt-utils/components/RunStrategyModal/RunStrategyModal';
 import { updateRunStrategy } from '@kubevirt-utils/components/RunStrategyModal/utils';
-import { haveSameCluster, haveSameNamespace } from '@kubevirt-utils/resources/shared';
+import { haveSameCluster, haveSameNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
 import {
   getEffectiveRunStrategy,

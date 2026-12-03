@@ -6,7 +6,7 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
 export const VMI_ID_LABEL = 'vmi.kubevirt.io/id';
 export const VM_NAME_LABEL = 'vm.kubevirt.io/name';

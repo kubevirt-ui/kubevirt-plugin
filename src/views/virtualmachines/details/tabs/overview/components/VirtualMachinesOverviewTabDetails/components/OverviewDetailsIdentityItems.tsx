@@ -8,7 +8,8 @@ import type { SimplifiedAlert } from '@kubevirt-utils/components/AlertsCard/util
 import ArchitectureLabel from '@kubevirt-utils/components/ArchitectureLabel/ArchitectureLabel';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getLabel, getName, getVMStatus } from '@kubevirt-utils/resources/shared';
+import { getLabel, getName } from '@kubevirt-utils/resources/shared/metadata';
+import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import { getArchitecture } from '@kubevirt-utils/resources/vm';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { Timestamp } from '@openshift-console/dynamic-plugin-sdk';

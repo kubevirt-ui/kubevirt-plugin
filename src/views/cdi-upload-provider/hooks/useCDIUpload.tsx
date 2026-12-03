@@ -3,7 +3,7 @@ import axios from 'axios';
 
 import { CDIConfigModelRef } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type CDIConfig } from '@kubevirt-utils/hooks/useCDIUpload/types';
-import { getUploadProxyURL } from '@kubevirt-utils/hooks/useCDIUpload/utils';
+import { getUploadProxyURL } from '@kubevirt-utils/hooks/useCDIUpload/uploadProxy';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { useK8sWatchResource, type WatchK8sResource } from '@openshift-console/dynamic-plugin-sdk';
 
@@ -18,7 +18,7 @@ const resource: WatchK8sResource = {
   namespaced: false,
 };
 
-const useCDIUpload = (): CDIUploadContextProps => {
+export const useCDIUpload = (): CDIUploadContextProps => {
   const { t } = useKubevirtTranslation();
   const [cdiConfig, configLoaded, configError] = useK8sWatchResource<CDIConfig>(resource) as [
     CDIConfig,

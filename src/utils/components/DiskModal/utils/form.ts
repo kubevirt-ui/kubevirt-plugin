@@ -5,7 +5,7 @@ import {
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { isExpandableSpecVM } from '@kubevirt-utils/resources/instancetype/helper';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getBootDisk,
   getDataVolumeTemplates,

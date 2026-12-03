@@ -10,7 +10,7 @@ import useKubevirtHyperconvergeConfiguration, {
 } from '@kubevirt-utils/hooks/useKubevirtHyperconvergeConfiguration';
 import { getHyperConvergedModelFromResource } from '@kubevirt-utils/resources/hyperconverged/model';
 import { getHyperconvergedConfiguration } from '@kubevirt-utils/resources/hyperconverged/selectors';
-import { getAnnotations } from '@kubevirt-utils/resources/shared';
+import { getAnnotations } from '@kubevirt-utils/resources/shared/metadata';
 import {
   PASS_IP_STACK_MIGRATION_GATE,
   PASST_ANNOTATION,

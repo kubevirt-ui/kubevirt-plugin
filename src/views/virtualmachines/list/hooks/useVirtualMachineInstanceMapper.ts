@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { VirtualMachineInstanceModelGroupVersionKind } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getClusterKey } from '@kubevirt-utils/resources/shared';
+import { getClusterKey } from '@kubevirt-utils/resources/shared/maps';
 import { useAccessibleResources } from '@virtualmachines/search/hooks/useAccessibleResources';
 import { type VMIMapper } from '@virtualmachines/utils/mappers';
 

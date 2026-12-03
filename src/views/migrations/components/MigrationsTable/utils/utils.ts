@@ -6,7 +6,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import DurationOption from '@kubevirt-utils/components/DurationOption/DurationOption';
 import { type PaginationState } from '@kubevirt-utils/hooks/usePagination/utils/types';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { vmimStatuses } from '@kubevirt-utils/resources/vmim/statuses';
 
 export type MigrationTableDataLayout = {

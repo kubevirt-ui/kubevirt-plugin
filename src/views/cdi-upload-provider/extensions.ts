@@ -37,7 +37,7 @@ export const extensions: EncodedExtension[] = [
   {
     properties: {
       provider: { $codeRef: 'contextProvider.CDIUploadProvider' },
-      useValueHook: { $codeRef: 'useCDIUpload' },
+      useValueHook: { $codeRef: 'useCDIUpload.useCDIUpload' },
     },
     type: 'console.context-provider',
   } as EncodedExtension<ContextProvider>,

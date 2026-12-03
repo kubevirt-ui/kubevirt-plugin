@@ -8,7 +8,8 @@ import {
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
 import { appendBootableVolumeContext } from '@kubevirt-utils/resources/bootableresources/constants';
-import { getName, getNamespace, getResourceUrl, getUID } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
+import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { getFleetBootableVolumesURL, getMulticlusterSearchURL, getVMURL } from '@multicluster/urls';
 

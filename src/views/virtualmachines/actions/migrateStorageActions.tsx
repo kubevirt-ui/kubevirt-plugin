@@ -16,7 +16,7 @@ import {
   STORAGE_MIGRATION_API,
   type StorageMigrationAPI,
 } from '@kubevirt-utils/resources/migrations/constants';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getNoPermissionTooltipContent } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import VirtualMachineMigrateModal from '@virtualmachines/actions/components/VirtualMachineMigration/VirtualMachineMigrationModal';

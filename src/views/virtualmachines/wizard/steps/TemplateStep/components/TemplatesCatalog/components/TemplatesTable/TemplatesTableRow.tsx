@@ -5,7 +5,7 @@ import { type V1beta1VirtualMachineClusterPreference } from '@kubevirt-ui-ext/ku
 import ArchitectureLabel from '@kubevirt-utils/components/ArchitectureLabel/ArchitectureLabel';
 import TemplateCPUMemoryDisplay from '@kubevirt-utils/components/TemplateCPUMemoryDisplay/TemplateCPUMemoryDisplay';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getAnnotation, getName, getUID } from '@kubevirt-utils/resources/shared';
+import { getAnnotation, getName, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import {
   ANNOTATIONS,
   getTemplateCategoryDisplay,

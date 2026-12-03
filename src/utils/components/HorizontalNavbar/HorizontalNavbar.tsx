@@ -6,7 +6,7 @@ import { VirtualMachineModel } from 'src/views/dashboard-extensions/utils';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { logVMDetailTabViewed } from '@kubevirt-utils/extensions/telemetry/dashboard';
 import { type VMDetailTabTelemetry } from '@kubevirt-utils/extensions/telemetry/utils/types';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { isVMWizardURL } from '@multicluster/urls';
 import { Badge } from '@patternfly/react-core';

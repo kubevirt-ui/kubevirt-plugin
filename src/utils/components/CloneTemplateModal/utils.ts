@@ -8,7 +8,7 @@ import {
   type V1beta1DataVolumeSourcePVC,
   type V1DataVolumeTemplateSpec,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getTemplateVirtualMachineObject,
   isOpenShiftTemplate,

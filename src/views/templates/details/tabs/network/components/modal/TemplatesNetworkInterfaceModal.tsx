@@ -6,8 +6,8 @@ import {
   createInterface,
   createNetwork,
 } from '@kubevirt-utils/components/NetworkInterfaceModal/utils/helpers';
-import { getName } from '@kubevirt-utils/resources/shared';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import {
   getTemplateModel,
   getTemplateVirtualMachineObject,

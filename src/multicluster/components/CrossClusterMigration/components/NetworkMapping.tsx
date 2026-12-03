@@ -6,7 +6,7 @@ import { type EnhancedSelectOptionProps } from '@kubevirt-utils/components/Filte
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { modelToGroupVersionKind } from '@kubevirt-utils/models';
 import { type NetworkAttachmentDefinitionKind } from '@kubevirt-utils/resources/nad/types';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 
 import { POD_NETWORK_TYPE } from '../constants';
 import { getNetworkDestinationSelectValue, getNetworkMapRowId } from '../mappingDisplayUtils';

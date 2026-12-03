@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { modelToGroupVersionKind, modelToRef, StorageClassModel } from '@kubevirt-utils/models';
-import { asAccessReview } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 import {
   type Action,
   type ExtensionHook,

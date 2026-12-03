@@ -7,7 +7,6 @@ import {
   getInstanceTypeMemory,
 } from '@kubevirt-utils/resources/instancetype/selectors';
 import { type InstanceTypeUnion } from '@kubevirt-utils/resources/instancetype/types';
-import { type Template } from '@kubevirt-utils/resources/template';
 import {
   type CPUMemoryDisplayOptions,
   type CPUMemoryDisplayValue,
@@ -23,6 +22,7 @@ import {
   getTemplateVirtualMachineObject,
 } from './selectors';
 import { findInstanceTypeForTemplate, isTemplateWithInstanceType } from './templateInstanceType';
+import { type Template } from './types';
 
 export type TemplateCPUMemoryDisplayOptions = CPUMemoryDisplayOptions & {
   instanceTypes?: InstanceTypeUnion[];

@@ -5,7 +5,7 @@ import {
   VolumeSnapshotModel,
 } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { filterResourcesByAllowedPreferences } from '@kubevirt-utils/resources/bootableresources/preferenceLabelFilter';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 
 import { type VolumeSnapshotKind } from './types';

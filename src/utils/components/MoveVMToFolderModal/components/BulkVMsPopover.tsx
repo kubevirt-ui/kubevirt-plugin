@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { Stack, StackItem } from '@patternfly/react-core';
 
 type BulkVMsPopoverProps = {

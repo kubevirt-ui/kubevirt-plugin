@@ -15,7 +15,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type VolumeSnapshotKind } from '@kubevirt-utils/components/SelectSnapshot/types';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { type ClusterNamespacedResourceMap } from '@kubevirt-utils/resources/shared';
+import type { ClusterNamespacedResourceMap } from '@kubevirt-utils/resources/shared/maps';
 import { type WizardStepProps, type WizardStepType } from '@patternfly/react-core';
 import { type VMWizardStep } from '@virtualmachines/wizard/utils/constants';
 

@@ -3,7 +3,7 @@ import { type FC } from 'react';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import useOutdatedVirtioDrivers from '@kubevirt-utils/resources/vm/utils/virtio-drivers/useOutdatedVirtioDrivers';
 import { hasOutdatedVirtioDrivers } from '@kubevirt-utils/resources/vm/utils/virtio-drivers/utils';
 import { YellowExclamationTriangleIcon } from '@openshift-console/dynamic-plugin-sdk';

@@ -3,7 +3,7 @@ import {
   getClusterNamespaceNameKey,
   getName,
   getNamespace,
-} from '@kubevirt-utils/resources/shared';
+} from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 
 export const UPLOAD_KEY_PREFIX = {

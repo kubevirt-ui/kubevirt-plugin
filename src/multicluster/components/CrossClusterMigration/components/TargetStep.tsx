@@ -9,7 +9,7 @@ import {
   getTargetNamespace,
   getTargetProviderName,
 } from '@kubevirt-utils/resources/plan/selectors';
-import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Bullseye, Form, Split, SplitItem, Title } from '@patternfly/react-core';

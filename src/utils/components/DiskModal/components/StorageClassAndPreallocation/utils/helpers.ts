@@ -6,7 +6,7 @@ import {
   isVirtDefaultStorageClass,
 } from '@kubevirt-utils/hooks/useDefaultStorage/utils';
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getAnnotation, getName } from '@kubevirt-utils/resources/shared';
+import { getAnnotation, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { DESCRIPTION_ANNOTATION } from '@kubevirt-utils/resources/vm';
 
 export const getDefaultStorageClass = (

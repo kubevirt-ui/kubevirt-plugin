@@ -10,7 +10,8 @@ import ActionsDropdown from '@kubevirt-utils/components/ActionsDropdown/ActionsD
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getClusterKey, getName } from '@kubevirt-utils/resources/shared';
+import { getClusterKey } from '@kubevirt-utils/resources/shared/maps';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
 import { isJobRunning } from '../../utils';
 import { useAllRunningSelfValidationJobs } from '../hooks/useAllRunningSelfValidationJobs';

@@ -14,7 +14,8 @@ import {
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { deleteSecret } from '@kubevirt-utils/resources/secret/utils';
-import { compareOwnerReferences, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { compareOwnerReferences } from '@kubevirt-utils/resources/shared/ownerReferences';
 import { getDataVolumeTemplates } from '@kubevirt-utils/resources/vm';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import {

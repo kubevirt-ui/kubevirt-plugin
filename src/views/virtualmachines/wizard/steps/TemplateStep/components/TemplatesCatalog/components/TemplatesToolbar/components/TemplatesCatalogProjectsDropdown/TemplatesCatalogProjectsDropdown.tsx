@@ -4,7 +4,7 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { modelToGroupVersionKind, ProjectModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import InlineFilterSelect from '@kubevirt-utils/components/FilterSelect/InlineFilterSelect';
 import { ALL_PROJECTS } from '@kubevirt-utils/hooks/constants';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { type VMWizardFormValues } from '@virtualmachines/wizard/form/types';

@@ -11,7 +11,7 @@ import {
   STORAGE_MIGRATION_API,
   type StorageMigrationAPI,
 } from '@kubevirt-utils/resources/migrations/constants';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getNoPermissionTooltipContent, isEmpty } from '@kubevirt-utils/utils/utils';
 import { MTV_MIGRATION_NAMESPACE } from '@multicluster/components/CrossClusterMigration/constants';
 import CrossClusterMigration from '@multicluster/components/CrossClusterMigration/CrossClusterMigration';

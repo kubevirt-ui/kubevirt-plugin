@@ -2,7 +2,7 @@ import { type FC } from 'react';
 
 import { INSTANCETYPE_ICON_PF } from '@kubevirt-utils/components/AddBootableVolumeModal/components/VolumeMetadata/components/InstanceTypeDrilldownSelect/utils/constants';
 import DynamicPfIcon from '@kubevirt-utils/components/DynamicPfIcon/DynamicPfIcon';
-import { getLabel, getName, getNamespace } from '@kubevirt-utils/resources/shared';
+import { getLabel, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import {
   getGroupVersionKindForResource,

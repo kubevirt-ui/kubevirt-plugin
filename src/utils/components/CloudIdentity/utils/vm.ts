@@ -6,7 +6,7 @@ import {
   type V1VirtualMachineInstance,
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getLabel } from '@kubevirt-utils/resources/shared';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import { ensurePath, isEmpty } from '@kubevirt-utils/utils/utils';
 
 import { DEFAULT_SERVICE_ACCOUNT_NAME } from '../constants/constants';

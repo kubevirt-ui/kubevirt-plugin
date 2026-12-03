@@ -9,7 +9,7 @@ import CloneResourceModal from '@kubevirt-utils/components/CloneResourceModal/Cl
 import DeleteModal from '@kubevirt-utils/components/DeleteModal/DeleteModal';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { asAccessReview } from '@kubevirt-utils/resources/shared';
+import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 import { type Action, k8sDelete, useK8sModel } from '@openshift-console/dynamic-plugin-sdk';
 
 type UseClusterPreferenceActionsProviderValues = [Action[], boolean];

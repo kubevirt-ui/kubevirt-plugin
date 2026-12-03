@@ -7,7 +7,7 @@ import { SidebarEditorProvider } from '@kubevirt-utils/components/SidebarEditor/
 import { VMEditPermissionProvider } from '@kubevirt-utils/components/VMEditPermissionContext/VMEditPermissionContext';
 import { TELEMETRY_RESOURCE_TYPE } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
 import { VirtualMachineModel } from '@kubevirt-utils/models';
-import { getName } from '@kubevirt-utils/resources/shared';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import useEditVMAccessReview from '@kubevirt-utils/resources/vm/hooks/useEditVMAccessReview';
 import useInstanceTypeExpandSpec from '@kubevirt-utils/resources/vm/hooks/useInstanceTypeExpandSpec';
 import { getVMURL } from '@multicluster/urls';

@@ -1,6 +1,6 @@
 import type { ApplicationAwareQuota, QuotaStatus } from '@kubevirt-utils/resources/quotas/types';
 import { CalculationMethod } from '@kubevirt-utils/resources/quotas/types';
-import { getNamespace } from '@kubevirt-utils/resources/shared';
+import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { SortByDirection } from '@patternfly/react-table';
 
 import {
