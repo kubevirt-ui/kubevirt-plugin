@@ -211,9 +211,12 @@ const validateAffectsVersions = (issue: JiraIssue): ValidationCheck => {
   };
 };
 
+const isBugIssue = (issue: JiraIssue): boolean =>
+  issue.fields.issuetype.name.toLowerCase() === 'bug';
+
 /**
- * Validate story points, fix version, component, activity type, priority, severity, and affects
- * versions on a Jira ticket.
+ * Validate story points, fix version, component, activity type, priority, severity, and (for bugs)
+ * affects versions on a Jira ticket.
  */
 export const validateTicket = async (
   jira: JiraClient,
@@ -263,7 +266,9 @@ export const validateTicket = async (
 
   checks.push(validatePriority(issue));
   checks.push(validateSeverity(issue, discoveredFields.severityFieldId ?? undefined));
-  checks.push(validateAffectsVersions(issue));
+  if (isBugIssue(issue)) {
+    checks.push(validateAffectsVersions(issue));
+  }
 
   return checks;
 };
