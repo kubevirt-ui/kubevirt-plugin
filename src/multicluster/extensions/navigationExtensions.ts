@@ -81,7 +81,6 @@ export const navigationExtensions: EncodedExtension[] = [
     properties: {
       id: 'acm-separator-1',
       insertAfter: 'bootablevolumes-virt-perspective',
-      insertBefore: 'instancetype-virt-perspective',
       perspective: PERSPECTIVES.FLEET_VIRTUALIZATION,
       testID: 'acm-separator-1',
     },
@@ -106,7 +105,6 @@ export const navigationExtensions: EncodedExtension[] = [
     properties: {
       id: 'acm-separator-2',
       insertAfter: 'instancetype-virt-perspective',
-      insertBefore: 'migrationpolicies-virt-perspective',
       perspective: PERSPECTIVES.FLEET_VIRTUALIZATION,
       testID: 'acm-separator-2',
     },

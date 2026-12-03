@@ -39,7 +39,7 @@ export const resourceSectionNavItems: EncodedExtension[] = [
       },
       href: '/k8s/cluster/virtualmachine-networks',
       id: NAV_ID.VM_NETWORKS,
-      insertAfter: NAV_ID.INSTANCE_TYPES,
+      insertAfter: [NAV_ID.INSTANCE_TYPES, NAV_ID.SEPARATOR_1],
       name: '%plugin__kubevirt-plugin~Virtual machine networks%',
       prefixNamespaced: false,
       section: VIRT_SECTION_ID,
