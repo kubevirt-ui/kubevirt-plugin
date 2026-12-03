@@ -521,9 +521,9 @@ Automated E2E coverage for console routes under `tests/vm-wizard/`.
 ### `002`: VirtIO recommendation alert does NOT appear for RHEL template
 
 - **Objective:** Verify that a RHEL9 template does not show VirtIO recommendation alerts on the
-  Storage or Network customization tabs.
+  Storage or Network customization tabs, or on Review and create.
 - **Target version:** CNV 5.1.0
-- **Jira References:** CNV-96180
+- **Jira References:** CNV-96180, CNV-92677
 - **Pre-conditions:** `rhel9-server-small` is available in the catalog, and the user can create
   namespaces.
 - **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
@@ -535,6 +535,7 @@ Automated E2E coverage for console routes under `tests/vm-wizard/`.
 | 3    | Select `rhel9-server-small` and continue                                               | The wizard advances to Customization                                      |
 | 4    | Open the Storage tab                                                                   | The VirtIO disk recommendation alert is not visible                       |
 | 5    | Open the Network tab                                                                   | The VirtIO network recommendation alert is not visible                    |
+| 6    | Continue to Review and create                                                          | Review disk and network VirtIO alerts are not visible                     |
 
 ---
 
@@ -596,6 +597,29 @@ Automated E2E coverage for console routes under `tests/vm-wizard/`.
 | 5    | Click Switch all to VirtIO and wait for the disk alert to disappear                    | The `rootdisk` interface value is `virtio`                                                          |
 | 6    | Continue to Review and create the VM                                                   | Review is visible; the console redirects to VM details                                              |
 | 7    | Read the VM name from the URL, confirm the VM exists, and read the VMI `rootdisk` bus  | The VM name is non-empty, the VM exists in the isolated namespace, and the VMI disk bus is `virtio` |
+
+---
+
+### `006`: Review VirtIO alerts appear for Windows and deep-links open Storage/Network
+
+- **Objective:** Verify that Review and create shows separate Non-VirtIO disk and network alerts for
+  a Windows template, that Review storage / Review network open the matching Customization tabs, and
+  that the Review alerts disappear after switching interfaces to VirtIO.
+- **Target version:** CNV 5.1.0
+- **Jira References:** CNV-92677
+- **Pre-conditions:** `windows2k22-server-medium` is available in the catalog, and the user can create
+  namespaces.
+- **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
+
+| Step | Action                                                                                     | Expected Result                                                                                  |
+| :--- | :----------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| 1    | Create an isolated namespace and open the create VM wizard from the namespaced VM list     | The creation wizard is visible                                                                   |
+| 2    | Select From Template, generate a VM name, and continue                                     | From Template is selected and the wizard advances to the template catalog                        |
+| 3    | Select `windows2k22-server-medium`, continue, open Storage, leave Non-VirtIO, and continue | Customization disk VirtIO alert is visible; wizard advances to Review                            |
+| 4    | Observe Review VirtIO alerts                                                               | Disk and network Review alerts are both visible                                                  |
+| 5    | Click Review storage                                                                       | Customization opens on the Storage tab with the disk Switch all to VirtIO alert still visible    |
+| 6    | Continue to Review and click Review network                                                | Customization opens on the Network tab with the network Switch all to VirtIO alert still visible |
+| 7    | Switch network and disk interfaces to VirtIO, then return to Review                        | Review disk and network VirtIO alerts are not visible                                            |
 
 ---
 

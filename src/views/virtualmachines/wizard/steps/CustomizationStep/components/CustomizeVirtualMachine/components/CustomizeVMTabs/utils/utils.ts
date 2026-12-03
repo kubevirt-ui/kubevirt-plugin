@@ -15,9 +15,22 @@ export const getActiveTabFromLocation = (
   const hash = getTargetTab(location);
   if (!hash) return undefined;
 
-  const [tabFromHash, elementId] = hash.includes(COLON) ? hash.split(COLON) : [null, hash];
-  const targetTab = tabFromHash ?? searchItems.find((item) => item.element.id === elementId)?.tab;
+  // #tab:elementId — search deep-link that may highlight a section
+  if (hash.includes(COLON)) {
+    const [tabFromHash] = hash.split(COLON);
+    if (tabFromHash && tabs.some((tab) => tab.name === tabFromHash)) {
+      return tabFromHash;
+    }
+    return undefined;
+  }
 
+  // #tab — select tab without highlighting a section
+  if (tabs.some((tab) => tab.name === hash)) {
+    return hash;
+  }
+
+  // #elementId — legacy element-only deep-link
+  const targetTab = searchItems.find((item) => item.element.id === hash)?.tab;
   if (!targetTab || !tabs.some((tab) => tab.name === targetTab)) {
     return undefined;
   }
@@ -27,3 +40,7 @@ export const getActiveTabFromLocation = (
 
 export const getWizardSearchUrlPath = (tab: string, elementId: string, pathname: string): string =>
   `${pathname}${HASH}${tab}${COLON}${elementId}`;
+
+/** Tab-only deep-link with no section id, so SearchItem titles are not highlighted. */
+export const getWizardTabUrlPath = (tab: string, pathname: string): string =>
+  `${pathname}${HASH}${tab}${COLON}`;

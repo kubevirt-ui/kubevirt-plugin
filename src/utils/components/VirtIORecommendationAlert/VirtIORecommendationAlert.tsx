@@ -8,15 +8,24 @@ import { Alert, AlertActionLink } from '@patternfly/react-core';
 
 import { getVirtIORecommendations, type VirtIORecommendationKind } from './virtioUtils';
 
+type VirtIORecommendationPrimaryAction = {
+  label: string;
+  onClick: () => void;
+};
+
 type VirtIORecommendationAlertProps = {
   kind: VirtIORecommendationKind;
-  onSwitchToVirtio: (updatedVM: V1VirtualMachine) => void;
+  onSwitchToVirtio?: (updatedVM: V1VirtualMachine) => void;
+  primaryAction?: VirtIORecommendationPrimaryAction;
+  titleHeadingLevel?: 'h2' | 'h3';
   vm: V1VirtualMachine;
 };
 
 const VirtIORecommendationAlert: FC<VirtIORecommendationAlertProps> = ({
   kind,
   onSwitchToVirtio,
+  primaryAction,
+  titleHeadingLevel = 'h3',
   vm,
 }) => {
   const { t } = useKubevirtTranslation();
@@ -27,12 +36,21 @@ const VirtIORecommendationAlert: FC<VirtIORecommendationAlertProps> = ({
     return null;
   }
 
+  const handlePrimaryAction = (): void => {
+    if (primaryAction) {
+      primaryAction.onClick();
+      return;
+    }
+
+    onSwitchToVirtio?.(recommendation.switchToVirtio(vm));
+  };
+
   return (
     <Alert
       actionLinks={
         <>
-          <AlertActionLink onClick={() => onSwitchToVirtio(recommendation.switchToVirtio(vm))}>
-            {t('Switch all to VirtIO')}
+          <AlertActionLink onClick={handlePrimaryAction}>
+            {primaryAction?.label ?? t('Switch all to VirtIO')}
           </AlertActionLink>
           <ExternalLink
             ariaLabel={t('Learn more about VirtIO drivers (opens in a new tab)')}
@@ -42,7 +60,7 @@ const VirtIORecommendationAlert: FC<VirtIORecommendationAlertProps> = ({
         </>
       }
       className="pf-v6-u-mb-md"
-      component="h3"
+      component={titleHeadingLevel}
       isInline
       isLiveRegion
       title={recommendation.title}

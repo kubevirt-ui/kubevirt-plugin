@@ -1304,15 +1304,42 @@ export default class VmWizardComputeCustomizationComponent extends BaseComponent
       : 'Non-VirtIO network interfaces detected';
   }
 
+  private reviewVirtioAlertActionLabel(kind: VirtIORecommendationKind): string {
+    return kind === 'disk' ? 'Review storage' : 'Review network';
+  }
+
   virtioRecommendationAlert(kind: VirtIORecommendationKind) {
     return this._roleTabpanel
       .locator('.pf-v6-c-alert.pf-m-info')
       .filter({ hasText: this.virtioRecommendationAlertTitle(kind) });
   }
 
+  /** Review-step alerts use "Review storage/network" actions (not Switch all to VirtIO). */
+  reviewVirtioRecommendationAlert(kind: VirtIORecommendationKind) {
+    return this.locator('.pf-v6-c-wizard .pf-v6-c-alert.pf-m-info')
+      .filter({ hasText: this.virtioRecommendationAlertTitle(kind) })
+      .filter({
+        has: this.page.getByRole('button', { name: this.reviewVirtioAlertActionLabel(kind) }),
+      });
+  }
+
   async isVirtioRecommendationAlertVisible(kind: VirtIORecommendationKind): Promise<boolean> {
     try {
       await this.virtioRecommendationAlert(kind).waitFor({
+        state: 'visible',
+        timeout: TestTimeouts.SHORT_WAIT,
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async isReviewVirtioRecommendationAlertVisible(
+    kind: VirtIORecommendationKind,
+  ): Promise<boolean> {
+    try {
+      await this.reviewVirtioRecommendationAlert(kind).waitFor({
         state: 'visible',
         timeout: TestTimeouts.SHORT_WAIT,
       });
@@ -1329,11 +1356,44 @@ export default class VmWizardComputeCustomizationComponent extends BaseComponent
     await this.robustClick(switchButton);
   }
 
+  async clickReviewVirtioAlertLink(kind: VirtIORecommendationKind): Promise<void> {
+    const alert = this.reviewVirtioRecommendationAlert(kind);
+    await alert.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
+    const link = alert.getByRole('button', { name: this.reviewVirtioAlertActionLabel(kind) });
+    await this.robustClick(link);
+  }
+
   async waitForVirtioAlertToDisappear(kind: VirtIORecommendationKind): Promise<void> {
     await this.virtioRecommendationAlert(kind).waitFor({
       state: 'hidden',
       timeout: TestTimeouts.UI_ACTION_COMPLETE,
     });
+  }
+
+  async waitForReviewVirtioAlertToDisappear(kind: VirtIORecommendationKind): Promise<void> {
+    await this.reviewVirtioRecommendationAlert(kind).waitFor({
+      state: 'hidden',
+      timeout: TestTimeouts.UI_ACTION_COMPLETE,
+    });
+  }
+
+  async isCustomizationTabSelected(
+    tabName:
+      | 'Details'
+      | 'Storage'
+      | 'Network'
+      | 'Scheduling'
+      | 'SSH'
+      | 'Initial run'
+      | 'Labels and annotations',
+  ): Promise<boolean> {
+    try {
+      const tab = this.page.getByRole('tab', { name: tabName, selected: true });
+      await tab.waitFor({ state: 'visible', timeout: TestTimeouts.SHORT_WAIT });
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   async getDiskInterfaceValueInWizard(diskName: string): Promise<string> {

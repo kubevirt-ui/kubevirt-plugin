@@ -124,6 +124,141 @@ test.describe(
         const networkAlert =
           await vmWizardComputePage.isVirtioRecommendationAlertVisible('network');
         expect(networkAlert, 'No VirtIO network alert for RHEL template').toBe(false);
+
+        await vmWizardNavigationPage.clickNext();
+      });
+
+      await test.step('Step 4: Review — verify no VirtIO alerts', async () => {
+        const reviewVisible = await vmWizardComputePage.verifyReviewStepVisible();
+        expect(reviewVisible, 'Review step should be visible').toBe(true);
+
+        const reviewDiskAlert =
+          await vmWizardComputePage.isReviewVirtioRecommendationAlertVisible('disk');
+        expect(reviewDiskAlert, 'No Review VirtIO disk alert for RHEL template').toBe(false);
+
+        const reviewNetworkAlert =
+          await vmWizardComputePage.isReviewVirtioRecommendationAlertVisible('network');
+        expect(reviewNetworkAlert, 'No Review VirtIO network alert for RHEL template').toBe(
+          false,
+        );
+      });
+    });
+
+    test('Review VirtIO alerts appear for Windows and deep-links open Storage/Network', async ({
+      vmListPage,
+      vmWizardNavigationPage,
+      vmWizardComputePage,
+      apiClient,
+      utils,
+    }) => {
+      test.setTimeout(utils.TestTimeouts.TEST_VM_CREATION);
+      await utils.withAllure({ suite: SUITE, feature: T1, tags: [T1_TAG] });
+
+      const wizardNs = await setupTestNamespace(apiClient, 'wizard-review-virtio');
+
+      await vmListPage.switchToVirtualizationPerspective();
+      await vmListPage.navigateToProjectVmListViaUI(wizardNs);
+      await vmWizardNavigationPage.openWizardFromCreateDropdown();
+
+      await test.step('Step 1: Deployment details — select From Template', async () => {
+        await vmWizardNavigationPage.selectCreationMethod('fromTemplate');
+        await vmWizardNavigationPage.generateVmName();
+        await vmWizardNavigationPage.clickNext();
+      });
+
+      await test.step('Step 2: Template catalog — select Windows Server 2022', async () => {
+        await vmWizardNavigationPage.selectTemplateByTestId('windows2k22-server-medium');
+        await vmWizardNavigationPage.clickNext();
+      });
+
+      await test.step('Step 3: Customization — leave Non-VirtIO and continue', async () => {
+        const custVisible = await vmWizardComputePage.verifyCustomizationStepVisible();
+        expect(custVisible, 'Customization step should be visible').toBe(true);
+
+        await vmWizardComputePage.selectCustomizationTab('Storage');
+        const diskAlertVisible =
+          await vmWizardComputePage.isVirtioRecommendationAlertVisible('disk');
+        expect(diskAlertVisible, 'Customization disk VirtIO alert should be visible').toBe(true);
+
+        await vmWizardNavigationPage.clickNext();
+      });
+
+      await test.step('Step 4: Review — both VirtIO alerts visible', async () => {
+        const reviewVisible = await vmWizardComputePage.verifyReviewStepVisible();
+        expect(reviewVisible, 'Review step should be visible').toBe(true);
+
+        const reviewDiskAlert =
+          await vmWizardComputePage.isReviewVirtioRecommendationAlertVisible('disk');
+        expect(reviewDiskAlert, 'Review disk VirtIO alert should be visible').toBe(true);
+
+        const reviewNetworkAlert =
+          await vmWizardComputePage.isReviewVirtioRecommendationAlertVisible('network');
+        expect(reviewNetworkAlert, 'Review network VirtIO alert should be visible').toBe(true);
+      });
+
+      await test.step('Step 5: Review storage link opens Storage tab', async () => {
+        await vmWizardComputePage.clickReviewVirtioAlertLink('disk');
+
+        const custVisible = await vmWizardComputePage.verifyCustomizationStepVisible();
+        expect(custVisible, 'Should return to Customization').toBe(true);
+
+        const storageSelected = await vmWizardComputePage.isCustomizationTabSelected('Storage');
+        expect(storageSelected, 'Storage tab should be selected').toBe(true);
+
+        const diskAlertVisible =
+          await vmWizardComputePage.isVirtioRecommendationAlertVisible('disk');
+        expect(diskAlertVisible, 'Customization disk VirtIO alert should still be visible').toBe(
+          true,
+        );
+
+        await vmWizardNavigationPage.clickNext();
+      });
+
+      await test.step('Step 6: Review network link opens Network tab', async () => {
+        const reviewVisible = await vmWizardComputePage.verifyReviewStepVisible();
+        expect(reviewVisible, 'Review step should be visible again').toBe(true);
+
+        await vmWizardComputePage.clickReviewVirtioAlertLink('network');
+
+        const custVisible = await vmWizardComputePage.verifyCustomizationStepVisible();
+        expect(custVisible, 'Should return to Customization from network link').toBe(true);
+
+        const networkSelected = await vmWizardComputePage.isCustomizationTabSelected('Network');
+        expect(networkSelected, 'Network tab should be selected').toBe(true);
+
+        const networkAlertVisible =
+          await vmWizardComputePage.isVirtioRecommendationAlertVisible('network');
+        expect(
+          networkAlertVisible,
+          'Customization network VirtIO alert should still be visible',
+        ).toBe(true);
+      });
+
+      await test.step('Step 7: Switch to VirtIO then Review alerts disappear', async () => {
+        await vmWizardComputePage.clickSwitchAllToVirtio('network');
+        await vmWizardComputePage.waitForVirtioAlertToDisappear('network');
+
+        await vmWizardComputePage.selectCustomizationTab('Storage');
+        await vmWizardComputePage.clickSwitchAllToVirtio('disk');
+        await vmWizardComputePage.waitForVirtioAlertToDisappear('disk');
+
+        await vmWizardNavigationPage.clickNext();
+
+        const reviewVisible = await vmWizardComputePage.verifyReviewStepVisible();
+        expect(reviewVisible, 'Review step should be visible after switching').toBe(true);
+
+        const reviewDiskAlert =
+          await vmWizardComputePage.isReviewVirtioRecommendationAlertVisible('disk');
+        expect(reviewDiskAlert, 'Review disk VirtIO alert should be gone after switch').toBe(
+          false,
+        );
+
+        const reviewNetworkAlert =
+          await vmWizardComputePage.isReviewVirtioRecommendationAlertVisible('network');
+        expect(
+          reviewNetworkAlert,
+          'Review network VirtIO alert should be gone after switch',
+        ).toBe(false);
       });
     });
 
