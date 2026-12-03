@@ -10,15 +10,17 @@ import { openCherryPickPR, performCherryPick } from './cherry-pick';
 import { buildSourcePrCloneSuccessComment } from './clone-comments';
 import { formatCloneFailureMessage } from './clone-errors';
 import { cloneAllTickets } from './clone-tickets';
+import { resolveCloneGitHubTokens } from './clone-tokens';
 import { postCloneError, validateCloneCommand } from './clone-validation';
 import { setupRepositoryForCherryPick } from './git-helpers';
 
 /** Parse /clone command, clone Jira tickets, cherry-pick, and open a new PR. */
 export const runClone = async (): Promise<void> => {
+  const { botToken, workflowToken } = resolveCloneGitHubTokens();
   const ghConfig: GitHubConfig = {
     owner: requireEnv('REPO_OWNER'),
     repo: requireEnv('REPO_NAME'),
-    token: requireEnv('GITHUB_TOKEN'),
+    token: workflowToken,
   };
 
   const prNumber = parseInt(requireEnv('PR_NUMBER'), 10);
@@ -27,7 +29,8 @@ export const runClone = async (): Promise<void> => {
   const mergeCommitSha = process.env['MERGE_COMMIT_SHA'] ?? '';
   const commentBody = requireEnv('COMMENT_BODY');
   const commentAuthor = requireEnv('COMMENT_AUTHOR');
-  const octokit = createOctokit(ghConfig);
+  const prOctokit = createOctokit(ghConfig);
+  const botOctokit = createOctokit({ ...ghConfig, token: botToken });
 
   const jira = new JiraClient({
     baseUrl: JIRA_BASE_URL,
@@ -36,7 +39,7 @@ export const runClone = async (): Promise<void> => {
   });
 
   const validated = await validateCloneCommand(
-    octokit,
+    botOctokit,
     jira,
     ghConfig,
     prNumber,
@@ -61,7 +64,7 @@ export const runClone = async (): Promise<void> => {
   );
   if (clonedTickets.length === 0) {
     await postCloneError(
-      octokit,
+      botOctokit,
       ghConfig,
       prNumber,
       `Failed to clone any tickets: ${ticketIds.join(', ')}`,
@@ -80,13 +83,13 @@ export const runClone = async (): Promise<void> => {
       owner: ghConfig.owner,
       repo: ghConfig.repo,
       targetBranch,
-      token: ghConfig.token,
+      token: workflowToken,
     });
 
     result = performCherryPick(targetBranch, commitSha, cherryPickBranch, clonedTickets);
   } catch (err) {
     await postCloneError(
-      octokit,
+      botOctokit,
       ghConfig,
       prNumber,
       formatCloneFailureMessage('Cherry-pick failed', err),
@@ -101,7 +104,7 @@ export const runClone = async (): Promise<void> => {
 
   let newPr: { html_url: string; number: number };
   try {
-    newPr = await openCherryPickPR(octokit, ghConfig.owner, ghConfig.repo, {
+    newPr = await openCherryPickPR(prOctokit, botOctokit, ghConfig.owner, ghConfig.repo, {
       cherryPickBranch: result.cherryPickBranch,
       cherryPickClean: result.cherryPickClean,
       clonedTickets,
@@ -113,7 +116,7 @@ export const runClone = async (): Promise<void> => {
     });
   } catch (err) {
     await postCloneError(
-      octokit,
+      botOctokit,
       ghConfig,
       prNumber,
       formatCloneFailureMessage('Failed to open cherry-pick PR', err),
@@ -129,7 +132,7 @@ export const runClone = async (): Promise<void> => {
   });
 
   await upsertComment(
-    octokit,
+    botOctokit,
     ghConfig.owner,
     ghConfig.repo,
     prNumber,

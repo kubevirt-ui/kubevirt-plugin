@@ -3,6 +3,8 @@
  * Fetches the PR details that the clone module needs, then delegates.
  */
 
+import { requireEnv } from '../utils';
+
 import { runClone } from '../clone/index';
 import type { CommandContext } from './dispatcher';
 
@@ -13,10 +15,9 @@ export const executeClone = async (ctx: CommandContext): Promise<void> => {
     repo: ctx.repo,
   });
 
-  const token = process.env.BOT_TOKEN ?? process.env.GITHUB_TOKEN ?? '';
-  if (!token) {
-    throw new Error('Missing BOT_TOKEN or GITHUB_TOKEN for /clone');
-  }
+  // Leave GITHUB_TOKEN as the workflow token. Replacing it with BOT_TOKEN makes
+  // kubevirt-plugin-bot the PR author, and GitHub then rejects its /lgtm APPROVE.
+  requireEnv('GITHUB_TOKEN');
 
   process.env.COMMENT_BODY = ctx.commentBody;
   process.env.PR_NUMBER = String(ctx.prNumber);
@@ -28,7 +29,6 @@ export const executeClone = async (ctx: CommandContext): Promise<void> => {
   process.env.BASE_BRANCH = pullRequest.base.ref;
   process.env.REPO_OWNER = ctx.owner;
   process.env.REPO_NAME = ctx.repo;
-  process.env.GITHUB_TOKEN = token;
 
   await runClone();
 };
