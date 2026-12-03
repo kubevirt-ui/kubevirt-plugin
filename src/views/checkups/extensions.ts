@@ -16,9 +16,6 @@ export const exposedModules: ConsolePluginBuildMetadata['exposedModules'] = {
 
 export const extensions: EncodedExtension[] = [
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       component: {
         $codeRef: 'CheckupsStorageForm',
@@ -28,9 +25,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.page/route',
   } as EncodedExtension<RoutePage>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       component: {
         $codeRef: 'CheckupsStorageDetailsPage',
@@ -40,9 +34,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.page/route',
   } as EncodedExtension<RoutePage>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       component: {
         $codeRef: 'CheckupsSelfValidationForm',
@@ -52,9 +43,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.page/route',
   } as EncodedExtension<RoutePage>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       component: {
         $codeRef: 'CheckupsSelfValidationDetailsPage',

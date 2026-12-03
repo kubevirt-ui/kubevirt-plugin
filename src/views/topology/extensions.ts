@@ -9,9 +9,6 @@ export const exposedModules: ConsolePluginBuildMetadata['exposedModules'] = {
 
 export const extensions: EncodedExtension[] = [
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       getFactory: {
         $codeRef: 'topology.kubevirtComponentFactory',
@@ -20,9 +17,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.topology/component/factory',
   },
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       getDataModel: {
         $codeRef: 'topology.getKubevirtDataModel',
@@ -90,9 +84,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.topology/data/factory',
   },
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       id: 'topology-tab-section-vm-details',
       provider: {
@@ -103,9 +94,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.topology/details/tab-section',
   },
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       adapt: {
         $codeRef: 'topology.getVMSidePanelPodsAdapter',
@@ -114,9 +102,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.topology/adapter/pod',
   },
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       adapt: {
         $codeRef: 'topology.getVMSidePanelNetworkAdapter',
@@ -125,9 +110,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.topology/adapter/network',
   },
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       link: { $codeRef: 'topology.getVMSideBarResourceLink' },
       priority: 100,
@@ -135,9 +117,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.topology/details/resource-link',
   },
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       contextId: 'topology-actions',
       provider: { $codeRef: 'topology.useModifyApplicationActionProvider' },

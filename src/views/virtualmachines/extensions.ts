@@ -19,9 +19,6 @@ export const exposedModules: ConsolePluginBuildMetadata['exposedModules'] = {
 
 export const extensions: EncodedExtension[] = [
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       component: { $codeRef: 'LogsStandAlone' },
       exact: false,
@@ -57,9 +54,6 @@ export const extensions: EncodedExtension[] = [
   } as EncodedExtension<RoutePage>,
 
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       component: { $codeRef: 'NodeVirtualMachineList' },
       page: {
@@ -73,9 +67,6 @@ export const extensions: EncodedExtension[] = [
   } as EncodedExtension,
 
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       component: { $codeRef: 'NodeInventoryItem' },
       priority: 30,

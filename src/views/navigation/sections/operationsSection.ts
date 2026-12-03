@@ -45,9 +45,6 @@ export const operationsSectionNavItems: EncodedExtension[] = [
     type: 'console.navigation/href',
   } as EncodedExtension<HrefNavItem>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       dataAttributes: {
         'data-quickstart-id': 'qs-nav-virtualization-checkups',

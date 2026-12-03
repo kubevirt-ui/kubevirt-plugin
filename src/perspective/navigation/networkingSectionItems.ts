@@ -6,7 +6,7 @@ import { PERSPECTIVES } from '../../utils/constants/constants';
 export const extraNetworkingNavItems: EncodedExtension[] = [
   {
     flags: {
-      required: ['NET_ATTACH_DEF', 'KUBEVIRT_DYNAMIC'],
+      required: ['NET_ATTACH_DEF'],
     },
     properties: {
       dataAttributes: {

@@ -25,9 +25,6 @@ export const exposedModules: ConsolePluginBuildMetadata['exposedModules'] = {
 
 export const extensions: EncodedExtension[] = [
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       component: {
         $codeRef: 'UploadPVC',
@@ -38,9 +35,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.page/route',
   } as EncodedExtension<RoutePage>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       provider: { $codeRef: 'contextProvider.CDIUploadProvider' },
       useValueHook: { $codeRef: 'useCDIUpload' },
@@ -49,9 +43,6 @@ export const extensions: EncodedExtension[] = [
   } as EncodedExtension<ContextProvider>,
 
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       label: '%plugin__kubevirt-plugin~With Data upload form%',
       path: '~new/data',
@@ -59,18 +50,12 @@ export const extensions: EncodedExtension[] = [
     type: 'console.pvc/create-prop',
   } as EncodedExtension<PVCCreateProp>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       alert: { $codeRef: 'pvcAlert' },
     },
     type: 'console.pvc/alert',
   } as EncodedExtension<PVCAlert>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       predicate: { $codeRef: 'pvcSelectors.isPvcUploading' },
       priority: 10,
@@ -79,9 +64,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.pvc/status',
   } as EncodedExtension<PVCStatus>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       predicate: { $codeRef: 'pvcSelectors.isPvcCloning' },
       priority: 9,
