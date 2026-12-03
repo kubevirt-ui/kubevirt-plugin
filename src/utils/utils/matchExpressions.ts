@@ -1,9 +1,11 @@
-import { getLabels } from '@kubevirt-utils/resources/shared';
 import {
   type K8sResourceCommon,
   type MatchExpression,
   Operator,
 } from '@openshift-console/dynamic-plugin-sdk';
+
+const getLabels = (resource: K8sResourceCommon): { [key: string]: string } | undefined =>
+  resource?.metadata?.labels;
 
 export const verifyMatchExpressions = (
   resource: K8sResourceCommon,

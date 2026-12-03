@@ -1,7 +1,9 @@
 import { VirtualMachineTemplateModelRef } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { ALL_NAMESPACES, ALL_NAMESPACES_SESSION_KEY } from '@kubevirt-utils/hooks/constants';
 import { FLEET_TEMPLATES_PATH } from '@multicluster/constants';
-import { getFleetTemplatesURL } from '@multicluster/urls';
+
+const getFleetTemplatesURL = (cluster: string, namespace: string): string =>
+  `${FLEET_TEMPLATES_PATH}/cluster/${cluster}/ns/${namespace}`;
 
 export const getTemplateURL = (name: string, namespace: string, cluster?: string): string =>
   cluster
