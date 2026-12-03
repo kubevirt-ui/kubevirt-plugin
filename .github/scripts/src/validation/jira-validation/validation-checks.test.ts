@@ -118,17 +118,37 @@ describe('validateTicket severity check', () => {
 });
 
 describe('validateTicket affects version check', () => {
-  it('passes when at least one affects version is set', async () => {
-    const checks = await validateTicket(mockJira(), baseIssue(), '5.1.0', 'main');
+  const bugFields = {
+    issuetype: { id: '10002', name: 'Bug', subtask: false },
+  };
+
+  it('passes when a bug has at least one affects version', async () => {
+    const checks = await validateTicket(mockJira(), baseIssue(bugFields), '5.1.0', 'main');
     const affectsCheck = checks.find((check) => check.name === 'Affects Version/s');
     assert.equal(affectsCheck?.passed, true);
     assert.match(affectsCheck?.message ?? '', /Affects version: CNV v5.0.0/);
   });
 
-  it('fails when affects versions are empty', async () => {
-    const checks = await validateTicket(mockJira(), baseIssue({ versions: [] }), '5.1.0', 'main');
+  it('fails when a bug has empty affects versions', async () => {
+    const checks = await validateTicket(
+      mockJira(),
+      baseIssue({ ...bugFields, versions: [] }),
+      '5.1.0',
+      'main',
+    );
     const affectsCheck = checks.find((check) => check.name === 'Affects Version/s');
     assert.equal(affectsCheck?.passed, false);
     assert.match(affectsCheck?.message ?? '', /Affects Version\/s is not set/);
+  });
+
+  it('skips affects version check for non-bug issue types', async () => {
+    const checks = await validateTicket(
+      mockJira(),
+      baseIssue({ versions: [] }),
+      '5.1.0',
+      'main',
+    );
+    const affectsCheck = checks.find((check) => check.name === 'Affects Version/s');
+    assert.equal(affectsCheck, undefined);
   });
 });
