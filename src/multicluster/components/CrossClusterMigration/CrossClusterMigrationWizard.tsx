@@ -30,6 +30,7 @@ import TargetStep from './components/TargetStep';
 import useAdvisorRouteURL from './hooks/useAdvisorRouteURL';
 import useCaExchange from './hooks/useCaExchange';
 import useCrossClusterMigrationSubmit from './hooks/useCrossClusterMigrationSubmit';
+import useProxyCclmEligibility from './hooks/useProxyCclmEligibility';
 import { getClusterFromProvider, getInitialMigrationPlan } from './utils';
 
 import './CrossClusterMigration.scss';
@@ -49,6 +50,7 @@ const CrossClusterMigrationWizard: FC<{
   const [hubClusterName] = useHubClusterName();
   const sourceCluster = getCluster(vms?.[0]) ?? hubClusterName;
   const targetCluster = getClusterFromProvider(getTargetProviderName(migrationPlan));
+  const { isCaExchangeRequired } = useProxyCclmEligibility(sourceCluster, targetCluster);
   const caExchange = useCaExchange(
     advisorBaseURL,
     advisorRouteLoaded,
@@ -84,7 +86,7 @@ const CrossClusterMigrationWizard: FC<{
           isNextDisabled:
             isEmpty(getTargetNamespace(migrationPlan)) ||
             isEmpty(getTargetProviderName(migrationPlan)) ||
-            !caExchange.isReady,
+            (isCaExchangeRequired && !caExchange.isReady),
         }}
         id="wizard-migration-target"
         name={t('Target placement')}
