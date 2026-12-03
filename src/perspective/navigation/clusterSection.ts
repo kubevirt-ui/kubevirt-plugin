@@ -15,7 +15,6 @@ export const clusterSection: EncodedExtension[] = [
       },
       id: 'cluster-virt-perspective',
       insertAfter: suffixId(NAV_ID.SETTINGS),
-      insertBefore: 'networking',
       name: '%plugin__kubevirt-plugin~Cluster%',
       perspective: PERSPECTIVES.VIRTUALIZATION,
     },

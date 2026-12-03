@@ -7,6 +7,9 @@ export const FLAG_KUBEVIRT_QUOTAS = 'KUBEVIRT_QUOTAS';
 
 export const FLAG_SHOW_MIGRATION_SECTION = 'SHOW_MIGRATION_SECTION';
 
+/** When true, render the separator after the InstanceTypes + Virtual machine networks nav group. */
+export const FLAG_SHOW_RESOURCE_SEPARATOR = 'KUBEVIRT_SHOW_RESOURCE_SEPARATOR';
+
 export const FLAG_NMSTATE_DYNAMIC = 'NMSTATE_DYNAMIC';
 export const FLAG_LIGHTSPEED_PLUGIN = 'LIGHTSPEED_PLUGIN';
 

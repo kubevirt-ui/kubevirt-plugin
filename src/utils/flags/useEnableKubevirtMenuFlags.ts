@@ -32,6 +32,7 @@ const useEnableKubevirtMenuFlags = (setFeatureFlag: SetFeatureFlag): void => {
     resource: VirtualMachineInstancetypeModel.plural,
     verb: 'list' as K8sVerb,
   });
+
   const [canShowClusterPreferences] = useAccessReview({
     group: VirtualMachineClusterPreferenceModel.apiGroup,
     namespace,

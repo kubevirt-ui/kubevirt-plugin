@@ -44,6 +44,10 @@ export const extensions: EncodedExtension[] = [
     type: 'console.flag/hookProvider',
   } as EncodedExtension<FeatureFlagHookProvider>,
   {
+    properties: { handler: { $codeRef: 'kubevirtFlags.useShowResourceSeparatorFlag' } },
+    type: 'console.flag/hookProvider',
+  } as EncodedExtension<FeatureFlagHookProvider>,
+  {
     properties: {
       description: '%plugin__kubevirt-plugin~Create a VirtualMachine from a template%',
       groupId: 'developer-catalog',

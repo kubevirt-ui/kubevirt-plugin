@@ -10,9 +10,6 @@ export const exposedModules: ConsolePluginBuildMetadata['exposedModules'] = {
 
 export const extensions: EncodedExtension[] = [
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       model: {
         group: 'kubevirt.io',
@@ -27,9 +24,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.yaml-template',
   } as EncodedExtension<YAMLTemplate>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       model: {
         group: 'template.openshift.io',
@@ -44,9 +38,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.yaml-template',
   } as EncodedExtension<YAMLTemplate>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       model: {
         group: 'cdi.kubevirt.io',
@@ -61,9 +52,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.yaml-template',
   } as EncodedExtension<YAMLTemplate>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       model: {
         group: 'migrations.kubevirt.io',
@@ -78,9 +66,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.yaml-template',
   } as EncodedExtension<YAMLTemplate>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       model: {
         group: 'instancetype.kubevirt.io',
@@ -95,9 +80,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.yaml-template',
   } as EncodedExtension<YAMLTemplate>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       model: {
         group: 'instancetype.kubevirt.io',
@@ -112,9 +94,6 @@ export const extensions: EncodedExtension[] = [
     type: 'console.yaml-template',
   } as EncodedExtension<YAMLTemplate>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       model: {
         group: 'instancetype.kubevirt.io',

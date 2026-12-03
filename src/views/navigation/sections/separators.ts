@@ -8,7 +8,6 @@ export const navSeparators: EncodedExtension[] = [
     properties: {
       id: NAV_ID.SEPARATOR_1,
       insertAfter: NAV_ID.BOOTABLE_VOLUMES,
-      insertBefore: NAV_ID.INSTANCE_TYPES,
       perspective: 'admin',
       section: VIRT_SECTION_ID,
       testID: NAV_ID.SEPARATOR_1,
@@ -16,10 +15,12 @@ export const navSeparators: EncodedExtension[] = [
     type: 'console.navigation/separator',
   } as EncodedExtension<Separator>,
   {
+    flags: {
+      required: ['KUBEVIRT_SHOW_RESOURCE_SEPARATOR'],
+    },
     properties: {
       id: NAV_ID.SEPARATOR_2,
-      insertAfter: NAV_ID.VM_NETWORKS,
-      insertBefore: NAV_ID.MIGRATION_POLICIES,
+      insertAfter: [NAV_ID.VM_NETWORKS, NAV_ID.INSTANCE_TYPES],
       perspective: 'admin',
       section: VIRT_SECTION_ID,
       testID: NAV_ID.SEPARATOR_2,
@@ -29,8 +30,7 @@ export const navSeparators: EncodedExtension[] = [
   {
     properties: {
       id: NAV_ID.SEPARATOR_3,
-      insertAfter: NAV_ID.CHECKUPS,
-      insertBefore: NAV_ID.SETTINGS,
+      insertAfter: [NAV_ID.CHECKUPS, NAV_ID.QUOTAS, NAV_ID.MIGRATION_POLICIES],
       perspective: 'admin',
       section: VIRT_SECTION_ID,
       testID: NAV_ID.SEPARATOR_3,

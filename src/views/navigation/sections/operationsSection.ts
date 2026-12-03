@@ -14,7 +14,12 @@ export const operationsSectionNavItems: EncodedExtension[] = [
         'data-test': 'migrationpolicies-nav-item',
       },
       id: NAV_ID.MIGRATION_POLICIES,
-      insertAfter: NAV_ID.SEPARATOR_2,
+      insertAfter: [
+        NAV_ID.SEPARATOR_2,
+        NAV_ID.VM_NETWORKS,
+        NAV_ID.INSTANCE_TYPES,
+        NAV_ID.SEPARATOR_1,
+      ],
       model: {
         group: 'migrations.kubevirt.io',
         kind: 'MigrationPolicy',
@@ -37,7 +42,6 @@ export const operationsSectionNavItems: EncodedExtension[] = [
       href: 'quotas',
       id: NAV_ID.QUOTAS,
       insertAfter: NAV_ID.MIGRATION_POLICIES,
-      insertBefore: NAV_ID.CHECKUPS,
       name: '%plugin__kubevirt-plugin~Quotas%',
       prefixNamespaced: true,
       section: VIRT_SECTION_ID,
@@ -45,9 +49,6 @@ export const operationsSectionNavItems: EncodedExtension[] = [
     type: 'console.navigation/href',
   } as EncodedExtension<HrefNavItem>,
   {
-    flags: {
-      required: ['KUBEVIRT_DYNAMIC'],
-    },
     properties: {
       dataAttributes: {
         'data-quickstart-id': 'qs-nav-virtualization-checkups',
