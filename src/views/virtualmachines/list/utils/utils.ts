@@ -2,10 +2,32 @@ import { type TFunction } from 'i18next';
 
 import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
+import {
+  isExcludedValue,
+  stripExclusionPrefix,
+} from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/utils';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { type FleetAccessReviewResourceAttributes } from '@stolostron/multicluster-sdk';
+
+// Fleet overview scope comes from URL ?cluster= (toolbar excludes use a leading !), not only the route cluster, so include/exclude must match the VM list filter.
+const vmMatchesToolbarClusterSelection = (
+  vmClusterName: string | undefined,
+  clusterFilterValues: string[],
+): boolean => {
+  const clusterNamesToInclude = clusterFilterValues.filter((value) => !isExcludedValue(value));
+  const clusterNamesToExclude = clusterFilterValues
+    .filter(isExcludedValue)
+    .map(stripExclusionPrefix);
+
+  const isOnIncludedCluster =
+    isEmpty(clusterNamesToInclude) || clusterNamesToInclude.includes(vmClusterName);
+  const isNotOnExcludedCluster =
+    isEmpty(clusterNamesToExclude) || !clusterNamesToExclude.includes(vmClusterName);
+
+  return isOnIncludedCluster && isNotOnExcludedCluster;
+};
 
 export const filterVMsByClusterAndNamespace = (
   vms: V1VirtualMachine[],
@@ -18,8 +40,11 @@ export const filterVMsByClusterAndNamespace = (
     const vmNamespace = getNamespace(vm);
     const vmCluster = getCluster(vm);
 
-    const clustersToFilter = cluster ? [cluster] : (clusters ?? []);
-    if (!isEmpty(clustersToFilter) && !clustersToFilter.includes(vmCluster)) {
+    const clusterFilterValues = cluster ? [cluster] : (clusters ?? []);
+    if (
+      !isEmpty(clusterFilterValues) &&
+      !vmMatchesToolbarClusterSelection(vmCluster, clusterFilterValues)
+    ) {
       return false;
     }
 
