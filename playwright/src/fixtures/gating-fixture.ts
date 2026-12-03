@@ -9,6 +9,7 @@
 
 import { detectAuthExpired, healBrowserAuth } from '@/utils/auth-healer';
 import CheckupsPage from '@/page-objects/cluster/checkups-page';
+import ComputeMigrationsPage from '@/page-objects/cluster/compute-migrations-page';
 import MigrationPoliciesPage from '@/page-objects/cluster/migration-policies-page';
 import QuotasPage from '@/page-objects/cluster/quotas-page';
 import VirtualizationOverviewPage from '@/page-objects/cluster/virtualization-overview-page';
@@ -32,6 +33,7 @@ import { baseTest, expect } from './scenario-test-fixture';
 
 interface GatingFixtures {
   checkupsPage: CheckupsPage;
+  computeMigrationsPage: ComputeMigrationsPage;
   overviewPage: OverviewPage;
   pageCommons: PageCommons;
   settingsPage: SettingsPage;
@@ -104,6 +106,9 @@ const test = baseTest.extend<GatingFixtures>({
 
   checkupsPage: async ({ page }, use) => {
     await use(new CheckupsPage(page));
+  },
+  computeMigrationsPage: async ({ page }, use) => {
+    await use(new ComputeMigrationsPage(page));
   },
   overviewPage: async ({ page }, use) => {
     await use(new OverviewPage(page));

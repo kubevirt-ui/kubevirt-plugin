@@ -210,6 +210,10 @@ export default class PageCommons extends BasePage {
     return this._navComponent.clickNavInstanceTypes();
   }
 
+  async clickNavComputeMigrations(): Promise<boolean> {
+    return this._navComponent.clickNavComputeMigrations();
+  }
+
   async clickNavMigrationPolicies(): Promise<boolean> {
     return this._navComponent.clickNavMigrationPolicies();
   }
