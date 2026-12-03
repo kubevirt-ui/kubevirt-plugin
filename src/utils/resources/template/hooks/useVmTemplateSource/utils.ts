@@ -17,7 +17,7 @@ import {
   V1beta1PersistentVolumeClaim,
   V1ContainerDiskSource,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getBootDisk, getVolumes } from '@kubevirt-utils/resources/vm';
+import { getBootDisk, getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors';
 import { getVMBootSourceType } from '@kubevirt-utils/resources/vm/utils/source';
 import { kubevirtK8sGet } from '@multicluster/k8sRequests';
 
