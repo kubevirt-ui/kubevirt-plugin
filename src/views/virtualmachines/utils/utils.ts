@@ -5,6 +5,7 @@ import {
   type V1VirtualMachineInstanceMigration,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { SINGLE_CLUSTER_KEY } from '@kubevirt-utils/resources/constants';
+import { getName } from '@kubevirt-utils/resources/shared';
 import { getCluster } from '@multicluster/helpers/selectors';
 
 import { type VMIMMapper } from './mappers';
@@ -55,3 +56,6 @@ export const getLatestMigrationForEachVM = (
 
     return acc;
   }, {});
+
+export const getVmNames = (vms: V1VirtualMachine[]): string[] =>
+  vms.map((vm) => getName(vm)).filter(Boolean);

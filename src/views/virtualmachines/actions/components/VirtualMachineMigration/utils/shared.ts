@@ -1,7 +1,7 @@
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getName } from '@kubevirt-utils/resources/shared';
 import { MAX_K8S_NAME_LENGTH } from '@kubevirt-utils/utils/constants';
 import { getRandomChars, truncateToK8sName } from '@kubevirt-utils/utils/utils';
+import { getVmNames } from '@virtualmachines/utils';
 
 import { MIGPLAN_PREFIX } from './constants';
 
@@ -13,7 +13,7 @@ export const sanitizeK8sResourceName = (value: string): string =>
     .slice(0, MAX_K8S_NAME_LENGTH);
 
 export const generateMigPlanName = (vms: V1VirtualMachine[]): string => {
-  const vmNames = vms.map((vm) => getName(vm)).filter(Boolean);
+  const vmNames = getVmNames(vms);
   const vmPart = vmNames.length === 1 ? vmNames[0] : `${vmNames.length || 0}vms`;
 
   return truncateToK8sName(`${MIGPLAN_PREFIX}-${vmPart}`, getRandomChars());
