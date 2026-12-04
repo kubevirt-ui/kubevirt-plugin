@@ -6,7 +6,7 @@ import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { Alert, AlertVariant, Spinner, Tab, Tabs, TabTitleText } from '@patternfly/react-core';
 import { TemplatesDrawerTabKey } from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/components/TemplatesCatalogDrawerPanel/utils/types';
 import { useDrawerContext } from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/hooks/useDrawerContext';
-import { getTemplateParametersSplit } from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/utils/utils';
+import { getRequiredTemplateParameter } from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/utils/utils';
 
 import ParametersSections from '../ParametersSections';
 import TemplateInfoSection from '../TemplateInfoSection';
@@ -18,7 +18,7 @@ const TemplatesCatalogDrawerPanel: FC = memo(() => {
   );
   const { template, templateDataLoaded, templateLoadingError } = useDrawerContext();
 
-  const [requiredParameters] = getTemplateParametersSplit(getParameters(template) ?? []);
+  const requiredParameters = getRequiredTemplateParameter(getParameters(template) ?? []);
 
   const handleTabKey = useCallback((_: unknown, tabKey: TemplatesDrawerTabKey): void => {
     setActiveTabKey(tabKey);
