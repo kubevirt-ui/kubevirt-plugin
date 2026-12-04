@@ -9,12 +9,11 @@ import {
 } from 'react';
 import { useNavigate } from 'react-router';
 
-import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { isVMWizardURL } from '@multicluster/urls';
 
-import ExitWizardModal from '../components/ExitWizardModal';
 import { useVMWizardForm } from '../form/VMWizardFormProvider';
 import useWizardBeforeUnload from '../hooks/useWizardBeforeUnload';
+import useWizardNavigationConfirmation from '../hooks/useWizardNavigationConfirmation';
 import {
   createHistoryStateInterceptor,
   restoreHistoryMethodIfOwned,
@@ -35,25 +34,23 @@ const WizardNavigationGuardProvider: FC<PropsWithChildren> = ({ children }) => {
   const {
     formState: { isDirty },
   } = useVMWizardForm();
-  const { createModal } = useModal();
   const navigate = useNavigate();
+  const { confirmWizardCompletion, hasActiveBootableVolumeUploads, openWizardExitConfirmation } =
+    useWizardNavigationConfirmation();
+  const shouldConfirmExit = isDirty || hasActiveBootableVolumeUploads;
 
   const isBlockedRef = useRef(true);
   const [isBlocked, setIsBlocked] = useState(true);
 
-  const isDirtyRef = useRef(isDirty);
-  const createModalRef = useRef(createModal);
+  const shouldConfirmExitRef = useRef(shouldConfirmExit);
   const navigateRef = useRef(navigate);
   const isPendingRef = useRef(false);
 
-  useWizardBeforeUnload(isBlocked && isDirty);
+  useWizardBeforeUnload(isBlocked && shouldConfirmExit);
 
   useEffect(() => {
-    isDirtyRef.current = isDirty;
-  }, [isDirty]);
-  useEffect(() => {
-    createModalRef.current = createModal;
-  }, [createModal]);
+    shouldConfirmExitRef.current = shouldConfirmExit;
+  }, [shouldConfirmExit]);
   useEffect(() => {
     navigateRef.current = navigate;
   }, [navigate]);
@@ -68,31 +65,34 @@ const WizardNavigationGuardProvider: FC<PropsWithChildren> = ({ children }) => {
     setIsBlocked(true);
   }, []);
 
-  const completeWizardAndNavigate = useCallback(
-    (destinationUrl: string): void => {
+  const finishNavigation = useCallback(
+    (onConfirm: () => void): void => {
+      isPendingRef.current = false;
       releaseNavigation();
-      navigateRef.current(destinationUrl, { replace: true });
+      onConfirm();
     },
     [releaseNavigation],
   );
 
-  const openExitModal = useCallback(
-    (onConfirm: () => void): void => {
-      createModalRef.current?.(({ isOpen, onClose }) => {
-        const handleClose = (): void => {
-          isPendingRef.current = false;
-          onClose();
-        };
-        const handleExit = (): void => {
-          isPendingRef.current = false;
-          releaseNavigation();
-          onClose();
-          onConfirm();
-        };
-        return <ExitWizardModal isOpen={isOpen} onClose={handleClose} onExit={handleExit} />;
+  const completeWizardAndNavigate = useCallback(
+    (destinationUrl: string): void => {
+      isPendingRef.current = true;
+      confirmWizardCompletion(() => {
+        finishNavigation(() => navigateRef.current(destinationUrl, { replace: true }));
       });
     },
-    [releaseNavigation],
+    [confirmWizardCompletion, finishNavigation],
+  );
+
+  const openExitModal = useCallback(
+    (onConfirm: () => void): void => {
+      const handleContinueCreating = (): void => {
+        isPendingRef.current = false;
+      };
+
+      openWizardExitConfirmation(handleContinueCreating, () => finishNavigation(onConfirm));
+    },
+    [finishNavigation, openWizardExitConfirmation],
   );
 
   useEffect((): (() => void) | void => {
@@ -105,7 +105,7 @@ const WizardNavigationGuardProvider: FC<PropsWithChildren> = ({ children }) => {
       // Wizard-internal writes never consume the navigation release.
       if (isVMWizardURL(intendedPath)) return true;
       if (!isBlockedRef.current) return true;
-      return !isDirtyRef.current;
+      return !shouldConfirmExitRef.current;
     };
 
     const blockHistoryWrite = (intendedPath: string, replace: boolean): void => {
@@ -137,7 +137,7 @@ const WizardNavigationGuardProvider: FC<PropsWithChildren> = ({ children }) => {
     const handlePopstate = (): void => {
       if (!isBlockedRef.current) return;
 
-      if (!isDirtyRef.current) {
+      if (!shouldConfirmExitRef.current) {
         // Sentinel is already popped; one step back leaves the wizard.
         releaseNavigation();
         window.history.go(-1);
