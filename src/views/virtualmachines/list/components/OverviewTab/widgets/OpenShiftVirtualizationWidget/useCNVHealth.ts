@@ -1,10 +1,24 @@
 import { useMemo } from 'react';
 
+import { isEmpty } from '@kubevirt-utils/utils/utils';
 import type { PrometheusResponse } from '@openshift-console/dynamic-plugin-sdk';
 import { HealthState, PrometheusEndpoint } from '@openshift-console/dynamic-plugin-sdk';
 import { useFleetPrometheusPoll } from '@stolostron/multicluster-sdk';
 
+import useOverviewScopeClusters from '../../hooks/useOverviewScopeClusters';
 import { HCO_HEALTH_QUERY, processHealthResults } from './utils';
+
+const filterClustersToScope = (
+  clusters: string[],
+  allClustersPage: boolean,
+  scope?: string[],
+): string[] => {
+  if (!allClustersPage || isEmpty(scope)) {
+    return clusters;
+  }
+  const scopeSet = new Set(scope);
+  return clusters.filter((name) => scopeSet.has(name));
+};
 
 type UseCNVHealthResult = {
   criticalClusters: string[];
@@ -16,9 +30,10 @@ type UseCNVHealthResult = {
   loaded: boolean;
 };
 
-export const useCNVHealth = (cluster?: string, allClusters = false): UseCNVHealthResult => {
+export const useCNVHealth = (cluster?: string, allClustersPage = false): UseCNVHealthResult => {
+  const scopeClusters = useOverviewScopeClusters(cluster);
   const [response, loaded, error] = useFleetPrometheusPoll({
-    allClusters,
+    allClusters: allClustersPage,
     cluster,
     endpoint: PrometheusEndpoint.QUERY,
     query: HCO_HEALTH_QUERY,
@@ -43,14 +58,25 @@ export const useCNVHealth = (cluster?: string, allClusters = false): UseCNVHealt
       cluster,
     );
 
-    return {
+    const scopedCriticalClusters = filterClustersToScope(
       criticalClusters,
-      criticalCount: criticalClusters.length,
+      allClustersPage,
+      scopeClusters,
+    );
+    const scopedDegradedClusters = filterClustersToScope(
       degradedClusters,
-      degradedCount: degradedClusters.length,
+      allClustersPage,
+      scopeClusters,
+    );
+
+    return {
+      criticalClusters: scopedCriticalClusters,
+      criticalCount: scopedCriticalClusters?.length,
+      degradedClusters: scopedDegradedClusters,
+      degradedCount: scopedDegradedClusters?.length,
       error: null,
       healthState: clusterHealthState,
       loaded,
     };
-  }, [response, error, loaded, cluster]);
+  }, [allClustersPage, cluster, error, loaded, response, scopeClusters]);
 };
