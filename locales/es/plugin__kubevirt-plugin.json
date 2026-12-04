@@ -1930,6 +1930,7 @@
   "Some checks were not successful": "Algunas comprobaciones no se realizaron de forma correcta",
   "Some disks are not migratable": "Algunos discos no pueden migrarse",
   "Some fields may not be supported.": "Es posible que algunos campos no sean compatibles.",
+  "Some template resources failed to create: {{errors}}": "Some template resources failed to create: {{errors}}",
   "Some VirtualMachines are protected": "Algunas VirtualMachines están protegidas",
   "Some VirtualMachines are running": "Algunas VirtualMachines están en funcionamiento",
   "Source": "Fuente",

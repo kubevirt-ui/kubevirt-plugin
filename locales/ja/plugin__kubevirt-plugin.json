@@ -1909,6 +1909,7 @@
   "Some checks were not successful": "一部のチェックは成功しませんでした",
   "Some disks are not migratable": "一部のディスクは移行できません",
   "Some fields may not be supported.": "一部のフィールドはサポートされない可能性があります。",
+  "Some template resources failed to create: {{errors}}": "Some template resources failed to create: {{errors}}",
   "Some VirtualMachines are protected": "一部の VirtualMachine は保護されています",
   "Some VirtualMachines are running": "一部の VirtualMachine は実行中です",
   "Source": "ソース",
