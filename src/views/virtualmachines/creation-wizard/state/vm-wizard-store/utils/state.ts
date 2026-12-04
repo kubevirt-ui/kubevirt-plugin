@@ -9,6 +9,7 @@ export const initialVMWizardState: VMWizardState = {
   project: '',
   selectedTemplate: null,
   shouldCheckVMNameProperly: false,
+  templateAdditionalObjects: [],
   templateProcessError: null,
   templatesDrawerIsOpen: false,
   vmDescription: '',

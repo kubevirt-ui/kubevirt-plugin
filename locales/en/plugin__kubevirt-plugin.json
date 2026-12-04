@@ -1924,6 +1924,7 @@
   "Some checks were not successful": "Some checks were not successful",
   "Some disks are not migratable": "Some disks are not migratable",
   "Some fields may not be supported.": "Some fields may not be supported.",
+  "Some template resources failed to create: {{errors}}": "Some template resources failed to create: {{errors}}",
   "Some VirtualMachines are protected": "Some VirtualMachines are protected",
   "Some VirtualMachines are running": "Some VirtualMachines are running",
   "Source": "Source",

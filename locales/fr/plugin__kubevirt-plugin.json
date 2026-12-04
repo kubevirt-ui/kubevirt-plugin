@@ -1943,6 +1943,7 @@
   "Some checks were not successful": "Certains contrôles n'ont pas abouti",
   "Some disks are not migratable": "Certains disques ne sont pas migratables",
   "Some fields may not be supported.": "Certains champs peuvent ne pas être pris en charge.",
+  "Some template resources failed to create: {{errors}}": "Some template resources failed to create: {{errors}}",
   "Some VirtualMachines are protected": "Certaines machines virtuelles sont protégées",
   "Some VirtualMachines are running": "Certaines machines virtuelles sont en cours d'exécution.",
   "Source": "Source",
