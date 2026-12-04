@@ -1,12 +1,67 @@
 import type { UseFormGetValues, UseFormSetValue } from 'react-hook-form';
 
 import { ARCHITECTURES } from '@kubevirt-utils/constants/constants';
-import { getBootableVolumeUploadKey } from '@kubevirt-utils/hooks/useInFlightToast/keys/uploadKeys';
+import { UPLOAD_PROGRESS_STATUS } from '@kubevirt-utils/hooks/useInFlightToast/constants';
+import { useInFlightToastStore } from '@kubevirt-utils/hooks/useInFlightToast/inFlightToastStore';
+import {
+  getBootableVolumeUploadKey,
+  isBootableVolumeUploadKey,
+} from '@kubevirt-utils/hooks/useInFlightToast/keys/uploadKeys';
 import type { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getArchitecture } from '@kubevirt-utils/utils/architecture';
+import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 import type { VMWizardFormValues } from '../form/types';
+
+export type WizardBootableVolumeUploadKeys = {
+  activeKeys: string[];
+  trackedKeys: string[];
+};
+
+type UploadsData = ReturnType<typeof useInFlightToastStore.getState>['uploads']['data'];
+
+export const selectWizardBootableVolumeUploadKeys = (
+  pendingUploadKeys: string[],
+  uploadsData: UploadsData,
+): WizardBootableVolumeUploadKeys => {
+  const trackedKeys = pendingUploadKeys.filter(isBootableVolumeUploadKey);
+  const activeKeys = trackedKeys.filter(
+    (uploadKey) =>
+      uploadsData[uploadKey]?.progressToastState.status === UPLOAD_PROGRESS_STATUS.UPLOADING,
+  );
+
+  return { activeKeys, trackedKeys };
+};
+
+export const getWizardBootableVolumeUploadKeys = (
+  getValues: UseFormGetValues<VMWizardFormValues>,
+): WizardBootableVolumeUploadKeys =>
+  selectWizardBootableVolumeUploadKeys(
+    getValues('customization.pendingUploadKeys'),
+    useInFlightToastStore.getState().uploads.data,
+  );
+
+export const untrackWizardUploadKeys = (
+  getValues: UseFormGetValues<VMWizardFormValues>,
+  setValue: UseFormSetValue<VMWizardFormValues>,
+  uploadKeys: string[],
+): void => {
+  if (isEmpty(uploadKeys)) {
+    return;
+  }
+
+  const keysToRelease = new Set(uploadKeys);
+  const currentKeys = getValues('customization.pendingUploadKeys');
+  const remainingKeys = currentKeys.filter((uploadKey) => !keysToRelease.has(uploadKey));
+
+  if (remainingKeys.length !== currentKeys.length) {
+    setValue('customization.pendingUploadKeys', remainingKeys);
+  }
+};
+
+export const cancelWizardUploadKeys = async (uploadKeys: string[]): Promise<void> =>
+  useInFlightToastStore.getState().uploads.actions.cancelWizardPendingUploads(uploadKeys);
 
 export const clearDeletedBootableVolumeSelection = (
   getValues: UseFormGetValues<VMWizardFormValues>,
@@ -50,11 +105,6 @@ export const releaseWizardPendingUploadsForVolume = (
   volume: BootableVolume,
   cluster: string,
 ): void => {
-  const keys = getValues('customization.pendingUploadKeys');
-  const keysToRelease = getUploadKeysForVolumeVariants(volume, cluster);
-  const remainingKeys = keys.filter((key) => !keysToRelease.has(key));
-
-  if (remainingKeys.length !== keys.length) {
-    setValue('customization.pendingUploadKeys', remainingKeys);
-  }
+  const uploadKeys = [...getUploadKeysForVolumeVariants(volume, cluster)];
+  untrackWizardUploadKeys(getValues, setValue, uploadKeys);
 };
