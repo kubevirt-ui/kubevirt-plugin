@@ -6,6 +6,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { HelperText, HelperTextItem, Stack, StackItem } from '@patternfly/react-core';
 
 import { WINDOWS_GOLDEN_IMAGE_MANIFEST_URL } from '../../utils/constants';
+import DisconnectedEnvironmentSwitch from './components/DisconnectedEnvironmentSwitch';
 import WindowsDownloadUrlField from './components/WindowsDownloadUrlField';
 import WindowsEulaCheckbox from './components/WindowsEulaCheckbox';
 import WindowsTestingSwitch from './components/WindowsTestingSwitch';
@@ -22,8 +23,10 @@ const WindowsValidationSettings: FC<WindowsValidationSettingsProps> = ({
 }) => {
   const { t } = useKubevirtTranslation();
   const {
+    isDisconnectedEnvironment,
     isEulaConfirmed,
     isTier2Selected,
+    setIsDisconnectedEnvironment,
     setIsEulaConfirmed,
     setWindowsServerTesting,
     setWinImageDownloadUrl,
@@ -33,8 +36,19 @@ const WindowsValidationSettings: FC<WindowsValidationSettingsProps> = ({
   const pipelinesMissing = pipelinesLoaded && !pipelinesInstalled;
 
   useEffect((): void => {
-    onWindowsChange({ isEulaConfirmed, windowsServerTesting, winImageDownloadUrl });
-  }, [isEulaConfirmed, onWindowsChange, winImageDownloadUrl, windowsServerTesting]);
+    onWindowsChange({
+      isDisconnectedEnvironment,
+      isEulaConfirmed,
+      windowsServerTesting,
+      winImageDownloadUrl,
+    });
+  }, [
+    isDisconnectedEnvironment,
+    isEulaConfirmed,
+    onWindowsChange,
+    winImageDownloadUrl,
+    windowsServerTesting,
+  ]);
 
   return (
     <>
@@ -46,13 +60,20 @@ const WindowsValidationSettings: FC<WindowsValidationSettingsProps> = ({
       {windowsServerTesting && (
         <StackItem>
           <Stack hasGutter>
-            <WindowsEulaCheckbox
-              isEulaConfirmed={isEulaConfirmed}
-              setIsEulaConfirmed={setIsEulaConfirmed}
+            <DisconnectedEnvironmentSwitch
+              isDisconnectedEnvironment={isDisconnectedEnvironment}
+              setIsDisconnectedEnvironment={setIsDisconnectedEnvironment}
             />
+            {!isDisconnectedEnvironment && (
+              <WindowsEulaCheckbox
+                isEulaConfirmed={isEulaConfirmed}
+                setIsEulaConfirmed={setIsEulaConfirmed}
+              />
+            )}
             {pipelinesMissing && <WindowsPipelinesMissingAlert />}
             <StackItem className="pf-v6-u-pl-lg">
               <WindowsDownloadUrlField
+                isDisconnectedEnvironment={isDisconnectedEnvironment}
                 setWinImageDownloadUrl={setWinImageDownloadUrl}
                 winImageDownloadUrl={winImageDownloadUrl}
               />

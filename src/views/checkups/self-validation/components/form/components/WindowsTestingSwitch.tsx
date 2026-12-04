@@ -29,7 +29,7 @@ const WindowsTestingSwitch: FC<WindowsTestingSwitchProps> = ({
           <span className="pf-v6-c-form__label-text">{t('Windows Server 2022 testing')}</span>
           <HelpTextIcon
             bodyContent={t(
-              'Enable Windows Server 2022 golden image creation and testing. Requires accepting the Windows End User License Agreement (EULA).',
+              'Enable Windows Server 2022 golden image creation and testing. When downloading from Microsoft, you must accept the Windows End User License Agreement (EULA).',
             )}
             helpIconClassName="pf-v6-u-ml-sm"
             position={PopoverPosition.right}

@@ -21,6 +21,7 @@ const WindowsEulaCheckbox: FC<WindowsEulaCheckboxProps> = ({
   return (
     <StackItem className="pf-v6-u-pl-lg">
       <Checkbox
+        data-test="windows-eula-checkbox"
         id="windows-eula-checkbox"
         isChecked={isEulaConfirmed}
         label={
