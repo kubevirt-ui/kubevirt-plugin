@@ -1290,6 +1290,7 @@
   "MigrationPolicy values": "MigrationPolicy values",
   "Migrations": "Migrations",
   "Migrations table": "Migrations table",
+  "Minimum password length is {{ minLength }} characters": "Minimum password length is {{ minLength }} characters",
   "Missing field": "Missing field",
   "Missing fields in {{kind}} labels": "Missing fields in {{kind}} labels",
   "Missing fields in Node fields": "Missing fields in Node fields",

@@ -1305,6 +1305,7 @@
   "MigrationPolicy values": "Valeurs de la politique migratoire",
   "Migrations": "Migrations",
   "Migrations table": "Tableau des migrations",
+  "Minimum password length is {{ minLength }} characters": "Minimum password length is {{ minLength }} characters",
   "Missing field": "Missing field",
   "Missing fields in {{kind}} labels": "Champs manquants dans{{kind}} étiquettes",
   "Missing fields in Node fields": "Champs manquants dans les champs de nœud",

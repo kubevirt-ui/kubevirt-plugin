@@ -1305,6 +1305,7 @@
   "MigrationPolicy values": "Valores de MigrationPolicy",
   "Migrations": "Migraciones",
   "Migrations table": "Tabla de migraciones",
+  "Minimum password length is {{ minLength }} characters": "Minimum password length is {{ minLength }} characters",
   "Missing field": "Missing field",
   "Missing fields in {{kind}} labels": "Campos faltantes en etiquetas {{kind}}",
   "Missing fields in Node fields": "Campos faltantes en los campos de nodo",

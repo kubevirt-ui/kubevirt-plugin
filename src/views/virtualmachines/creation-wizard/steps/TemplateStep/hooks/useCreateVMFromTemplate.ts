@@ -17,7 +17,11 @@ import {
 } from '@kubevirt-utils/resources/template';
 import { vmSignal } from '@kubevirt-utils/store/customizeInstanceType';
 import useVMWizardStore from '@virtualmachines/creation-wizard/state/vm-wizard-store/useVMWizardStore';
-import { getFirstUnfulfilledRequiredParameter } from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/utils/utils';
+import {
+  getFirstInvalidRequiredPasswordParameter,
+  getFirstUnfulfilledRequiredParameter,
+  getPasswordParameterValueError,
+} from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/utils/utils';
 import { resolveVMFromTemplate } from '@virtualmachines/creation-wizard/steps/TemplateStep/hooks/utils';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
 
@@ -62,6 +66,11 @@ const useCreateVMFromTemplate: UseCreateVMFromTemplate = () => {
       return failWithProcessError(
         t('{{name}} must be filled in to continue.', { name: missingParam.name }),
       );
+    }
+
+    const invalidPasswordParam = getFirstInvalidRequiredPasswordParameter(selectedTemplate, t);
+    if (invalidPasswordParam) {
+      return failWithProcessError(getPasswordParameterValueError(t, invalidPasswordParam.value));
     }
 
     logTemplateFlowEvent(CUSTOMIZE_VM_BUTTON_CLICKED, selectedTemplate);
