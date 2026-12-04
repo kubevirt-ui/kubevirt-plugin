@@ -4,6 +4,7 @@ import {
   type V1beta1VirtualMachinePreference,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type VolumeSnapshotKind } from '@kubevirt-utils/components/SelectSnapshot/types';
+import { getDataVolumeForDataSource } from '@kubevirt-utils/resources/bootableresources/getDataVolumeForDataSource';
 import {
   getBootableVolumePVCSource,
   getDataImportCronFromDataSource,
@@ -35,6 +36,9 @@ export const getBootableVolumeRowData = ({
   const bootSourceName = getName(bootableVolume);
   const { dataImportCrons, dvSources, pvcSources, volumeSnapshotSources } = bootableVolumesData;
   const pvcSource = getBootableVolumePVCSource(bootableVolume, pvcSources);
+  const dvSource =
+    getDataVolumeForPVC(pvcSource, dvSources) ??
+    getDataVolumeForDataSource(bootableVolume as V1beta1DataSource, dvSources);
   const volumeSnapshotSource: VolumeSnapshotKind | undefined = bootSourceName
     ? volumeSnapshotSources[bootSourceName]
     : undefined;
@@ -44,7 +48,7 @@ export const getBootableVolumeRowData = ({
       dataImportCrons,
       bootableVolume as V1beta1DataSource,
     ),
-    dvSource: getDataVolumeForPVC(pvcSource, dvSources),
+    dvSource,
     preference: getPreference(bootableVolume, preferencesMap, userPreferencesMap),
     pvcSource,
     volumeListNamespace,
