@@ -1,5 +1,5 @@
 {
-  "_note": "Single source of truth for every PR-comment slash command in this repo, read by /help. Add an entry here whenever a new PR command is added -- same manual-sync convention as RELATED_AUTOMATION_PATHS in .github/scripts/src/validation/ai-config-validation/constants.ts. trust values: 'owners' = root OWNERS reviewers or approvers; 'owners-approvers' = root OWNERS approvers only; 'github-owners' = the narrower .github/OWNERS (kept in sync with .cursor/OWNERS) approvers gating /ai-approved, /ci-approved, and /i18n-approved; 'none' = no trust gate.",
+  "_note": "Single source of truth for every PR-comment slash command in this repo, read by /help. Add an entry here whenever a new PR command is added -- same manual-sync convention as RELATED_AUTOMATION_PATHS in .github/scripts/src/validation/ai-config-validation/constants.ts. trust values: 'owners' = root OWNERS reviewers or approvers; 'owners-approvers' = root OWNERS approvers only; 'github-owners' = the narrower .github/OWNERS (kept in sync with .cursor/OWNERS) approvers gating /ai-approved, /ci-approved, /i18n-approved, and /skip-jira-check; 'none' = no trust gate.",
   "commands": [
     {
       "command": "/lgtm",
@@ -90,6 +90,12 @@
       "description": "Re-run Jira ticket validation for this PR.",
       "trust": "none",
       "workflow": ".github/workflows/pr_validation_commands.yml"
+    },
+    {
+      "command": "/skip-jira-check",
+      "description": "Add the skip-jira-check label so Jira ticket validation is skipped for this PR. The label is applied by the bot so the trusted-actor gate accepts it.",
+      "trust": "github-owners",
+      "workflow": ".github/workflows/pr-commands.yml"
     },
     {
       "command": "/ai-approved",

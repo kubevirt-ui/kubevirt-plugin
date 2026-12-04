@@ -1,7 +1,8 @@
 /**
- * Adapter for the validation commands (/lgtm, /approve, /hold, etc.)
- * called by the dispatcher. Fetches PR details the validation module
- * needs (title, base branch, head SHA, PR author), then delegates.
+ * Adapter for the validation commands (/lgtm, /approve, /hold,
+ * /skip-jira-check, etc.) called by the dispatcher. Fetches PR details
+ * the validation module needs (title, base branch, head SHA, PR author),
+ * then delegates.
  */
 
 import { main as runValidationCommands } from '../validation/commands/index';
