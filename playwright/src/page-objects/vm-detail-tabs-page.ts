@@ -258,6 +258,135 @@ export class VmDetailTabsPage extends BasePage {
     return savedName;
   }
 
+  private addDiskModal(): Locator {
+    return this.page.getByRole('dialog').filter({
+      has: this.addDiskModalHeading(),
+    });
+  }
+
+  private advancedSettingsToggle(): Locator {
+    return this.addDiskModal()
+      .getByRole('button', { name: /^Advanced settings$/i })
+      .or(this.addDiskModal().locator('button').filter({ hasText: /^Advanced settings$/i }));
+  }
+
+  /**
+   * Adds a blank disk with an explicit serial in Advanced settings.
+   */
+  async addBlankDiskWithSerial(
+    diskName: string,
+    serial: string,
+    size = '1',
+  ): Promise<boolean> {
+    const diskVisible = async (name: string): Promise<boolean> =>
+      !!name &&
+      (await this.diskRow(name)
+        .first()
+        .isVisible()
+        .catch(() => false));
+
+    await this.openAddDiskModal('blank');
+    const dialog = this.addDiskModal();
+    await dialog.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
+
+    const nameInput = dialog.locator('#name').first();
+    await nameInput.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
+    await nameInput.fill(diskName);
+
+    if (size) {
+      const increment = dialog.locator('button[aria-label="Increment"]').first();
+      const increments = Math.max(0, parseInt(size, 10) || 0);
+      for (let i = 0; i < increments; i++) {
+        if (!(await increment.isVisible().catch(() => false))) {
+          break;
+        }
+        await this.robustClick(increment);
+      }
+    }
+
+    await this.advancedSettingsToggle().waitFor({
+      state: 'visible',
+      timeout: TestTimeouts.ELEMENT_WAIT,
+    });
+    await this.robustClick(this.advancedSettingsToggle());
+
+    const serialInput = dialog.locator('[data-test="disk-serial-input"]');
+    await serialInput.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
+    await serialInput.fill(serial);
+
+    const save = dialog.getByRole('button', { name: /^Save$/i }).first();
+    await this.robustClick(save);
+    await dialog.waitFor({ state: 'hidden', timeout: TestTimeouts.LONG_OPERATION }).catch(() => {
+      undefined;
+    });
+
+    return diskVisible(diskName);
+  }
+
+  async getDiskSerialValue(diskName: string): Promise<string | null> {
+    const cell = this.page.locator(`[data-test="disk-serial-${diskName}"]`).first();
+    if (!(await cell.isVisible().catch(() => false))) {
+      return null;
+    }
+    return (await cell.textContent())?.trim() || null;
+  }
+
+  async editDiskSerial(diskName: string, newSerial: string): Promise<boolean> {
+    const row = this.diskRow(diskName).first();
+    await row.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
+    const kebab = row
+      .locator(
+        'button.pf-v6-c-menu-toggle, button.pf-v5-c-menu-toggle, [data-test="kebab-button"], [data-test-id="kebab-button"], button[id^="toggle-id"]',
+      )
+      .last()
+      .or(row.locator('[role="gridcell"]').last().getByRole('button').last());
+
+    await pollUntil(
+      async () => {
+        await dismissConsoleObstructions(this.page);
+        await this.page.keyboard.press('Escape').catch(() => undefined);
+        if ((await kebab.getAttribute('aria-expanded').catch(() => null)) !== 'true') {
+          await this.robustClick(kebab);
+        }
+        const menu = this.page
+          .locator('.pf-c-dropdown__menu, .pf-v6-c-dropdown__menu, .pf-v6-c-menu, [role="menu"]')
+          .filter({ visible: true })
+          .last();
+        const item = menu.getByRole('menuitem', { name: /^Edit$/i }).first();
+        if (await item.isVisible().catch(() => false)) {
+          await item.click();
+          return true;
+        }
+        return false;
+      },
+      {
+        message: 'Edit disk action should appear in row menu',
+        timeout: TestTimeouts.ELEMENT_WAIT,
+      },
+    );
+
+    const dialog = this.page
+      .getByRole('dialog')
+      .filter({ hasText: /Edit/i })
+      .first();
+    await dialog.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
+
+    const advanced = dialog
+      .getByRole('button', { name: /^Advanced settings$/i })
+      .or(dialog.locator('button').filter({ hasText: /^Advanced settings$/i }));
+    await this.robustClick(advanced);
+
+    const serialInput = dialog.locator('[data-test="disk-serial-input"]');
+    await serialInput.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
+    await serialInput.fill(newSerial);
+
+    await this.robustClick(dialog.getByRole('button', { name: /^Save$/i }).first());
+    await dialog.waitFor({ state: 'hidden', timeout: TestTimeouts.LONG_OPERATION }).catch(() => {
+      undefined;
+    });
+    return true;
+  }
+
   addDiskButton(): Locator {
     return this.page
       .getByRole('tabpanel', { name: /^Storage$/i })
