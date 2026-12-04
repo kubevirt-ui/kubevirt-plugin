@@ -1909,6 +1909,7 @@
   "Some checks were not successful": "有些检查没有成功",
   "Some disks are not migratable": "有些磁盘不可迁移",
   "Some fields may not be supported.": "有些字段可能不被支持。",
+  "Some template resources failed to create: {{errors}}": "Some template resources failed to create: {{errors}}",
   "Some VirtualMachines are protected": "一些虚拟机被保护",
   "Some VirtualMachines are running": "一些虚拟机正在运行",
   "Source": "源",

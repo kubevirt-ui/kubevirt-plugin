@@ -33,6 +33,7 @@ const useCreateVMFromTemplate: UseCreateVMFromTemplate = () => {
     project: namespace,
     selectedTemplate,
     setLastProcessedTemplateKey,
+    setTemplateAdditionalObjects,
     vmDescription,
     vmName,
   } = useVMWizardStore();
@@ -47,7 +48,12 @@ const useCreateVMFromTemplate: UseCreateVMFromTemplate = () => {
     logTemplateFlowEvent(CUSTOMIZE_VM_BUTTON_CLICKED, selectedTemplate);
 
     try {
-      const vmObject = await resolveVMFromTemplate(selectedTemplate, namespace, cluster, vmName);
+      const { additionalObjects, vm: vmObject } = await resolveVMFromTemplate(
+        selectedTemplate,
+        namespace,
+        cluster,
+        vmName,
+      );
 
       vmObject.metadata.namespace = namespace;
       vmObject.metadata.labels = {
@@ -71,6 +77,7 @@ const useCreateVMFromTemplate: UseCreateVMFromTemplate = () => {
       } else {
         vmSignal.value = vmObject;
       }
+      setTemplateAdditionalObjects(additionalObjects);
       setLastProcessedTemplateKey(selectedKey);
     } catch (error) {
       setCreateError(error);

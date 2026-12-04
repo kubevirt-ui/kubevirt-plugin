@@ -19,8 +19,12 @@ import { getErrorMessage, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
 import { getVMURL } from '@multicluster/urls';
+import { useK8sModels } from '@openshift-console/dynamic-plugin-sdk';
 import { useSignals } from '@preact/signals-react/runtime';
 import useVMWizardStore from '@virtualmachines/creation-wizard/state/vm-wizard-store/useVMWizardStore';
+import { isTemplateCreationMethod } from '@virtualmachines/creation-wizard/utils/utils';
+
+import { createTemplateAdditionalObjects } from './utils/templateAdditionalObjects';
 
 type UseCreateCustomizedVM = () => {
   createCustomizedVM: () => Promise<void>;
@@ -32,7 +36,13 @@ const useCreateCustomizedVM: UseCreateCustomizedVM = () => {
   useSignals();
   const navigate = useNavigate();
   const cluster = useClusterParam();
-  const { project: vmNamespaceTarget, vmName } = useVMWizardStore();
+  const {
+    creationMethod,
+    project: vmNamespaceTarget,
+    templateAdditionalObjects,
+    vmName,
+  } = useVMWizardStore();
+  const [models] = useK8sModels();
   const isIPv6SingleStack = useIsIPv6SingleStackCluster(cluster);
   const [isUDNManagedNamespace] = useNamespaceUDN(vmNamespaceTarget);
 
@@ -64,6 +74,10 @@ const useCreateCustomizedVM: UseCreateCustomizedVM = () => {
 
       logITFlowEvent(CUSTOMIZE_VM_SUCCEEDED, createdVM);
       clearCustomizeInstanceType();
+
+      if (isTemplateCreationMethod(creationMethod) && templateAdditionalObjects.length > 0) {
+        await createTemplateAdditionalObjects(templateAdditionalObjects, createdVM, models);
+      }
 
       if (!isUDNManagedNamespace) {
         try {

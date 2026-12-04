@@ -1,22 +1,45 @@
 import { INSTALLATION_CDROM_NAME } from '@catalog/templatescatalog/components/TemplatesCatalogDrawer/StorageSection/constants';
 import { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getName } from '@kubevirt-utils/resources/shared';
-import { isVirtualMachineTemplate, Template } from '@kubevirt-utils/resources/template';
+import {
+  getTemplateAdditionalObjects,
+  getTemplateVirtualMachineObject,
+  isVirtualMachineTemplate,
+  Template,
+} from '@kubevirt-utils/resources/template';
 import { processOpenShiftTemplate } from '@kubevirt-utils/resources/template/utils/processOpenShiftTemplate';
 import { processVirtualMachineTemplate } from '@kubevirt-utils/resources/template/utils/processVirtualMachineTemplate';
 import { getDataVolumeSourceHTTP } from '@kubevirt-utils/resources/vm/utils/dataVolumeTemplate/selectors';
+import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
-export const resolveVMFromTemplate = (
+export type ResolvedTemplateVM = {
+  additionalObjects: K8sResourceCommon[];
+  vm: V1VirtualMachine;
+};
+
+export const resolveVMFromTemplate = async (
   selectedTemplate: Template,
   namespace: string,
   cluster: string,
   vmName?: string,
-): Promise<V1VirtualMachine> => {
+): Promise<ResolvedTemplateVM> => {
   if (isVirtualMachineTemplate(selectedTemplate)) {
-    return processVirtualMachineTemplate(selectedTemplate, cluster, vmName);
+    const vm = await processVirtualMachineTemplate(selectedTemplate, cluster, vmName);
+
+    return { additionalObjects: [], vm };
   }
 
-  return processOpenShiftTemplate(selectedTemplate, namespace, cluster, vmName);
+  const processedTemplate = await processOpenShiftTemplate(
+    selectedTemplate,
+    namespace,
+    cluster,
+    vmName,
+  );
+
+  return {
+    additionalObjects: getTemplateAdditionalObjects(processedTemplate),
+    vm: getTemplateVirtualMachineObject(processedTemplate),
+  };
 };
 
 export const applyCertConfigMapToCDRom = (
