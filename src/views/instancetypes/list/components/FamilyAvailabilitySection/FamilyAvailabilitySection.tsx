@@ -34,7 +34,11 @@ import {
 
 import './family-availability-section.scss';
 
-const FamilyAvailabilitySection: FC = () => {
+type FamilyAvailabilitySectionProps = {
+  onExpandedChange?: (isExpanded: boolean) => void;
+};
+
+const FamilyAvailabilitySection: FC<FamilyAvailabilitySectionProps> = ({ onExpandedChange }) => {
   const { t } = useKubevirtTranslation();
   const { cluster, hasUserSelectedCluster, onClusterChange, selectedCluster, showClusterSelector } =
     useFamilyAvailabilityCluster();
@@ -97,6 +101,7 @@ const FamilyAvailabilitySection: FC = () => {
       helpTextContent={familyAvailabilityHelpText}
       id={FAMILY_AVAILABILITY_SECTION_ID}
       isIndented
+      onExpandedChange={onExpandedChange}
       searchItemId={FAMILY_AVAILABILITY_SECTION_ID}
       toggleClassname="ExpandSection"
     >
