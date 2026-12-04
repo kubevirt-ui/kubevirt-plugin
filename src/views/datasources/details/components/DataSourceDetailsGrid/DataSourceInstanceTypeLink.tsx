@@ -15,6 +15,10 @@ type DataSourceInstanceTypeLinkProps = {
 };
 
 const DataSourceInstanceTypeLink: FC<DataSourceInstanceTypeLinkProps> = ({ dataSource }) => {
+  const instanceTypeName = getLabel(dataSource, DEFAULT_INSTANCETYPE_LABEL);
+
+  if (!instanceTypeName) return <>-</>;
+
   const hasDataSourceUserInstanceType = hasUserInstanceType(dataSource);
 
   return (
@@ -24,7 +28,7 @@ const DataSourceInstanceTypeLink: FC<DataSourceInstanceTypeLinkProps> = ({ dataS
           ? VirtualMachineInstancetypeModelGroupVersionKind
           : VirtualMachineClusterInstancetypeModelGroupVersionKind
       }
-      name={getLabel(dataSource, DEFAULT_INSTANCETYPE_LABEL)}
+      name={instanceTypeName}
       namespace={hasDataSourceUserInstanceType && getNamespace(dataSource)}
     />
   );
