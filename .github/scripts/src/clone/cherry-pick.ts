@@ -115,9 +115,10 @@ export const buildCherryPickPrBody = (params: {
   return stripOriginalJiraKeys(body, clonedTickets);
 };
 
-/** Open a cherry-pick PR referencing only clone tickets; marks as draft if conflicts. */
+/** Open a cherry-pick PR as the workflow identity; conflict labels stay on the bot. */
 export const openCherryPickPR = async (
-  octokit: Octokit,
+  prOctokit: Octokit,
+  labelOctokit: Octokit,
   owner: string,
   repo: string,
   params: {
@@ -133,7 +134,7 @@ export const openCherryPickPR = async (
 ): Promise<{ html_url: string; number: number }> => {
   const prBody = buildCherryPickPrBody(params);
 
-  const newPr = await createPullRequest(octokit, owner, repo, {
+  const newPr = await createPullRequest(prOctokit, owner, repo, {
     base: params.targetBranch,
     body: prBody,
     draft: !params.cherryPickClean,
@@ -142,7 +143,7 @@ export const openCherryPickPR = async (
   });
 
   if (!params.cherryPickClean) {
-    await addLabel(octokit, owner, repo, newPr.number, CONFLICT_LABEL);
+    await addLabel(labelOctokit, owner, repo, newPr.number, CONFLICT_LABEL);
   }
 
   return newPr;
