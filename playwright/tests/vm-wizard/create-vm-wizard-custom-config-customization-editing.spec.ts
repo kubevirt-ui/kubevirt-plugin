@@ -178,8 +178,12 @@ test.describe(
         expect(custVisible, 'Customization step should be visible').toBe(true);
 
         await vmWizardComputePage.selectCustomizationTab('Storage');
-        await page.locator('[data-test="storage-add-button"]').click();
-        await page.getByRole('menuitem', { name: /Empty disk \(blank\)/i }).click();
+        await page
+          .locator('.kv-configuration-vm-disk-list')
+          .getByRole('button', { name: 'Add', exact: true })
+          .first()
+          .click();
+        await page.getByRole('option', { name: /Empty disk \(blank\)/i }).click();
 
         const modal = page.locator('[data-test="dialog-modal"]');
         await expect(modal, 'Add disk modal should open').toBeVisible({
