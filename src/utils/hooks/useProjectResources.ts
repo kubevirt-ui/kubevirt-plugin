@@ -17,6 +17,7 @@ const useProjectResources: UseProjectResources = (cluster, onlyUserProjects = fa
     cluster,
     groupVersionKind: modelToGroupVersionKind(ProjectModel),
     isList: true,
+    namespaced: false,
   });
 
   const filteredProjects = useMemo(() => {

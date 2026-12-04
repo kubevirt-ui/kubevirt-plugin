@@ -36,4 +36,26 @@ describe('StateHandler', () => {
     expect(screen.getByText('Error')).toBeInTheDocument();
     expect(screen.getByText('boom')).toBeInTheDocument();
   });
+
+  it('renders string errors', () => {
+    render(
+      <StateHandler
+        error="A version of RHACM that is compatible with the multicluster SDK is not available"
+        hasData
+        loaded
+      />,
+    );
+
+    expect(
+      screen.getByText(
+        'A version of RHACM that is compatible with the multicluster SDK is not available',
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it('renders Error messages', () => {
+    render(<StateHandler error={new Error('Unable to load projects')} hasData loaded />);
+
+    expect(screen.getByText('Unable to load projects')).toBeInTheDocument();
+  });
 });

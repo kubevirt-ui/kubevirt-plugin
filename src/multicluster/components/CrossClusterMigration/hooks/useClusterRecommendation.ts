@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import useConsoleFetch from '@kubevirt-utils/hooks/useConsoleFetch';
 
@@ -18,11 +18,19 @@ type UseClusterRecommendation = {
   loading: boolean;
 };
 
-const buildURL = (proxyBase: string, params: VMQueryParams): string => {
+const hasRequiredParams = (cluster: string, vmName: string, vmNamespace: string): boolean =>
+  Boolean(cluster && vmName && vmNamespace);
+
+const buildURL = (
+  proxyBase: string,
+  cluster: string,
+  vmName: string,
+  vmNamespace: string,
+): string => {
   const queryParams = new URLSearchParams({
-    cluster: params.cluster,
-    vmName: params.vmName,
-    vmNamespace: params.vmNamespace,
+    cluster,
+    vmName,
+    vmNamespace,
   });
   return `${proxyBase}/api/v1/migration-targets?${queryParams.toString()}`;
 };
@@ -31,18 +39,40 @@ const useClusterRecommendation = (
   advisorBaseURL: null | string,
   params: VMQueryParams,
 ): UseClusterRecommendation => {
-  const [triggered, setTriggered] = useState(false);
+  const [isRequested, setIsRequested] = useState(false);
+  const [requestKey, setRequestKey] = useState(0);
 
-  const url = useMemo(
-    () => (advisorBaseURL ? buildURL(advisorBaseURL, params) : null),
-    [advisorBaseURL, params],
+  const { cluster, vmName, vmNamespace } = params;
+  const url = useMemo(() => {
+    if (!advisorBaseURL || !hasRequiredParams(cluster, vmName, vmNamespace)) return null;
+    return buildURL(advisorBaseURL, cluster, vmName, vmNamespace);
+  }, [advisorBaseURL, cluster, vmName, vmNamespace]);
+
+  const requestURL = isRequested ? url : null;
+  const { data, error, loaded, loading } = useConsoleFetch<MigrationTargetResponse>(
+    requestURL,
+    undefined,
+    { refreshKey: requestKey },
   );
 
-  const { data, error, loaded } = useConsoleFetch<MigrationTargetResponse>(triggered ? url : null);
+  const fetchRecommendation = useCallback((): void => {
+    setIsRequested(true);
+    setRequestKey((currentRequestKey) => currentRequestKey + 1);
+  }, []);
 
-  const fetchRecommendation = (): void => setTriggered(true);
+  const requestError = useMemo(() => {
+    if (error) return error;
+    if (loaded && !data) return new Error('Invalid cluster recommendation response');
+    return null;
+  }, [data, error, loaded]);
 
-  return { data: data ?? null, error, fetchRecommendation, loaded, loading: triggered && !loaded };
+  return {
+    data: data ?? null,
+    error: requestError,
+    fetchRecommendation,
+    loaded,
+    loading,
+  };
 };
 
 export default useClusterRecommendation;

@@ -144,3 +144,21 @@ describe('ClusterRecommendationPanel', () => {
     expect(screen.getByText('managed-csi, gp3-csi')).toBeInTheDocument();
   });
 });
+
+it('should show a custom empty state when provided', () => {
+  const emptyData: MigrationTargetResponse = { ...mockData, candidates: [] };
+  render(
+    <ClusterRecommendationPanel
+      data={emptyData}
+      emptyMessage="All resource-suitable clusters require the acm/proxy-cclm=true label."
+      emptyTitle="No proxy-CCLM eligible clusters found"
+      error={null}
+      loaded={true}
+      loading={false}
+    />,
+  );
+  expect(screen.getByText('No proxy-CCLM eligible clusters found')).toBeInTheDocument();
+  expect(
+    screen.getByText('All resource-suitable clusters require the acm/proxy-cclm=true label.'),
+  ).toBeInTheDocument();
+});

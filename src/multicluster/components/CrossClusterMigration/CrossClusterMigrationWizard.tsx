@@ -14,6 +14,7 @@ import {
 } from '@kubevirt-utils/resources/plan/selectors';
 import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { getCluster } from '@multicluster/helpers/selectors';
 import {
   Alert,
   Button,
@@ -22,11 +23,15 @@ import {
   WizardHeader,
   WizardStep,
 } from '@patternfly/react-core';
+import { useHubClusterName } from '@stolostron/multicluster-sdk';
 
 import ReadinessStep from './components/ReadinessStep';
 import TargetStep from './components/TargetStep';
+import useAdvisorRouteURL from './hooks/useAdvisorRouteURL';
+import useCaExchange from './hooks/useCaExchange';
 import useCrossClusterMigrationSubmit from './hooks/useCrossClusterMigrationSubmit';
-import { getInitialMigrationPlan } from './utils';
+import useProxyCclmEligibility from './hooks/useProxyCclmEligibility';
+import { getClusterFromProvider, getInitialMigrationPlan } from './utils';
 
 import './CrossClusterMigration.scss';
 
@@ -40,6 +45,18 @@ const CrossClusterMigrationWizard: FC<{
   const [migrationPlan, setMigrationPlan] = useImmer<V1beta1Plan>(getInitialMigrationPlan(vms));
   const [networkMap, setNetworkMap] = useImmer<V1beta1NetworkMap>(null);
   const [storageMap, setStorageMap] = useImmer<V1beta1StorageMap>(null);
+
+  const [advisorBaseURL, advisorRouteLoaded] = useAdvisorRouteURL();
+  const [hubClusterName] = useHubClusterName();
+  const sourceCluster = getCluster(vms?.[0]) ?? hubClusterName;
+  const targetCluster = getClusterFromProvider(getTargetProviderName(migrationPlan));
+  const { isCaExchangeRequired } = useProxyCclmEligibility(sourceCluster, targetCluster);
+  const caExchange = useCaExchange(
+    advisorBaseURL,
+    advisorRouteLoaded,
+    sourceCluster,
+    targetCluster,
+  );
 
   const { error, isSubmitting, onSubmit, success } = useCrossClusterMigrationSubmit(
     migrationPlan,
@@ -68,12 +85,20 @@ const CrossClusterMigrationWizard: FC<{
         footer={{
           isNextDisabled:
             isEmpty(getTargetNamespace(migrationPlan)) ||
-            isEmpty(getTargetProviderName(migrationPlan)),
+            isEmpty(getTargetProviderName(migrationPlan)) ||
+            (isCaExchangeRequired && !caExchange.isReady),
         }}
         id="wizard-migration-target"
         name={t('Target placement')}
       >
-        <TargetStep migrationPlan={migrationPlan} setMigrationPlan={setMigrationPlan} vms={vms} />
+        <TargetStep
+          advisorBaseURL={advisorBaseURL}
+          caExchange={caExchange}
+          isAdvisorRouteLoaded={advisorRouteLoaded}
+          migrationPlan={migrationPlan}
+          setMigrationPlan={setMigrationPlan}
+          vms={vms}
+        />
       </WizardStep>
       <WizardStep
         footer={{
