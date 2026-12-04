@@ -1,9 +1,10 @@
-import { type V1beta1DataVolume } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import { type IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { type VolumeSnapshotKind } from '@kubevirt-utils/components/SelectSnapshot/types';
+import { getDataVolumeForDataSource } from '@kubevirt-utils/resources/bootableresources/getDataVolumeForDataSource';
 import {
   getBootableVolumePVCSource,
   getDataVolumeForPVC,
+  isBootableVolumePVCKind,
 } from '@kubevirt-utils/resources/bootableresources/helpers';
 import {
   getDiskSize,
@@ -32,7 +33,11 @@ const getBootableVolumeResolvedSources = (
     bootableVolume,
     pvcSources,
   );
-  const dvSource = getDataVolumeForPVC(pvcSource, dvSources) as null | V1beta1DataVolume;
+  const dataVolumeFromPVC = getDataVolumeForPVC(pvcSource, dvSources);
+  const dataVolumeFromDataSource = isBootableVolumePVCKind(bootableVolume)
+    ? undefined
+    : getDataVolumeForDataSource(bootableVolume, dvSources);
+  const dvSource = dataVolumeFromPVC ?? dataVolumeFromDataSource;
 
   return {
     dvSource,

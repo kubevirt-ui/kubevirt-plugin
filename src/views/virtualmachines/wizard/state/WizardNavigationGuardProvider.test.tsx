@@ -1,14 +1,26 @@
+import { useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
+import {
+  resetInFlightToastStore,
+  useInFlightToastStore,
+} from '@kubevirt-utils/hooks/useInFlightToast/inFlightToastStore';
+import { getBootableVolumeUploadKey } from '@kubevirt-utils/hooks/useInFlightToast/keys/uploadKeys';
 import { act, renderHook } from '@testing-library/react';
 
+import ExitWizardModal from '../components/ExitWizardModal';
+import PendingBootableVolumeUploadsModal from '../components/PendingBootableVolumeUploadsModal/PendingBootableVolumeUploadsModal';
 import { useVMWizardForm } from '../form/VMWizardFormProvider';
 import { useWizardNavigationGuard } from './useWizardNavigationGuard';
 import WizardNavigationGuardProvider from './WizardNavigationGuardProvider';
 
 jest.mock('@kubevirt-utils/components/ModalProvider/ModalProvider', () => ({
   useModal: jest.fn(),
+}));
+
+jest.mock('react-hook-form', () => ({
+  useWatch: jest.fn(),
 }));
 
 jest.mock('../form/VMWizardFormProvider', () => ({
@@ -27,23 +39,35 @@ jest.mock('../hooks/useWizardBeforeUnload', () => ({
 const mockUseModal = useModal as jest.Mock;
 const mockUseVMWizardForm = useVMWizardForm as jest.Mock;
 const mockUseNavigate = useNavigate as jest.Mock;
+const mockUseWatch = useWatch as jest.Mock;
 
 const OFF_WIZARD_PATH = '/k8s/ns/ns/virtualmachines';
 
 type GuardMocks = {
   createModal: jest.Mock;
+  getValues: jest.Mock;
   navigate: jest.Mock;
+  setValue: jest.Mock;
 };
 
-const installMocks = ({ isDirty = true }: { isDirty?: boolean } = {}): GuardMocks => {
+const installMocks = ({
+  isDirty = true,
+  pendingUploadKeys = [],
+}: { isDirty?: boolean; pendingUploadKeys?: string[] } = {}): GuardMocks => {
   const createModal = jest.fn();
   const navigate = jest.fn();
+  let currentPendingUploadKeys = pendingUploadKeys;
+  const getValues = jest.fn(() => currentPendingUploadKeys);
+  const setValue = jest.fn((_field, uploadKeys: string[]) => {
+    currentPendingUploadKeys = uploadKeys;
+  });
 
-  mockUseVMWizardForm.mockReturnValue({ formState: { isDirty } });
+  mockUseVMWizardForm.mockReturnValue({ control: {}, formState: { isDirty }, getValues, setValue });
+  mockUseWatch.mockImplementation(() => currentPendingUploadKeys);
   mockUseModal.mockReturnValue({ createModal });
   mockUseNavigate.mockReturnValue(navigate);
 
-  return { createModal, navigate };
+  return { createModal, getValues, navigate, setValue };
 };
 
 const renderGuard = () =>
@@ -57,6 +81,7 @@ describe('WizardNavigationGuardProvider', () => {
     window.history.pushState = originalPushState;
     window.history.replaceState = originalReplaceState;
     originalPushState.call(window.history, {}, '', '/vm-wizard');
+    resetInFlightToastStore();
     jest.clearAllMocks();
   });
 
@@ -106,6 +131,14 @@ describe('WizardNavigationGuardProvider', () => {
 
     expect(createModal).toHaveBeenCalledTimes(1);
     expect(window.location.pathname).toBe('/vm-wizard');
+
+    const modal = createModal.mock.calls[0][0]({
+      appendTo: () => document.body,
+      isOpen: true,
+      onClose: jest.fn(),
+    });
+
+    expect(modal.type).toBe(ExitWizardModal);
   });
 
   it('should allow replaceState that stays on a wizard url', () => {
@@ -154,6 +187,35 @@ describe('WizardNavigationGuardProvider', () => {
     goSpy.mockRestore();
   });
 
+  it('should confirm before leaving when an upload is active even if the form is clean', () => {
+    const uploadKey = getBootableVolumeUploadKey('namespace', 'volume', 'cluster');
+    useInFlightToastStore.getState().uploads.actions.startUpload(uploadKey, {
+      fileName: 'volume.img',
+    });
+    const { createModal } = installMocks({
+      isDirty: false,
+      pendingUploadKeys: [uploadKey],
+    });
+
+    renderGuard();
+
+    act(() => {
+      window.history.replaceState({}, '', OFF_WIZARD_PATH);
+    });
+
+    expect(createModal).toHaveBeenCalledTimes(1);
+    expect(window.location.pathname).toBe('/vm-wizard');
+
+    const modal = createModal.mock.calls[0][0]({
+      appendTo: () => document.body,
+      isOpen: true,
+      onClose: jest.fn(),
+    });
+
+    expect(modal.type).toBe(ExitWizardModal);
+    expect(modal.props.pendingBootableVolumeUploads.uploadKeys).toEqual([uploadKey]);
+  });
+
   it('should release the guard and navigate in one call via completeWizardAndNavigate', () => {
     const { createModal, navigate } = installMocks({ isDirty: true });
 
@@ -171,5 +233,123 @@ describe('WizardNavigationGuardProvider', () => {
     });
 
     expect(createModal).not.toHaveBeenCalled();
+  });
+
+  it('should ask whether to keep an unused bootable volume upload before completing the wizard', () => {
+    const uploadKey = getBootableVolumeUploadKey('namespace', 'volume', 'cluster');
+    const diskUploadKey = 'vm-disk/cluster/namespace/vm/disk';
+    useInFlightToastStore.getState().uploads.actions.startUpload(uploadKey, {
+      fileName: 'volume.img',
+    });
+    const { createModal, navigate, setValue } = installMocks({
+      pendingUploadKeys: [uploadKey, diskUploadKey],
+    });
+    const { result } = renderGuard();
+
+    act(() => {
+      result.current.completeWizardAndNavigate('/k8s/ns/ns/virtualmachines/my-vm');
+    });
+
+    expect(navigate).not.toHaveBeenCalled();
+    expect(createModal).toHaveBeenCalledTimes(1);
+
+    const modal = createModal.mock.calls[0][0]({
+      appendTo: () => document.body,
+      isOpen: true,
+      onClose: jest.fn(),
+    });
+
+    expect(modal.type).toBe(PendingBootableVolumeUploadsModal);
+
+    act(() => {
+      modal.props.onKeepUploads();
+    });
+
+    expect(setValue).toHaveBeenCalledWith('customization.pendingUploadKeys', [diskUploadKey]);
+    expect(navigate).toHaveBeenCalledWith('/k8s/ns/ns/virtualmachines/my-vm', { replace: true });
+  });
+
+  it('should continue without prompting when the pending upload has already finished', () => {
+    const uploadKey = getBootableVolumeUploadKey('namespace', 'volume', 'cluster');
+    const uploadActions = useInFlightToastStore.getState().uploads.actions;
+    uploadActions.startUpload(uploadKey, { fileName: 'volume.img' });
+    uploadActions.completeUpload(uploadKey);
+    const { createModal, navigate, setValue } = installMocks({
+      pendingUploadKeys: [uploadKey],
+    });
+    const { result } = renderGuard();
+
+    act(() => {
+      result.current.completeWizardAndNavigate('/k8s/ns/ns/virtualmachines/my-vm');
+    });
+
+    expect(createModal).not.toHaveBeenCalled();
+    expect(setValue).toHaveBeenCalledWith('customization.pendingUploadKeys', []);
+    expect(navigate).toHaveBeenCalledWith('/k8s/ns/ns/virtualmachines/my-vm', { replace: true });
+  });
+
+  it('should cancel pending bootable volume uploads before completing navigation', async () => {
+    const uploadKey = getBootableVolumeUploadKey('namespace', 'volume', 'cluster');
+    const cancelUpload = jest.fn().mockResolvedValue(undefined);
+    useInFlightToastStore.getState().uploads.actions.startUpload(uploadKey, {
+      cancelUpload,
+      fileName: 'volume.img',
+    });
+    const { createModal, navigate, setValue } = installMocks({
+      pendingUploadKeys: [uploadKey],
+    });
+    const { result } = renderGuard();
+
+    act(() => {
+      result.current.completeWizardAndNavigate('/k8s/ns/ns/virtualmachines/my-vm');
+    });
+
+    const modal = createModal.mock.calls[0][0]({
+      appendTo: () => document.body,
+      isOpen: true,
+      onClose: jest.fn(),
+    });
+
+    await act(async () => {
+      await modal.props.onCancelUploads();
+    });
+
+    act(() => {
+      modal.props.onContinue();
+    });
+
+    expect(cancelUpload).toHaveBeenCalledTimes(1);
+    expect(setValue).toHaveBeenCalledWith('customization.pendingUploadKeys', []);
+    expect(navigate).toHaveBeenCalledWith('/k8s/ns/ns/virtualmachines/my-vm', { replace: true });
+  });
+
+  it('should include pending bootable volume uploads in the exit confirmation', () => {
+    const uploadKey = getBootableVolumeUploadKey('namespace', 'volume', 'cluster');
+    useInFlightToastStore.getState().uploads.actions.startUpload(uploadKey, {
+      fileName: 'volume.img',
+    });
+    const { createModal, navigate } = installMocks({ pendingUploadKeys: [uploadKey] });
+    renderGuard();
+
+    act(() => {
+      window.history.replaceState({}, '', OFF_WIZARD_PATH);
+    });
+
+    const exitModal = createModal.mock.calls[0][0]({
+      appendTo: () => document.body,
+      isOpen: true,
+      onClose: jest.fn(),
+    });
+
+    expect(createModal).toHaveBeenCalledTimes(1);
+    expect(exitModal.type).toBe(ExitWizardModal);
+    expect(exitModal.props.pendingBootableVolumeUploads.uploadKeys).toEqual([uploadKey]);
+    expect(navigate).not.toHaveBeenCalled();
+
+    act(() => {
+      exitModal.props.pendingBootableVolumeUploads.onKeepUploads();
+    });
+
+    expect(navigate).toHaveBeenCalledWith(OFF_WIZARD_PATH, { replace: true });
   });
 });
