@@ -1,7 +1,7 @@
 import { V1VirtualMachine, V1Volume } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
 
-import { EnvironmentKind, EnvironmentVariable } from './constants';
+import { ENVIRONMENT_DISK_PREFIX, EnvironmentKind, EnvironmentVariable } from './constants';
 
 const getKindFromEnvVolume = (volume: V1Volume): EnvironmentKind | null => {
   if (volume.configMap) return EnvironmentKind.configMap;
@@ -12,21 +12,24 @@ const getKindFromEnvVolume = (volume: V1Volume): EnvironmentKind | null => {
 };
 
 export const getVMEnvironmentsVariables = (vm: V1VirtualMachine): EnvironmentVariable[] => {
-  const disksWithSerial = (getDisks(vm) || []).filter((disk) => disk?.serial);
+  const disks = getDisks(vm) ?? [];
 
-  return (getVolumes(vm) || []).reduce((acc, volume) => {
-    const envDisk = disksWithSerial.find((disk) => disk.name === volume.name);
+  return (getVolumes(vm) ?? []).reduce<EnvironmentVariable[]>((acc, volume) => {
+    const kind = getKindFromEnvVolume(volume);
+    const isDraft = !kind && volume.name?.startsWith(ENVIRONMENT_DISK_PREFIX);
+    if (!kind && !isDraft) return acc;
 
-    if (envDisk)
-      acc.push({
-        diskName: volume.name,
-        kind: getKindFromEnvVolume(volume),
-        name:
-          volume?.configMap?.name ||
-          volume?.secret?.secretName ||
-          volume?.serviceAccount?.serviceAccountName,
-        serial: envDisk?.serial,
-      });
+    const matchingDisk = disks.find((disk) => disk.name === volume.name);
+
+    acc.push({
+      diskName: volume.name,
+      kind,
+      name:
+        volume?.configMap?.name ??
+        volume?.secret?.secretName ??
+        volume?.serviceAccount?.serviceAccountName,
+      serial: matchingDisk?.serial,
+    });
 
     return acc;
   }, []);
