@@ -4,11 +4,32 @@ import { expect, test } from '@/fixtures/create-vm-fixture';
 
 const SUITE = 'VM Creation Wizard';
 const RHEL9_TEMPLATE = 'rhel9-server-small';
+const EXIT_MODAL_JIRA_TAG = '@CNV-97287';
 
 test.describe(
   'VM Creation Wizard — Exit modal guards unsaved changes',
   { tag: [ROUTE_VM_WIZARD_TAG, T1_TAG, '@catalog-wizard', ADMIN_ONLY_TAG] },
   () => {
+    test('Wizard header close button is hidden', async ({
+      vmListPage,
+      vmWizardNavigationPage,
+      utils,
+      testConfig,
+    }) => {
+      test.setTimeout(utils.TestTimeouts.TEST_SHORT);
+      await utils.withAllure({
+        suite: SUITE,
+        feature: T1,
+        tags: [T1_TAG, EXIT_MODAL_JIRA_TAG],
+      });
+
+      await vmListPage.navigateToProjectVirtualMachines(testConfig.testNamespace);
+      await vmWizardNavigationPage.openWizardFromCreateDropdown();
+
+      const closeHidden = await vmWizardNavigationPage.verifyWizardCloseButtonHidden();
+      expect(closeHidden, 'Wizard header close (X) button should be hidden').toBe(true);
+    });
+
     test('No exit modal when navigating away from a clean wizard', async ({
       vmListPage,
       vmWizardNavigationPage,
@@ -16,7 +37,11 @@ test.describe(
       testConfig,
     }) => {
       test.setTimeout(utils.TestTimeouts.TEST_SHORT);
-      await utils.withAllure({ suite: SUITE, feature: T1, tags: [T1_TAG] });
+      await utils.withAllure({
+        suite: SUITE,
+        feature: T1,
+        tags: [T1_TAG, EXIT_MODAL_JIRA_TAG],
+      });
 
       await vmListPage.navigateToProjectVirtualMachines(testConfig.testNamespace);
       await vmWizardNavigationPage.openWizardFromCreateDropdown();
@@ -39,7 +64,11 @@ test.describe(
       testConfig,
     }) => {
       test.setTimeout(utils.TestTimeouts.TEST_SHORT);
-      await utils.withAllure({ suite: SUITE, feature: T1, tags: [T1_TAG] });
+      await utils.withAllure({
+        suite: SUITE,
+        feature: T1,
+        tags: [T1_TAG, EXIT_MODAL_JIRA_TAG],
+      });
 
       await vmListPage.navigateToProjectVirtualMachines(testConfig.testNamespace);
       await vmWizardNavigationPage.openWizardFromCreateDropdown();
@@ -73,7 +102,11 @@ test.describe(
       testConfig,
     }) => {
       test.setTimeout(utils.TestTimeouts.TEST_SHORT);
-      await utils.withAllure({ suite: SUITE, feature: T1, tags: [T1_TAG] });
+      await utils.withAllure({
+        suite: SUITE,
+        feature: T1,
+        tags: [T1_TAG, EXIT_MODAL_JIRA_TAG],
+      });
 
       await vmListPage.navigateToProjectVirtualMachines(testConfig.testNamespace);
       await vmWizardNavigationPage.openWizardFromCreateDropdown();
@@ -101,7 +134,11 @@ test.describe(
       testConfig,
     }) => {
       test.setTimeout(utils.TestTimeouts.TEST_SHORT);
-      await utils.withAllure({ suite: SUITE, feature: T1, tags: [T1_TAG] });
+      await utils.withAllure({
+        suite: SUITE,
+        feature: T1,
+        tags: [T1_TAG, EXIT_MODAL_JIRA_TAG],
+      });
 
       await vmListPage.navigateToProjectVirtualMachines(testConfig.testNamespace);
       await vmWizardNavigationPage.openWizardFromCreateDropdown();
@@ -135,7 +172,11 @@ test.describe(
       page,
     }) => {
       test.setTimeout(utils.TestTimeouts.TEST_SHORT);
-      await utils.withAllure({ suite: SUITE, feature: T1, tags: [T1_TAG] });
+      await utils.withAllure({
+        suite: SUITE,
+        feature: T1,
+        tags: [T1_TAG, EXIT_MODAL_JIRA_TAG],
+      });
 
       await vmListPage.navigateToProjectVirtualMachines(testConfig.testNamespace);
       await vmWizardNavigationPage.openWizardFromCreateDropdown();
@@ -163,7 +204,11 @@ test.describe(
       page,
     }) => {
       test.setTimeout(utils.TestTimeouts.TEST_SHORT);
-      await utils.withAllure({ suite: SUITE, feature: T1, tags: [T1_TAG] });
+      await utils.withAllure({
+        suite: SUITE,
+        feature: T1,
+        tags: [T1_TAG, EXIT_MODAL_JIRA_TAG],
+      });
 
       await vmListPage.navigateToProjectVirtualMachines(testConfig.testNamespace);
       await vmWizardNavigationPage.openWizardFromCreateDropdown();
@@ -191,7 +236,11 @@ test.describe(
       utils,
     }) => {
       test.setTimeout(utils.TestTimeouts.TEST_MEDIUM);
-      await utils.withAllure({ suite: SUITE, feature: T1, tags: [T1_TAG] });
+      await utils.withAllure({
+        suite: SUITE,
+        feature: T1,
+        tags: [T1_TAG, EXIT_MODAL_JIRA_TAG],
+      });
 
       const wizardNs = await utils.setupTestNamespace(apiClient, 'wizard-exit-create');
 
