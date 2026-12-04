@@ -111,7 +111,7 @@ export const getStepsToDisplayByCreationMethod = ({
       {
         children: createElement(ComputeResourcesStep),
         displayIndex: 4,
-        footer: createElement(ComputeResourcesStepFooter),
+        footer: createElement(ComputeResourcesStepFooter, { navItemConfig }),
         id: VMWizardStep.COMPUTE_RESOURCES,
         isDisabled: isStepDisabled(VMWizardStep.COMPUTE_RESOURCES),
         name: t('Compute resources'),
