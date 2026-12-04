@@ -1,0 +1,78 @@
+name: Jira Autofix
+
+# Dispatched by pr-validation.yml and /recheck-jira when Jira validation fails for a PR whose author is a
+# root OWNERS approver; can also be run by hand. Evaluates the CNV ticket(s) in the PR title with Cursor
+# (default model composer-2.5) and fills missing Jira fields that Jira's editmeta says are editable.
+#
+# Jira only: default-branch scripts, NEVER PR code (no PR checkout, no npm ci on PR code), no code edits,
+# no git push, no contents: write. Cursor runs in an empty temp dir with only CURSOR_API_KEY in its env;
+# JIRA_TOKEN / GITHUB_TOKEN / BOT_TOKEN are never passed to it (see cursor-eval.ts).
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'PR number whose Jira ticket(s) to evaluate and fix'
+        required: true
+        type: string
+
+concurrency:
+  group: jira-autofix-${{ inputs.pr_number }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  autofix:
+    name: Jira Autofix
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: .github
+
+      # Labels/comments written by the re-validation must come from the bot identity so they re-trigger
+      # auto-merge.yml (same as pr-validation.yml). Falls back to GITHUB_TOKEN if this fails.
+      - name: Generate bot token
+        id: bot-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+          permission-contents: read
+          permission-pull-requests: write
+          permission-issues: write
+
+      - name: Setup scripts
+        uses: ./.github/actions/setup-gh-scripts
+        with:
+          ref: main
+
+      # No secrets here. Deliberately NOT added to GITHUB_PATH: only the isolated Cursor subprocess gets
+      # ~/.local/bin and ~/.cursor/bin on PATH (buildCursorEnv), never the secret-bearing node steps.
+      # A missing CLI is reported by the script; deterministic fixes still run.
+      - name: Install Cursor CLI
+        continue-on-error: true
+        run: |
+          curl https://cursor.com/install -fsS | bash
+
+      - name: Evaluate and fix Jira tickets
+        working-directory: .github/scripts
+        env:
+          AUTOFIX_API_KEY: ${{ secrets.AUTOFIX_API_KEY }}
+          AUTOFIX_MODEL: ${{ vars.AUTOFIX_MODEL || 'composer-2.5' }}
+          BOT_TOKEN: ${{ steps.bot-token.outputs.token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATUS_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: npx tsx src/validation/jira-validation/autofix-entry.ts

@@ -10,6 +10,7 @@ import { getExpectedVersionForBranch } from '../../version-compare';
 import { extractTicketIds } from '../../version-parse';
 import { HandledValidationError } from '../pr-path-validation/errors';
 import { isLabelAppliedByTrustedActor } from '../pr-path-validation/owners';
+import { maybeDispatchJiraAutofix } from './autofix-dispatch';
 import { formatValidationComment, validateTicket } from './validation-checks';
 
 export type JiraValidationInput = {
@@ -18,9 +19,13 @@ export type JiraValidationInput = {
   headSha?: string;
   /** Injectable for tests; default to real Octokit clients built from config. */
   octokit?: Octokit;
+  /** PR author login; the Jira autofix is dispatched only when they are a root OWNERS approver. */
+  prAuthor?: string;
   prNumber: number;
   prTitle: string;
   statusOctokit?: Octokit;
+  /** Dispatch jira-autofix.yml on failure. Opt-in: omitted/false for label events and the autofix re-run. */
+  triggerJiraAutofix?: boolean;
 };
 
 /** Validate Jira tickets referenced in a pull request title. */
@@ -118,6 +123,7 @@ export const executeJiraValidation = async (input: JiraValidationInput): Promise
   await reportValidation(octokit, config.owner, config.repo, prNumber, allPassed, commentBody);
 
   if (!allPassed) {
+    await maybeDispatchJiraAutofix({ ...input, allChecks, statusOctokit });
     throw new HandledValidationError('Jira validation failed. See PR comment for details.');
   }
 
