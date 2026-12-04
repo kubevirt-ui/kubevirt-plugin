@@ -8,6 +8,7 @@ import type { V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containeri
 import { DEFAULT_INSTANCETYPE_LABEL } from '@kubevirt-utils/constants/instancetypes-and-preferences';
 import { hasUserInstanceType } from '@kubevirt-utils/resources/bootableresources/helpers';
 import { getLabel, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { ResourceLink } from '@openshift-console/dynamic-plugin-sdk';
 
 type DataSourceInstanceTypeLinkProps = {
@@ -15,6 +16,10 @@ type DataSourceInstanceTypeLinkProps = {
 };
 
 const DataSourceInstanceTypeLink: FC<DataSourceInstanceTypeLinkProps> = ({ dataSource }) => {
+  const instanceTypeName = getLabel(dataSource, DEFAULT_INSTANCETYPE_LABEL);
+
+  if (!instanceTypeName) return NO_DATA_DASH;
+
   const hasDataSourceUserInstanceType = hasUserInstanceType(dataSource);
 
   return (
@@ -24,7 +29,7 @@ const DataSourceInstanceTypeLink: FC<DataSourceInstanceTypeLinkProps> = ({ dataS
           ? VirtualMachineInstancetypeModelGroupVersionKind
           : VirtualMachineClusterInstancetypeModelGroupVersionKind
       }
-      name={getLabel(dataSource, DEFAULT_INSTANCETYPE_LABEL)}
+      name={instanceTypeName}
       namespace={hasDataSourceUserInstanceType && getNamespace(dataSource)}
     />
   );
