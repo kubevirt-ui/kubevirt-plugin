@@ -1,3 +1,5 @@
+import { TFunction } from 'i18next';
+
 import { TemplateParameter, V1Template } from '@kubevirt-ui-ext/kubevirt-api/console';
 import {
   V1beta1DataVolumeSpec,
@@ -12,19 +14,18 @@ import {
   Template,
 } from '@kubevirt-utils/resources/template';
 import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
+import { PARAMETER_VALUE_TYPES } from '@templates/details/tabs/parameters/constants';
+import {
+  getValueTypeFromParameter,
+  isPasswordParameter,
+} from '@templates/details/tabs/parameters/utils';
 import { NAME_INPUT_FIELD } from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalog/utils/consts';
 
-export const getTemplateParametersSplit = (
+export const getRequiredTemplateParameter = (
   parameters: TemplateParameter[],
-): [required: TemplateParameter[], optional: TemplateParameter[]] =>
-  (parameters ?? []).reduce(
-    (acc, currentParameter) => {
-      if (currentParameter.name === NAME_INPUT_FIELD) return acc;
-
-      acc[currentParameter.required ? 0 : 1].push(currentParameter);
-      return acc;
-    },
-    [[], []],
+): TemplateParameter[] =>
+  (parameters ?? []).filter(
+    (parameter) => parameter.name !== NAME_INPUT_FIELD && parameter.required,
   );
 
 export const getDiskSource = (
@@ -74,3 +75,39 @@ export const allRequiredParametersAreFulfilled = (template: V1Template): boolean
     if (!param.required || param.name === NAME_INPUT_FIELD) return true;
     return Boolean(param.value?.trim()) || Boolean(param.generate);
   }) ?? true;
+
+const MIN_CLOUD_USER_PASSWORD_LENGTH = 5;
+
+export const getPasswordParameterValueError = (t: TFunction, value: string): string | undefined => {
+  if (value?.length >= MIN_CLOUD_USER_PASSWORD_LENGTH) {
+    return;
+  }
+
+  return t('Minimum password length is {{ minLength }} characters', {
+    minLength: MIN_CLOUD_USER_PASSWORD_LENGTH,
+  });
+};
+
+export const hasPasswordParameterValueError = (t: TFunction, value: string): boolean =>
+  Boolean(getPasswordParameterValueError(t, value));
+
+export const hasAnyParameterValidationError = (
+  parameters: TemplateParameter[],
+  t: TFunction,
+): boolean =>
+  parameters.some((parameter) => hasPasswordParameterValueError(t, parameter.value ?? ''));
+
+export const hasInvalidPasswordParameter = (
+  parameters: TemplateParameter[],
+  t: TFunction,
+): boolean =>
+  parameters.some((parameter) => {
+    if (
+      getValueTypeFromParameter(parameter) !== PARAMETER_VALUE_TYPES.VALUE ||
+      !isPasswordParameter(parameter.name)
+    ) {
+      return false;
+    }
+
+    return hasPasswordParameterValueError(t, parameter.value ?? '');
+  });

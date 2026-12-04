@@ -1283,6 +1283,7 @@
   "MigrationPolicy values": "MigrationPolicy 값",
   "Migrations": "마이그레이션",
   "Migrations table": "마이그레이션 테이블",
+  "Minimum password length is {{ minLength }} characters": "Minimum password length is {{ minLength }} characters",
   "Missing fields in {{kind}} labels": "{{kind}} 레이블에 누락된 필드",
   "Missing fields in Node fields": "노드 필드에 누락된 필드",
   "Missing guest agent": "게스트 에이전트 없음",

@@ -8,7 +8,11 @@ import { vmSignal } from '@kubevirt-utils/store/customizeInstanceType';
 import { Button, ButtonVariant, Stack, StackItem } from '@patternfly/react-core';
 import useVMWizardStore from '@virtualmachines/creation-wizard/state/vm-wizard-store/useVMWizardStore';
 import { useDrawerContext } from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/hooks/useDrawerContext';
-import { changeTemplateParameterValue } from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/utils/utils';
+import {
+  changeTemplateParameterValue,
+  getPasswordParameterValueError,
+  hasAnyParameterValidationError,
+} from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/utils/utils';
 
 import FieldGroup from './FieldGroup';
 
@@ -21,9 +25,12 @@ const ParametersSections: FC<ParametersSectionProps> = ({ requiredParameters }) 
   const { setTemplate, template } = useDrawerContext();
   const { setSelectedTemplate } = useVMWizardStore();
   const [isEdit, setIsEdit] = useState<boolean>(false);
+  const [showPasswordValidationError, setShowPasswordValidationError] = useState<boolean>(false);
   const workingTemplate = cloneDeep(template);
 
-  const onFieldValueChange = (name: string, value: string) => {
+  const onFieldValueChange = (name: string, value: string): void => {
+    setShowPasswordValidationError(Boolean(getPasswordParameterValueError(t, value ?? '')));
+
     setTemplate((draft) => {
       changeTemplateParameterValue(draft, name, value);
     });
@@ -31,6 +38,8 @@ const ParametersSections: FC<ParametersSectionProps> = ({ requiredParameters }) 
 
   const handleButtonClick = () => {
     if (isEdit) {
+      if (hasAnyParameterValidationError(requiredParameters, t)) return;
+
       setTemplate(workingTemplate);
       setSelectedTemplate(workingTemplate);
       vmSignal.value = getTemplateVirtualMachineObject(workingTemplate);
@@ -51,12 +60,19 @@ const ParametersSections: FC<ParametersSectionProps> = ({ requiredParameters }) 
             isDisabled={!isEdit}
             key={param.name}
             onChange={onFieldValueChange}
+            showError={showPasswordValidationError}
           />
         ))}
       </StackItem>
       <StackItem isFilled />
       <StackItem>
-        <Button onClick={handleButtonClick} size="sm" variant={ButtonVariant.primary}>
+        <Button
+          data-test="edit-parameters-button"
+          isDisabled={showPasswordValidationError}
+          onClick={handleButtonClick}
+          size="sm"
+          variant={ButtonVariant.primary}
+        >
           {isEdit ? t('Save') : t('Edit parameters')}
         </Button>
       </StackItem>
