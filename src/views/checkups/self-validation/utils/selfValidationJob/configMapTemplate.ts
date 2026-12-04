@@ -1,4 +1,5 @@
 import { type IoK8sApiCoreV1ConfigMap } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
+import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 import {
   SELF_VALIDATION_ACCEPT_WINDOWS_EULA_KEY,
@@ -54,10 +55,10 @@ export const selfValidationConfigMap = ({
       : {}),
     ...(storageClass ? { [SELF_VALIDATION_STORAGE_CLASS_KEY]: storageClass } : {}),
     ...(testSkips ? { [SELF_VALIDATION_TEST_SKIPS_KEY]: testSkips } : {}),
-    ...(storageCapabilities && storageCapabilities.length > 0
+    ...(!isEmpty(storageCapabilities)
       ? { [SELF_VALIDATION_STORAGE_CAPABILITIES_KEY]: storageCapabilities.join(',') }
       : {}),
-    ...(acceptWindowsEula && winImageDownloadUrl
+    ...(winImageDownloadUrl
       ? { [SELF_VALIDATION_WIN_IMAGE_DOWNLOAD_URL_KEY]: winImageDownloadUrl }
       : {}),
   },

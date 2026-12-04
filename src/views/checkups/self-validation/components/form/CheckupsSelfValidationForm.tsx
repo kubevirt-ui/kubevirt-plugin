@@ -21,6 +21,7 @@ const defaultStorageSubmit: SelfValidationStorageSubmit = {
 };
 
 const defaultWindowsSubmit: WindowsValidationSubmit = {
+  isDisconnectedEnvironment: false,
   isEulaConfirmed: false,
   windowsServerTesting: false,
   winImageDownloadUrl: '',
@@ -88,6 +89,7 @@ const CheckupsSelfValidationForm = (): ReactNode => {
               />
               <CheckupsSelfValidationFormActions
                 checkupImage={checkupImage ?? ''}
+                isDisconnectedEnvironment={windowsSubmit.isDisconnectedEnvironment}
                 isDryRun={isDryRun}
                 isEulaConfirmed={windowsSubmit.isEulaConfirmed}
                 name={name}
