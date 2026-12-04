@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { DYNAMIC_CREDENTIALS_SUPPORT } from '@kubevirt-utils/components/DynamicSSHKeyInjection/constants/constants';
+import { initializeRunStrategyFromTemplateSpec } from '@kubevirt-utils/components/RunStrategyModal/utils';
 import { addSecretToVM } from '@kubevirt-utils/components/SSHSecretModal/utils/utils';
 import { logTemplateFlowEvent } from '@kubevirt-utils/extensions/telemetry/telemetry';
 import {
@@ -13,7 +14,6 @@ import {
   LABEL_USED_TEMPLATE_NAME,
   LABEL_USED_TEMPLATE_NAMESPACE,
 } from '@kubevirt-utils/resources/template';
-import { getDefaultRunningStrategy } from '@kubevirt-utils/resources/vm';
 import { vmSignal } from '@kubevirt-utils/store/customizeInstanceType';
 import useVMWizardStore from '@virtualmachines/creation-wizard/state/vm-wizard-store/useVMWizardStore';
 import { resolveVMFromTemplate } from '@virtualmachines/creation-wizard/steps/TemplateStep/hooks/utils';
@@ -62,7 +62,7 @@ const useCreateVMFromTemplate: UseCreateVMFromTemplate = () => {
           description: vmDescription,
         };
       }
-      vmObject.spec.runStrategy = getDefaultRunningStrategy();
+      initializeRunStrategyFromTemplateSpec(vmObject.spec);
 
       const sshSecretName = authorizedSSHKeys?.[namespace];
       if (sshSecretName) {
