@@ -27,6 +27,7 @@ import { applyLgtm, cancelLgtm } from './lgtm';
 import { parseCommand } from './parse-command';
 import type { CommandHandlers, CommandOutcome } from './process';
 import { processCommands, reportCommandFailure } from './process';
+import { applySkipJiraCheck } from './skip-jira';
 
 export const main = async (): Promise<void> => {
   const commands = parseCommand(requireEnv('COMMENT_BODY'));
@@ -93,6 +94,11 @@ export const main = async (): Promise<void> => {
   const recheckJira = async (): Promise<void> => {
     await executeJiraValidation({ baseBranch, config, headSha, prNumber, prTitle });
   };
+  const skipJiraCheck = async (): Promise<void> => {
+    await applySkipJiraCheck(approvalCtx);
+    // Re-run so the jira-validation status flips to skipped immediately.
+    await executeJiraValidation({ baseBranch, config, headSha, prNumber, prTitle });
+  };
   const handlers: CommandHandlers = {
     ['ai-approved']: aiApproved,
     approve: async (): Promise<void> => applyApprove(approvalCtx),
@@ -104,6 +110,7 @@ export const main = async (): Promise<void> => {
     lgtm: async (): Promise<void> => applyLgtm(reviewCtx),
     ['lgtm-cancel']: async (): Promise<void> => cancelLgtm(reviewCtx),
     ['recheck-jira']: recheckJira,
+    ['skip-jira-check']: skipJiraCheck,
   };
 
   // A comment can contain more than one command (e.g. "/ai-approved

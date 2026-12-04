@@ -6,6 +6,7 @@ import { parseCommand } from './parse-command';
 describe('validation comment commands', () => {
   it('detects slash commands in PR comments', () => {
     assert.deepEqual(parseCommand('please /recheck-jira'), ['recheck-jira']);
+    assert.deepEqual(parseCommand('/skip-jira-check'), ['skip-jira-check']);
     assert.deepEqual(parseCommand('/ai-approved'), ['ai-approved']);
     assert.deepEqual(parseCommand('/ci-approved'), ['ci-approved']);
     assert.deepEqual(parseCommand('/i18n-approved'), ['i18n-approved']);
@@ -18,6 +19,11 @@ describe('validation comment commands', () => {
       'ai-approved',
     ]);
     assert.deepEqual(parseCommand('/ai-approved /ci-approved'), ['ai-approved', 'ci-approved']);
+    assert.deepEqual(parseCommand('/recheck-jira /skip-jira-check /ai-approved'), [
+      'recheck-jira',
+      'skip-jira-check',
+      'ai-approved',
+    ]);
     assert.deepEqual(parseCommand('/recheck-jira /ai-approved /ci-approved /i18n-approved'), [
       'recheck-jira',
       'ai-approved',
@@ -28,18 +34,22 @@ describe('validation comment commands', () => {
 
   it('rejects suffixes, prefixes, embedded paths, and URLs for every command', () => {
     assert.deepEqual(parseCommand('/recheck-jira-now'), []);
+    assert.deepEqual(parseCommand('/skip-jira-check-now'), []);
     assert.deepEqual(parseCommand('/ai-approved-extra'), []);
     assert.deepEqual(parseCommand('/ci-approved!'), []);
     assert.deepEqual(parseCommand('/i18n-approved-extra'), []);
     assert.deepEqual(parseCommand('please/recheck-jira'), []);
+    assert.deepEqual(parseCommand('please/skip-jira-check'), []);
     assert.deepEqual(parseCommand('path/ai-approved'), []);
     assert.deepEqual(parseCommand('prefix/ci-approved'), []);
     assert.deepEqual(parseCommand('prefix/i18n-approved'), []);
     assert.deepEqual(parseCommand('https://example.com/recheck-jira'), []);
+    assert.deepEqual(parseCommand('https://example.com/skip-jira-check'), []);
     assert.deepEqual(parseCommand('https://example.com/ai-approved'), []);
     assert.deepEqual(parseCommand('https://example.com/ci-approved'), []);
     assert.deepEqual(parseCommand('https://example.com/i18n-approved'), []);
     assert.deepEqual(parseCommand('see /recheck-jirafoo'), []);
+    assert.deepEqual(parseCommand('see /skip-jira-checkfoo'), []);
   });
 });
 

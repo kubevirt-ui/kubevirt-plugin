@@ -8,10 +8,12 @@ export type ValidationCommand =
   | 'i18n-approved'
   | 'lgtm-cancel'
   | 'lgtm'
-  | 'recheck-jira';
+  | 'recheck-jira'
+  | 'skip-jira-check';
 
 const COMMANDS_IN_ORDER: readonly ValidationCommand[] = [
   'recheck-jira',
+  'skip-jira-check',
   'ai-approved',
   'ci-approved',
   'i18n-approved',
@@ -28,7 +30,7 @@ const COMMANDS_IN_ORDER: readonly ValidationCommand[] = [
 // Word-boundary lookaheads reject suffixes/prefixes/paths/URLs the same
 // way the single-word commands do -- e.g. "/hold-e2e" never matches "hold".
 const COMMAND_TOKEN =
-  /(?:^|\s)\/(recheck-jira|ai-approved|ci-approved|i18n-approved|lgtm|approve|hold)(?:\s+(cancel)(?!\S))?(?!\S)/gm;
+  /(?:^|\s)\/(recheck-jira|skip-jira-check|ai-approved|ci-approved|i18n-approved|lgtm|approve|hold)(?:\s+(cancel)(?!\S))?(?!\S)/gm;
 
 /** Returns every matched command, in a fixed order -- a comment can contain more than one, e.g. "/ai-approved /ci-approved". */
 export const parseCommand = (commentBody: string): ValidationCommand[] => {

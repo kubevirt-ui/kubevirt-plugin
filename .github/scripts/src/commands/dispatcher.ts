@@ -10,7 +10,7 @@
  *
  * Required env: COMMENT_BODY, COMMENT_AUTHOR, COMMENT_ID, PR_NUMBER,
  *               BOT_TOKEN, GITHUB_TOKEN, GITHUB_REPOSITORY
- * Optional env: JIRA_TOKEN (for /clone and /recheck-jira)
+ * Optional env: JIRA_TOKEN (for /clone, /recheck-jira, and /skip-jira-check)
  */
 
 import { Octokit } from '@octokit/rest';

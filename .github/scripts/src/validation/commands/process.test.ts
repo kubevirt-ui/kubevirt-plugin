@@ -7,7 +7,14 @@ import { processCommands, reportCommandFailure } from './process';
 // CommandHandlers is an exhaustive Record -- unused here, but every fixture needs a stub.
 const NOOP_NEW_HANDLERS: Pick<
   CommandHandlers,
-  'approve-cancel' | 'approve' | 'hold-cancel' | 'hold' | 'i18n-approved' | 'lgtm-cancel' | 'lgtm'
+  | 'approve-cancel'
+  | 'approve'
+  | 'hold-cancel'
+  | 'hold'
+  | 'i18n-approved'
+  | 'lgtm-cancel'
+  | 'lgtm'
+  | 'skip-jira-check'
 > = {
   approve: async () => {},
   'approve-cancel': async () => {},
@@ -16,6 +23,7 @@ const NOOP_NEW_HANDLERS: Pick<
   'i18n-approved': async () => {},
   lgtm: async () => {},
   'lgtm-cancel': async () => {},
+  'skip-jira-check': async () => {},
 };
 
 describe('processCommands', () => {
