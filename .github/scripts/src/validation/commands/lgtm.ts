@@ -36,7 +36,7 @@ export const applyLgtm = async (ctx: ReviewContext): Promise<void> => {
   );
   if (isApprover) {
     await grantApprove(ctx.octokit, ctx.owner, ctx.repo, ctx.prNumber);
-    const botApprove = await ensureBotApprovingReview(ctx.octokit, {
+    const botApprove = await ensureBotApprovingReview(ctx.octokit, ctx.approvalReviewOctokit, {
       author: ctx.author,
       command: '/lgtm',
       headSha: ctx.headSha,

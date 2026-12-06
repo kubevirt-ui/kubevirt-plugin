@@ -29,6 +29,7 @@ export const executeClone = async (ctx: CommandContext): Promise<void> => {
   process.env.REPO_OWNER = ctx.owner;
   process.env.REPO_NAME = ctx.repo;
   process.env.GITHUB_TOKEN = token;
+  process.env.BOT_TOKEN = process.env.BOT_TOKEN ?? token;
 
   await runClone();
 };

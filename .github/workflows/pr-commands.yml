@@ -53,6 +53,16 @@ jobs:
           permission-issues: write
           permission-actions: write
 
+      - name: Generate approval bot token
+        id: approval-bot-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.APPROVAL_BOT_APP_ID }}
+          private-key: ${{ secrets.APPROVAL_BOT_PRIVATE_KEY }}
+          permission-pull-requests: write
+          permission-issues: write
+
       - name: Setup scripts
         uses: ./.github/actions/setup-gh-scripts
         with:
@@ -61,6 +71,7 @@ jobs:
       - name: Dispatch command
         id: run
         env:
+          APPROVAL_BOT_TOKEN: ${{ steps.approval-bot-token.outputs.token }}
           BOT_TOKEN: ${{ steps.bot-token.outputs.token }}
           GITHUB_TOKEN: ${{ github.token }}
           STATUS_GITHUB_TOKEN: ${{ github.token }}

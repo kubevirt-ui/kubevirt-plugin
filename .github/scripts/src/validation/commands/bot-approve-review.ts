@@ -1,9 +1,10 @@
 /**
- * Submit a GitHub APPROVE review as kubevirt-plugin-bot so release-branch
- * protection (required approving reviews) is satisfied when an OWNERS
- * approver comments /lgtm or /approve -- without a separate Approve click.
+ * Submit a GitHub APPROVE review via the approval App so release-branch
+ * protection is satisfied when an OWNERS approver comments /lgtm or /approve.
+ * Uses a separate App from kubevirt-plugin-bot so /clone backports (opened by
+ * the main bot) are not self-approved.
  *
- * Soft-fails when the App is not allowed to approve (repo setting / perms);
+ * Soft-fails when the approval token is missing or the review cannot be posted;
  * labels are still applied by the caller.
  */
 
@@ -11,6 +12,7 @@ import type { Octokit } from '@octokit/rest';
 
 import { dispatchWorkflow } from '../../shared/dispatch';
 import { safeErrorMessage } from '../../utils';
+import { GITHUB_APPROVE_BOT_LOGIN } from '../pr-path-validation/owners';
 
 import { hasApprovingReview } from '../../merge/approving-reviews';
 
@@ -26,20 +28,21 @@ export type EnsureBotApprovingReviewParams = {
 };
 
 export const ensureBotApprovingReview = async (
-  octokit: Octokit,
+  commentOctokit: Octokit,
+  reviewOctokit: Octokit,
   params: EnsureBotApprovingReviewParams,
 ): Promise<BotApproveResult> => {
   const { author, command, headSha, owner, prNumber, repo } = params;
 
   try {
-    if (await hasApprovingReview(octokit, owner, repo, prNumber)) {
+    if (await hasApprovingReview(reviewOctokit, owner, repo, prNumber)) {
       console.log(
         `PR #${prNumber} already has an approving review -- skipping bot APPROVE for ${command}.`,
       );
       return 'already-approved';
     }
 
-    await octokit.pulls.createReview({
+    await reviewOctokit.pulls.createReview({
       body: `Approved on behalf of @${author} via \`${command}\`.`,
       commit_id: headSha,
       event: 'APPROVE',
@@ -47,18 +50,21 @@ export const ensureBotApprovingReview = async (
       pull_number: prNumber,
       repo,
     });
-    console.log(`Bot APPROVE review submitted on PR #${prNumber} for ${command} by ${author}.`);
+    console.log(
+      `Approval-bot APPROVE review submitted on PR #${prNumber} for ${command} by ${author}.`,
+    );
     return 'approved';
   } catch (err) {
     const msg = safeErrorMessage(err);
     console.warn(`Could not submit bot APPROVE on PR #${prNumber}: ${msg}`);
     try {
-      await octokit.issues.createComment({
+      await commentOctokit.issues.createComment({
         body:
           `⚠️ Could not submit a GitHub approving review on behalf of @${author} after \`${command}\`:\n\n` +
           `\`\`\`\n${msg}\n\`\`\`\n\n` +
           `Merge-pool labels were still applied. On branches that require an approving review, ` +
-          `please use GitHub **Approve**, or enable “Allow GitHub Actions to create and approve pull requests” for the bot App.`,
+          `please use GitHub **Approve**, or configure the \`${GITHUB_APPROVE_BOT_LOGIN}\` approval App ` +
+          `(\`APPROVAL_BOT_APP_ID\` / \`APPROVAL_BOT_PRIVATE_KEY\` secrets).`,
         issue_number: prNumber,
         owner,
         repo,
