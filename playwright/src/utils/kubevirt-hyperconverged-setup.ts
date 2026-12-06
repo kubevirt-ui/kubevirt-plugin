@@ -1,3 +1,6 @@
+import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 import { clusterKubernetesJson } from '@/utils/cluster-kubernetes-api';
@@ -8,7 +11,7 @@ import {
 } from '@/utils/console-kubernetes-proxy';
 import { EnvVariables } from '@/utils/env-variables';
 import { KUBEVIRT_HYPERCONVERGED_NAME } from '@/utils/kubevirt-ui-features';
-import { TestTimeouts } from '@/utils/test-config';
+import { MINUTE, TestTimeouts } from '@/utils/test-config';
 import type { APIRequestContext } from '@playwright/test';
 
 /** HCO annotation — Preview: **Enable Passt binding for primary user-defined networks** (`usePasstFeatureFlag`). */
@@ -29,6 +32,7 @@ const HCO_CONFLICT_MAX_ATTEMPTS = 5;
 
 type JsonPatchOp =
   | { op: 'add'; path: string; value: boolean | Record<string, string> | string }
+  | { op: 'remove'; path: string }
   | { op: 'replace'; path: string; value: boolean | string };
 
 function hyperConvergedApiPath(cnvNamespace: string): string {
@@ -185,6 +189,25 @@ export async function enableDeployPasstNetworkBindingOnCluster(
   );
 }
 
+/**
+ * Enable Passt via `oc annotate` (works with cert-based CI kubeconfigs / SKIP_OC_LOGIN=1).
+ */
+export function enableDeployPasstNetworkBindingViaOc(
+  options: { cnvNamespace?: string; kubeconfigPath?: string } = {},
+): void {
+  const namespace = cnvNamespace(options);
+  const kubeconfigPath = resolveTeardownKubeconfigForOc(options.kubeconfigPath);
+  if (!kubeconfigPath) {
+    throw new Error(
+      'No kubeconfig available to enable Passt via oc (set KUBECONFIG or provide /tmp/kubeconfig)',
+    );
+  }
+  runOcForTeardown(
+    `oc annotate hyperconverged ${KUBEVIRT_HYPERCONVERGED_NAME} -n ${namespace} ${DEPLOY_PASST_NETWORK_BINDING_ANNOTATION}=true --overwrite`,
+    kubeconfigPath,
+  );
+}
+
 export async function enableDeployPasstNetworkBindingViaConsoleApi(
   request: APIRequestContext,
   consoleOrigin: string,
@@ -245,12 +268,19 @@ const ADD_TEMPLATE_FEATURE_GATE_PATCH = {
   value: TEMPLATE_FEATURE_GATE,
 };
 
+type HyperConvergedCondition = {
+  reason?: string;
+  status?: string;
+  type?: string;
+};
+
 type HyperConvergedResource = {
   metadata?: { annotations?: Record<string, string> };
   spec?: {
     configuration?: { developerConfiguration?: { featureGates?: string[] } };
     featureGates?: Record<string, boolean>;
   };
+  status?: { conditions?: HyperConvergedCondition[] };
 };
 
 function escapeJsonPointerToken(token: string): string {
@@ -445,4 +475,322 @@ export async function enableNativeVmTemplatesPreviewViaConsoleApi(
       )}`,
     );
   });
+}
+
+const KUBEVIRT_JSONPATCH_JSON_PATCH_PATH = `/metadata/annotations/${escapeJsonPointerToken(
+  KUBEVIRT_JSONPATCH_ANNOTATION,
+)}`;
+
+function teardownKubeconfigCandidates(explicit?: string): string[] {
+  return [
+    explicit,
+    '/tmp/kubeconfig',
+    process.env.KUBECONFIG,
+    path.join(process.cwd(), '.kubeconfigs', 'test-config'),
+  ].filter((candidate): candidate is string => Boolean(candidate));
+}
+
+function isExistingSingleKubeconfig(candidate: string): boolean {
+  return !candidate.includes(path.delimiter) && fs.existsSync(candidate);
+}
+
+/** True for a single existing file, or a colon-delimited KUBECONFIG list oc can merge. */
+function isOcUsableKubeconfig(candidate: string): boolean {
+  if (!candidate.includes(path.delimiter)) {
+    return fs.existsSync(candidate);
+  }
+  return candidate.split(path.delimiter).some((entry) => Boolean(entry) && fs.existsSync(entry));
+}
+
+/**
+ * Single-file kubeconfig for token HTTP API (skips `resolveKubeconfig` oc-skip gate).
+ * Prefer `/tmp/kubeconfig` (CI `oc login` refresh) over the raw cluster-dirs copy in `KUBECONFIG`.
+ * Does not accept colon-delimited multi-file lists (cannot be opened as one path).
+ */
+export function resolveTeardownKubeconfigPath(explicit?: string): string | undefined {
+  return teardownKubeconfigCandidates(explicit).find(isExistingSingleKubeconfig);
+}
+
+/**
+ * Kubeconfig for `oc` teardown/setup. Same preference order as the token resolver, but also
+ * accepts a colon-delimited `KUBECONFIG` list that the CLI merges.
+ */
+export function resolveTeardownKubeconfigForOc(explicit?: string): string | undefined {
+  return teardownKubeconfigCandidates(explicit).find(isOcUsableKubeconfig);
+}
+
+function isTaintedConfigurationActive(hco: HyperConvergedResource | null): boolean {
+  const condition = hco?.status?.conditions?.find((item) => item.type === 'TaintedConfiguration');
+  return condition?.status === 'True';
+}
+
+function buildUnsupportedFeatureAnnotationCleanupOps(hco: HyperConvergedResource): JsonPatchOp[] {
+  const annotations = hco.metadata?.annotations ?? {};
+  const patchOps: JsonPatchOp[] = [];
+
+  if (DEPLOY_PASST_NETWORK_BINDING_ANNOTATION in annotations) {
+    patchOps.push({ op: 'remove', path: DEPLOY_PASST_JSON_PATCH_PATH });
+  }
+
+  if (KUBEVIRT_JSONPATCH_ANNOTATION in annotations) {
+    const operations = parseJsonPatchAnnotation(annotations[KUBEVIRT_JSONPATCH_ANNOTATION]);
+    const remaining = operations.filter((operation) => !isTemplateFeatureGatePatch(operation));
+    if (remaining.length === 0) {
+      patchOps.push({ op: 'remove', path: KUBEVIRT_JSONPATCH_JSON_PATCH_PATH });
+    } else if (remaining.length !== operations.length) {
+      patchOps.push({
+        op: 'replace',
+        path: KUBEVIRT_JSONPATCH_JSON_PATCH_PATH,
+        value: JSON.stringify(remaining),
+      });
+    }
+  }
+
+  return patchOps;
+}
+
+async function waitForTaintedConfigurationClearedOnCluster(
+  namespace: string,
+  kubeconfigPath: string | undefined,
+): Promise<boolean> {
+  const deadline = Date.now() + TestTimeouts.CLUSTER_OPERATION;
+  while (Date.now() < deadline) {
+    const hco = await getHyperConvergedOnCluster(namespace, kubeconfigPath);
+    if (!isTaintedConfigurationActive(hco)) {
+      return true;
+    }
+    await sleep(TestTimeouts.RETRY_DELAY);
+  }
+  return false;
+}
+
+async function waitForTaintedConfigurationClearedViaConsole(
+  request: APIRequestContext,
+  consoleOrigin: string,
+  namespace: string,
+  proxyOptions: ConsoleProxyRequestOptions,
+): Promise<boolean> {
+  const deadline = Date.now() + TestTimeouts.CLUSTER_OPERATION;
+  while (Date.now() < deadline) {
+    const hco = await getHyperConvergedViaConsole(request, consoleOrigin, namespace, proxyOptions);
+    if (!isTaintedConfigurationActive(hco)) {
+      return true;
+    }
+    await sleep(TestTimeouts.RETRY_DELAY);
+  }
+  return false;
+}
+
+function assertTaintedConfigurationCleared(cleared: boolean, via: string): void {
+  if (cleared) {
+    return;
+  }
+  throw new Error(
+    `HCO annotations removed via ${via}, but TaintedConfiguration remained True (timeout)`,
+  );
+}
+
+/**
+ * Privileged CI kubeconfigs are often client-cert based (no bearer token), so
+ * `clusterKubernetesJson` cannot use them. `oc` still works — use it for teardown
+ * even when `SKIP_OC_LOGIN=1` (browser-only privileged lanes).
+ */
+function runOcForTeardown(cmd: string, kubeconfigPath: string): string {
+  return execSync(`KUBECONFIG="${kubeconfigPath}" ${cmd}`, {
+    encoding: 'utf8',
+    stdio: ['pipe', 'pipe', 'pipe'],
+    timeout: MINUTE,
+  });
+}
+
+function getHyperConvergedViaOc(
+  namespace: string,
+  kubeconfigPath: string,
+): HyperConvergedResource | null {
+  try {
+    const raw = runOcForTeardown(
+      `oc get hyperconverged ${KUBEVIRT_HYPERCONVERGED_NAME} -n ${namespace} -o json`,
+      kubeconfigPath,
+    );
+    return JSON.parse(raw) as HyperConvergedResource;
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    // Only treat Kubernetes NotFound as missing HCO — not shell "command not found".
+    if (/Error from server \(NotFound\)|\(NotFound\)/i.test(message)) {
+      return null;
+    }
+    throw error;
+  }
+}
+
+async function waitForTaintedConfigurationClearedViaOc(
+  namespace: string,
+  kubeconfigPath: string,
+): Promise<boolean> {
+  const deadline = Date.now() + TestTimeouts.CLUSTER_OPERATION;
+  while (Date.now() < deadline) {
+    const hco = getHyperConvergedViaOc(namespace, kubeconfigPath);
+    if (!isTaintedConfigurationActive(hco)) {
+      return true;
+    }
+    await sleep(TestTimeouts.RETRY_DELAY);
+  }
+  return false;
+}
+
+/**
+ * Remove preview annotations via `oc patch` (works with cert-based CI kubeconfigs).
+ */
+export async function clearHcoUnsupportedFeatureAnnotationsViaOc(
+  options: { cnvNamespace?: string; kubeconfigPath?: string } = {},
+): Promise<void> {
+  const namespace = cnvNamespace(options);
+  const kubeconfigPath = resolveTeardownKubeconfigForOc(options.kubeconfigPath);
+  if (!kubeconfigPath) {
+    throw new Error(
+      'No kubeconfig available to clear HCO unsupported feature annotations via oc (set KUBECONFIG)',
+    );
+  }
+
+  await withHcoConflictRetry(async () => {
+    const latest = getHyperConvergedViaOc(namespace, kubeconfigPath);
+    if (!latest) {
+      return;
+    }
+    const patchOps = buildUnsupportedFeatureAnnotationCleanupOps(latest);
+    if (patchOps.length === 0) {
+      return;
+    }
+    const patchJson = JSON.stringify(patchOps).replace(/'/g, `'\\''`);
+    runOcForTeardown(
+      `oc patch hyperconverged ${KUBEVIRT_HYPERCONVERGED_NAME} -n ${namespace} --type=json -p '${patchJson}'`,
+      kubeconfigPath,
+    );
+  });
+
+  assertTaintedConfigurationCleared(
+    await waitForTaintedConfigurationClearedViaOc(namespace, kubeconfigPath),
+    'oc',
+  );
+}
+
+/**
+ * Remove preview annotations applied in global setup that leave HCO `TaintedConfiguration`
+ * (`hco.kubevirt.io/deployPasstNetworkBinding`, Template gate in `kubevirt.kubevirt.io/jsonpatch`).
+ * Prefers bearer-token kubeconfig HTTP; callers should fall back to `…ViaOc` for cert kubeconfigs.
+ */
+export async function clearHcoUnsupportedFeatureAnnotationsOnCluster(
+  options: { cnvNamespace?: string; kubeconfigPath?: string } = {},
+): Promise<void> {
+  const namespace = cnvNamespace(options);
+  const kubeconfigPath = resolveTeardownKubeconfigPath(options.kubeconfigPath);
+  if (!kubeconfigPath) {
+    throw new Error(
+      'No kubeconfig available to clear HCO unsupported feature annotations (set KUBECONFIG)',
+    );
+  }
+
+  await withHcoConflictRetry(async () => {
+    const latest = await getHyperConvergedOnCluster(namespace, kubeconfigPath);
+    if (!latest) {
+      return;
+    }
+    const patchOps = buildUnsupportedFeatureAnnotationCleanupOps(latest);
+    if (patchOps.length === 0) {
+      return;
+    }
+    await patchHyperConvergedOnCluster(
+      namespace,
+      patchOps,
+      kubeconfigPath,
+      'clear HCO unsupported feature annotations',
+    );
+  });
+
+  assertTaintedConfigurationCleared(
+    await waitForTaintedConfigurationClearedOnCluster(namespace, kubeconfigPath),
+    'cluster API',
+  );
+}
+
+export async function clearHcoUnsupportedFeatureAnnotationsViaConsoleApi(
+  request: APIRequestContext,
+  consoleOrigin: string,
+  options: { cnvNamespace?: string } & ConsoleProxyRequestOptions = {},
+): Promise<void> {
+  const namespace = options.cnvNamespace ?? EnvVariables.cnvNamespace;
+  const origin = consoleOrigin.replace(/\/$/, '');
+  const headers = {
+    ...getConsoleKubernetesProxyHeaders(origin, options),
+    'Content-Type': 'application/json-patch+json',
+  };
+  const url = `${origin}/api/kubernetes${hyperConvergedApiPath(namespace)}`;
+
+  const fallbackToClusterApi = async (): Promise<boolean> => {
+    const kubeconfigPath = resolveTeardownKubeconfigPath();
+    if (!kubeconfigPath) {
+      return false;
+    }
+    await clearHcoUnsupportedFeatureAnnotationsOnCluster({
+      cnvNamespace: namespace,
+      kubeconfigPath,
+    });
+    return true;
+  };
+
+  let usedClusterFallback = false;
+  try {
+    await withHcoConflictRetry(async () => {
+      const latest = await getHyperConvergedViaConsole(request, consoleOrigin, namespace, options);
+      if (!latest) {
+        return;
+      }
+      const patchOps = buildUnsupportedFeatureAnnotationCleanupOps(latest);
+      if (patchOps.length === 0) {
+        return;
+      }
+      const patch = await request.patch(url, { data: patchOps, headers });
+      if (patch.ok()) {
+        return;
+      }
+      if (patch.status() === 403 && (await fallbackToClusterApi())) {
+        usedClusterFallback = true;
+        return;
+      }
+      if (isConflictStatus(patch.status())) {
+        const conflictBody = await patch.text();
+        throw new Error(
+          `Clear HCO unsupported feature annotations via console proxy failed (${patch.status()}): ${conflictBody.slice(
+            0,
+            500,
+          )}`,
+        );
+      }
+      const body = await patch.text();
+      throw new Error(
+        `Clear HCO unsupported feature annotations via console proxy failed (${patch.status()}): ${body.slice(
+          0,
+          500,
+        )}`,
+      );
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (
+      (message.includes('(403)') || message.includes('(401)')) &&
+      (await fallbackToClusterApi())
+    ) {
+      return;
+    }
+    throw error;
+  }
+
+  if (usedClusterFallback) {
+    return;
+  }
+
+  assertTaintedConfigurationCleared(
+    await waitForTaintedConfigurationClearedViaConsole(request, consoleOrigin, namespace, options),
+    'console API',
+  );
 }

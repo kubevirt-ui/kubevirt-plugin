@@ -1,6 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
+import { EnvVariables } from '@/utils/env-variables';
 import { logger } from '@/utils/logger';
 import { getStorageStatePath } from '@/utils/storage-state';
 
@@ -11,11 +12,12 @@ import {
   type TeardownContext,
 } from './rule-engine';
 
+/** Same sources as EnvVariables / Playwright reporter (IS_SHARDED + SHARD_* or PW_SHARDS). */
 function resolveUseSharding(): { shardIndex?: string; useSharding: boolean } {
-  const pwShards = process.env.PW_SHARDS;
-  const shardIndex = process.env.PLAYWRIGHT_SHARD_INDEX;
-  const useSharding = Boolean(pwShards && pwShards !== '1' && parseInt(pwShards, 10) > 1);
-  return { shardIndex, useSharding };
+  return {
+    shardIndex: EnvVariables.shardIndex,
+    useSharding: EnvVariables.isSharded,
+  };
 }
 
 function createSetupContextForTeardown(): SetupContext {
