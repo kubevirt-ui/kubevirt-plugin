@@ -106,10 +106,13 @@ export const useTopClusterNames = (
 ): { error: unknown; loaded: boolean; topClusterNames: string[] } => {
   const scopeClusters = useOverviewScopeClusters();
 
-  const query = useMemo(
-    () => (enabled ? getTopClusterRankingQuery(rankingMetric, TOP_N, scopeClusters) : undefined),
-    [enabled, scopeClusters, rankingMetric],
-  );
+  const query = useMemo(() => {
+    if (!enabled) {
+      return undefined;
+    }
+    const topK = isEmpty(scopeClusters) ? TOP_N : Math.min(TOP_N, scopeClusters?.length ?? 0);
+    return getTopClusterRankingQuery(rankingMetric, topK, scopeClusters);
+  }, [enabled, scopeClusters, rankingMetric]);
 
   const [queryData, loaded, loadError] = useFleetPrometheusPoll({
     allClusters: true,
