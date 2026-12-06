@@ -72,48 +72,37 @@ describe('validateTicket priority check', () => {
 });
 
 describe('validateTicket severity check', () => {
-  it('passes when severity is a valid option', async () => {
-    const checks = await validateTicket(mockJira(), baseIssue(), '5.1.0', 'main');
-    const severityCheck = checks.find((check) => check.name === 'Severity');
-    assert.equal(severityCheck?.passed, true);
-    assert.match(severityCheck?.message ?? '', /Severity: Moderate/);
-  });
+  const bugFields = {
+    issuetype: { id: '10002', name: 'Bug', subtask: false },
+  };
+  const epicFields = {
+    issuetype: { id: '10003', name: 'Epic', subtask: false },
+  };
 
-  it('fails when severity is missing', async () => {
+  it('does not validate severity for bugs', async () => {
     const checks = await validateTicket(
       mockJira(),
-      baseIssue({ customfield_10840: null }),
+      baseIssue({ ...bugFields, customfield_10840: null }),
       '5.1.0',
       'main',
     );
-    const severityCheck = checks.find((check) => check.name === 'Severity');
-    assert.equal(severityCheck?.passed, false);
-    assert.match(severityCheck?.message ?? '', /Severity is not set/);
+    assert.equal(
+      checks.find((check) => check.name === 'Severity'),
+      undefined,
+    );
   });
 
-  it('fails when severity is not an allowed value', async () => {
+  it('does not validate severity for epics', async () => {
     const checks = await validateTicket(
       mockJira(),
-      baseIssue({ customfield_10840: { value: 'Blocker' } }),
+      baseIssue({ ...epicFields, customfield_10840: null }),
       '5.1.0',
       'main',
     );
-    const severityCheck = checks.find((check) => check.name === 'Severity');
-    assert.equal(severityCheck?.passed, false);
-    assert.match(severityCheck?.message ?? '', /must be Critical, Important, Moderate, or Low/);
-    assert.match(severityCheck?.message ?? '', /current: Blocker/);
-  });
-
-  it('fails when the Severity field cannot be discovered', async () => {
-    const checks = await validateTicket(
-      mockJira({ severityFieldId: null }),
-      baseIssue(),
-      '5.1.0',
-      'main',
+    assert.equal(
+      checks.find((check) => check.name === 'Severity'),
+      undefined,
     );
-    const severityCheck = checks.find((check) => check.name === 'Severity');
-    assert.equal(severityCheck?.passed, false);
-    assert.match(severityCheck?.message ?? '', /Could not discover "Severity" custom field/);
   });
 });
 

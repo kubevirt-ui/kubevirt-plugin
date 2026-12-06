@@ -41,5 +41,3 @@ export const CONFLICT_LABEL = 'do-not-merge/has-conflicts';
 export const MIN_STORY_POINTS = 2;
 /** Jira priority names that count as unset for PR validation (case-insensitive). */
 export const UNSET_JIRA_PRIORITY_NAMES = ['Undefined'];
-/** Allowed Jira Severity option values for PR validation (case-insensitive match). */
-export const VALID_JIRA_SEVERITY_NAMES = ['Critical', 'Important', 'Moderate', 'Low'] as const;
