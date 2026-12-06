@@ -51,6 +51,7 @@ const fakeContentsOctokit = (ownersContent: string): Octokit =>
   }) as unknown as Octokit;
 
 const baseCtx = (octokit: Octokit, contentsOctokit: Octokit, author: string): ApprovalContext => ({
+  approvalReviewOctokit: octokit,
   author,
   baseBranch: 'main',
   commentId: 123,
