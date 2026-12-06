@@ -1,4 +1,5 @@
 import { ALL_NAMESPACES_SESSION_KEY } from '@kubevirt-utils/hooks/constants';
+import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 import { METRICS } from './constants';
 
@@ -45,12 +46,6 @@ const perClusterQueries: Record<string, (clusterFilter: string) => string> = {
     `count by (cluster)(count by (name,namespace,cluster)(kubevirt_vm_error_status_last_transition_timestamp_seconds${fil} + kubevirt_vm_migrating_status_last_transition_timestamp_seconds${fil} + kubevirt_vm_non_running_status_last_transition_timestamp_seconds${fil} + kubevirt_vm_running_status_last_transition_timestamp_seconds${fil} + kubevirt_vm_starting_status_last_transition_timestamp_seconds${fil}))`,
 };
 
-/** Wraps a per-cluster query with `topk(n, ...)` for instant ranking. */
-export const getTopClusterRankingQuery = (metric: string, num: number): string | undefined => {
-  const base = perClusterQueries[metric]?.('');
-  return base ? `topk(${num}, ${base})` : undefined;
-};
-
 const escapeRegex = (str: string): string => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** Returns a per-cluster query filtered to only the given cluster names. */
@@ -59,11 +54,23 @@ export const getFilteredPerClusterQuery = (
   clusterNames: string[],
 ): string | undefined => {
   const queryFn = perClusterQueries[metric];
-  if (!queryFn || clusterNames.length === 0) {
+  if (!queryFn || isEmpty(clusterNames)) {
     return undefined;
   }
   const regex = clusterNames.map(escapeRegex).join('|');
   return queryFn(`{cluster=~"${regex}"}`);
+};
+
+/** Wraps a per-cluster query with `topk(n, ...)` for instant ranking. */
+export const getTopClusterRankingQuery = (
+  metric: string,
+  num: number,
+  scopeClusters?: string[],
+): string | undefined => {
+  const base = isEmpty(scopeClusters)
+    ? perClusterQueries[metric]?.('')
+    : getFilteredPerClusterQuery(metric, scopeClusters ?? []);
+  return base ? `topk(${num}, ${base})` : undefined;
 };
 
 const buildVMNameFilter = (vmNames: string[]): string => {
