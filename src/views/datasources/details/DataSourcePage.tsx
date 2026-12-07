@@ -8,6 +8,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { HorizontalNav, useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
 import { Bullseye } from '@patternfly/react-core';
 
+import { BootableVolumeContextProvider } from '../hooks/useIsBootableVolumeContext';
 import DataSourceDetailsPage from './DataSourceDetailsPage';
 import DataSourcePageTitle from './DataSourcePageTitle';
 import DataSourceYAMLPage from './DataSourceYamlPage';
@@ -48,7 +49,7 @@ const DataSourceNavPage: FC<DataSourcePageProps> = ({ kind, name, namespace }) =
   );
 
   return (
-    <>
+    <BootableVolumeContextProvider>
       <DataSourcePageTitle dataSource={dataSource} name={name} namespace={namespace} />
       {loaded ? (
         <HorizontalNav pages={pages} resource={dataSource} />
@@ -57,7 +58,7 @@ const DataSourceNavPage: FC<DataSourcePageProps> = ({ kind, name, namespace }) =
           <Loading />
         </Bullseye>
       )}
-    </>
+    </BootableVolumeContextProvider>
   );
 };
 
