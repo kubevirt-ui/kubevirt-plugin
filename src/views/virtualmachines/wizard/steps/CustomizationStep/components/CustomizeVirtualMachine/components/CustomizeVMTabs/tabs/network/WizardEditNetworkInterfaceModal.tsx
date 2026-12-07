@@ -1,13 +1,13 @@
 import { type FC } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { produceVMNetworks } from '@kubevirt-utils/components/DiskModal/utils/helpers';
+import { produceVMNetworks } from '@kubevirt-utils/components/DiskModal/utils/vmProducers';
 import NetworkInterfaceModal from '@kubevirt-utils/components/NetworkInterfaceModal/NetworkInterfaceModal';
 import { type NetworkInterfaceModalOnSubmit } from '@kubevirt-utils/components/NetworkInterfaceModal/types';
 import {
   createInterface,
   createNetwork,
-} from '@kubevirt-utils/components/NetworkInterfaceModal/utils/helpers';
+} from '@kubevirt-utils/components/NetworkInterfaceModal/utils/networkInterfaceHelpers';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type NetworkPresentation } from '@kubevirt-utils/resources/vm/utils/network/constants';
 

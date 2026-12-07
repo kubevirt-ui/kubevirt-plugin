@@ -2,8 +2,8 @@ import { type FC, type ReactElement } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getCloudInitCredentials } from '@kubevirt-utils/resources/vmi';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { getCloudInitCredentials } from '@kubevirt-utils/resources/vmi/utils/cloud-init';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Flex } from '@patternfly/react-core';
 
 import CloudInitCredentialsItem from './CloudInitCredentialsItem';

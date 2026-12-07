@@ -1,6 +1,6 @@
 import { type FC } from 'react';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Stack } from '@patternfly/react-core';
 
 import { MARKDOWN_BOLD_REGEX } from './constants';

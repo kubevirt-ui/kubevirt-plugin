@@ -6,7 +6,7 @@ import { PageSection } from '@patternfly/react-core';
 
 import type { ConfigurationInnerTabProps } from '../utils/types';
 import DetailsSection from './DetailsSection';
-import { onSubmitYAML } from './utils/utils';
+import { onSubmitYAML } from './utils/vmUpdateUtils';
 
 const DetailsTab: FC<ConfigurationInnerTabProps> = ({
   allInstanceTypes,

@@ -2,8 +2,8 @@ import { type FC } from 'react';
 
 import EditButton from '@kubevirt-utils/components/EditButton/EditButton';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
 import { type CalculationMethod } from '@kubevirt-utils/resources/quotas/types';
 import { ButtonVariant, Popover, PopoverPosition } from '@patternfly/react-core';
 

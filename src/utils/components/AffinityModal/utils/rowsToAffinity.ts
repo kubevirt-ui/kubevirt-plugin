@@ -7,7 +7,7 @@ import {
   type K8sIoApiCoreV1PreferredSchedulingTerm,
   type K8sIoApiCoreV1WeightedPodAffinityTerm,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { AffinityCondition, type AffinityLabel, type AffinityRowData, AffinityType } from './types';
 

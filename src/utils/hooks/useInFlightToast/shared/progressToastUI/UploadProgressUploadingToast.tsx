@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Flex, FlexItem } from '@patternfly/react-core';
 
 import { type InFlightProgressToastStoreSlice } from '../../types';

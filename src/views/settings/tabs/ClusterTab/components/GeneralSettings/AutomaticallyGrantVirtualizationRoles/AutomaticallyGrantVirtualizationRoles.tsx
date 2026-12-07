@@ -4,9 +4,9 @@ import SectionWithSwitch from '@kubevirt-utils/components/SectionWithSwitch/Sect
 import useCanPatchHyperConverged from '@kubevirt-utils/hooks/useCanPatchHyperConverged';
 import { CONTROL_DEFAULT_VIRTUALIZATION_PERMISSIONS } from '@kubevirt-utils/hooks/useFeatures/constants';
 import { useFeatures } from '@kubevirt-utils/hooks/useFeatures/useFeatures';
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getErrorMessage } from '@kubevirt-utils/utils/utils';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
+import { getErrorMessage } from '@kubevirt-utils/utils/errorUtils';
 import { Alert, AlertVariant } from '@patternfly/react-core';
 import { useSettingsCluster } from '@settings/context/SettingsClusterContext';
 import ExpandSection from '@settings/ExpandSection/ExpandSection';

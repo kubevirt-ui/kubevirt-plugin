@@ -1,8 +1,8 @@
-import {
-  type ClonePermissionRequest,
-  type PVCClonePermissionResult,
-  resolvePVCClonePermission,
-} from '@kubevirt-utils/resources/cdi/pvcClonePermission';
+import { resolvePVCClonePermission } from '@kubevirt-utils/resources/cdi/pvcClonePermission/resolvePVCClonePermission';
+import type {
+  ClonePermissionRequest,
+  PVCClonePermissionResult,
+} from '@kubevirt-utils/resources/cdi/pvcClonePermission/types';
 
 // Reuse one in-flight access review when multiple hook callers share the same selection.
 const inFlightClonePermissionChecks = new Map<string, Promise<PVCClonePermissionResult>>();

@@ -8,7 +8,6 @@ import {
   type NetworkAttachmentDefinitionKind,
 } from '@kubevirt-utils/resources/nad/types';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getInterface, getInterfaces, getNetworks } from '@kubevirt-utils/resources/vm';
 import { NAD_TYPE_OVN_K8S_CNI_OVERLAY } from '@kubevirt-utils/resources/vm/utils/constants';
 import {
   interfaceTypesProxy,
@@ -21,8 +20,13 @@ import {
 } from '@kubevirt-utils/resources/vm/utils/network/patch';
 import { isPodNetwork } from '@kubevirt-utils/resources/vm/utils/network/selectors';
 import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
+import {
+  getInterface,
+  getInterfaces,
+  getNetworks,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
-import { isStopped } from '@virtualmachines/utils';
+import { isStopped } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import { markOneInterfaceAbsent } from './networkInterfaceHelpers';
 

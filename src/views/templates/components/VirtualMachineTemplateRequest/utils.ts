@@ -2,7 +2,7 @@ import {
   type V1alpha1VirtualMachineTemplateRequest,
   type V1alpha1VirtualMachineTemplateRequestStatusConditions,
 } from '@kubevirt-ui-ext/kubevirt-api/virt-template';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { VMTemplateRequestConditionType, VMTemplateRequestStatus } from './constants';
 

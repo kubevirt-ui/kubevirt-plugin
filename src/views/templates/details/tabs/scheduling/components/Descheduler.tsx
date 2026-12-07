@@ -5,8 +5,8 @@ import ExternalLink from '@kubevirt-utils/components/ExternalLink/ExternalLink';
 import { documentationURL } from '@kubevirt-utils/constants/documentation';
 import useDeschedulerSetting from '@kubevirt-utils/hooks/useDeschedulerSetting/useDeschedulerSetting';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import type { Template } from '@kubevirt-utils/resources/template';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { Switch } from '@patternfly/react-core';
 
 type DeschedulerProps = {

@@ -6,7 +6,7 @@ import MultiSelectTypeahead from '@kubevirt-utils/components/MultiSelectTypeahea
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { FormGroup } from '@patternfly/react-core';
 import { getArchitectures } from '@virtualmachines/list/filters/utils';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { useAdvancedSearchField } from '../store/useAdvancedSearchStore';
 

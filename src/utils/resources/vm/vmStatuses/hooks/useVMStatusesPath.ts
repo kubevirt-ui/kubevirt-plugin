@@ -2,12 +2,12 @@ import { useMemo } from 'react';
 
 import { ALL_CLUSTERS_KEY } from '@kubevirt-utils/hooks/constants';
 import useQuery from '@kubevirt-utils/hooks/useQuery';
-import { type VM_STATUS } from '@kubevirt-utils/resources/vm';
+import type { VM_STATUS } from '@kubevirt-utils/resources/vm/utils/vmStatus';
 import useActiveClusterParam from '@multicluster/hooks/useActiveClusterParam';
-import { getACMVMListURL, getVMListURL } from '@multicluster/urls';
+import { getACMVMListURL, getVMListURL } from '@multicluster/urls/vmUrls';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { VM_LIST_TAB_PARAM, VM_LIST_TAB_VMS } from '@virtualmachines/navigator/constants';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { type ERROR } from '../utils/constants';
 

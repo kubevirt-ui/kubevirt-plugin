@@ -7,7 +7,7 @@ import useVirtualMachineInstanceMigrationMapper from '@kubevirt-utils/resources/
 import useVirtualMachineInstanceMigrations from '@kubevirt-utils/resources/vmim/hooks/useVirtualMachineInstanceMigrations';
 import { getCluster } from '@multicluster/helpers/selectors';
 
-import { type VMCallbacks } from '../virtualMachinesDefinition';
+import type { VMCallbacks } from '../vmColumnTypes';
 
 import {
   getVMIFromMapper,

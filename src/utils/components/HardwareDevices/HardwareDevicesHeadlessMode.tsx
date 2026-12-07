@@ -3,9 +3,9 @@ import produce from 'immer';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isHeadlessMode } from '@kubevirt-utils/resources/vm';
+import { isHeadlessMode } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { Flex, FlexItem, Switch } from '@patternfly/react-core';
 
 import DescriptionItem from '../DescriptionItem/DescriptionItem';

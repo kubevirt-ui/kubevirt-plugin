@@ -4,10 +4,10 @@ import {
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { interfaceModelType } from '@kubevirt-utils/components/NetworkInterfaceModal/utils/constants';
-import { getInterfaces } from '@kubevirt-utils/resources/vm';
 import { getNetworkInterfaceType } from '@kubevirt-utils/resources/vm/utils/network/selectors';
 import { getInterfacesAndNetworks } from '@kubevirt-utils/resources/vm/utils/network/utils';
 import { isWindows } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
+import { getInterfaces } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { getVMIInterfaces } from '@kubevirt-utils/resources/vmi/utils/selectors';
 import {
   isInterfaceEphemeral,

@@ -21,7 +21,7 @@ import { useK8sModel } from '@openshift-console/dynamic-plugin-sdk';
 
 import { createVirtualMachineActionFactory } from '../VirtualMachineActionFactory';
 
-import { printableVMStatus } from '../../utils';
+import { printableVMStatus } from '../../utils/virtualMachineStatuses';
 import useClusterStorageMigrationAPI from './storageMigrationApi/useClusterStorageMigrationAPI';
 import useActiveVMStorageMigrationPlan from './useActiveVMStorageMigrationPlan';
 import useIsMTVInstalled from './useIsMTVInstalled';

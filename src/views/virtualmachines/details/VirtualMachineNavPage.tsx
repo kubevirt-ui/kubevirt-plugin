@@ -5,12 +5,12 @@ import HorizontalNavbar from '@kubevirt-utils/components/HorizontalNavbar/Horizo
 import ResourceDetailsDocumentTitle from '@kubevirt-utils/components/ResourceDetailsDocumentTitle/ResourceDetailsDocumentTitle';
 import { SidebarEditorProvider } from '@kubevirt-utils/components/SidebarEditor/SidebarEditorContext';
 import { VMEditPermissionProvider } from '@kubevirt-utils/components/VMEditPermissionContext/VMEditPermissionContext';
-import { TELEMETRY_RESOURCE_TYPE } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
+import { TELEMETRY_RESOURCE_TYPE } from '@kubevirt-utils/extensions/telemetry/utils/telemetry-event-constants';
 import { VirtualMachineModel } from '@kubevirt-utils/models';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import useEditVMAccessReview from '@kubevirt-utils/resources/vm/hooks/useEditVMAccessReview';
 import useInstanceTypeExpandSpec from '@kubevirt-utils/resources/vm/hooks/useInstanceTypeExpandSpec';
-import { getVMURL } from '@multicluster/urls';
+import { getVMURL } from '@multicluster/urls/vmUrls';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { PageSection } from '@patternfly/react-core';
 import FleetVMInventoryBanner from '@virtualmachines/list/components/FleetVMInventoryBanner';

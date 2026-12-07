@@ -13,10 +13,11 @@ import type {
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import useKubevirtDataViewFilters from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/useKubevirtDataViewFilters';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import type { TableColumnWithOptionalIndex } from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettingsTableColumns';
 import type { PaginationState } from '@kubevirt-utils/hooks/usePagination/utils/types';
 import type { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import type { NamespacedResourceMap, ResourceMap } from '@kubevirt-utils/resources/shared/maps';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import type { ColumnLayout } from '@openshift-console/dynamic-plugin-sdk';
 import type { ThSortType } from '@patternfly/react-table/dist/esm/components/Table/base/types';
 import useBootVolumeColumns from '@virtualmachines/wizard/components/BootableVolumeList/hooks/useBootVolumeColumns';
@@ -35,8 +36,6 @@ import {
   type BootVolumeTableRow,
   type UseBootableVolumesValues,
 } from '@virtualmachines/wizard/utils/types';
-
-import type { TableColumnWithOptionalIndex } from '../types';
 
 type BootableVolumesTableData = {
   activeColumns: TableColumnWithOptionalIndex<BootableVolume>[];

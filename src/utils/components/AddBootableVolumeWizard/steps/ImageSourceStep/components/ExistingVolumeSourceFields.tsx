@@ -4,10 +4,10 @@ import { useWatch } from 'react-hook-form';
 import DiskSourcePVCSelect from '@kubevirt-utils/components/AddBootableVolumeModal/components/VolumeSource/components/DiskSourcePVCSelect';
 import HelpTextIcon from '@kubevirt-utils/components/HelpTextIcon/HelpTextIcon';
 import PVCClonePermissionAlert from '@kubevirt-utils/components/PVCClonePermissionAlert/PVCClonePermissionAlert';
-import useCanClonePVCFromNamespace from '@kubevirt-utils/hooks/useCanClonePVCFromNamespace';
+import { default as useCanClonePVCFromNamespace } from '@kubevirt-utils/hooks/useCanClonePVCFromNamespace/useCanClonePVCFromNamespace';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import PopoverContentWithLightspeedButton from '@lightspeed/components/PopoverContentWithLightspeedButton/PopoverContentWithLightspeedButton';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { Checkbox, PopoverPosition, Split, SplitItem } from '@patternfly/react-core';
 
 import { useBootableVolumeWizardForm } from '../../../form/BootableVolumeWizardFormProvider';

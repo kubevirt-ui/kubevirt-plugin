@@ -10,7 +10,7 @@ import {
 import type { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getArchitecture } from '@kubevirt-utils/utils/architecture';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import type { VMWizardFormValues } from '../form/types';
 

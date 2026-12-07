@@ -4,11 +4,10 @@ import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type ActionDropdownItemType } from '@kubevirt-utils/components/ActionsDropdown/constants';
 import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
-import { VirtualMachineSubresourcesModel } from '@kubevirt-utils/models';
+import { VirtualMachineSubresourcesModel } from '@kubevirt-utils/models/consoleModels';
 import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 
-import { isRestoring, isSnapshotting, printableVMStatus } from '../utils';
-
+import { isRestoring, isSnapshotting, printableVMStatus } from '../utils/virtualMachineStatuses';
 import { startVM, stopVM } from './actions';
 import ConfirmVMActionModal from './components/ConfirmVMActionModal/ConfirmVMActionModal';
 import { VM_ACTIONS } from './components/ConfirmVMActionModal/constants';

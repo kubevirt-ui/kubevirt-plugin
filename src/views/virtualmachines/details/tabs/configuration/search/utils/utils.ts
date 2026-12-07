@@ -1,6 +1,5 @@
+import type { SearchItem } from '@kubevirt-utils/components/ConfigurationSearch/types';
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
-
-import type { SearchItem } from '../../utils/search';
 
 export const createConfigurationSearchURL = (
   tab: string,

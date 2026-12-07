@@ -5,9 +5,9 @@ import AffinityModal from '@kubevirt-utils/components/AffinityModal/AffinityModa
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template';
 import useTemplateVMSubmit from '@kubevirt-utils/resources/template/hooks/useTemplateVMSubmit';
-import { getAffinityRules } from '@kubevirt-utils/resources/vmi';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import { getAffinityRules } from '@kubevirt-utils/resources/vmi/utils/affinity';
 
 import { type TemplateSchedulingGridDetailsProps } from '../types';
 

@@ -10,7 +10,7 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import useHideCredentials from '@kubevirt-utils/hooks/useHideCredentials/useHideCredentials';
-import useHideYamlTab from '@kubevirt-utils/hooks/useHideYamlTab';
+import { default as useHideYamlTab } from '@kubevirt-utils/hooks/useHideYamlTab/useHideYamlTab';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 
 type InitialRunTabCloudInitProps = {

@@ -5,12 +5,12 @@ import {
   type IoK8sApiCoreV1ConfigMap,
 } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
-import { type ToastActions } from '@kubevirt-utils/hooks/useKubevirtToast';
+import type { ToastActions } from '@kubevirt-utils/hooks/useKubevirtToast/types';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 
 import RerunCheckupModal from '../components/RerunCheckupModal';
+import { isJobRunning } from './jobStatus';
 import { showRerunToast } from './showRerunToast';
-import { isJobRunning } from './utils';
 
 type CreateCheckupRerunHandlerParams = {
   configMap: IoK8sApiCoreV1ConfigMap;

@@ -1,13 +1,13 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { type CloudIdentityProvider } from '@kubevirt-utils/components/CloudIdentity';
+import type { CloudIdentityProvider } from '@kubevirt-utils/components/CloudIdentity/types/types';
 import {
   type SearchItem,
   type SearchItemWithTab,
 } from '@kubevirt-utils/components/ConfigurationSearch/types';
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getCreationTimestamp } from '@kubevirt-utils/resources/shared/metadata';
-import { getInstanceTypeMatcher } from '@kubevirt-utils/resources/vm';
 import { hasS390xArchitecture } from '@kubevirt-utils/resources/vm/utils/architecture';
+import { getInstanceTypeMatcher } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 
 export type {
   SearchItem,

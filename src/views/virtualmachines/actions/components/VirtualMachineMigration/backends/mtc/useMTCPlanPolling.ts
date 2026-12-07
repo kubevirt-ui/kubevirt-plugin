@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { MigMigrationModel, MigPlanModel } from '@kubevirt-utils/models';
+import { MigMigrationModel, MigPlanModel } from '@kubevirt-utils/models/migrationModels';
 import {
   type MigMigration,
   type MigPlan,
@@ -11,7 +11,7 @@ import {
 import {
   mergeMTCMigMigrationStatusIntoPlan,
   pickLatestMigMigrationForPlan,
-} from '@kubevirt-utils/resources/migrations/mtc';
+} from '@kubevirt-utils/resources/migrations/mtc/merge';
 import { isMigrationCompleted } from '@kubevirt-utils/resources/migrations/utils';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';

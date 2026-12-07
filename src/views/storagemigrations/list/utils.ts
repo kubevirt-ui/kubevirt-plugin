@@ -1,4 +1,4 @@
-import { getStorageMigrationPlanModelForKind } from '@kubevirt-utils/resources/migrations/backends';
+import { getStorageMigrationPlanModelForKind } from '@kubevirt-utils/resources/migrations/backends/planModels';
 import { type MultiNamespaceVirtualMachineStorageMigrationPlan } from '@kubevirt-utils/resources/migrations/constants';
 import { getStorageMigrationPlanSpecNamespaces } from '@kubevirt-utils/resources/migrations/selectors';
 import {

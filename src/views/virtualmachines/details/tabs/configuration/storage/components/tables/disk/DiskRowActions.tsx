@@ -1,20 +1,20 @@
 import { type FC, useMemo, useState } from 'react';
 
-import { isDeclarativeHotplugVolumesEnabled } from '@kubevirt-utils/components/DiskModal/utils/helpers';
+import { isDeclarativeHotplugVolumesEnabled } from '@kubevirt-utils/components/DiskModal/utils/hotplugHelpers';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import KebabToggle from '@kubevirt-utils/components/toggles/KebabToggle';
 import useIsVMEditable from '@kubevirt-utils/components/VMEditPermissionContext/useIsVMEditable';
 import useKubevirtHyperconvergeConfiguration from '@kubevirt-utils/hooks/useKubevirtHyperconvergeConfiguration';
-import { getDisks } from '@kubevirt-utils/resources/vm';
 import { isCDROMDisk } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
+import { getDisks } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { getContentScrollableElement, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Dropdown } from '@patternfly/react-core';
 import {
   updateDisks,
   updateDisksAndBootOrder,
-} from '@virtualmachines/details/tabs/configuration/details/utils/utils';
-import { isRunning } from '@virtualmachines/utils';
+} from '@virtualmachines/details/tabs/configuration/details/utils/vmDiskUtils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import { useMountIsoUploadForDisk } from '../../hooks/useMountIsoUploadForDisk';
 import DiskRowActionsItems from './DiskRowActionsItems';

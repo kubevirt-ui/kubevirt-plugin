@@ -1,6 +1,7 @@
 import { type V1CPU } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getTemplateVirtualMachineObject, type Template } from '@kubevirt-utils/resources/template';
-import { getCPU, getMemory } from '@kubevirt-utils/resources/vm';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
+import { getCPU, getMemory } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { type Quantity } from '@kubevirt-utils/types/quantity';
 import { toQuantity } from '@kubevirt-utils/utils/units';
 

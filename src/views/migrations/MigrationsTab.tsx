@@ -4,7 +4,7 @@ import useMigrationCardDataAndFilters from 'src/views/migrations/components/Migr
 import ErrorAlert from '@kubevirt-utils/components/ErrorAlert/ErrorAlert';
 import LoadingEmptyState from '@kubevirt-utils/components/LoadingEmptyState/LoadingEmptyState';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Overview } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Bullseye,

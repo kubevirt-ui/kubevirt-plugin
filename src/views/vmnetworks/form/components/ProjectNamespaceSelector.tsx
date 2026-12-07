@@ -4,7 +4,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import LabelsList from '@kubevirt-utils/components/NodeSelectorModal/components/LabelList';
 import LabelRow from '@kubevirt-utils/components/NodeSelectorModal/components/LabelRow';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Card, CardBody, FormGroup, Stack } from '@patternfly/react-core';
 
 import { type VMNetworkForm } from '../constants';

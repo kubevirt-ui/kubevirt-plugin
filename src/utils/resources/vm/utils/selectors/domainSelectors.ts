@@ -19,7 +19,7 @@ import {
   getStatusConditionsByType as getResourceStatusConditionsByType,
 } from '@kubevirt-utils/resources/shared/conditions';
 import { getAnnotation, getLabel, getLabels } from '@kubevirt-utils/resources/shared/metadata';
-import { type WORKLOADS } from '@kubevirt-utils/resources/template';
+import type { WORKLOADS } from '@kubevirt-utils/resources/template/utils/constants';
 import { getVMIDevices } from '@kubevirt-utils/resources/vmi/utils/selectors';
 import { isVM } from '@kubevirt-utils/utils/typeGuards';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';

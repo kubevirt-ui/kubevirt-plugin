@@ -13,7 +13,7 @@ import {
 import MarkdownTooltipContent from '@kubevirt-utils/components/MarkdownTooltipContent/MarkdownTooltipContent';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type InstanceTypeSeriesName } from '@kubevirt-utils/resources/instancetype/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Card, CardBody, CardHeader, Flex, Tooltip } from '@patternfly/react-core';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 

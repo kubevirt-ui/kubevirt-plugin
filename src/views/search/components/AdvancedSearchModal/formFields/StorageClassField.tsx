@@ -6,7 +6,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { usePVCMapper } from '@kubevirt-utils/hooks/usePVCMapper';
 import { getVMStorageClasses } from '@kubevirt-utils/resources/vm/utils/getVMStorageClasses';
 import { FormGroup } from '@patternfly/react-core';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { useAdvancedSearchField } from '../store/useAdvancedSearchStore';
 

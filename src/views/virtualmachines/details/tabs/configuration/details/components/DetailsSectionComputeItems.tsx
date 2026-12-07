@@ -21,18 +21,21 @@ import { logVMWorkloadCollected } from '@kubevirt-utils/extensions/telemetry/wor
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type InstanceTypeUnion } from '@kubevirt-utils/resources/instancetype/types';
 import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
-import { type WORKLOADS, WORKLOADS_LABELS } from '@kubevirt-utils/resources/template';
+import {
+  type WORKLOADS,
+  WORKLOADS_LABELS,
+} from '@kubevirt-utils/resources/template/utils/constants';
+import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
+import { getMachineType } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import {
   getCPU,
   getInstanceTypeMatcher,
-  getMachineType,
   getWorkload,
   hasNUMAConfiguration,
-} from '@kubevirt-utils/resources/vm';
-import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 
-import { updatedInstanceType, updatedVirtualMachine, updateWorkload } from '../utils/utils';
+import { updatedInstanceType, updatedVirtualMachine, updateWorkload } from '../utils/vmUpdateUtils';
 
 type DetailsSectionComputeItemsProps = {
   allInstanceTypes: InstanceTypeUnion[];

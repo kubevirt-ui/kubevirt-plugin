@@ -9,10 +9,10 @@ import { PendingChangesAlert } from '@kubevirt-utils/components/PendingChanges/P
 import { getPendingChangesByTab } from '@kubevirt-utils/components/PendingChanges/utils/helpers';
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getStatusConditionByType } from '@kubevirt-utils/resources/vm';
 import { VirtualMachineStatusConditionTypes } from '@kubevirt-utils/resources/vm/utils/constants';
+import { getStatusConditionByType } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import PendingChanges from '@virtualmachines/details/VirtualMachinePendingChangesAlert/PendingChanges';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import MigrationPendingChanges from './MigrationPendingChanges';
 import RestartPendingChanges from './RestartPendingChanges';

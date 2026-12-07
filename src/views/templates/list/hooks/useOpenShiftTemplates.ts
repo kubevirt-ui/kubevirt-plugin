@@ -4,12 +4,12 @@ import { type V1Template } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { OPENSHIFT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import useListClusters from '@kubevirt-utils/hooks/useListClusters';
 import useListMulticlusterFilters from '@kubevirt-utils/hooks/useListMulticlusterFilters';
+import { TemplateModelGroupVersionKind } from '@kubevirt-utils/resources/template/hooks/constants';
 import {
   TEMPLATE_TYPE_BASE,
   TEMPLATE_TYPE_LABEL,
   TEMPLATE_TYPE_VM,
-} from '@kubevirt-utils/resources/template';
-import { TemplateModelGroupVersionKind } from '@kubevirt-utils/resources/template/hooks/constants';
+} from '@kubevirt-utils/resources/template/utils/constants';
 import { Operator, type Selector } from '@openshift-console/dynamic-plugin-sdk';
 import { useAccessibleResources } from '@virtualmachines/search/hooks/useAccessibleResources';
 

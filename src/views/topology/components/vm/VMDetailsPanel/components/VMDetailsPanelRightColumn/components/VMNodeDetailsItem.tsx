@@ -10,7 +10,7 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
-import { getVMINodeName } from '@kubevirt-utils/resources/vmi';
+import { getVMINodeName } from '@kubevirt-utils/resources/vmi/utils/selectors';
 import type { K8sVerb } from '@openshift-console/dynamic-plugin-sdk';
 import { ResourceLink, useAccessReview } from '@openshift-console/dynamic-plugin-sdk';
 import { getNodeName } from '@topology/utils/selectors/selectors';

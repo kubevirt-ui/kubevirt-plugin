@@ -11,9 +11,9 @@ import ModalPendingChangesAlert from '@kubevirt-utils/components/PendingChanges/
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { modelToGroupVersionKind, NodeModel } from '@kubevirt-utils/models';
-import { getTolerations } from '@kubevirt-utils/resources/vm';
+import { getTolerations } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import { ModalVariant } from '@patternfly/react-core';

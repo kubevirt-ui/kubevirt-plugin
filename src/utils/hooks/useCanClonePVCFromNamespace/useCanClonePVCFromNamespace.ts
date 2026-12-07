@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { requiresCrossNamespaceClone } from '@kubevirt-utils/resources/cdi/pvcClonePermission';
+import { requiresCrossNamespaceClone } from '@kubevirt-utils/resources/cdi/pvcClonePermission/accessReview';
 import useIsACMPage from '@multicluster/useIsACMPage';
 
 import { loadClonePermission } from './utils';

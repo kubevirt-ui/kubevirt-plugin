@@ -8,9 +8,9 @@ import {
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { InterfaceTypes } from '@kubevirt-utils/components/DiskModal/utils/types';
-import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { isRunning } from '@virtualmachines/utils';
+import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import { NO_DATA_DASH } from '../constants';
 

@@ -12,8 +12,11 @@ import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider
 import SidebarEditor from '@kubevirt-utils/components/SidebarEditor/SidebarEditor';
 import useKubevirtDataViewFilters from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/useKubevirtDataViewFilters';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import type { Template } from '@kubevirt-utils/resources/template';
-import { replaceTemplateVM, updateTemplate } from '@kubevirt-utils/resources/template';
+import {
+  replaceTemplateVM,
+  updateTemplate,
+} from '@kubevirt-utils/resources/template/utils/helpers';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { PageSection, Stack, StackItem } from '@patternfly/react-core';
 
 import useEditTemplateAccessReview from '../../hooks/useIsTemplateEditable';

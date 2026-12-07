@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { modelToGroupVersionKind, NodeModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { WORKER_NODE_LABEL } from '@kubevirt-utils/resources/node/hooks/useWorkerNodes';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useKubevirtSearchPoll from '@multicluster/hooks/useKubevirtSearchPoll';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';

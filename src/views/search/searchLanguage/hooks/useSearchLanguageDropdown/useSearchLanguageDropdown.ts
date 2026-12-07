@@ -8,7 +8,7 @@ import {
   formatFilterValue,
   isExcludedValue,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/utils';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   type AutocompleteMode,
   DropdownType,
@@ -18,7 +18,7 @@ import { type SetDraftTextWithCursor } from '@search/hooks/useCursorTracking';
 import { type TokenParts } from '@search/searchLanguage/types';
 import { getExclusionPrefix } from '@search/searchLanguage/utils';
 import { isFromValue, isToValue } from '@search/utils/dateCreatedValues';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 type UseSearchLanguageDropdownProps = {
   autocompleteMode: AutocompleteMode;

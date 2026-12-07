@@ -5,7 +5,7 @@ import DeleteModal from '@kubevirt-utils/components/DeleteModal/DeleteModal';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { modelToRef } from '@kubevirt-utils/models';
-import { getStorageMigrationPlanModelForKind } from '@kubevirt-utils/resources/migrations/backends';
+import { getStorageMigrationPlanModelForKind } from '@kubevirt-utils/resources/migrations/backends/planModels';
 import { type MultiNamespaceVirtualMachineStorageMigrationPlan } from '@kubevirt-utils/resources/migrations/constants';
 import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';

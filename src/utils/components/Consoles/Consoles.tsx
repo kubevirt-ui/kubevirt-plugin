@@ -1,7 +1,7 @@
 import { type FC, memo, useState } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getConsoleStandaloneURL } from '@multicluster/urls';
+import { getConsoleStandaloneURL } from '@multicluster/urls/vmUrls';
 import { Button, ButtonVariant, Flex, FlexItem, Stack, StackItem } from '@patternfly/react-core';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 

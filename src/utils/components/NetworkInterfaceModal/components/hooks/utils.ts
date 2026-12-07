@@ -13,7 +13,7 @@ import { UDN_LABEL } from '@kubevirt-utils/resources/udn/constants';
 import { type WatchK8sResource } from '@openshift-console/dynamic-plugin-sdk';
 import { type FleetWatchK8sResource } from '@stolostron/multicluster-sdk';
 
-import { getNADRole } from '../../utils/helpers';
+import { getNADRole } from '../../utils/nadHelpers';
 
 export const resources = {
   default: {

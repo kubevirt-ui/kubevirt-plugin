@@ -4,7 +4,7 @@ import { type V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containeri
 import ExportModal from '@kubevirt-utils/components/ExportModal/ExportModal';
 import { type VolumeSnapshotKind } from '@kubevirt-utils/components/SelectSnapshot/types';
 import { VolumeSnapshotModel } from '@kubevirt-utils/models';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sGet } from '@multicluster/k8sRequests';
 

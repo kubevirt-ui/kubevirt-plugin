@@ -3,7 +3,8 @@ import groupBy from 'lodash/groupBy';
 import {
   VirtualMachineStorageMigrationModel,
   VirtualMachineStorageMigrationPlanModel,
-} from '@kubevirt-utils/models';
+} from '@kubevirt-utils/models/migrationModels';
+import type { MigrateVMsParams } from '@kubevirt-utils/resources/migrations/backends/types';
 import {
   type MultiNamespaceVirtualMachineStorageMigrationPlan,
   STORAGE_MIGRATION_PLAN_RETENTION_POLICY,
@@ -12,10 +13,8 @@ import {
 } from '@kubevirt-utils/resources/migrations/constants';
 import { normalizeSingleNsPlan } from '@kubevirt-utils/resources/migrations/singleNs/overview';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getRandomChars, truncateToK8sName } from '@kubevirt-utils/utils/utils';
+import { getRandomChars, truncateToK8sName } from '@kubevirt-utils/utils/nameGenerators';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
-
-import type { MigrateVMsParams } from '../types';
 
 import { MIGPLAN_PREFIX, MIGRATION_PREFIX } from '../../utils/constants';
 

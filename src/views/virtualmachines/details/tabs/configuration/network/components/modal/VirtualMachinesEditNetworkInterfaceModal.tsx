@@ -6,12 +6,15 @@ import { type NetworkInterfaceModalOnSubmit } from '@kubevirt-utils/components/N
 import {
   createInterface,
   createNetwork,
-} from '@kubevirt-utils/components/NetworkInterfaceModal/utils/helpers';
+} from '@kubevirt-utils/components/NetworkInterfaceModal/utils/networkInterfaceHelpers';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getInterfaces, getNetworks } from '@kubevirt-utils/resources/vm';
 import { type NetworkPresentation } from '@kubevirt-utils/resources/vm/utils/network/constants';
 import { updateInterface, updateNetwork } from '@kubevirt-utils/resources/vm/utils/network/patch';
 import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
+import {
+  getInterfaces,
+  getNetworks,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { updateVM } from '@kubevirt-utils/resources/vm/utils/update';
 
 import { produceUpdatedVM } from './editNetworkInterfaceUtils';

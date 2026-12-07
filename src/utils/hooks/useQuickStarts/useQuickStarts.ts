@@ -5,7 +5,7 @@ import {
   getBestMatch,
   groupQuickStartsByName,
 } from '@kubevirt-utils/hooks/useQuickStarts/utils/utils';
-import { QuickStartModel } from '@kubevirt-utils/models';
+import { QuickStartModel } from '@kubevirt-utils/models/consoleModels';
 import {
   getGroupVersionKindForModel,
   useK8sWatchResource,

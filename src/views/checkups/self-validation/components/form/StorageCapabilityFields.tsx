@@ -14,7 +14,7 @@ import {
   type SelectProps,
 } from '@patternfly/react-core';
 
-import { STORAGE_CAPABILITY_OPTIONS } from '../../utils';
+import { STORAGE_CAPABILITY_OPTIONS } from '../../utils/checkupConfigConstants';
 
 type StorageCapabilityFieldsProps = {
   effectiveStorageClassName: string;

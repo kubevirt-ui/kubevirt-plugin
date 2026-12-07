@@ -7,11 +7,9 @@ import InstanceTypeModal from '@kubevirt-utils/components/InstanceTypeModal/Inst
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
-import {
-  createTemplateInstanceTypeSubmit,
-  type Template,
-} from '@kubevirt-utils/resources/template';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { createTemplateInstanceTypeSubmit } from '@kubevirt-utils/resources/template/utils/templateInstanceType';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 
 import { useTemplateInstanceTypeCPUMemory } from './hooks/useTemplateInstanceTypeCPUMemory';
 import TemplateInstanceTypeCPUMemoryDescription from './TemplateInstanceTypeCPUMemoryDescription';

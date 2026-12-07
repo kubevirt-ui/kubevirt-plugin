@@ -5,8 +5,8 @@ import {
   type K8sIoApiCoreV1Toleration,
   K8sIoApiCoreV1TolerationOperatorEnum,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 import { type TolerationLabel } from './constants';
 

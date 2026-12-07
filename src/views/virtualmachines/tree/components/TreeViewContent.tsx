@@ -3,7 +3,7 @@ import { type FC, type MouseEvent } from 'react';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
 import CreateProjectOnboardingPopover from '@kubevirt-utils/components/OnboardingPopover/components/CreateProjectOnboardingPopover';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   Bullseye,
   DrawerPanelBody,
@@ -21,7 +21,7 @@ import {
   getMatchedClusterItems,
   getMatchedProjectItems,
   highlightMatchedTreeItems,
-} from '../utils/utils';
+} from '../utils/treeHelpers';
 import PanelToggleButton from './PanelToggleButton';
 import TreeViewRightClickActionMenu from './TreeViewRightClickActionMenu/TreeViewRightClickActionMenu';
 import TreeViewToolbar from './TreeViewToolbar';

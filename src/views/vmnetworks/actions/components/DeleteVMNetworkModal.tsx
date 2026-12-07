@@ -7,7 +7,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { ClusterUserDefinedNetworkModel } from '@kubevirt-utils/models';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import type { ClusterUserDefinedNetworkKind } from '@kubevirt-utils/resources/udn/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { k8sDelete } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Button,

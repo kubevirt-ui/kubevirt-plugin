@@ -1,6 +1,6 @@
 import { type FC } from 'react';
 
-import { printableVMStatus } from '@virtualmachines/utils';
+import { printableVMStatus } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import PausedVirtualMachineIcon from './PausedVirtualMachineIcon';
 import RunningVirtualMachineIcon from './RunningVirtualMachineIcon';

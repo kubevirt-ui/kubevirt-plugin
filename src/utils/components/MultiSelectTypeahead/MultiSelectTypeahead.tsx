@@ -1,7 +1,7 @@
 import { type FC, useMemo } from 'react';
 
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getSelectDataTestProps } from '@kubevirt-utils/utils/selectDataTest';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { MultiTypeaheadSelect, type MultiTypeaheadSelectOption } from '@patternfly/react-templates';
 
 type MultiSelectTypeaheadProps = {

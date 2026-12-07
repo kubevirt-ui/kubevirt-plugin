@@ -11,8 +11,8 @@ import {
   DEFAULT_VV_FILENAME,
   DEFAULT_VV_MIMETYPE,
 } from '../utils/constants';
+import { downloadFile, generateDescriptorFile } from '../utils/rdpFileUtils';
 import { type RemoteViewerProps } from '../utils/types';
-import { downloadFile, generateDescriptorFile } from '../utils/utils';
 import MoreInformationDefault from './MoreInformationDefault';
 
 const RemoteViewer: FC<RemoteViewerProps> = ({

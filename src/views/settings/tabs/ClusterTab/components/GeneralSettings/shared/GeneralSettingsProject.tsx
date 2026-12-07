@@ -1,13 +1,13 @@
 import { type FC, type ReactNode, useEffect, useState } from 'react';
 
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { Content, ContentVariants } from '@patternfly/react-core';
 import { useSettingsCluster } from '@settings/context/SettingsClusterContext';
 import ExpandSection from '@settings/ExpandSection/ExpandSection';
 
-import { type HyperConvergeConfigurationWatch } from '../consts/consts';
+import type { HyperConvergeConfigurationWatch } from '../consts/types';
 import GeneralSettingsError from '../shared/GeneralSettingsError';
 import GeneralSettingsProjectSelector from '../shared/GeneralSettingsProjectSelector';
 

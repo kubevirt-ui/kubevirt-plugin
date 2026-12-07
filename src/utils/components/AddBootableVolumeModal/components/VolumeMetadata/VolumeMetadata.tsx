@@ -1,7 +1,7 @@
 import { type FC, useCallback } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { ANNOTATIONS } from '@kubevirt-utils/resources/template';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
 import { FormGroup, TextInput } from '@patternfly/react-core';
 
 import { type AddBootableVolumeState, type SetBootableVolumeFieldType } from '../../types';

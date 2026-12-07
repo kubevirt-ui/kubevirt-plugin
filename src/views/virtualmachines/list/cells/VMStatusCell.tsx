@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { printableVMStatus } from '@virtualmachines/utils';
+import { printableVMStatus } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import VirtualMachineMigrationPercentage from '../../details/tabs/overview/components/VirtualMachinesOverviewTabDetails/components/VirtualMachineMigrationPercentage';
 import StatusWithPopover from '../../details/tabs/overview/components/VirtualMachinesOverviewTabDetails/components/VirtualMachineStatusWithPopover/VirtualMachineStatusWithPopover';

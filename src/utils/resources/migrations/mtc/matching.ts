@@ -1,8 +1,8 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { MigPlanModel } from '@kubevirt-utils/models';
+import { MigPlanModel } from '@kubevirt-utils/models/migrationModels';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getVolumes } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { type MigPlan, type MultiNamespaceVirtualMachineStorageMigrationPlan } from '../constants';
 

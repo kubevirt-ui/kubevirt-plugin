@@ -3,7 +3,8 @@ import { useMemo } from 'react';
 
 import Loading from '@kubevirt-utils/components/Loading/Loading';
 import { SidebarEditorProvider } from '@kubevirt-utils/components/SidebarEditor/SidebarEditorContext';
-import useHideYamlTab, { removeYamlTabs } from '@kubevirt-utils/hooks/useHideYamlTab';
+import { default as useHideYamlTab } from '@kubevirt-utils/hooks/useHideYamlTab/useHideYamlTab';
+import { removeYamlTabs } from '@kubevirt-utils/hooks/useHideYamlTab/utils';
 import { HorizontalNav } from '@openshift-console/dynamic-plugin-sdk';
 import { Bullseye } from '@patternfly/react-core';
 

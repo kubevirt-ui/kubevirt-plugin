@@ -1,7 +1,7 @@
 import { type FC } from 'react';
 
 import type { KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { type TemplateOrRequest } from '@kubevirt-utils/resources/template';
+import type { TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
 import { Checkbox, Stack, StackItem } from '@patternfly/react-core';
 
 import { type UniversalFilter } from '../../../hooks/useUniversalFilter/useUniversalFilter';

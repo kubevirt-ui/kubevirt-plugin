@@ -7,16 +7,17 @@ import {
 import { isExpandableSpecVM } from '@kubevirt-utils/resources/instancetype/helper';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import {
+  CDROM_DEVICE_NAME,
+  DISK_DEVICE_NAME,
+} from '@kubevirt-utils/resources/vm/utils/disk/constants';
+import {
   getBootDisk,
   getDataVolumeTemplates,
   getDisks,
   getVolumes,
-} from '@kubevirt-utils/resources/vm';
-import {
-  CDROM_DEVICE_NAME,
-  DISK_DEVICE_NAME,
-} from '@kubevirt-utils/resources/vm/utils/disk/constants';
-import { generatePrettyName, isEmpty } from '@kubevirt-utils/utils/utils';
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { generatePrettyName } from '@kubevirt-utils/utils/nameGenerators';
 import { getCluster } from '@multicluster/helpers/selectors';
 
 import { DEFAULT_DISK_SIZE } from './constants';

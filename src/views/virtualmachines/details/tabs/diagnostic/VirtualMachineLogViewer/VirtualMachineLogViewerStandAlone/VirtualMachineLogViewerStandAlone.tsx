@@ -2,7 +2,7 @@ import { type JSX } from 'react';
 import { useLocation } from 'react-router';
 
 import { VirtualMachineModelRef } from '@kubevirt-ui-ext/kubevirt-api/console';
-import { useVMIAndPodForVM } from '@kubevirt-utils/resources/vm';
+import { useVMIAndPodForVM } from '@kubevirt-utils/resources/vm/hooks/useVMIAndPodForVM';
 
 import useVirtualMachineLogData from '../hooks/useVirtualMachineLogData';
 import VirtualMachineBasicLogViewer from '../VirtualMachineBasicLogViewer/VirtualMachineBasicLogViewer';

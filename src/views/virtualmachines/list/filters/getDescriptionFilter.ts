@@ -7,7 +7,7 @@ import {
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { getDescription } from '@kubevirt-utils/resources/shared/metadata';
 import { fuzzyCaseInsensitive } from '@kubevirt-utils/utils/utils';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 export const getDescriptionFilter = (t: TFunction): KubevirtFilter<V1VirtualMachine> => ({
   categoryLabel: t('Description'),

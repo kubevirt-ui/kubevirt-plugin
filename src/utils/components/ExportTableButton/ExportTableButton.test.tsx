@@ -1,10 +1,10 @@
 import { type TableExportColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
-import { exportToCSV } from '@kubevirt-utils/hooks/useTableExport';
+import { exportToCSV } from '@kubevirt-utils/hooks/useTableExport/exportToCSV';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import ExportTableButton from './ExportTableButton';
 
-jest.mock('@kubevirt-utils/hooks/useTableExport', () => ({
+jest.mock('@kubevirt-utils/hooks/useTableExport/exportToCSV', () => ({
   exportToCSV: jest.fn(),
 }));
 

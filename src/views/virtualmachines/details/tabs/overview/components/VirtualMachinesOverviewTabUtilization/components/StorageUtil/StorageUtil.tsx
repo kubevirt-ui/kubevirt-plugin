@@ -6,8 +6,8 @@ import SubTitleChartLabel from '@kubevirt-utils/components/Charts/ChartLabels/Su
 import TitleChartLabel from '@kubevirt-utils/components/Charts/ChartLabels/TitleChartLabel';
 import ComponentReady from '@kubevirt-utils/components/Charts/ComponentReady/ComponentReady';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { useVMIFilesystems } from '@kubevirt-utils/resources/vmi';
-import { removeDuplicatesByName } from '@kubevirt-utils/utils/utils';
+import { useVMIFilesystems } from '@kubevirt-utils/resources/vmi/hooks/useVMIFilesystems';
+import { removeDuplicatesByName } from '@kubevirt-utils/utils/nameGenerators';
 import { ChartDonutUtilization } from '@patternfly/react-charts/victory';
 
 import { UtilizationBlock } from '../UtilizationBlock';

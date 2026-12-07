@@ -2,10 +2,8 @@ import type { FC } from 'react';
 import { useController, useWatch } from 'react-hook-form';
 
 import FormGroupHelperText from '@kubevirt-utils/components/FormGroupHelperText/FormGroupHelperText';
-import {
-  TLSCertificateSection,
-  type TLSCertSourceType,
-} from '@kubevirt-utils/components/TLSCertificateSection';
+import type { TLSCertSourceType } from '@kubevirt-utils/components/TLSCertificateSection/constants';
+import { default as TLSCertificateSection } from '@kubevirt-utils/components/TLSCertificateSection/TLSCertificateSection';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getIsoDetectionPath } from '@kubevirt-utils/resources/bootableresources/isoHelpers';
 import { getFieldValidationState } from '@kubevirt-utils/utils/getFieldValidationState';

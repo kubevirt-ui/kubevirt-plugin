@@ -3,7 +3,7 @@ import { useWatch } from 'react-hook-form';
 import { useLocation } from 'react-router';
 
 import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
-import { createServiceAccount } from '@kubevirt-utils/components/CloudIdentity';
+import { createServiceAccount } from '@kubevirt-utils/components/CloudIdentity/utils/createServiceAccount';
 import useIsIPv6SingleStackCluster from '@kubevirt-utils/hooks/useIPStackType/useIsIPv6SingleStackCluster';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useLocalStorage from '@kubevirt-utils/hooks/useLocalStorage';
@@ -13,7 +13,8 @@ import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import useNamespaceUDN from '@kubevirt-utils/resources/udn/hooks/useNamespaceUDN';
 import { getErrorMessage, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
-import { getVMURL, isACMPath } from '@multicluster/urls';
+import { isACMPath } from '@multicluster/urls/pathPredicates';
+import { getVMURL } from '@multicluster/urls/vmUrls';
 import { useK8sModels } from '@openshift-console/dynamic-plugin-sdk';
 import { mapWizardValuesToFinalVM } from '@virtualmachines/wizard/form/mapWizardValuesToFinalVM';
 import { type VMWizardFormValues } from '@virtualmachines/wizard/form/types';

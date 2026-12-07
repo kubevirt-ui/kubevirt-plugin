@@ -10,8 +10,8 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { usePrometheusAvailability } from '@kubevirt-utils/hooks/usePrometheusAvailability';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import useVMI from '@kubevirt-utils/resources/vm/hooks/useVMI';
-import { isVMNotStopped } from '@kubevirt-utils/resources/vm/utils/selectors';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isVMNotStopped } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Overview } from '@openshift-console/dynamic-plugin-sdk';
 import {

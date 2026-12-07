@@ -7,17 +7,18 @@ import { isVncLogLevel } from '@kubevirt-utils/components/Consoles/components/vn
 import Consoles from '@kubevirt-utils/components/Consoles/Consoles';
 import { getConsoleBasePath } from '@kubevirt-utils/components/Consoles/utils/utils';
 import { logVMConsoleOpened } from '@kubevirt-utils/extensions/telemetry/dashboard';
-import { TELEMETRY_CONSOLE_SESSION_TYPE } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
+import { TELEMETRY_CONSOLE_SESSION_TYPE } from '@kubevirt-utils/extensions/telemetry/utils/telemetry-event-constants';
 import { getLabel, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { isHeadlessMode } from '@kubevirt-utils/resources/vm';
 import useVMI from '@kubevirt-utils/resources/vm/hooks/useVMI';
 import { isWindows } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
+import { isHeadlessMode } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useK8sBaseAPIPath from '@multicluster/hooks/useK8sBaseAPIPath';
 import { Bullseye, PageSection, Spinner } from '@patternfly/react-core';
 import type { NavPageComponentProps } from '@virtualmachines/details/utils/types';
 
-import { isRunning, isStopped } from '../../../utils';
+import { isRunning } from '../../../utils/utils';
+import { isStopped } from '../../../utils/virtualMachineStatuses';
 
 const VirtualMachineConsolePage: FC<NavPageComponentProps> = ({ obj: vm }) => {
   const consoleOpenedRef = useRef(false);

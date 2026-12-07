@@ -3,13 +3,18 @@ import { type TFunction } from 'i18next';
 
 import { GLOBAL_NAD_NAMESPACES } from '@kubevirt-utils/constants/constants';
 import { type NetworkAttachmentDefinitionKind } from '@kubevirt-utils/resources/nad/types';
-import { NAD_TYPE_OVN_K8S_CNI_OVERLAY } from '@kubevirt-utils/resources/vm';
+import { NAD_TYPE_OVN_K8S_CNI_OVERLAY } from '@kubevirt-utils/resources/vm/utils/constants';
 import { interfaceTypesProxy } from '@kubevirt-utils/resources/vm/utils/network/constants';
 import { getDNS1123LabelError } from '@kubevirt-utils/utils/validation';
 import { HelperText, HelperTextItem, Label, type SelectOptionProps } from '@patternfly/react-core';
 import { InfoIcon } from '@patternfly/react-icons';
 
-import { getNadFullName, getNameAndNs, isNadFullName, isOvnOverlayNad } from '../../utils/helpers';
+import {
+  getNadFullName,
+  getNameAndNs,
+  isNadFullName,
+  isOvnOverlayNad,
+} from '../../utils/nadHelpers';
 import InvalidNADNamespace from './components/InvalidNADNamespace';
 import { type NetworkSelectTypeaheadOptionProps } from './types';
 

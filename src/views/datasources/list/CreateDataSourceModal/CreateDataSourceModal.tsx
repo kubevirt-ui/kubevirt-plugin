@@ -8,7 +8,7 @@ import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpa
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { generatePrettyName } from '@kubevirt-utils/utils/utils';
+import { generatePrettyName } from '@kubevirt-utils/utils/nameGenerators';
 import { Stack, StackItem } from '@patternfly/react-core';
 
 import { CreateDataSourceForm } from './CreateDataSourceForm';

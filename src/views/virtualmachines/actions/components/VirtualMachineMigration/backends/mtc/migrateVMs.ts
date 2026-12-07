@@ -1,4 +1,5 @@
-import { MigMigrationModel, MigPlanModel } from '@kubevirt-utils/models';
+import { MigMigrationModel, MigPlanModel } from '@kubevirt-utils/models/migrationModels';
+import type { MigrateVMsParams } from '@kubevirt-utils/resources/migrations/backends/types';
 import {
   type MigMigration,
   type MigPlan,
@@ -11,12 +12,10 @@ import {
 import {
   buildKubeVirtShapedSpecFromMigrations,
   normalizeMTCPlan,
-} from '@kubevirt-utils/resources/migrations/mtc';
+} from '@kubevirt-utils/resources/migrations/mtc/spec';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getRandomChars, kubevirtConsole, truncateToK8sName } from '@kubevirt-utils/utils/utils';
 import { kubevirtK8sCreate, kubevirtK8sDelete } from '@multicluster/k8sRequests';
-
-import type { MigrateVMsParams } from '../types';
 
 import { MIGPLAN_PREFIX, MIGRATION_PREFIX } from '../../utils/constants';
 

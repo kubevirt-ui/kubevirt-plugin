@@ -2,8 +2,9 @@ import { createElement } from 'react';
 import { type TFunction } from 'i18next';
 
 import { ALL_CLUSTERS } from '@kubevirt-utils/hooks/constants';
-import { isEmpty, universalComparator } from '@kubevirt-utils/utils/utils';
-import { getACMVMListURL } from '@multicluster/urls';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
+import { getACMVMListURL } from '@multicluster/urls/vmUrls';
 import { type TreeViewDataItem } from '@patternfly/react-core';
 import { ClusterIcon } from '@patternfly/react-icons';
 import { type BuildMultiClusterTreeChildrenArgs } from '@virtualmachines/tree/multi-cluster/types/types';

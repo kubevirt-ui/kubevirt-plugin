@@ -12,7 +12,7 @@ import {
 } from '@kubevirt-utils/components/SnapshotModal/utils/utils';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getRandomChars } from '@kubevirt-utils/utils/utils';
+import { getRandomChars } from '@kubevirt-utils/utils/nameGenerators';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
 import { FormGroup, List, ListItem, Stack, StackItem, TextArea } from '@patternfly/react-core';

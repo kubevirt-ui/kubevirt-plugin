@@ -2,7 +2,7 @@ import {
   CLUSTER_LIST_FILTER_TYPE,
   PROJECT_LIST_FILTER_TYPE,
 } from '@kubevirt-utils/utils/constants';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 type BuildTreeItemQueryOptions = {

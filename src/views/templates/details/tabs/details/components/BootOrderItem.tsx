@@ -6,12 +6,12 @@ import BootOrder from 'src/views/virtualmachinesinstance/details/tabs/details/co
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import type { Template } from '@kubevirt-utils/resources/template';
 import {
   getTemplateDisks,
   getTemplateInterfaces,
-  getTemplateURL,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
+import { getTemplateURL } from '@kubevirt-utils/resources/template/utils/url';
 import { getCluster } from '@multicluster/helpers/selectors';
 
 type BootOrderProps = {

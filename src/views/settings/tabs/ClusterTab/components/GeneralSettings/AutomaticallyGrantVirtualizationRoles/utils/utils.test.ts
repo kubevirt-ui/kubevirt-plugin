@@ -2,7 +2,7 @@ import {
   HCO_AGGREGATE_TO_DEFAULT_ROLE_AGGREGATION_STRATEGY,
   HCO_MANUAL_ROLE_AGGREGATION_STRATEGY,
 } from '@kubevirt-utils/flags/consts';
-import type { HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 
 import { isAutomaticRoleGrantEnabled, setRoleAggregationStrategy } from './utils';

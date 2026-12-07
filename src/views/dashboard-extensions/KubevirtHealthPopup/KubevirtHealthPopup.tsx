@@ -6,7 +6,7 @@ import LoadingEmptyState from '@kubevirt-utils/components/LoadingEmptyState/Load
 import { getAlertsPath } from '@kubevirt-utils/constants/prometheus';
 import useInfrastructureAlerts from '@kubevirt-utils/hooks/useInfrastructureAlerts/useInfrastructureAlerts';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   useActivePerspective,
   YellowExclamationTriangleIcon,

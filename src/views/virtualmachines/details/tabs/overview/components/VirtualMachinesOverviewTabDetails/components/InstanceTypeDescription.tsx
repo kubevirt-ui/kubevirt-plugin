@@ -12,8 +12,11 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { getInstanceTypeModelFromMatcher } from '@kubevirt-utils/resources/instancetype/helper';
 import { getPreferenceModelFromMatcher } from '@kubevirt-utils/resources/preference/helper';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getInstanceTypeMatcher, getPreferenceMatcher } from '@kubevirt-utils/resources/vm';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import {
+  getInstanceTypeMatcher,
+  getPreferenceMatcher,
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';
 import { getCluster } from '@multicluster/helpers/selectors';
 

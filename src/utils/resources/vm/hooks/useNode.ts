@@ -1,5 +1,5 @@
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getVMINodeName } from '@kubevirt-utils/resources/vmi';
+import { getVMINodeName } from '@kubevirt-utils/resources/vmi/utils/selectors';
 
 import useVMIForVM from './useVMIForVM';
 

@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import type { V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
-import { getVMIIPAddresses } from '@kubevirt-utils/resources/vmi';
+import { getVMIIPAddresses } from '@kubevirt-utils/resources/vmi/utils/ips';
 import { Button, ButtonVariant, Popover, PopoverPosition } from '@patternfly/react-core';
 
 type VirtualMachinesInstancesIPProps = {

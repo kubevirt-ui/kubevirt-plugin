@@ -1,4 +1,4 @@
-import { eventMonitor } from './telemetry';
+import { eventMonitor } from './eventMonitor';
 import {
   EDITOR_VIEW_SWITCHED,
   RESOURCE_CREATED,

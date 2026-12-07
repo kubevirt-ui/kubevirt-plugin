@@ -7,10 +7,10 @@ import {
   getEvictionStrategy,
   getNodeSelector,
   getTolerations,
-} from '@kubevirt-utils/resources/vm';
-import { getEvictionStrategy as getVMIEvictionStrategy } from '@kubevirt-utils/resources/vmi';
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { getEvictionStrategy as getVMIEvictionStrategy } from '@kubevirt-utils/resources/vmi/utils/selectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 export const getChangedEvictionStrategy = (
   vm: V1VirtualMachine,

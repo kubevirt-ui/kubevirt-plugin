@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { type StatusScoreItem } from '../../shared/StatusScoreList/StatusScoreList';
+import type { StatusScoreItem } from '../../shared/StatusScoreList/types';
 import { type SeverityCount, TOP_N } from './clusterMetricConstants';
 import {
   buildLabelMap,

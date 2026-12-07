@@ -9,11 +9,11 @@ import {
   getTargetProviderName,
 } from '@kubevirt-utils/resources/plan/selectors';
 import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Bullseye, Form, Split, SplitItem, Title } from '@patternfly/react-core';
 import { ArrowRightIcon } from '@patternfly/react-icons';
 
-import { getClusterFromProvider } from '../utils';
+import { getClusterFromProvider } from '../providerUtils';
 
 import type useCaExchange from '../hooks/useCaExchange';
 import useClustersAndProjects from '../hooks/useClustersAndProjects';

@@ -1,5 +1,5 @@
 import { SINGLE_CLUSTER_KEY } from '@kubevirt-utils/resources/constants';
-import { isACMPath } from '@multicluster/urls';
+import { isACMPath } from '@multicluster/urls/pathPredicates';
 import { type TreeViewDataItem } from '@patternfly/react-core';
 import { signal } from '@preact/signals-react';
 

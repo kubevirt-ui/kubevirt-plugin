@@ -8,7 +8,7 @@ import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { ButtonVariant, Stack, StackItem } from '@patternfly/react-core';
 
-import { updateDisksAndBootOrder } from '../../../details/utils/utils';
+import { updateDisksAndBootOrder } from '../../../details/utils/vmDiskUtils';
 import { produceUseAsIsoVM, requiresBlankInstallDisk } from './utils/isoCdromVM';
 
 type UseAsISOModalProps = {

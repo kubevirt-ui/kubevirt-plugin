@@ -10,18 +10,18 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import useKubevirtTableColumns from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtTableColumns';
 import { COLUMN_MANAGEMENT_IDS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
 import usePaginationWithFilters from '@kubevirt-utils/hooks/usePagination/usePaginationWithFilters';
-import { EXPORT_TABLE_KEYS, KubevirtTableExport } from '@kubevirt-utils/hooks/useTableExport';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { EXPORT_TABLE_KEYS } from '@kubevirt-utils/hooks/useTableExport/constants';
+import { default as KubevirtTableExport } from '@kubevirt-utils/hooks/useTableExport/KubevirtTableExport';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { DocumentTitle, ListPageBody } from '@openshift-console/dynamic-plugin-sdk';
 import { useHubClusterName } from '@stolostron/multicluster-sdk';
-
-import { getCheckupsSelfValidationListFilters } from '../utils';
 
 import { CHECKUPS_COLUMN_KEYS } from '../../utils/constants';
 import { getJobByName } from '../../utils/utils';
 import useCheckupsSelfValidationData from '../components/hooks/useCheckupsSelfValidationData';
 import useCheckupsSelfValidationPermissions from '../components/hooks/useCheckupsSelfValidationPermissions';
+import { getCheckupsSelfValidationListFilters } from '../utils/filters';
 import {
   type CheckupsSelfValidationCallbacks,
   getCheckupsSelfValidationColumns,

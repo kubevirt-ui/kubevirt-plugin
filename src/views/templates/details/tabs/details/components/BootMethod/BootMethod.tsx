@@ -4,11 +4,9 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import { getBootloaderTitleFromVM } from '@kubevirt-utils/components/FirmwareBootloaderModal/utils/utils';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import {
-  getTemplateVirtualMachineObject,
-  type Template,
-  updateTemplate,
-} from '@kubevirt-utils/resources/template';
+import { updateTemplate } from '@kubevirt-utils/resources/template/utils/helpers';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 
 import TemplateBootloaderModal from './TemplateBootloaderModal';
 

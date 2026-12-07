@@ -12,15 +12,13 @@ import { type V1DataVolumeTemplateSpec } from '@kubevirt-ui-ext/kubevirt-api/kub
 import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import {
-  getTemplateVirtualMachineObject,
-  poorManProcess,
-} from '@kubevirt-utils/resources/template';
-import {
   getDataSource,
   getDataVolume,
   getPVC,
 } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
-import { getRootDataVolumeTemplateSpec } from '@kubevirt-utils/resources/vm';
+import { poorManProcess } from '@kubevirt-utils/resources/template/utils/helpers';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import { getRootDataVolumeTemplateSpec } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { k8sCreate, k8sDelete } from '@openshift-console/dynamic-plugin-sdk';
 

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 
 import ListEmptyState from '@kubevirt-utils/components/ListEmptyState/ListEmptyState';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { navigateToVMWizard } from '@multicluster/urls';
+import { navigateToVMWizard } from '@multicluster/urls/vmUrls';
 import { Button, ButtonVariant } from '@patternfly/react-core';
 import { RocketIcon, VirtualMachineIcon } from '@patternfly/react-icons';
 

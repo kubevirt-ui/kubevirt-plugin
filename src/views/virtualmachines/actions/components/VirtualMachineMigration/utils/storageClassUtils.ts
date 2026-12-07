@@ -1,5 +1,5 @@
 import { getPVCStorageClassName } from '@kubevirt-utils/resources/bootableresources/selectors';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { type SelectedMigration } from './constants';
 

@@ -3,7 +3,7 @@ import { type FC, type MouseEvent, useState } from 'react';
 import { type V1PermittedHostDevices } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import SelectToggle from '@kubevirt-utils/components/toggles/SelectToggle';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { FormGroup, GridItem } from '@patternfly/react-core';
 import { Select, SelectGroup, SelectOption } from '@patternfly/react-core';
 

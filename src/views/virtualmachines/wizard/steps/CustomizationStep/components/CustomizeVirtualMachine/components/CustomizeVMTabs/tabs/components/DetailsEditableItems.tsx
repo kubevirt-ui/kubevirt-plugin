@@ -10,7 +10,8 @@ import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpa
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getAnnotation, getLabel, getName } from '@kubevirt-utils/resources/shared/metadata';
-import { DESCRIPTION_ANNOTATION, getHostname } from '@kubevirt-utils/resources/vm';
+import { DESCRIPTION_ANNOTATION } from '@kubevirt-utils/resources/vm/utils/annotations';
+import { getHostname } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';

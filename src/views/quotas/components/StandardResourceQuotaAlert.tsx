@@ -9,7 +9,7 @@ import {
   modelToGroupVersionKind,
   ResourceQuotaModel,
 } from '@kubevirt-utils/models';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Alert, AlertActionCloseButton } from '@patternfly/react-core';
 
 import { getStandardResourceQuotaListURL } from '../utils/url';

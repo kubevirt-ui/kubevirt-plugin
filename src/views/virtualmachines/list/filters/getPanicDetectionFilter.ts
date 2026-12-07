@@ -6,12 +6,12 @@ import {
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
-import { OS_NAME_LABELS } from '@kubevirt-utils/resources/template';
-import { hasConfiguredPanicDevices } from '@kubevirt-utils/resources/vm';
+import { OS_NAME_LABELS } from '@kubevirt-utils/resources/template/utils/constants';
 import { getOSLabel } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
+import { hasConfiguredPanicDevices } from '@kubevirt-utils/resources/vm/utils/selectors/panicSelectors';
 import { VM_STATUS } from '@kubevirt-utils/resources/vm/utils/vmStatus';
 import { PanicDetectionStatus } from '@search/utils/constants';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 const matchesPanicDetectionStatus = (vm: V1VirtualMachine, status: string): boolean => {
   const isRunning = getVMStatus(vm) === VM_STATUS.Running;

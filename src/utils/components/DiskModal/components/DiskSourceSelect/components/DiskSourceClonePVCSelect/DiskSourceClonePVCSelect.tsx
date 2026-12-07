@@ -3,7 +3,7 @@ import { useFormContext } from 'react-hook-form';
 
 import { type V1DiskFormState } from '@kubevirt-utils/components/DiskModal/utils/types';
 import PVCClonePermissionAlert from '@kubevirt-utils/components/PVCClonePermissionAlert/PVCClonePermissionAlert';
-import useCanClonePVCFromNamespace from '@kubevirt-utils/hooks/useCanClonePVCFromNamespace';
+import { default as useCanClonePVCFromNamespace } from '@kubevirt-utils/hooks/useCanClonePVCFromNamespace/useCanClonePVCFromNamespace';
 
 import { DATAVOLUME_PVC_NAMESPACE, VM_CLUSTER_FIELD } from '../../../utils/constants';
 import DiskSourceClonePVCSelectName from './DiskSourceClonePVCSelectName';

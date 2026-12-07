@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { type IoK8sApiCoreV1Node } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { type IDLabel } from '../utils/types';
 

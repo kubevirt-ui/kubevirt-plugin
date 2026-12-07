@@ -6,8 +6,8 @@ import {
 } from '@forklift-ui/types';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getVolumes } from '@kubevirt-utils/resources/vm';
-import { getRandomChars } from '@kubevirt-utils/utils/utils';
+import { getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { getRandomChars } from '@kubevirt-utils/utils/nameGenerators';
 
 import { CCLM_LABEL_KEY, CCLM_LABEL_VALUE, MTV_MIGRATION_NAMESPACE } from './constants';
 import { type GetInitialStorageMapParams } from './types';

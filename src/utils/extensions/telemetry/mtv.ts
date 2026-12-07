@@ -1,4 +1,4 @@
-import { eventMonitor } from './telemetry';
+import { eventMonitor } from './eventMonitor';
 import {
   MIGRATION_PLAN_CREATED,
   MTV_DETECTED,

@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import type { V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getEvictionStrategy } from '@kubevirt-utils/resources/vmi';
+import { getEvictionStrategy } from '@kubevirt-utils/resources/vmi/utils/selectors';
 
 type EvictionStrategyProps = {
   vmi: V1VirtualMachineInstance;

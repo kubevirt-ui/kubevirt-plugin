@@ -4,7 +4,7 @@ import type { DropdownConfig } from '@kubevirt-utils/components/ClusterProjectDr
 import { ALL_PROJECTS } from '@kubevirt-utils/hooks/constants';
 import { isSystemNamespace } from '@kubevirt-utils/resources/namespace/helper';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { type FleetAccessReviewResourceAttributes } from '@stolostron/multicluster-sdk';

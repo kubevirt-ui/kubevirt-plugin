@@ -9,15 +9,13 @@ import {
   updateDeschedulerForTemplate,
   updateDeschedulerForVM,
 } from '@kubevirt-utils/hooks/useDeschedulerSetting/utils';
-import {
-  getTemplateModel,
-  getTemplateVirtualMachineObject,
-  type Template,
-} from '@kubevirt-utils/resources/template';
-import { getVMTemplateAnnotations } from '@kubevirt-utils/resources/vm';
+import { getTemplateModel } from '@kubevirt-utils/resources/template/utils/helpers';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
+import { getVMTemplateAnnotations } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { isVM } from '@kubevirt-utils/utils/typeGuards';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { isLiveMigratable } from '@virtualmachines/utils';
+import { isLiveMigratable } from '@virtualmachines/utils/utils';
 
 type UseDeschedulerSetting = (obj: Template | V1VirtualMachine) => {
   deschedulerEnabled: boolean;

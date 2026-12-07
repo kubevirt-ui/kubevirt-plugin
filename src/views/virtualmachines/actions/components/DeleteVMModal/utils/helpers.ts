@@ -16,8 +16,8 @@ import {
 import { deleteSecret } from '@kubevirt-utils/resources/secret/utils';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { compareOwnerReferences } from '@kubevirt-utils/resources/shared/ownerReferences';
-import { getDataVolumeTemplates } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { getDataVolumeTemplates } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   type K8sGroupVersionKind,
   k8sPatch,

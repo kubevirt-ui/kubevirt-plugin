@@ -17,7 +17,10 @@ import {
   type Template,
   type TemplateOrRequest,
 } from '@kubevirt-utils/resources/template/utils/types';
-import { getArchitecture as getVMArchitecture, getCPU } from '@kubevirt-utils/resources/vm';
+import {
+  getArchitecture as getVMArchitecture,
+  getCPU,
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { getArchitecture } from '@kubevirt-utils/utils/architecture';
 
 export const isCommonVMTemplate = (template: V1Template): boolean =>

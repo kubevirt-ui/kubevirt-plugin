@@ -6,8 +6,8 @@ import { seriesHasHugepagesVariant } from '@kubevirt-utils/components/AddBootabl
 import HugepagesInfo from '@kubevirt-utils/components/HugepagesInfo/HugepagesInfo';
 import { useClickOutside } from '@kubevirt-utils/hooks/useClickOutside/useClickOutside';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { readableSizeUnit } from '@kubevirt-utils/utils/units';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import {
   Divider,
   Menu,

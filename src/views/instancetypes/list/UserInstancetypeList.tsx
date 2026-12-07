@@ -15,7 +15,8 @@ import usePaginationWithFilters from '@kubevirt-utils/hooks/usePagination/usePag
 import { paginationDefaultValues } from '@kubevirt-utils/hooks/usePagination/utils/constants';
 import useSelectedRowFilterClusters from '@kubevirt-utils/hooks/useSelectedRowFilterClusters';
 import useSelectedRowFilterProjects from '@kubevirt-utils/hooks/useSelectedRowFilterProjects';
-import { EXPORT_TABLE_KEYS, KubevirtTableExport } from '@kubevirt-utils/hooks/useTableExport';
+import { EXPORT_TABLE_KEYS } from '@kubevirt-utils/hooks/useTableExport/constants';
+import { default as KubevirtTableExport } from '@kubevirt-utils/hooks/useTableExport/KubevirtTableExport';
 import { isAllNamespaces, isEmpty } from '@kubevirt-utils/utils/utils';
 import useIsAllClustersPage from '@multicluster/hooks/useIsAllClustersPage';
 import useIsACMPage from '@multicluster/useIsACMPage';

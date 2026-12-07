@@ -21,7 +21,7 @@ import {
   StackItem,
 } from '@patternfly/react-core';
 
-import { createRDPService } from '../utils/utils';
+import { createRDPService } from '../utils/rdpServiceUtils';
 
 type RDPServiceModalProps = {
   isOpen: boolean;

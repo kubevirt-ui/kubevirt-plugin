@@ -13,8 +13,8 @@ import useIsCRDPage from '@kubevirt-utils/hooks/useIsCRDPage';
 import useIsSearchPage from '@kubevirt-utils/hooks/useIsSearchPage';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useUserPreferences from '@kubevirt-utils/hooks/useUserPreferences';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type ListPageProps } from '@kubevirt-utils/utils/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { ListPageHeader } from '@openshift-console/dynamic-plugin-sdk';
 import { Tab, Tabs, TabTitleText } from '@patternfly/react-core';
 

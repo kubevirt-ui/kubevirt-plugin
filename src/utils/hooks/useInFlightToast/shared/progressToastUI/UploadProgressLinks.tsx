@@ -1,6 +1,6 @@
 import { type FC } from 'react';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Button, ButtonVariant } from '@patternfly/react-core';
 
 import { type UploadSuccessLink } from '../types/types';

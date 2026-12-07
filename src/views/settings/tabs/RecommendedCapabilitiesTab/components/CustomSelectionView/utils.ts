@@ -1,4 +1,4 @@
-import { compareWithDirection } from '@kubevirt-utils/utils/utils';
+import { compareWithDirection } from '@kubevirt-utils/utils/sortingUtils';
 import type { SortByDirection } from '@patternfly/react-table';
 
 import { InstallState } from '../../utils/types';

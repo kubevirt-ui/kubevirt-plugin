@@ -7,7 +7,7 @@ import {
   stripFromPrefix,
   stripToPrefix,
 } from '@search/utils/dateCreatedValues';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { setFilter } from './utils';
 

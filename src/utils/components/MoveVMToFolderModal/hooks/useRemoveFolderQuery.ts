@@ -5,8 +5,8 @@ import useQuery from '@kubevirt-utils/hooks/useQuery';
 import { useQueryParamsMethods } from '@kubevirt-utils/hooks/useQueryParamsMethods';
 import useVMsInNamespace from '@kubevirt-utils/hooks/useVMsInNamespace';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { isVMInGroup } from '../utils';
 

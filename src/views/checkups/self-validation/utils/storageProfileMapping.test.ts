@@ -9,7 +9,7 @@ import {
   STORAGE_CAPABILITY_STORAGE_RWX_BLOCK,
   STORAGE_CAPABILITY_STORAGE_RWX_FILESYSTEM,
   STORAGE_CAPABILITY_STORAGE_SNAPSHOT,
-} from './constants';
+} from './checkupConfigConstants';
 import {
   claimPropertySetsToCapabilities,
   mergeProfileDerivedCapabilities,

@@ -9,11 +9,11 @@ import { type IoK8sApiStorageV1StorageClass } from '@kubevirt-ui-ext/kubevirt-ap
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { modelToGroupVersionKind, PersistentVolumeClaimModel } from '@kubevirt-utils/models';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 
-import { getInitialStorageMap } from '../utils';
+import { getInitialStorageMap } from '../storageMapUtils';
 
 import useProviderStorageClasses from './useProviderStorageClasses';
 

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { VirtualMachineStorageMigrationPlanModel } from '@kubevirt-utils/models';
+import { VirtualMachineStorageMigrationPlanModel } from '@kubevirt-utils/models/migrationModels';
 import {
   type MultiNamespaceVirtualMachineStorageMigrationPlan,
   STORAGE_MIGRATION_PHASE,

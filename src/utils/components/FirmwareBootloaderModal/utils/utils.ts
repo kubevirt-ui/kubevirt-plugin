@@ -7,7 +7,7 @@ import {
   getArchitecture,
   getBootloader,
   getDomainFeatures,
-} from '@kubevirt-utils/resources/vm/utils/selectors';
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { ensurePath, isEmpty } from '@kubevirt-utils/utils/utils';
 
 import {

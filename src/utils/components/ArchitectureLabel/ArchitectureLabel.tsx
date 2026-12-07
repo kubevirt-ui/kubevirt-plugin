@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
-import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import type { LabelProps } from '@patternfly/react-core';
 import { Label } from '@patternfly/react-core';
 

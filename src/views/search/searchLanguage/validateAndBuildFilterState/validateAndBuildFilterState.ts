@@ -3,8 +3,8 @@ import {
   type KubevirtFilterState,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { formatFilterValue } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/utils';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { NUMERIC_FILTER_KEYS } from '../constants';
 import { parseSearchToken } from '../parser';

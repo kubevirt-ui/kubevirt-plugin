@@ -13,8 +13,8 @@ import {
 } from '@kubevirt-utils/resources/bootableresources/selectors';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import { getAnnotation, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { ANNOTATIONS } from '@kubevirt-utils/resources/template';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getOSFromDefaultPreference } from '@virtualmachines/wizard/components/BootableVolumeList/utils/utils';
 import { type BootVolumeTableRow } from '@virtualmachines/wizard/utils/types';
 

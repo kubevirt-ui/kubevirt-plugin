@@ -8,7 +8,7 @@ import {
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sGet } from '@multicluster/k8sRequests';
-import { updateDisks } from '@virtualmachines/details/tabs/configuration/details/utils/utils';
+import { updateDisks } from '@virtualmachines/details/tabs/configuration/details/utils/vmDiskUtils';
 
 import { type V1DiskFormState } from './types';
 import { runExclusiveForVm } from './vmCancelCleanupQueue';

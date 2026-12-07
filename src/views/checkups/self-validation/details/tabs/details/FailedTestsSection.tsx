@@ -3,7 +3,8 @@ import { type FC, useMemo } from 'react';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { ExpandableSection } from '@patternfly/react-core';
 
-import { parseFailedTestGroups, type SelfValidationSuiteResult } from '../../../utils';
+import type { SelfValidationSuiteResult } from '../../../utils/constants';
+import { parseFailedTestGroups } from '../../../utils/parseFailedTestGroups';
 
 type FailedTestsSectionProps = {
   failedTests: SelfValidationSuiteResult['failed_tests'];

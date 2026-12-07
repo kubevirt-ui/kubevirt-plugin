@@ -1,6 +1,6 @@
 import { type TFunction } from 'i18next';
 
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { type SearchKeyBadge } from './types';
 

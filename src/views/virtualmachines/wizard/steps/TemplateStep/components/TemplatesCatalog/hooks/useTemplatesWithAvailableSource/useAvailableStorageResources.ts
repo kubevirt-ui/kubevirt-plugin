@@ -6,12 +6,13 @@ import { type V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containeri
 import { type IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { convertResourceArrayToMapWithCluster } from '@kubevirt-utils/resources/shared/maps';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { BOOT_SOURCE, type Template } from '@kubevirt-utils/resources/template';
 import {
   getTemplateBootSourceType,
   isDataSourceCloning,
   isDataSourceReady,
 } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
+import { BOOT_SOURCE } from '@kubevirt-utils/resources/template/utils/constants';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import {
   getGroupVersionKindForModel,
   useK8sWatchResources,

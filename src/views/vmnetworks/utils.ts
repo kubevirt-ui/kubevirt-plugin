@@ -2,7 +2,8 @@ import {
   type ClusterUserDefinedNetworkKind,
   type ClusterUserDefinedNetworkSpec,
 } from '@kubevirt-utils/resources/udn/types';
-import { isEmpty, verifyMatchExpressions } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { verifyMatchExpressions } from '@kubevirt-utils/utils/matchExpressions';
 import {
   type K8sResourceCommon,
   type MatchExpression,

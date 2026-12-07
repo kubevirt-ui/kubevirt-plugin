@@ -14,10 +14,14 @@ import {
   createInterface,
   createNetwork,
   prepareNICBootOrder,
-} from '@kubevirt-utils/components/NetworkInterfaceModal/utils/helpers';
-import { getInterface, getInterfaces, getNetworks } from '@kubevirt-utils/resources/vm';
+} from '@kubevirt-utils/components/NetworkInterfaceModal/utils/networkInterfaceHelpers';
 import { addInterface, addNetwork } from '@kubevirt-utils/resources/vm/utils/network/patch';
 import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
+import {
+  getInterface,
+  getInterfaces,
+  getNetworks,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { updateVM } from '@kubevirt-utils/resources/vm/utils/update';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 

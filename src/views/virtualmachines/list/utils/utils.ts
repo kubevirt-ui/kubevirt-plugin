@@ -7,7 +7,7 @@ import {
   stripExclusionPrefix,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/utils';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { type FleetAccessReviewResourceAttributes } from '@stolostron/multicluster-sdk';
 

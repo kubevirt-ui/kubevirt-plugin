@@ -13,9 +13,12 @@ import {
   getPreferredDiskBus,
   getPreferredInterfaceModel,
 } from '@kubevirt-utils/resources/preference/selectors';
-import { getDisks, getInterfaces } from '@kubevirt-utils/resources/vm';
 import { diskTypes } from '@kubevirt-utils/resources/vm/utils/disk/constants';
 import { getDiskDrive } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
+import {
+  getDisks,
+  getInterfaces,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 
 export type VirtIORecommendationKind = 'disk' | 'network';

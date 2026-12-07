@@ -4,7 +4,7 @@ import { type V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kub
 import DetailsPageTitle from '@kubevirt-utils/components/DetailsPageTitle/DetailsPageTitle';
 import PaneHeading from '@kubevirt-utils/components/PaneHeading/PaneHeading';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getVMIPhaseIcon } from '@kubevirt-utils/resources/vmi';
+import { getVMIPhaseIcon } from '@kubevirt-utils/resources/vmi/utils/status';
 import { Label, Title } from '@patternfly/react-core';
 
 import VirtualMachineInstanceActions from '../list/components/VirtualMachineInstanceActions/VirtualMachineInstanceAction';

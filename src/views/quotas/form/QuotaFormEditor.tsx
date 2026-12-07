@@ -10,8 +10,8 @@ import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
 import { useNoChangesMade } from '@kubevirt-utils/hooks/useNoChangesMade';
 import { type ApplicationAwareResourceQuota } from '@kubevirt-utils/resources/quotas/types';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { Button, Flex, Form, FormGroup, PageSection, TextInput } from '@patternfly/react-core';
 
 import AdvancedConfigAlert from '../components/AdvancedConfigAlert';

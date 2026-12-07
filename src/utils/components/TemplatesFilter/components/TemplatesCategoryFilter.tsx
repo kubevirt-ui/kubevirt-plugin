@@ -2,7 +2,7 @@ import { type FC } from 'react';
 
 import type { KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { type TemplateOrRequest } from '@kubevirt-utils/resources/template';
+import type { TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
 import { Radio, Stack } from '@patternfly/react-core';
 import { TEMPLATE_CATEGORY_FILTER_ALL } from '@templates/list/filters/useCategoryFilter';
 

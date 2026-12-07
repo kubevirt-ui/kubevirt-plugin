@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { PageSection, Tab, Tabs, TabTitleText } from '@patternfly/react-core';
 import { type NavPageComponentProps } from '@virtualmachines/details/utils/types';
 

@@ -25,8 +25,8 @@ import {
   hasDataVolume,
   hasPersistentVolumeClaim,
 } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getHumanizedSize } from '@kubevirt-utils/utils/units';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 import { NO_DATA_DASH } from '../constants';
 

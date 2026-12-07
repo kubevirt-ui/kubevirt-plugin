@@ -5,7 +5,7 @@ import FamilyAvailabilityCard from './FamilyAvailabilityCard';
 
 const mockAddDangerToast = jest.fn();
 
-jest.mock('@kubevirt-utils/hooks/useKubevirtToast', () => ({
+jest.mock('@kubevirt-utils/hooks/useKubevirtToast/useKubevirtToast', () => ({
   __esModule: true,
   default: () => ({ addDangerToast: mockAddDangerToast }),
 }));

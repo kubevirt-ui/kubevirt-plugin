@@ -11,7 +11,7 @@ import {
   TEMPLATE_TYPE_BASE,
   TEMPLATE_TYPE_LABEL,
   TEMPLATE_VM_COMMON_NAMESPACE,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/constants';
 import {
   type K8sVerb,
   useK8sWatchResource,

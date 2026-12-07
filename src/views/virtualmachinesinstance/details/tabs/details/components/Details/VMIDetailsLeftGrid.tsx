@@ -15,9 +15,9 @@ import DescriptionItemNamespace from '@kubevirt-utils/components/DescriptionItem
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import OwnerDetailsItem from '@kubevirt-utils/components/OwnerDetailsItem/OwnerDetailsItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getMachineType } from '@kubevirt-utils/resources/vm';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { getMachineType } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { DescriptionList } from '@patternfly/react-core';
 
 import CPUMemory from './CPUMemory/CPUMemory';

@@ -12,7 +12,7 @@ import BulkSnapshotModal from '@kubevirt-utils/components/SnapshotModal/BulkSnap
 import SnapshotModal from '@kubevirt-utils/components/SnapshotModal/SnapshotModal';
 import { getLabels } from '@kubevirt-utils/resources/shared/metadata';
 import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import DeleteAllVMsConfirmationModal from '@virtualmachines/actions/components/DeleteAllConfirmationModal/DeleteAllVMsConfirmationModal';
 
 import { asBulkAccessReview } from './accessReviewUtils';

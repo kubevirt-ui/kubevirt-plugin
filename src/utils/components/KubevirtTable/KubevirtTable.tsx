@@ -2,7 +2,7 @@ import { type ReactElement, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { useDataViewTableSort } from '@kubevirt-utils/hooks/useDataViewTableSort/useDataViewTableSort';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import StateHandler from '../StateHandler/StateHandler';
 import KubevirtTableBody from './components/KubevirtTableBody';

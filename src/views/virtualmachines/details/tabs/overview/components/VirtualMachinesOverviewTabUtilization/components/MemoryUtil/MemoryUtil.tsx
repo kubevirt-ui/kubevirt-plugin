@@ -8,10 +8,10 @@ import ComponentReady from '@kubevirt-utils/components/Charts/ComponentReady/Com
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useVMQueries from '@kubevirt-utils/hooks/useVMQueries';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getMemory } from '@kubevirt-utils/resources/vm';
+import { getMemory } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { convertToBaseValue } from '@kubevirt-utils/utils/humanize.js';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { readableSizeUnit } from '@kubevirt-utils/utils/units';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { PrometheusEndpoint } from '@openshift-console/dynamic-plugin-sdk';
 import { ChartDonutUtilization } from '@patternfly/react-charts/victory';

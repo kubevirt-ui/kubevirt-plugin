@@ -1,5 +1,5 @@
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { type OperatorGroupKind, type SubscriptionKind } from '@kubevirt-utils/types/olm';
+import type { OperatorGroupKind, SubscriptionKind } from '@kubevirt-utils/types/olmCatalog';
 
 import { type UseOperatorResourcesReturn } from '../hooks/useOperatorResources/utils/types';
 import { RED_HAT } from './constants';

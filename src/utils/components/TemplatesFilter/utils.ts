@@ -1,5 +1,5 @@
 import type { KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { type TemplateOrRequest } from '@kubevirt-utils/resources/template';
+import type { TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
 import { TEMPLATE_TYPE_ID } from '@templates/list/filters/constants';
 import { TemplateFilterType } from '@templates/list/filters/types';
 

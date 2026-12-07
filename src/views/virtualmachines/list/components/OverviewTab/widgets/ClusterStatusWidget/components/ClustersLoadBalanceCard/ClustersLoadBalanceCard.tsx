@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getNoDataAvailableMessage } from '@kubevirt-utils/utils/utils';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 
 import { TOP_N } from '../../hooks/clusterMetricConstants';
 import useClustersLoadBalanceData from '../../hooks/useClustersLoadBalanceData';

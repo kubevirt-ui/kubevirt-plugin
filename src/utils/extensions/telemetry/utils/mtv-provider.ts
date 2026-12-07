@@ -1,6 +1,6 @@
 import { type V1beta1Provider } from '@forklift-ui/types';
 
-import { MTV_PROVIDER_TYPE, TELEMETRY_SOURCE_PROVIDER } from './property-constants';
+import { MTV_PROVIDER_TYPE, TELEMETRY_SOURCE_PROVIDER } from './telemetry-event-constants';
 import { type SourceProviderTelemetry } from './types';
 
 const MTV_PROVIDER_TYPE_TO_TELEMETRY: {

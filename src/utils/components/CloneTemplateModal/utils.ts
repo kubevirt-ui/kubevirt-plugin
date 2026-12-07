@@ -9,12 +9,13 @@ import {
   type V1DataVolumeTemplateSpec,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import { isOpenShiftTemplate, type Template } from '@kubevirt-utils/resources/template/utils/types';
 import {
-  getTemplateVirtualMachineObject,
-  isOpenShiftTemplate,
-  type Template,
-} from '@kubevirt-utils/resources/template';
-import { getBootDisk, getDataVolumeTemplates, getVolumes } from '@kubevirt-utils/resources/vm';
+  getBootDisk,
+  getDataVolumeTemplates,
+  getVolumes,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
 

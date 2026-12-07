@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 
-import type { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import type { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 export type SearchKeyBadge = {
   filterType: VirtualMachineRowFilterType;

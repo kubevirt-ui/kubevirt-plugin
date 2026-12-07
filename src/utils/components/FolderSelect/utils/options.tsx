@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import type { SelectOptionProps } from '@patternfly/react-core';
 import { HelperText, HelperTextItem } from '@patternfly/react-core';
 import { FolderIcon, InfoIcon, ProjectDiagramIcon } from '@patternfly/react-icons';

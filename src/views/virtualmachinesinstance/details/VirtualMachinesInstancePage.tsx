@@ -2,7 +2,8 @@ import type { FC } from 'react';
 import { useMemo } from 'react';
 
 import type { V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import useHideYamlTab, { removeYamlTabs } from '@kubevirt-utils/hooks/useHideYamlTab';
+import { default as useHideYamlTab } from '@kubevirt-utils/hooks/useHideYamlTab/useHideYamlTab';
+import { removeYamlTabs } from '@kubevirt-utils/hooks/useHideYamlTab/utils';
 import { HorizontalNav, useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
 
 import useVirtualMachinesInstanceTabs from './hooks/useVirtualMachinesInstanceTabs';

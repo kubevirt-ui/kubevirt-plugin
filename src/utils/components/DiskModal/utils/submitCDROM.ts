@@ -1,7 +1,7 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getVmCdromUploadKeyFromVm } from '@kubevirt-utils/hooks/useInFlightToast/keys/uploadKeys';
-import { generateUploadDiskName } from '@kubevirt-utils/utils/utils';
-import { isRunning } from '@virtualmachines/utils';
+import { generateUploadDiskName } from '@kubevirt-utils/utils/nameGenerators';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import { reorderBootDisk } from './bootDiskUtils';
 import {
@@ -15,7 +15,7 @@ import {
   createEjectMountedDiskCancelCleanup,
   createMutableUploadData,
 } from './helpers';
-import { addDisk } from './submit';
+import { addDisk } from './submitDiskMutations';
 import { type SubmitCDROMInput, type V1DiskFormState } from './types';
 import { logBackgroundUploadError, runVmCdromBackgroundUpload } from './vmCdromBackgroundUpload';
 

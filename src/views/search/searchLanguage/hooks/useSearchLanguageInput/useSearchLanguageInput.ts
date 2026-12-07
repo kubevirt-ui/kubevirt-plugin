@@ -1,7 +1,7 @@
 import { type FormEvent, type KeyboardEvent, useCallback, useMemo, useState } from 'react';
 
 import { logVMSearchLanguageUsed } from '@kubevirt-utils/extensions/telemetry/dashboard';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { KeyTypes } from '@patternfly/react-core';
 import { filtersToSearchText } from '@search/searchLanguage/filtersToSearchText';
 import { getLastToken, isIncompleteToken } from '@search/searchLanguage/utils';

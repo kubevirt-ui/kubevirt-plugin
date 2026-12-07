@@ -10,7 +10,7 @@ import {
   type HyperConvergedV1,
   type HyperConvergedV1Beta1,
 } from '@kubevirt-utils/resources/hyperconverged/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type Patch } from '@openshift-console/dynamic-plugin-sdk';
 
 import { DEFAULT_CALCULATION_METHOD } from './constants';

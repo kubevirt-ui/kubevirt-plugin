@@ -3,16 +3,20 @@ import {
   type V1VirtualMachineInstance,
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { produceVMDisks } from '@kubevirt-utils/components/DiskModal/utils/helpers';
+import { produceVMDisks } from '@kubevirt-utils/components/DiskModal/utils/vmProducers';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getDataVolumeTemplates, getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
 import {
   hasContainerDisk,
   hasDataVolume,
   hasPersistentVolumeClaim,
 } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
 import { isEmptyContainerDiskImage } from '@kubevirt-utils/resources/vm/utils/disk/utils';
-import { getVMIVolumes } from '@kubevirt-utils/resources/vmi';
+import {
+  getDataVolumeTemplates,
+  getDisks,
+  getVolumes,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { getVMIVolumes } from '@kubevirt-utils/resources/vmi/utils/selectors';
 
 export const isMountedVolume = (targetVolume: undefined | V1Volume): boolean => {
   if (!targetVolume) {

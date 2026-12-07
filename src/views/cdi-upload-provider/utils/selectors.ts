@@ -15,8 +15,8 @@ import {
   TEMPLATE_DATA_SOURCE_NAME_PARAMETER,
   TEMPLATE_DATA_SOURCE_NAMESPACE_PARAMETER,
   TEMPLATE_VERSION_LABEL,
-} from '@kubevirt-utils/resources/template';
-import { getDataVolumeTemplates } from '@kubevirt-utils/resources/vm';
+} from '@kubevirt-utils/resources/template/utils/constants';
+import { getDataVolumeTemplates } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import {
   getAPIVersionForModel,
   type K8sModel,

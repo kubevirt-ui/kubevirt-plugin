@@ -5,7 +5,7 @@ import { getUploadLinkedResource } from '@kubevirt-utils/hooks/useInFlightToast/
 import { type WatchedResourceEntry } from '@kubevirt-utils/hooks/useInFlightToast/features/watchedResources/types/types';
 import { type UploadSuccessLink } from '@kubevirt-utils/hooks/useInFlightToast/shared/types/types';
 import { modelToGroupVersionKind, VirtualMachineCloneModel } from '@kubevirt-utils/models';
-import { getVMURL } from '@multicluster/urls';
+import { getVMURL } from '@multicluster/urls/vmUrls';
 import { type FleetWatchK8sResource } from '@stolostron/multicluster-sdk';
 
 import { TOAST_TIMEOUT_MS } from './constants';

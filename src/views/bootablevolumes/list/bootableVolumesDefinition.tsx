@@ -9,7 +9,7 @@ import type { TableExportColumnConfig } from '@kubevirt-utils/hooks/useDataViewT
 import { ACTIONS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
 import type { ClusterNamespacedResourceMap } from '@kubevirt-utils/resources/shared/maps';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { ANNOTATIONS } from '@kubevirt-utils/resources/template';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
 import { ARCHITECTURE_ID, ARCHITECTURE_LABEL } from '@kubevirt-utils/utils/architecture';
 import { getCluster } from '@multicluster/helpers/selectors';
 

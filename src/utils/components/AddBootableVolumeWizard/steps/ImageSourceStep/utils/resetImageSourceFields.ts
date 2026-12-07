@@ -2,7 +2,7 @@ import type { UseFormSetValue } from 'react-hook-form';
 
 import { DROPDOWN_FORM_SELECTION } from '@kubevirt-utils/components/AddBootableVolumeModal/consts';
 import { DEFAULT_DISK_SIZE } from '@kubevirt-utils/components/DiskModal/utils/constants';
-import { TLS_CERT_SOURCE_EXISTING } from '@kubevirt-utils/components/TLSCertificateSection';
+import { TLS_CERT_SOURCE_EXISTING } from '@kubevirt-utils/components/TLSCertificateSection/constants';
 
 import type { BootableVolumeWizardFormValues } from '../../../form/types';
 import { wizardSetValueOptions } from '../../../form/wizardSetValueOptions';

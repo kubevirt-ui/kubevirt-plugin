@@ -18,13 +18,13 @@ import { logResourceCreated } from '@kubevirt-utils/extensions/telemetry/yaml-vs
 import useIsIPv6SingleStackCluster from '@kubevirt-utils/hooks/useIPStackType/useIsIPv6SingleStackCluster';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getVMListPath } from '@kubevirt-utils/resources/vm';
+import { getVMListPath } from '@kubevirt-utils/resources/vm/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
-import { getVMURL } from '@multicluster/urls';
+import { getVMURL } from '@multicluster/urls/vmUrls';
 import { ResourceYAMLEditor } from '@openshift-console/dynamic-plugin-sdk';
 
-import { defaultVMYamlTemplate } from '../../../templates';
+import { defaultVMYamlTemplate } from '../../../templates/vm-yaml';
 
 const VirtualMachineYAMLCreatePage: FC = () => {
   const { t } = useKubevirtTranslation();

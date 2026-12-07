@@ -2,18 +2,21 @@ import { type FC, useCallback, useState } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import ConfirmActionMessage from '@kubevirt-utils/components/ConfirmActionMessage/ConfirmActionMessage';
-import { produceVMNetworks } from '@kubevirt-utils/components/DiskModal/utils/helpers';
+import { produceVMNetworks } from '@kubevirt-utils/components/DiskModal/utils/vmProducers';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import KebabToggle from '@kubevirt-utils/components/toggles/KebabToggle';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getInterfaces, getNetworks } from '@kubevirt-utils/resources/vm';
 import { type NetworkPresentation } from '@kubevirt-utils/resources/vm/utils/network/constants';
 import {
   getConfigInterfaceStateFromVM,
   isSRIOVNetworkByVM,
 } from '@kubevirt-utils/resources/vm/utils/network/selectors';
 import { NetworkInterfaceState } from '@kubevirt-utils/resources/vm/utils/network/types';
+import {
+  getInterfaces,
+  getNetworks,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { ButtonVariant, Dropdown, DropdownItem, DropdownList } from '@patternfly/react-core';
 
 import { setInterfaceLinkState } from './utils';

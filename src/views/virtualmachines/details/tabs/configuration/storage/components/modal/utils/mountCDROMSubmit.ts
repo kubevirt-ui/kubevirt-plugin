@@ -5,7 +5,7 @@ import { produceCdromUploadVolumeState } from '@kubevirt-utils/components/DiskMo
 import {
   createEjectMountedDiskCancelCleanup,
   mountISOToCDROM,
-} from '@kubevirt-utils/components/DiskModal/utils/helpers';
+} from '@kubevirt-utils/components/DiskModal/utils/diskOperations';
 import {
   logBackgroundUploadError,
   runVmCdromBackgroundUpload,

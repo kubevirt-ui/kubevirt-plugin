@@ -1,6 +1,6 @@
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getNetworks } from '@kubevirt-utils/resources/vm/utils/selectors';
+import { getNetworks } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 
 /**
  * Get the namespace of the network that the VM is connected to.

@@ -2,8 +2,8 @@ import type { FC } from 'react';
 
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import type { Template } from '@kubevirt-utils/resources/template';
-import { useVMTemplateSource } from '@kubevirt-utils/resources/template';
+import { useVMTemplateSource } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/useVMTemplateSource';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 
 type BootSourceProps = {
   template: Template;

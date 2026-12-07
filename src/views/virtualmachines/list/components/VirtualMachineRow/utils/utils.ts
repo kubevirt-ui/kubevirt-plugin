@@ -2,7 +2,7 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineCondition,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { isLiveMigratable } from '@virtualmachines/utils';
+import { isLiveMigratable } from '@virtualmachines/utils/utils';
 
 const isLiveMigratableCondition = (condition: V1VirtualMachineCondition): boolean =>
   condition?.type === 'LiveMigratable' && condition?.status === 'True';

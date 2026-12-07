@@ -21,7 +21,7 @@ import {
 import { InProgressIcon } from '@patternfly/react-icons';
 
 import TestStatistics from '../../../components/shared/TestStatistics';
-import { getTestSuiteLabel, getTotalSkippedTests } from './utils/progressTracker';
+import { getTestSuiteLabel, getTotalSkippedTests } from './utils/progressHelpers';
 import type { OverallProgress } from './utils/types';
 
 import './progress-components.scss';

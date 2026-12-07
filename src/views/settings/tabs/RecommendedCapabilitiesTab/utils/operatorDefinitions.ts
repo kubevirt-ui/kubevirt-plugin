@@ -1,7 +1,7 @@
 import { type TFunction } from 'i18next';
 
 import { DESCHEDULER_OPERATOR_NAME } from '@kubevirt-utils/resources/descheduler/constants';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 
 import {
   CLUSTER_LOGGING_OPERATOR_NAME,

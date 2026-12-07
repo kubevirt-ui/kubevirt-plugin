@@ -2,7 +2,7 @@ import { type ReactNode } from 'react';
 import classNames from 'classnames';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { DataViewTable, type DataViewTr } from '@patternfly/react-data-view';
 import { type DataViewTh } from '@patternfly/react-data-view/dist/esm/DataViewTable';
 

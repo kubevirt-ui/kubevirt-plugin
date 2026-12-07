@@ -4,7 +4,7 @@ import type {
   V1InstancetypeMatcher,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getInstanceTypeModelFromMatcher } from '@kubevirt-utils/resources/instancetype/helper';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 
 type UseInstanceType = (

@@ -1,12 +1,13 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
-import { ANNOTATIONS, OS_NAME_LABELS } from '@kubevirt-utils/resources/template';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
+import { OS_NAME_LABELS } from '@kubevirt-utils/resources/template/utils/constants';
 import {
-  getPreferenceMatcher,
   NAME_OS_TEMPLATE_ANNOTATION,
   OS_TEMPLATE_LABEL,
   VM_OS_ANNOTATION,
-} from '@kubevirt-utils/resources/vm';
+} from '@kubevirt-utils/resources/vm/utils/annotations';
+import { getPreferenceMatcher } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 /**

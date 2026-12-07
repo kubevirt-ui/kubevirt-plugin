@@ -34,7 +34,7 @@ jest.mock('@virtualmachines/utils/mappers', () => ({
     ],
 }));
 
-jest.mock('@kubevirt-utils/resources/vmi', () => ({
+jest.mock('@kubevirt-utils/resources/vmi/utils/selectors', () => ({
   getVMINodeName: (vmi: { status?: { nodeName?: string } }): string | undefined =>
     vmi?.status?.nodeName,
 }));
@@ -97,7 +97,7 @@ jest.mock('@kubevirt-ui-ext/kubevirt-api/console', () => ({
   },
 }));
 
-jest.mock('../../../cdi-upload-provider/utils/utils', () => ({
+jest.mock('../../../cdi-upload-provider/utils/dataVolumeUtils', () => ({
   resourcePathFromModel: (_model: unknown, name: string): string => `/k8s/cluster/nodes/${name}`,
 }));
 

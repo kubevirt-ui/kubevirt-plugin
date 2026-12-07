@@ -2,7 +2,7 @@ import { type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { type TFunction } from 'i18next';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { type SelectTypeaheadOptionProps } from '@kubevirt-utils/components/SelectTypeahead/SelectTypeahead';
+import type { SelectTypeaheadOptionProps } from '@kubevirt-utils/components/SelectTypeahead/utils/types';
 import { type NetworkAttachmentDefinitionKind } from '@kubevirt-utils/resources/nad/types';
 import { type ValidatedOptions } from '@patternfly/react-core';
 

@@ -1,14 +1,16 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
+import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
+import {
+  getDisks,
+  getInterfaces,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import {
   getBootloader,
   getDevices,
-  getDisks,
   getDomainFeatures,
-  getInterfaces,
-} from '@kubevirt-utils/resources/vm';
-import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
-import { printableVMStatus } from '@virtualmachines/utils';
+import { printableVMStatus } from '@virtualmachines/utils/virtualMachineStatuses';
 
 export const updateStartStrategy = (checked: boolean, vm: V1VirtualMachine): void => {
   patchVM(vm, [

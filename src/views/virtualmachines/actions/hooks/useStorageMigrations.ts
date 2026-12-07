@@ -1,5 +1,5 @@
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { VirtualMachineStorageMigrationPlanModel } from '@kubevirt-utils/models';
+import { VirtualMachineStorageMigrationPlanModel } from '@kubevirt-utils/models/migrationModels';
 import type { VirtualMachineStorageMigrationPlan } from '@kubevirt-utils/resources/migrations/constants';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';

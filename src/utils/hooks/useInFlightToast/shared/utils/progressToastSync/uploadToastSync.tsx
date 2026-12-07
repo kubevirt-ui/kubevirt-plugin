@@ -1,6 +1,6 @@
 import { type TFunction } from 'i18next';
 
-import type useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
+import { type default as useKubevirtToast } from '@kubevirt-utils/hooks/useKubevirtToast/useKubevirtToast';
 
 import { UPLOAD_PROGRESS_STATUS } from '../../../constants';
 import { type UploadsStoreSliceData } from '../../../features/uploads/types/types';

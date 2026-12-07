@@ -1,5 +1,6 @@
 import type { V1GPU, V1HostDevice } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { generatePrettyName, isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { generatePrettyName } from '@kubevirt-utils/utils/nameGenerators';
 
 import type { HARDWARE_DEVICE_TYPE, HardwareDeviceModalRow } from './constants';
 

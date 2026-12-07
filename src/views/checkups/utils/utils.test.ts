@@ -9,7 +9,7 @@ import {
   getJobStatus,
   isJobFailedCondition,
   isJobRunning,
-} from './utils';
+} from './jobStatus';
 
 const buildJob = (status: IoK8sApiBatchV1Job['status']): IoK8sApiBatchV1Job => ({
   apiVersion: 'batch/v1',

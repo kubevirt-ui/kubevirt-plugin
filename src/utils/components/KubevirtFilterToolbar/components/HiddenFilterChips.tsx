@@ -5,7 +5,7 @@ import type {
   KubevirtFilterState,
   OnSetFilters,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import ToolbarFilterMultiChip from './ToolbarFilter/ToolbarFilterMultiChip';
 

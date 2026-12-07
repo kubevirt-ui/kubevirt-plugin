@@ -1,7 +1,7 @@
 import { type FC, type FormEvent, memo, useContext } from 'react';
 import { useLocation } from 'react-router';
 
-import { TELEMETRY_EDITOR_VIEW_SWITCH } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
+import { TELEMETRY_EDITOR_VIEW_SWITCH } from '@kubevirt-utils/extensions/telemetry/utils/telemetry-event-constants';
 import { logEditorViewSwitched } from '@kubevirt-utils/extensions/telemetry/yaml-vs-ui';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { Switch } from '@patternfly/react-core';

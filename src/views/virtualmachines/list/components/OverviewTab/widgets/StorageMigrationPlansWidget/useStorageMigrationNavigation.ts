@@ -9,7 +9,7 @@ import { StorageMigrationStatusFilterValue } from '@kubevirt-utils/resources/mig
 import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { isManagedSpokeCluster } from '@multicluster/helpers/isManagedSpokeCluster';
 import useManagedClusterConsoleURLs from '@multicluster/hooks/useManagedClusterConsoleURLs';
-import { buildSpokeConsoleUrl } from '@multicluster/urls';
+import { buildSpokeConsoleUrl } from '@multicluster/urls/vmUrls';
 import { useHubClusterName } from '@stolostron/multicluster-sdk';
 import { spokeSupportsCustomMigrationsRoute } from '@virtualmachines/actions/hooks/storageMigrationApi/constants';
 

@@ -9,11 +9,11 @@ import ConfirmActionMessage from '@kubevirt-utils/components/ConfirmActionMessag
 import { CONFIRM_ACTIONS } from '@kubevirt-utils/components/ConfirmActionMessage/constants';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getVMIVolumes } from '@kubevirt-utils/resources/vmi';
+import { getVMIVolumes } from '@kubevirt-utils/resources/vmi/utils/selectors';
 import { Stack, StackItem } from '@patternfly/react-core';
 
-import { updateDisks } from '../../../details/utils/utils';
-import { persistVolume } from './utils';
+import { updateDisks } from '../../../details/utils/vmDiskUtils';
+import { persistVolume } from './persistVolumeUtils';
 
 type MakePersistentModalProps = {
   isOpen: boolean;

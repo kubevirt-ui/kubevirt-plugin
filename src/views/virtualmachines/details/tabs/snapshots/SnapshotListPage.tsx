@@ -4,7 +4,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { ListPageBody, ListPageHeader } from '@openshift-console/dynamic-plugin-sdk';
 import { type NavPageComponentProps } from '@virtualmachines/details/utils/types';
 
-import { printableVMStatus } from '../../../utils';
+import { printableVMStatus } from '../../../utils/virtualMachineStatuses';
 import SnapshotList from './components/list/SnapshotList';
 import TakeSnapshotButton from './components/TakeSnapshotButton/TakeSnapshotButton';
 import useSnapshotData from './hooks/useSnapshotData';

@@ -1,6 +1,6 @@
 import { type TFunction } from 'i18next';
 
-import { parseNADConfig } from '@kubevirt-utils/components/NetworkInterfaceModal/utils/helpers';
+import { parseNADConfig } from '@kubevirt-utils/components/NetworkInterfaceModal/utils/nadHelpers';
 import {
   ClusterUserDefinedNetworkModel,
   NetworkAttachmentDefinitionModel,
@@ -14,7 +14,7 @@ import {
   type ClusterUserDefinedNetworkKind,
   type UserDefinedNetworkKind,
 } from '@kubevirt-utils/resources/udn/types';
-import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm';
+import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 
 import { type OtherVMNetwork, VMNetworkType } from './types';
 

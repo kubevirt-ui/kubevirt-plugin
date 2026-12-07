@@ -5,18 +5,17 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type ActionDropdownItemType } from '@kubevirt-utils/components/ActionsDropdown/constants';
 import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { logVMConsoleOpened } from '@kubevirt-utils/extensions/telemetry/dashboard';
-import { TELEMETRY_CONSOLE_SESSION_TYPE } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
-import { VirtualMachineInstanceSubresourcesModel } from '@kubevirt-utils/models';
+import { TELEMETRY_CONSOLE_SESSION_TYPE } from '@kubevirt-utils/extensions/telemetry/utils/telemetry-event-constants';
+import { VirtualMachineInstanceSubresourcesModel } from '@kubevirt-utils/models/consoleModels';
 import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getVMSSHSecretName } from '@kubevirt-utils/resources/vm';
+import { getVMSSHSecretName } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { isEmpty, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { getConsoleStandaloneURL } from '@multicluster/urls';
+import { getConsoleStandaloneURL } from '@multicluster/urls/vmUrls';
 import { CopyIcon } from '@patternfly/react-icons';
 
-import { isRunning } from '../utils';
-
+import { isRunning } from '../utils/utils';
 import { ACTIONS_ID } from './hooks/constants';
 import { openLabelsModal, openMoveToFolderModal, openRunStrategyModal } from './vmMetadataModals';
 

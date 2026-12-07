@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 
-import { TEST_SUITE_TIER2 } from '../../utils/constants';
+import { TEST_SUITE_TIER2 } from '../../utils/checkupConfigConstants';
 import useWindowsValidationFormState from './useWindowsValidationFormState';
 
 describe('useWindowsValidationFormState', () => {

@@ -2,7 +2,7 @@ import { type FC, type ReactNode } from 'react';
 
 import UploadProgressLinks from '@kubevirt-utils/hooks/useInFlightToast/shared/progressToastUI/UploadProgressLinks';
 import { type UploadSuccessLink } from '@kubevirt-utils/hooks/useInFlightToast/shared/types/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Stack, StackItem } from '@patternfly/react-core';
 
 type WatchedResourceSuccessToastContentProps = {

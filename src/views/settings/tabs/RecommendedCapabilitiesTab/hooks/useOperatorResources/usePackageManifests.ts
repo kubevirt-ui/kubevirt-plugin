@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import useDeepCompareMemoize from '@kubevirt-utils/hooks/useDeepCompareMemoize/useDeepCompareMemoize';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { type PackageManifestKind } from '@kubevirt-utils/types/olm';
+import type { PackageManifestKind } from '@kubevirt-utils/types/olmCatalog';
 import useKubevirtWatchResources from '@multicluster/hooks/useKubevirtWatchResources';
 
 import { PACKAGE_MANIFESTS_WATCH_KEY } from './utils/constants';

@@ -2,7 +2,7 @@ import { type FC, useCallback, useMemo } from 'react';
 import { type TFunction } from 'i18next';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Button, Skeleton, Tooltip } from '@patternfly/react-core';
 
 import { useCapabilitiesActions } from '../../context/useCapabilitiesActions';

@@ -4,8 +4,9 @@ import {
   findUnit,
   getHumanizedValue,
 } from '@kubevirt-utils/components/Charts/MetricChartUtils/hooks/utils';
-import { getCPU, getMemory, getVCPUCount } from '@kubevirt-utils/resources/vm';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
+import { getCPU, getMemory } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { getVCPUCount } from '@kubevirt-utils/resources/vm/utils/utils';
 import { convertToBaseValue, humanizeCpuCores } from '@kubevirt-utils/utils/humanize.js';
 
 export const getValueWithUnitText = (bytes: number, metric: string): string => {

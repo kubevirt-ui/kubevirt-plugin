@@ -6,15 +6,19 @@ import { initializeRunStrategyFromTemplateSpec } from '@kubevirt-utils/component
 import { addSecretToVM } from '@kubevirt-utils/components/SSHSecretModal/utils/utils';
 import { getLabel, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import {
-  getTemplateAdditionalObjects,
-  getTemplateVirtualMachineObject,
-  isVirtualMachineTemplate,
   LABEL_USED_TEMPLATE_NAME,
   LABEL_USED_TEMPLATE_NAMESPACE,
-  type Template,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/constants';
 import { processOpenShiftTemplate } from '@kubevirt-utils/resources/template/utils/processOpenShiftTemplate';
 import { processVirtualMachineTemplate } from '@kubevirt-utils/resources/template/utils/processVirtualMachineTemplate';
+import {
+  getTemplateAdditionalObjects,
+  getTemplateVirtualMachineObject,
+} from '@kubevirt-utils/resources/template/utils/selectors';
+import {
+  isVirtualMachineTemplate,
+  type Template,
+} from '@kubevirt-utils/resources/template/utils/types';
 import { getDataVolumeSourceHTTP } from '@kubevirt-utils/resources/vm/utils/dataVolumeTemplate/selectors';
 import {
   getDataVolumeTemplates,

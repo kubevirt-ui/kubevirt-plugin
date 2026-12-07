@@ -5,7 +5,10 @@ import { getMigrationPhase } from '@kubevirt-utils/resources/vmim/selectors';
 import { vmimStatuses } from '@kubevirt-utils/resources/vmim/statuses';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { cancelFailedMigrationIfPresent, migrateVM } from '@virtualmachines/actions/actions';
+import {
+  cancelFailedMigrationIfPresent,
+  migrateVM,
+} from '@virtualmachines/actions/computeMigrationActions';
 
 import { type MigrationTableDataLayout } from './utils';
 

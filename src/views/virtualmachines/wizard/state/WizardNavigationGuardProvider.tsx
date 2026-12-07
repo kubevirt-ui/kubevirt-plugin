@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { useNavigate } from 'react-router';
 
-import { isVMWizardURL } from '@multicluster/urls';
+import { isVMWizardURL } from '@multicluster/urls/pathPredicates';
 
 import { useVMWizardForm } from '../form/VMWizardFormProvider';
 import useWizardBeforeUnload from '../hooks/useWizardBeforeUnload';

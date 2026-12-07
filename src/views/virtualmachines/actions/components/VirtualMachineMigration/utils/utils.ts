@@ -12,9 +12,9 @@ import {
   STORAGE_MIGRATION_PHASE,
 } from '@kubevirt-utils/resources/migrations/constants';
 import { getLabel, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getVolumes } from '@kubevirt-utils/resources/vm';
+import { getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { vmimStatuses } from '@kubevirt-utils/resources/vmim/statuses';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { EmptyStateStatus } from '@patternfly/react-core';
 import { CheckCircleIcon, CogIcon, ExclamationCircleIcon } from '@patternfly/react-icons';
 

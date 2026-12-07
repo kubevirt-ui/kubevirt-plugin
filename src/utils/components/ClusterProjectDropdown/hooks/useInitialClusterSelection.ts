@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 export type UseInitialClusterSelectionProps = {
   hubClusterName: string;

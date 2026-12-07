@@ -3,7 +3,8 @@ import type { FC } from 'react';
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { Label } from '@patternfly/react-core';
-import { isLiveMigratable, printableVMStatus } from '@virtualmachines/utils';
+import { isLiveMigratable } from '@virtualmachines/utils/utils';
+import { printableVMStatus } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import './VMNotMigratableLabel.scss';
 

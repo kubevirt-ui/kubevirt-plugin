@@ -1,4 +1,4 @@
-import { VirtualMachineStorageMigrationPlanModel } from '@kubevirt-utils/models';
+import { VirtualMachineStorageMigrationPlanModel } from '@kubevirt-utils/models/migrationModels';
 import { migrateVMsSingleNs } from '@virtualmachines/actions/components/VirtualMachineMigration/backends/singleNs/migrateVMs';
 
 import { STORAGE_MIGRATION_API, type VirtualMachineStorageMigrationPlan } from '../constants';

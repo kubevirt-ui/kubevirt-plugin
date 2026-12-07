@@ -5,9 +5,9 @@ import { ALL_NAMESPACES_SESSION_KEY, LOCAL_CLUSTER } from '@kubevirt-utils/hooks
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getLabel, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { getVMListURL, getVMURL } from '@multicluster/urls';
+import { getVMListURL, getVMURL } from '@multicluster/urls/vmUrls';
 import { ClusterIcon } from '@patternfly/react-icons';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { statusIcon } from '../icons/utils';
 import { VM_FOLDER_LABEL } from './constants';

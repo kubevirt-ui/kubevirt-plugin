@@ -7,13 +7,17 @@ import { InterfaceTypes } from '@kubevirt-utils/components/DiskModal/utils/types
 import { produceVMDisks } from '@kubevirt-utils/components/DiskModal/utils/vmProducers';
 import { ROOTDISK } from '@kubevirt-utils/constants/constants';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getBootDisk, getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
 import {
   hasContainerDisk,
   hasDataVolume,
   hasPersistentVolumeClaim,
   isCDROMDisk,
 } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
+import {
+  getBootDisk,
+  getDisks,
+  getVolumes,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { getIsoCdromDiskName } from '@virtualmachines/wizard/steps/InstanceTypesSteps/hooks/useGenerateVM/utils/bootVolumeNames';
 
 import {

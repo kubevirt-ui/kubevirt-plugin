@@ -1,7 +1,8 @@
 import { type FC, type PropsWithChildren } from 'react';
 
 import Loading from '@kubevirt-utils/components/Loading/Loading';
-import { getErrorMessage, isEmpty } from '@kubevirt-utils/utils/utils';
+import { getErrorMessage } from '@kubevirt-utils/utils/errorUtils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useResolvedWizardInitialValues from '@virtualmachines/wizard/hooks/useResolvedWizardInitialValues';
 
 import { VMWizardFormProvider } from './VMWizardFormProvider';

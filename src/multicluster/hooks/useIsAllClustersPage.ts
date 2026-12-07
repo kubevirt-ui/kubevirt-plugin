@@ -1,4 +1,4 @@
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useIsACMPage from '@multicluster/useIsACMPage';
 
 import useClusterParam from './useClusterParam';

@@ -9,8 +9,9 @@ import { Card, CardBody, CardHeader, CardTitle, Tooltip } from '@patternfly/reac
 import { BanIcon, InfoCircleIcon } from '@patternfly/react-icons';
 
 import TestStatistics from '../../../components/shared/TestStatistics';
-import { formatGoDuration, type SelfValidationSuiteResult } from '../../../utils';
-import { getTestSuiteLabel } from '../../components/progress/utils/progressTracker';
+import type { SelfValidationSuiteResult } from '../../../utils/constants';
+import { formatGoDuration } from '../../../utils/selfValidationDuration';
+import { getTestSuiteLabel } from '../../components/progress/utils/progressHelpers';
 import FailedTestsSection from './FailedTestsSection';
 
 import './TestSuiteCard.scss';

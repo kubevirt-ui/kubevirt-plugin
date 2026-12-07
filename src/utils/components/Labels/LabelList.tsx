@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import classNames from 'classnames';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import type { K8sGroupVersionKind } from '@openshift-console/dynamic-plugin-sdk';
 import { Label as PfLabel, LabelGroup as PfLabelGroup } from '@patternfly/react-core';
 

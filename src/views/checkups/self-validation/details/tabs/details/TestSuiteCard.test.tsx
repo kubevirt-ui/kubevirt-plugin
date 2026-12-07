@@ -14,13 +14,7 @@ jest.mock('@openshift-console/dynamic-plugin-sdk', () => ({
   RedExclamationCircleIcon: () => null,
 }));
 
-// The utils barrel pulls in modules using non-aliased `src/...` imports that Jest cannot resolve
-jest.mock('../../../utils', () => ({
-  ...jest.requireActual('../../../utils/selfValidationResults'),
-  ...jest.requireActual('../../../utils/parseFailedTestGroups'),
-}));
-
-jest.mock('../../components/progress/utils/progressTracker', () => ({
+jest.mock('../../components/progress/utils/progressHelpers', () => ({
   getTestSuiteLabel: (name: string) => name,
 }));
 

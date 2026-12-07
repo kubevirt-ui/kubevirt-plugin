@@ -3,12 +3,12 @@ import { useFormContext, useWatch } from 'react-hook-form';
 
 import { type IoK8sApiCoreV1Secret } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import InlineFilterSelect from '@kubevirt-utils/components/FilterSelect/InlineFilterSelect';
-import { generateValidSecretName } from '@kubevirt-utils/components/SSHSecretModal/utils/utils';
+import { generateValidSecretName } from '@kubevirt-utils/components/SSHSecretModal/utils/sshSecretHelpers';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
 import { decodeSecret } from '@kubevirt-utils/resources/secret/utils';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { SSH_SECRET_TOUCH_VALIDATE_SET_VALUE_OPTIONS } from '../../utils/sshSecretFormHelpers';
 import { shouldCopySshSecretFromProject } from '../../utils/sshSecretHelpers';

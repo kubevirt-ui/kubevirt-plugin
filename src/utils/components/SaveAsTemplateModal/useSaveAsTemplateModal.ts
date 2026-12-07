@@ -11,7 +11,7 @@ import {
 } from '@kubevirt-utils/resources/template/utils/url';
 import { createVMTemplateRequest } from '@kubevirt-utils/resources/template/utils/vmTemplateRequest';
 import { getOperatingSystem } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
-import { getWorkload } from '@kubevirt-utils/resources/vm/utils/selectors';
+import { getWorkload } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useIsACMPage from '@multicluster/useIsACMPage';
 

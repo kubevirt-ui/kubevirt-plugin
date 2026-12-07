@@ -1,4 +1,4 @@
-import { ANNOTATIONS } from '@kubevirt-utils/resources/template';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
 
 import type { AddBootableVolumeState } from '../types';
 

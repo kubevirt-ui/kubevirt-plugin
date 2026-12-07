@@ -5,9 +5,10 @@ import {
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getCPU, getCPUMemoryDisplayValue, getMemory } from '@kubevirt-utils/resources/vm';
+import { getCPUMemoryDisplayValue } from '@kubevirt-utils/resources/vm/utils/cpuMemory';
+import { getCPU, getMemory } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { Skeleton } from '@patternfly/react-core';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import './CPUMemory.scss';
 

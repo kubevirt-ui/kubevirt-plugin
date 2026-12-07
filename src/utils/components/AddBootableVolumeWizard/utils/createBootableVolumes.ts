@@ -1,18 +1,16 @@
 import type { TFunction } from 'i18next';
 
 import type { V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
-import {
-  createBootableVolumeFromUpload,
-  createDataSourceWithImportCron,
-  createHTTPDataSource,
-  createPVCBootableVolume,
-  createSnapshotDataSource,
-  setDataSourceMetadata,
-} from '@kubevirt-utils/components/AddBootableVolumeModal/bootableVolumeSources';
 import { descriptionAnnotations } from '@kubevirt-utils/components/AddBootableVolumeModal/bootableVolumeSources/createFields';
-import type {
-  DataSourceMetadataFields,
-  DataVolumeSpecFields,
+import { createHTTPDataSource } from '@kubevirt-utils/components/AddBootableVolumeModal/bootableVolumeSources/createFromHTTP';
+import { createDataSourceWithImportCron } from '@kubevirt-utils/components/AddBootableVolumeModal/bootableVolumeSources/createFromImportCron';
+import { createPVCBootableVolume } from '@kubevirt-utils/components/AddBootableVolumeModal/bootableVolumeSources/createFromPVC';
+import { createSnapshotDataSource } from '@kubevirt-utils/components/AddBootableVolumeModal/bootableVolumeSources/createFromSnapshot';
+import { createBootableVolumeFromUpload } from '@kubevirt-utils/components/AddBootableVolumeModal/bootableVolumeSources/createFromUpload';
+import {
+  type DataSourceMetadataFields,
+  type DataVolumeSpecFields,
+  setDataSourceMetadata,
 } from '@kubevirt-utils/components/AddBootableVolumeModal/bootableVolumeSources/dataVolumeHelpers';
 import {
   DROPDOWN_FORM_SELECTION,
@@ -21,7 +19,7 @@ import {
 import type { CdiUploadDataFn } from '@kubevirt-utils/hooks/useCDIUpload/types';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import type { BootableVolumeWizardFormValues } from '../form/types';
 import {

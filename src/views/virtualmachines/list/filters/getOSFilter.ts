@@ -5,9 +5,9 @@ import {
   type KubevirtFilter,
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { OS_NAME_LABELS } from '@kubevirt-utils/resources/template';
+import { OS_NAME_LABELS } from '@kubevirt-utils/resources/template/utils/constants';
 import { getOSLabel } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 export const getOSFilter = (
   t: TFunction,

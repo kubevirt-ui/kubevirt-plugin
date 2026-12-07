@@ -4,7 +4,8 @@ import SidebarEditor from '@kubevirt-utils/components/SidebarEditor/SidebarEdito
 import { PATHS_TO_HIGHLIGHT } from '@kubevirt-utils/resources/vm/utils/constants';
 import { PageSection } from '@patternfly/react-core';
 
-import { onSubmitYAML, updateAnnotation, updateLabels } from '../details/utils/utils';
+import { updateAnnotation, updateLabels } from '../details/utils/vmPatchUtils';
+import { onSubmitYAML } from '../details/utils/vmUpdateUtils';
 import type { ConfigurationInnerTabProps } from '../utils/types';
 import MetadataTabContent from './components/MetadataTabContent';
 

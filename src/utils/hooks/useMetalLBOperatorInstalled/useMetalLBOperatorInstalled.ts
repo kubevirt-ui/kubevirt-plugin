@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 import { DeploymentModel, modelToGroupVersionKind } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type IoK8sApiAppsV1Deployment } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 

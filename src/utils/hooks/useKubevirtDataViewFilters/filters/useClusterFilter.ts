@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { CLUSTER_LIST_FILTER_TYPE } from '@kubevirt-utils/utils/constants';
-import { universalComparator } from '@kubevirt-utils/utils/utils';
+import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { useFleetClusterNames, useHubClusterName } from '@stolostron/multicluster-sdk';
 

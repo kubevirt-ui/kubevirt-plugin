@@ -6,9 +6,11 @@ import {
   type V1ContainerDiskSource,
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getParameters, type Template } from '@kubevirt-utils/resources/template';
 import { type BOOT_SOURCE } from '@kubevirt-utils/resources/template/utils/constants';
-import { getDisks, getVMBootSourceLabel, getVolumes } from '@kubevirt-utils/resources/vm';
+import { getParameters } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
+import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { getVMBootSourceLabel } from '@kubevirt-utils/resources/vm/utils/source';
 import { PARAMETER_VALUE_TYPES } from '@templates/details/tabs/parameters/constants';
 import {
   getValueTypeFromParameter,

@@ -3,8 +3,8 @@ import {
   getRandomChars,
   sanitizeToDNS1123Label,
   truncateToK8sName,
-} from '@kubevirt-utils/utils/utils';
-import { getVmNames } from '@virtualmachines/utils';
+} from '@kubevirt-utils/utils/nameGenerators';
+import { getVmNames } from '@virtualmachines/utils/utils';
 
 import { MIGPLAN_PREFIX } from './constants';
 

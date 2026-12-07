@@ -9,7 +9,7 @@ import type {
 import Loading from '@kubevirt-utils/components/Loading/Loading';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { Bullseye, StackItem } from '@patternfly/react-core';
 

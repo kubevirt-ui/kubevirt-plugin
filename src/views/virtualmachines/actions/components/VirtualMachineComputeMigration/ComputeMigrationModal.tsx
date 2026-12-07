@@ -13,9 +13,12 @@ import useVirtualMachineInstanceMigration from '@kubevirt-utils/resources/vmi/ho
 import { getMigrationPhase } from '@kubevirt-utils/resources/vmim/selectors';
 import { vmimStatuses } from '@kubevirt-utils/resources/vmim/statuses';
 import { ModalVariant } from '@patternfly/react-core';
-import { cancelFailedMigrationIfPresent, migrateVM } from '@virtualmachines/actions/actions';
 import ComputeMigrationModalContent from '@virtualmachines/actions/components/VirtualMachineComputeMigration/components/ComputeMigrationModalContent';
 import { MigrationOptions } from '@virtualmachines/actions/components/VirtualMachineComputeMigration/utils/types';
+import {
+  cancelFailedMigrationIfPresent,
+  migrateVM,
+} from '@virtualmachines/actions/computeMigrationActions';
 
 import './ComputeMigrationModal.scss';
 

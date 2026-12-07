@@ -6,7 +6,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { PodModel } from '@kubevirt-utils/models';
 import { createUserPasswordSecret } from '@kubevirt-utils/resources/secret/utils';
 import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
-import { getRandomChars } from '@kubevirt-utils/utils/utils';
+import { getRandomChars } from '@kubevirt-utils/utils/nameGenerators';
 import { Alert, AlertVariant, Stack } from '@patternfly/react-core';
 
 import { UPLOAD_PROGRESS_STATUS } from '../../hooks/useInFlightToast/constants';

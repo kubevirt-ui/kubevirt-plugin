@@ -1,7 +1,7 @@
 import { type TFunction } from 'i18next';
 
 import { type TemplateParameter } from '@kubevirt-ui-ext/kubevirt-api/console';
-import { type Template } from '@kubevirt-utils/resources/template';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import * as yup from '@kubevirt-utils/yup';
 import { NAME_INPUT_FIELD } from '@virtualmachines/wizard/steps/TemplateStep/components/TemplatesCatalog/utils/consts';
 

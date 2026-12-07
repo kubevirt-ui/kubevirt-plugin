@@ -1,7 +1,7 @@
 import isEqual from 'lodash/isEqual';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getCPU, getMemory } from '@kubevirt-utils/resources/vm';
+import { getCPU, getMemory } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { ensurePath, isEmpty } from '@kubevirt-utils/utils/utils';
 import { type Patch } from '@openshift-console/dynamic-plugin-sdk';
 

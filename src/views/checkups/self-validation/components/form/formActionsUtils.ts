@@ -1,9 +1,9 @@
 import type { TFunction } from 'i18next';
 
 import { type IoK8sApiBatchV1Job } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
-import { type CreateSelfValidationCheckupOptions } from '../../utils/selfValidationJob';
+import type { CreateSelfValidationCheckupOptions } from '../../utils/selfValidationJob/createJob';
 import { type ActionState, getRunModeState } from '../actions/CheckupsSelfValidationActionsUtils';
 import {
   type BuildCreateSelfValidationOptionsArgs,

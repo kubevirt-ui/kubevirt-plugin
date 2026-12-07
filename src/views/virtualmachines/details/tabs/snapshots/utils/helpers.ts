@@ -11,10 +11,10 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { VolumeRestorePolicy } from '@kubevirt-utils/components/SnapshotModal/utils/constants';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getVolumeSnapshotStatuses } from '@kubevirt-utils/resources/vm';
+import { getVolumeSnapshotStatuses } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { DNS1123SubdomainMaxLength } from '@kubevirt-utils/utils/dns1123SubdomainValidation';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { truncateWithSuffix } from '@kubevirt-utils/utils/truncateWithSuffix';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 export const getVolumeSnapshotStatusesPartition = (
   volumeSnapshotStatuses: V1VolumeSnapshotStatus[],

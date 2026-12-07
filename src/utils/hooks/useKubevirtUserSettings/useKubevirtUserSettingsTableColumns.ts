@@ -1,5 +1,5 @@
 import { orderColumnsByIds } from '@kubevirt-utils/components/KubevirtTable/utils/orderColumnsByKeys';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type TableColumn } from '@openshift-console/dynamic-plugin-sdk';
 
 import useKubevirtUserSettings from './useKubevirtUserSettings';

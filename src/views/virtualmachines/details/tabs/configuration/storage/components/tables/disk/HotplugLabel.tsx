@@ -6,7 +6,7 @@ import type {
   V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
+import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { Label } from '@patternfly/react-core';
 
 type HotplugLabelProps = {

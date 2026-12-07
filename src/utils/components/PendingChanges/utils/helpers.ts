@@ -6,7 +6,7 @@ import {
   VirtualMachineDetailsTab,
 } from '@kubevirt-utils/constants/tabs-constants';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getStatusConditions } from '@kubevirt-utils/resources/vm';
+import { getStatusConditions } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 
 import { type PendingChange } from './types';
 

@@ -5,12 +5,12 @@ import {
   SubscriptionModel,
 } from '@kubevirt-utils/models';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import {
-  type OperatorGroupKind,
-  type PackageManifestKind,
-  type SubscriptionKind,
-} from '@kubevirt-utils/types/olm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import type {
+  OperatorGroupKind,
+  PackageManifestKind,
+  SubscriptionKind,
+} from '@kubevirt-utils/types/olmCatalog';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getGroupVersionKindForModel } from '@openshift-console/dynamic-plugin-sdk';
 import { type FleetWatchK8sResource } from '@stolostron/multicluster-sdk';
 

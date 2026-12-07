@@ -6,10 +6,14 @@ import {
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getAnnotation, getName } from '@kubevirt-utils/resources/shared/metadata';
-import { ANNOTATIONS } from '@kubevirt-utils/resources/template';
-import { getBootDisk, getDataVolumeTemplates, getVolumes } from '@kubevirt-utils/resources/vm';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
 import { getOperatingSystem } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import {
+  getBootDisk,
+  getDataVolumeTemplates,
+  getVolumes,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { SourceTypes } from './types';
 

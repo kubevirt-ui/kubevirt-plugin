@@ -2,7 +2,7 @@ import { type FC, useMemo, useState } from 'react';
 
 import SelectTypeahead from '@kubevirt-utils/components/SelectTypeahead/SelectTypeahead';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { DEFAULT_TEMPLATE_CATEGORIES } from '@kubevirt-utils/resources/template';
+import { DEFAULT_TEMPLATE_CATEGORIES } from '@kubevirt-utils/resources/template/utils/constants';
 import { toTemplateCategoryLabelValue } from '@kubevirt-utils/resources/template/utils/getTemplateCategoryLabel';
 import { validateK8sLabelValue } from '@kubevirt-utils/utils/labelValidation/labelValidation';
 

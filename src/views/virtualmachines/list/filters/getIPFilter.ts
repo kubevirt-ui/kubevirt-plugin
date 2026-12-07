@@ -5,10 +5,11 @@ import {
   type KubevirtFilter,
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { getVMIIPAddresses } from '@kubevirt-utils/resources/vmi';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { compareCIDR, VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { getVMIIPAddresses } from '@kubevirt-utils/resources/vmi/utils/ips';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 import { getVMIFromMapper, type VMIMapper } from '@virtualmachines/utils/mappers';
+import { compareCIDR } from '@virtualmachines/utils/utils';
 
 export const getIPFilter = (
   t: TFunction,

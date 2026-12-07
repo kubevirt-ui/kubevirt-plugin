@@ -15,7 +15,8 @@ import { useFeatures } from '@kubevirt-utils/hooks/useFeatures/useFeatures';
 import useKubevirtWatchResource from '@kubevirt-utils/hooks/useKubevirtWatchResource/useKubevirtWatchResource';
 import useProjects from '@kubevirt-utils/hooks/useProjects';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty, universalComparator } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 import useMulticlusterNamespaces from '@multicluster/hooks/useMulticlusterNamespaces';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { useK8sWatchResources } from '@openshift-console/dynamic-plugin-sdk';
@@ -25,7 +26,7 @@ import {
   useFleetClusterSetNames,
   useFleetClusterSets,
 } from '@stolostron/multicluster-sdk';
-import { getLatestMigrationForEachVM } from '@virtualmachines/utils';
+import { getLatestMigrationForEachVM } from '@virtualmachines/utils/utils';
 
 import { type UseTreeViewDataResources } from '../types/types';
 import { isHardInventoryError } from '../utils/isHardInventoryError';

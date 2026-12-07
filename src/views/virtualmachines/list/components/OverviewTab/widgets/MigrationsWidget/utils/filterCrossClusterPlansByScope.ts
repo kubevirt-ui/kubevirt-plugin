@@ -3,7 +3,7 @@ import {
   getSourceProviderName,
   getTargetProviderName,
 } from '@kubevirt-utils/resources/plan/selectors';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getClusterFromProvider } from '@multicluster/components/CrossClusterMigration/providerUtils';
 
 const getPlanClusterNames = (plan: V1beta1Plan): string[] => {

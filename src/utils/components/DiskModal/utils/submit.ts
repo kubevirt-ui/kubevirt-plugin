@@ -1,15 +1,15 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { TELEMETRY_HOTPLUG_OPERATION } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
+import { TELEMETRY_HOTPLUG_OPERATION } from '@kubevirt-utils/extensions/telemetry/utils/telemetry-event-constants';
 import {
   logVMDiskAttached,
   logVMDiskHotplug,
 } from '@kubevirt-utils/extensions/telemetry/vm-storage';
 import { PersistentVolumeClaimModel } from '@kubevirt-utils/models';
-import { getBootDisk } from '@kubevirt-utils/resources/vm';
+import { getBootDisk } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { ensurePath, generateUploadDiskName, isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import { getDataVolumeTemplateSize } from '../components/utils/selectors';
 import { reorderBootDisk } from './bootDiskUtils';

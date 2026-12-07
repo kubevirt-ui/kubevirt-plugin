@@ -1,6 +1,6 @@
 import partition from 'lodash/partition';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 type ItemsToSort = {
   id: string;

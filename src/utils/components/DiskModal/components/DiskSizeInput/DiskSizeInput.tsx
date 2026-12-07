@@ -3,7 +3,7 @@ import { useFormContext } from 'react-hook-form';
 
 import { type IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import CapacityInput from '../../../CapacityInput/CapacityInput';
 import { type V1DiskFormState } from '../../utils/types';

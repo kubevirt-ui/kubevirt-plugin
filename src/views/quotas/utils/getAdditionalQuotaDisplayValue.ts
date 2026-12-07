@@ -2,7 +2,7 @@ import { type TFunction } from 'i18next';
 
 import { type ApplicationAwareQuota } from '@kubevirt-utils/resources/quotas/types';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { getAdditionalResourceKeys, getResourceLabel, getStatus } from './utils';
 

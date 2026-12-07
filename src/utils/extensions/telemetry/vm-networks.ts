@@ -1,5 +1,5 @@
 import { type ClusterUserDefinedNetworkKind } from '@kubevirt-utils/resources/udn/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { DEFAULT_MTU, ProjectMappingOption } from '../../../views/vmnetworks/form/constants';
 import { logEventWithName } from './telemetry';
@@ -8,7 +8,7 @@ import {
   VM_NETWORK_MTU_CHANGED,
   VM_NETWORK_VLAN_ENABLED,
 } from './utils/constants';
-import { TELEMETRY_PROJECT_MAPPING_METHOD } from './utils/property-constants';
+import { TELEMETRY_PROJECT_MAPPING_METHOD } from './utils/telemetry-event-constants';
 
 const projectMappingMethodMap: Record<ProjectMappingOption, string> = {
   [ProjectMappingOption.AllProjects]: TELEMETRY_PROJECT_MAPPING_METHOD.ALL_PROJECTS,

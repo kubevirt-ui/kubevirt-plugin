@@ -8,7 +8,10 @@ import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 
-import { SELF_VALIDATION_RESULTS_FILE_KEY, SELF_VALIDATION_RESULTS_URL_KEY } from './constants';
+import {
+  SELF_VALIDATION_RESULTS_FILE_KEY,
+  SELF_VALIDATION_RESULTS_URL_KEY,
+} from './checkupConfigConstants';
 import { getDefaultErrorMessage, getDetailedResultsData } from './downloadResultsParse';
 import { checkHealthEndpoint } from './downloadResultsPoll';
 

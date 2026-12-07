@@ -6,7 +6,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { getNoDataAvailableMessage } from '@kubevirt-utils/utils/utils';
 import useManagedClusterConsoleURLs from '@multicluster/hooks/useManagedClusterConsoleURLs';
-import { buildSpokeConsoleUrl } from '@multicluster/urls';
+import { buildSpokeConsoleUrl } from '@multicluster/urls/vmUrls';
 import { Skeleton } from '@patternfly/react-core';
 
 import useCanListNodes from '../../../../hooks/useCanListNodes';
