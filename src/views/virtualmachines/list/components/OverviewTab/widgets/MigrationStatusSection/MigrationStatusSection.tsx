@@ -97,7 +97,7 @@ const MigrationStatusSection: FC<OverviewSectionData> = ({
   }, [activeNamespace, clusterVersion, clusterVersionSettled, isSpokeCluster, spokeConsoleURL]);
 
   if (isMultiClusterLevel) {
-    return <MultiClusterMigrationStatusSection title={title} />;
+    return <MultiClusterMigrationStatusSection cluster={cluster} title={title} />;
   }
 
   if (!permissionsLoaded || !hasAnyMigrationAccess) {
