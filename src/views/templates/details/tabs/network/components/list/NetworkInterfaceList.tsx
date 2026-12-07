@@ -5,10 +5,13 @@ import KubevirtFilterToolbar from '@kubevirt-utils/components/KubevirtFilterTool
 import KubevirtTable from '@kubevirt-utils/components/KubevirtTable/KubevirtTable';
 import useKubevirtDataViewFilters from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/useKubevirtDataViewFilters';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import type { Template } from '@kubevirt-utils/resources/template';
-import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template';
-import { getInterfaces, getNetworks } from '@kubevirt-utils/resources/vm';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { getNetworkInterfaceRowData } from '@kubevirt-utils/resources/vm/utils/network/rowData';
+import {
+  getInterfaces,
+  getNetworks,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 
 import useNetworkRowFilters from '../../hooks/useNetworkRowFilters';
 import type { TemplateNetworkCallbacks } from './templateNetworkInterfaceDefinition';

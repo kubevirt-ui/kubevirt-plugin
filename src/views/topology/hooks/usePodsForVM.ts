@@ -10,7 +10,7 @@ import {
 import { useDebounceCallback } from '@kubevirt-utils/hooks/useDebounceCallback';
 import useDeepCompareMemoize from '@kubevirt-utils/hooks/useDeepCompareMemoize/useDeepCompareMemoize';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getVMIPod } from '@kubevirt-utils/resources/vmi';
+import { getVMIPod } from '@kubevirt-utils/resources/vmi/utils/pod';
 import {
   type ExtPodKind,
   getGroupVersionKindForModel,
@@ -20,7 +20,7 @@ import {
   useK8sWatchResources,
 } from '@openshift-console/dynamic-plugin-sdk';
 
-import { getReplicationControllersForResource } from '../utils/resource-utils';
+import { getReplicationControllersForResource } from '../utils/replicationControllerItems';
 
 type WatchedResourceResult<T extends K8sResourceCommon = K8sResourceCommon> = {
   data: T[];

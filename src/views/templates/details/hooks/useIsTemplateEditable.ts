@@ -1,6 +1,7 @@
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import type { Template } from '@kubevirt-utils/resources/template';
-import { getTemplateModel, isOpenShiftTemplate } from '@kubevirt-utils/resources/template';
+import { getTemplateModel } from '@kubevirt-utils/resources/template/utils/helpers';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
+import { isOpenShiftTemplate } from '@kubevirt-utils/resources/template/utils/types';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { useFleetAccessReview } from '@stolostron/multicluster-sdk';
 

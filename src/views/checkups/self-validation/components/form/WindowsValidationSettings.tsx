@@ -5,7 +5,7 @@ import ExternalLink from '@kubevirt-utils/components/ExternalLink/ExternalLink';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { HelperText, HelperTextItem, Stack, StackItem } from '@patternfly/react-core';
 
-import { WINDOWS_GOLDEN_IMAGE_MANIFEST_URL } from '../../utils/constants';
+import { WINDOWS_GOLDEN_IMAGE_MANIFEST_URL } from '../../utils/checkupConfigConstants';
 import WindowsDownloadUrlField from './components/WindowsDownloadUrlField';
 import WindowsEulaCheckbox from './components/WindowsEulaCheckbox';
 import WindowsTestingSwitch from './components/WindowsTestingSwitch';

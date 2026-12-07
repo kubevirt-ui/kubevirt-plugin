@@ -8,7 +8,7 @@ import {
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getVMStorageClasses } from '@kubevirt-utils/resources/vm/utils/getVMStorageClasses';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 import type { PVCMapper } from '@virtualmachines/utils/mappers';
 
 const useStorageClassFilter = (

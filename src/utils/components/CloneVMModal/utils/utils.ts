@@ -6,8 +6,8 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { createVMNameSchema } from '@kubevirt-utils/utils/createVMNameSchema';
+import { truncateToK8sName } from '@kubevirt-utils/utils/nameGenerators';
 import { isVM } from '@kubevirt-utils/utils/typeGuards';
-import { truncateToK8sName } from '@kubevirt-utils/utils/utils';
 import * as yup from '@kubevirt-utils/yup';
 
 import { type CloneVMModalFormValues } from '../types/types';

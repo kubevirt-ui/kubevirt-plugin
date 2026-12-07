@@ -5,7 +5,7 @@ import useIsAllClustersPage from '@multicluster/hooks/useIsAllClustersPage';
 import { type K8sVerb } from '@openshift-console/dynamic-plugin-sdk';
 import { useFleetAccessReview } from '@stolostron/multicluster-sdk';
 
-import { type VMCallbacks } from '../virtualMachinesDefinition';
+import type { VMCallbacks } from '../vmColumnTypes';
 
 import { type PVCMapper, type VMIMapper, type VMIMMapper } from '../../utils/mappers';
 import useVirtualMachineListColumnUtils from './useVirtualMachineListColumnUtils';

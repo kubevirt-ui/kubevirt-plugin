@@ -1,7 +1,7 @@
 import { type TFunction } from 'i18next';
 
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { OS_NAME_LABELS } from '@kubevirt-utils/resources/template';
+import { OS_NAME_LABELS } from '@kubevirt-utils/resources/template/utils/constants';
 import { getOSLabel } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
 
 import { getOSFilter } from '../getOSFilter';

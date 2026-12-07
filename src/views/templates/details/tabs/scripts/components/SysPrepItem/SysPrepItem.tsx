@@ -7,8 +7,9 @@ import { SysprepDescription } from '@kubevirt-utils/components/SysprepModal/Sysp
 import { SysprepModal } from '@kubevirt-utils/components/SysprepModal/SysprepModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getTemplateVirtualMachineObject, type Template } from '@kubevirt-utils/resources/template';
-import { getVolumes } from '@kubevirt-utils/resources/vm';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
+import { getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Button, ButtonVariant, Flex, FlexItem, Title } from '@patternfly/react-core';
 import { PencilAltIcon } from '@patternfly/react-icons';

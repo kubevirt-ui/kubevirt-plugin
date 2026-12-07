@@ -4,14 +4,16 @@ import { useWatch } from 'react-hook-form';
 import { type V1Template } from '@kubevirt-ui-ext/kubevirt-api/console';
 import {
   createTemplateDraft,
-  getParameters,
-  isVirtualMachineTemplate,
-  processOpenShiftTemplate,
+  generateParamsWithPrettyName,
   replaceTemplateParameters,
+} from '@kubevirt-utils/resources/template/utils/helpers';
+import { processOpenShiftTemplate } from '@kubevirt-utils/resources/template/utils/processOpenShiftTemplate';
+import { getParameters } from '@kubevirt-utils/resources/template/utils/selectors';
+import {
+  isVirtualMachineTemplate,
   type Template,
-} from '@kubevirt-utils/resources/template';
-import { generateParamsWithPrettyName } from '@kubevirt-utils/resources/template/utils/helpers';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+} from '@kubevirt-utils/resources/template/utils/types';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 
 const useVMTemplateGeneratedParams = (

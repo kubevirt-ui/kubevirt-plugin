@@ -8,7 +8,7 @@ import {
 } from '@kubevirt-utils/resources/vmi/utils/selectors';
 import { getMigrationPhase } from '@kubevirt-utils/resources/vmim/selectors';
 import { vmimStatuses } from '@kubevirt-utils/resources/vmim/statuses';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import {
   MIGRATION_SOURCE_FILTER_ID,

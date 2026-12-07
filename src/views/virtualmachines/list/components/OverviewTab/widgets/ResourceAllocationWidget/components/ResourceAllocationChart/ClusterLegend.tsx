@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import type { ClusterChartSeries } from '../../hooks/useTopClustersChartData';
+import type { ClusterChartSeries } from '../../utils/topClustersChartUtils';
 
 import './ClusterLegend.scss';
 

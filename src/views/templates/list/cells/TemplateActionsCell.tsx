@@ -1,10 +1,10 @@
 import type { FC } from 'react';
 
-import type { TemplateOrRequest } from '@kubevirt-utils/resources/template';
+import type { TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
 import {
   isVirtualMachineTemplate,
   isVirtualMachineTemplateRequest,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/types';
 
 import VirtualMachineTemplatesActions from '../../actions/VirtualMachineTemplatesActions';
 import VirtualMachineTemplateActions from '../../components/VirtualMachineTemplate/VirtualMachineTemplateActions';

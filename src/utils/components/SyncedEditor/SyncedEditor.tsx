@@ -1,11 +1,9 @@
 import { type ComponentType, type FC, useState } from 'react';
 import isEqual from 'lodash/isEqual';
 
-import {
-  logEditorViewSwitched,
-  TELEMETRY_EDITOR_VIEW_SWITCH,
-} from '@kubevirt-utils/extensions/telemetry';
+import { TELEMETRY_EDITOR_VIEW_SWITCH } from '@kubevirt-utils/extensions/telemetry/utils/telemetry-event-constants';
 import { type ResourceTypeTelemetry } from '@kubevirt-utils/extensions/telemetry/utils/types';
+import { logEditorViewSwitched } from '@kubevirt-utils/extensions/telemetry/yaml-vs-ui';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { asyncYAMLToJS, safeJSToYAML } from '@kubevirt-utils/utils/yaml';
 import { type K8sResourceKind } from '@openshift-console/dynamic-plugin-sdk';

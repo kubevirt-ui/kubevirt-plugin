@@ -1,6 +1,6 @@
 import type { CAPACITY_UNITS } from '@kubevirt-utils/components/CapacityInput/utils';
 import type { NumberOperator } from '@kubevirt-utils/utils/constants';
-import type { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import type { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import type { GuestAgentStatus, HWDeviceKind, SchedulingKind } from './constants';
 

@@ -4,7 +4,7 @@ import { Trans } from 'react-i18next';
 import HelpTextIcon from '@kubevirt-utils/components/HelpTextIcon/HelpTextIcon';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import PopoverContentWithLightspeedButton from '@lightspeed/components/PopoverContentWithLightspeedButton/PopoverContentWithLightspeedButton';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { Button, ButtonVariant } from '@patternfly/react-core';
 
 import { REDHAT_CONSOLE_URL } from '../../utils/constants';

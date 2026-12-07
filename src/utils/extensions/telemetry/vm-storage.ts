@@ -1,5 +1,5 @@
 import { type V1VirtualMachine, type V1Volume } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getVolumes } from '@kubevirt-utils/resources/vm';
+import { getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 
 import { eventMonitor, getTelemetryErrorMessage } from './telemetry';
 import {
@@ -16,7 +16,7 @@ import {
   TELEMETRY_DISK_TYPE,
   TELEMETRY_HOTPLUG_OPERATION,
   TELEMETRY_VM_STATE,
-} from './utils/property-constants';
+} from './utils/telemetry-event-constants';
 import { type HotplugOperationTelemetry, type SnapshotStatusTelemetry } from './utils/types';
 
 const getDiskTypes = (volumes: V1Volume[]): string[] =>

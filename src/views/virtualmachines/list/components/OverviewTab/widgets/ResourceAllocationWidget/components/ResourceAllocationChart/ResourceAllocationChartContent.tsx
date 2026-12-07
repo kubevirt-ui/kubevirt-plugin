@@ -16,8 +16,8 @@ import chart_color_black_200 from '@patternfly/react-tokens/dist/esm/chart_color
 import chart_color_blue_300 from '@patternfly/react-tokens/dist/esm/chart_color_blue_300';
 
 import { CHART_FONT_SIZE, CHART_LINE_STROKE_WIDTH } from '../../../shared/chartConstants';
-import { type ClusterChartSeries } from '../../hooks/useTopClustersChartData';
 import { RESOURCE_CHART_PADDING } from '../../utils/constants';
+import type { ClusterChartSeries } from '../../utils/topClustersChartUtils';
 import DashedChartLines from './DashedChartLines';
 import SwatchTooltip from './SwatchTooltip';
 

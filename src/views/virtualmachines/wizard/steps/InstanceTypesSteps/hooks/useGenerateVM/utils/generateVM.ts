@@ -13,9 +13,13 @@ import { type AutoAppliedLabel } from '@kubevirt-utils/hooks/useAutoAppliedLabel
 import { type RHELAutomaticSubscriptionData } from '@kubevirt-utils/hooks/useRHELAutomaticSubscription/utils/types';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import { getLabel, getLabels } from '@kubevirt-utils/resources/shared/metadata';
-import { OS_NAME_TYPES, OS_NAME_TYPES_NOT_SUPPORTED } from '@kubevirt-utils/resources/template';
+import {
+  OS_NAME_TYPES,
+  OS_NAME_TYPES_NOT_SUPPORTED,
+} from '@kubevirt-utils/resources/template/utils/constants';
 import { OS_WINDOWS_PREFIX } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
-import { getRandomChars, isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { getRandomChars } from '@kubevirt-utils/utils/nameGenerators';
 import { AutomaticSubscriptionTypeEnum } from '@settings/tabs/ClusterTab/components/GuestManagmentSection/AutomaticSubscriptionRHELGuests/components/AutomaticSubscriptionType/utils/utils';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
 

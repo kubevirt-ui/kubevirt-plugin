@@ -4,7 +4,6 @@ import {
   type V1Network,
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getDisks, getInterfaces, getNetworks } from '@kubevirt-utils/resources/vm';
 import {
   PASST_BINDING_NAME,
   POD_NETWORK,
@@ -19,8 +18,13 @@ import {
   isPodNetwork,
 } from '@kubevirt-utils/resources/vm/utils/network/selectors';
 import { type NetworkInterfaceState } from '@kubevirt-utils/resources/vm/utils/network/types';
+import {
+  getDisks,
+  getInterfaces,
+  getNetworks,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { ABSENT } from '@virtualmachines/details/tabs/configuration/network/utils/constants';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 export const hasExplicitlyDefinedPodNetwork = (vm: V1VirtualMachine): boolean =>
   getNetworks(vm)?.some(isPodNetwork);

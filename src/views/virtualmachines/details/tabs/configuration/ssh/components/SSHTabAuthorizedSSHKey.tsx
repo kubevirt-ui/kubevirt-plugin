@@ -10,7 +10,7 @@ import VMSSHSecretModal from '@kubevirt-utils/components/VMSSHSecretModal/VMSSHS
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useKubevirtUserSettings from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettings';
 import { USER_SETTINGS_KEYS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
-import { getVMSSHSecretName } from '@kubevirt-utils/resources/vm';
+import { getVMSSHSecretName } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { updateVM } from '@kubevirt-utils/resources/vm/utils/update';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Stack } from '@patternfly/react-core';

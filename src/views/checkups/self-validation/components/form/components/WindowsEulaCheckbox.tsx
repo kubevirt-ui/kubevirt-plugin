@@ -5,7 +5,7 @@ import ExternalLink from '@kubevirt-utils/components/ExternalLink/ExternalLink';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { Checkbox, StackItem } from '@patternfly/react-core';
 
-import { WINDOWS_EULA_URL } from '../../../utils/constants';
+import { WINDOWS_EULA_URL } from '../../../utils/checkupConfigConstants';
 
 type WindowsEulaCheckboxProps = {
   isEulaConfirmed: boolean;

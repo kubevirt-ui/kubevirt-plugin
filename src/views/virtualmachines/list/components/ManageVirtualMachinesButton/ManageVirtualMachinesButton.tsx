@@ -2,7 +2,7 @@ import { type FC, useMemo } from 'react';
 import { useNavigate } from 'react-router';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getVMListPath } from '@kubevirt-utils/resources/vm';
+import { getVMListPath } from '@kubevirt-utils/resources/vm/utils/utils';
 import useActiveClusterParam from '@multicluster/hooks/useActiveClusterParam';
 import { useActiveNamespace } from '@openshift-console/dynamic-plugin-sdk';
 import { Button, ButtonVariant } from '@patternfly/react-core';

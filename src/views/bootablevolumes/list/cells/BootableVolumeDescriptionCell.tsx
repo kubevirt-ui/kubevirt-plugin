@@ -1,6 +1,6 @@
 import { type FC } from 'react';
 
-import { ANNOTATIONS } from '@kubevirt-utils/resources/template';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { TableText, WrapModifier } from '@patternfly/react-table';
 

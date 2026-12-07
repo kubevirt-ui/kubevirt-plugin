@@ -6,7 +6,7 @@ import { REGISTRY_SOURCE_EXAMPLE_HELPER_TEXT } from '@kubevirt-utils/components/
 import { formatRegistryURL } from '@kubevirt-utils/components/AddBootableVolumeModal/utils';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getFieldValidationState } from '@kubevirt-utils/utils/getFieldValidationState';
-import { removeAllWhitespace } from '@kubevirt-utils/utils/utils';
+import { removeAllWhitespace } from '@kubevirt-utils/utils/nameGenerators';
 
 import { useBootableVolumeWizardForm } from '../../../form/BootableVolumeWizardFormProvider';
 import RegistrySchedulingFields from './RegistrySchedulingFields';

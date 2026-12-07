@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 import DedicatedResourcesModal from '@kubevirt-utils/components/DedicatedResourcesModal/DedicatedResourcesModal';
 import EvictionStrategyModal from '@kubevirt-utils/components/EvictionStrategy/EvictionStrategyModal';
 import HardwareDevicesHeadlessModeModal from '@kubevirt-utils/components/HardwareDevices/modal/HardwareDevicesHeadlessModeModal';
@@ -5,8 +6,11 @@ import HardwareDevicesModal from '@kubevirt-utils/components/HardwareDevices/mod
 import { HARDWARE_DEVICE_TYPE } from '@kubevirt-utils/components/HardwareDevices/utils/constants';
 import StartPauseModal from '@kubevirt-utils/components/StartPauseModal/StartPauseModal';
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
-import { getGPUDevices, getHostDevices } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import {
+  getGPUDevices,
+  getHostDevices,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { type PendingChange } from '../../utils/types';
 import { type PendingChangeContext } from './types';
@@ -150,7 +154,6 @@ export const getHardwarePendingChanges = ({
   {
     ...createProps(VirtualMachineDetailsTab.Details),
     hasPendingChange: modifiedGuestSystemAccessLog,
-    // eslint-disable-next-line max-lines
     label: t('Guest system log access'),
   },
 ];

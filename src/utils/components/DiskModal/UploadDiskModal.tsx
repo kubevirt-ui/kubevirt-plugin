@@ -15,7 +15,7 @@ import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata
 import { getErrorMessage } from '@kubevirt-utils/utils/errorUtils';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import TabModal from '../TabModal/TabModal';
 import AdvancedSettings from './components/AdvancedSettings/AdvancedSettings';

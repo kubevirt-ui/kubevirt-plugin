@@ -6,10 +6,10 @@ import {
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { getInstanceTypeCPU } from '@kubevirt-utils/resources/instancetype/selectors';
-import { vCPUCount } from '@kubevirt-utils/resources/template';
-import { getCPU } from '@kubevirt-utils/resources/vm';
+import { vCPUCount } from '@kubevirt-utils/resources/template/utils/flavor';
+import { getCPU } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { numberOperatorInfo } from '@kubevirt-utils/utils/constants';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 import {
   getInstanceTypeFromMapper,
   getVMIFromMapper,

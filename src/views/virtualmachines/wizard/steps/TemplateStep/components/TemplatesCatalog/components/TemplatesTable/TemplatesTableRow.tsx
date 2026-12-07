@@ -6,16 +6,14 @@ import ArchitectureLabel from '@kubevirt-utils/components/ArchitectureLabel/Arch
 import TemplateCPUMemoryDisplay from '@kubevirt-utils/components/TemplateCPUMemoryDisplay/TemplateCPUMemoryDisplay';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getAnnotation, getName, getUID } from '@kubevirt-utils/resources/shared/metadata';
-import {
-  ANNOTATIONS,
-  getTemplateCategoryDisplay,
-  getTemplateName,
-  type Template,
-} from '@kubevirt-utils/resources/template';
 import { getTemplateBootSourceType } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
+import { getTemplateCategoryDisplay } from '@kubevirt-utils/resources/template/utils/getTemplateCategoryDisplay';
+import { getTemplateName } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { getVMBootSourceLabel } from '@kubevirt-utils/resources/vm/utils/source';
 import { ARCHITECTURE_ID, getArchitecture } from '@kubevirt-utils/utils/architecture';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Content, ContentVariants, Flex, FlexItem, Label } from '@patternfly/react-core';
 import { Tr } from '@patternfly/react-table';
 import { getTemplateOSIcon } from '@virtualmachines/wizard/utils/os-icons/os-icons';

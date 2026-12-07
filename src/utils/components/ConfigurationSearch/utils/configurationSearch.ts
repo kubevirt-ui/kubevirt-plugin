@@ -1,4 +1,4 @@
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { type SearchItemWithTab } from '../types';
 

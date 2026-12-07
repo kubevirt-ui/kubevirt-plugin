@@ -12,7 +12,7 @@ import {
 import { getDiskDrive } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
 import { FormGroup, SelectOption } from '@patternfly/react-core';
 
-import { getSourceFromVolume } from '../../utils/helpers';
+import { getSourceFromVolume } from '../../utils/diskValidation';
 import { InterfaceTypes, SourceTypes, type V1DiskFormState } from '../../utils/types';
 import { getDiskTypeHelperText } from '../DiskInterfaceSelect/utils/util';
 import { DISKTYPE_SELECT_FIELDID } from '../utils/constants';

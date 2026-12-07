@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import type { Template } from '@kubevirt-utils/resources/template';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 
 import InlineFilterSelect from '../FilterSelect/InlineFilterSelect';
 import useTemplateOptions from './hooks/useTemplateOptions';

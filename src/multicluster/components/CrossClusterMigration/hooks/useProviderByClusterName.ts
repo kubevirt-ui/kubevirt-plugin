@@ -1,6 +1,6 @@
 import { type V1beta1Provider } from '@forklift-ui/types';
 
-import { getProviderByClusterName } from '../utils';
+import { getProviderByClusterName } from '../providerUtils';
 
 import useProviders from './useProviders';
 

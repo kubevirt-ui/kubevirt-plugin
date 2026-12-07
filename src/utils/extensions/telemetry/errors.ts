@@ -1,7 +1,7 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
-import { eventMonitor } from './telemetry';
+import { eventMonitor } from './eventMonitor';
 import {
   ERROR_RESOLUTION_ACTION,
   ERROR_RESOLUTION_MEASURED,

@@ -16,7 +16,7 @@ import {
   Skeleton,
   TextInput,
 } from '@patternfly/react-core';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import useSaveAsTemplateModal from './useSaveAsTemplateModal';
 

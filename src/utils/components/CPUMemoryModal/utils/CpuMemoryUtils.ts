@@ -1,7 +1,7 @@
 import { produce } from 'immer';
 
 import { type V1CPU, type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getDomain } from '@kubevirt-utils/resources/vm';
+import { getDomain } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { BinaryUnit, type QuantityUnit } from '@kubevirt-utils/utils/unitConstants';
 import { ensurePath, isEmpty } from '@kubevirt-utils/utils/utils';
 

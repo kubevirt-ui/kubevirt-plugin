@@ -1,15 +1,15 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type NetworkAttachmentDefinitionKind } from '@kubevirt-utils/resources/nad/types';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getNetworks } from '@kubevirt-utils/resources/vm';
+import { getNetworks } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 
 import {
   getNadFullName,
   isNadFullName,
   isNADUsedInVM,
   isOvnOverlayNad,
-  isPodNetworkName,
-} from '../../utils/helpers';
+} from '../../utils/nadHelpers';
+import { isPodNetworkName } from '../../utils/networkInterfaceHelpers';
 import type {
   FilterNADsForSelectArgs,
   GetSelectTypeaheadKeyArgs,

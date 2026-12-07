@@ -6,7 +6,7 @@ import debounce from 'lodash/debounce';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import FormGroupHelperText from '@kubevirt-utils/components/FormGroupHelperText/FormGroupHelperText';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getDisks } from '@kubevirt-utils/resources/vm';
+import { getDisks } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { getDNS1123LabelError, getFieldRequiredMessage } from '@kubevirt-utils/utils/validation';
 import { FormGroup, TextInput, ValidatedOptions } from '@patternfly/react-core';
 

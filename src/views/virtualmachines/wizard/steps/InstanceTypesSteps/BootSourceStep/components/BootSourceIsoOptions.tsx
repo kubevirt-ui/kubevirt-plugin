@@ -3,7 +3,7 @@ import { useWatch } from 'react-hook-form';
 
 import ThisIsAnIsoFileCheckbox from '@kubevirt-utils/components/ThisIsAnIsoFileCheckbox/ThisIsAnIsoFileCheckbox';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Stack, StackItem } from '@patternfly/react-core';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 

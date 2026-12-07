@@ -9,7 +9,7 @@ import {
 } from '@kubevirt-utils/components/AddBootableVolumeModal/utils';
 import { isBootableVolumeISO } from '@kubevirt-utils/resources/bootableresources/isoHelpers';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 export const showBootableVolumeImportStartedToast = (
   created: V1beta1DataSource[],

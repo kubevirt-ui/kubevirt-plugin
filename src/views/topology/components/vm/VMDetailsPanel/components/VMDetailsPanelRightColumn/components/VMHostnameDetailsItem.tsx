@@ -9,8 +9,8 @@ import HostnameModal from '@kubevirt-utils/components/HostnameModal/HostnameModa
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getHostname } from '@kubevirt-utils/resources/vm';
-import { updatedHostname } from '@virtualmachines/details/tabs/configuration/details/utils/utils';
+import { getHostname } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { updatedHostname } from '@virtualmachines/details/tabs/configuration/details/utils/vmUpdateUtils';
 
 import '../../../TopologyVMDetailsPanel.scss';
 

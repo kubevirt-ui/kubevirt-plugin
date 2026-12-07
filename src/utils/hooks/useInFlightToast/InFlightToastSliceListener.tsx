@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import { useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router';
 
-import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
+import { default as useKubevirtToast } from '@kubevirt-utils/hooks/useKubevirtToast/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 
 import { useInFlightToastStore } from './inFlightToastStore';

@@ -5,11 +5,11 @@ import { modelToGroupVersionKind, ProjectModel } from '@kubevirt-ui-ext/kubevirt
 import ErrorAlert from '@kubevirt-utils/components/ErrorAlert/ErrorAlert';
 import InlineFilterSelect from '@kubevirt-utils/components/FilterSelect/InlineFilterSelect';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
-import { shouldCopySshSecretFromProject } from '@kubevirt-utils/components/SSHSecretModal/utils/utils';
+import { shouldCopySshSecretFromProject } from '@kubevirt-utils/components/SSHSecretModal/utils/sshSecretHelpers';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
 import useProjects from '@kubevirt-utils/hooks/useProjects';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Alert, Bullseye, FormGroup, Grid, GridItem } from '@patternfly/react-core';
 
 import useSecretsData from '../../hooks/useSecretsData';

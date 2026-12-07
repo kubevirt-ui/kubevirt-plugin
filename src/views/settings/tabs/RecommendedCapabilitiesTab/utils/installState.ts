@@ -5,7 +5,7 @@ import {
   ClusterServiceVersionPhase,
   type SubscriptionKind,
 } from '@kubevirt-utils/types/olm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import {
   type CapabilityFeature,

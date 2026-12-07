@@ -1,6 +1,6 @@
 import { type KubevirtFilterState } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 
-import { eventMonitor } from './telemetry';
+import { eventMonitor } from './eventMonitor';
 import {
   EXTERNAL_MONITORING_NAVIGATION,
   VM_ADVANCED_SEARCH_MODAL_USED,

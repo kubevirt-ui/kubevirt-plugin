@@ -6,8 +6,8 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getInstanceTypeModelFromMatcher } from '@kubevirt-utils/resources/instancetype/helper';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getInstanceTypeMatcher } from '@kubevirt-utils/resources/vm';
 import useInstanceType from '@kubevirt-utils/resources/vm/hooks/useInstanceType';
+import { getInstanceTypeMatcher } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { ResourceLink } from '@openshift-console/dynamic-plugin-sdk';
 import { Skeleton } from '@patternfly/react-core';

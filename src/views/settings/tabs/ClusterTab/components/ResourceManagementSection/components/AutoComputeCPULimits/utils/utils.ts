@@ -1,6 +1,6 @@
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { buildFeatureGatePatches } from '@kubevirt-utils/resources/hyperconverged/featureGates';
 import { getHyperConvergedModelFromResource } from '@kubevirt-utils/resources/hyperconverged/model';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 
 import { AUTO_RESOURCE_LIMITS_FEATURE_GATE } from './constants';

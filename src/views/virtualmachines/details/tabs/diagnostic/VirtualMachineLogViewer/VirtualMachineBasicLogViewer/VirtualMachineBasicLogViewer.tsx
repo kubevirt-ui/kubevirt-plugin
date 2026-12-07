@@ -4,7 +4,7 @@ import { type V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kub
 import ExternalLink from '@kubevirt-utils/components/ExternalLink/ExternalLink';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Bullseye, Checkbox, Toolbar, ToolbarContent, ToolbarItem } from '@patternfly/react-core';
 import { LogViewer, LogViewerSearch } from '@patternfly/react-log-viewer';
 

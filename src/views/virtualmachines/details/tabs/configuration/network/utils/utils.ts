@@ -4,7 +4,6 @@ import {
   type V1VirtualMachineInstance,
   type V1VirtualMachineInstanceNetworkInterface,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getInterfaces } from '@kubevirt-utils/resources/vm';
 import { DEFAULT_NETWORK_INTERFACE } from '@kubevirt-utils/resources/vm/utils/constants';
 import { updateInterface } from '@kubevirt-utils/resources/vm/utils/network/patch';
 import {
@@ -15,10 +14,15 @@ import {
 } from '@kubevirt-utils/resources/vm/utils/network/selectors';
 import { NetworkInterfaceState } from '@kubevirt-utils/resources/vm/utils/network/types';
 import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
-import { getVMIInterfaces, getVMIStatusInterfaces } from '@kubevirt-utils/resources/vmi';
+import { getInterfaces } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import {
+  getVMIInterfaces,
+  getVMIStatusInterfaces,
+} from '@kubevirt-utils/resources/vmi/utils/selectors';
 import { isNetworkInterfaceState } from '@kubevirt-utils/utils/typeGuards';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
-import { isRunning, isStopped } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
+import { isStopped } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import { ABSENT } from './constants';
 

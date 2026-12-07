@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { type IoK8sApiCoreV1Node } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { modelToGroupVersionKind, NodeModel } from '@kubevirt-utils/models';
-import { getArchitecture } from '@kubevirt-utils/resources/vm/utils/selectors';
+import { getArchitecture } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 
 type UseComputeReadinessResult = {

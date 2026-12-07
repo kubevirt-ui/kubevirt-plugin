@@ -10,16 +10,16 @@ import DeleteModal from '@kubevirt-utils/components/DeleteModal/DeleteModal';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import DropdownToggle from '@kubevirt-utils/components/toggles/DropdownToggle';
 import KebabToggle from '@kubevirt-utils/components/toggles/KebabToggle';
-import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
+import { default as useKubevirtToast } from '@kubevirt-utils/hooks/useKubevirtToast/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getStorageCheckupURL } from '@kubevirt-utils/resources/checkups/urls';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { Dropdown, DropdownItem, DropdownList } from '@patternfly/react-core';
 
+import { getCheckupImageFromNewestJob } from '../../utils/checkupHelpers';
 import { CHECKUP_URLS } from '../../utils/constants';
 import { createCheckupRerunHandler } from '../../utils/createCheckupRerunHandler';
-import { getCheckupImageFromNewestJob } from '../../utils/utils';
-import { deleteStorageCheckup, rerunStorageCheckup } from '../utils/utils';
+import { deleteStorageCheckup, rerunStorageCheckup } from '../utils/storageCheckupOperations';
 
 type CheckupsStorageActionsProps = {
   configMap: IoK8sApiCoreV1ConfigMap;

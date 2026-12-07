@@ -6,11 +6,9 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { getInstanceTypeCPUMemoryDisplayText } from '@kubevirt-utils/resources/instancetype/selectors';
 import { type InstanceTypeUnion } from '@kubevirt-utils/resources/instancetype/types';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import {
-  findInstanceTypeForTemplate,
-  getTemplateVirtualMachineObject,
-  type Template,
-} from '@kubevirt-utils/resources/template';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import { findInstanceTypeForTemplate } from '@kubevirt-utils/resources/template/utils/templateInstanceType';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { getCluster } from '@multicluster/helpers/selectors';
 
 type UseTemplateInstanceTypeCPUMemoryReturn = {

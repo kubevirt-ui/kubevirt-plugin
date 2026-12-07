@@ -1,4 +1,4 @@
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 export enum VMQueries {
   CPU_USAGE = 'CPU_USAGE',

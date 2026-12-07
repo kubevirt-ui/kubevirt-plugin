@@ -1,6 +1,6 @@
 import { CAPACITY_UNITS } from '@kubevirt-utils/components/CapacityInput/utils';
 import { createCPUQueryValue, createMemoryQueryValue } from '@search/utils/query';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { MEMORY_VALUE_REGEX, SIGN_TO_OPERATOR } from '../constants';
 

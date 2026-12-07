@@ -9,8 +9,9 @@ import { SINGLE_CLUSTER_KEY } from '@kubevirt-utils/resources/constants';
 import { type InstanceTypeUnion } from '@kubevirt-utils/resources/instancetype/types';
 import { getClusterKey } from '@kubevirt-utils/resources/shared/maps';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getInstanceTypeMatcher, getVolumes } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { getInstanceTypeMatcher } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 export type VMIMapper = {
   mapper: {

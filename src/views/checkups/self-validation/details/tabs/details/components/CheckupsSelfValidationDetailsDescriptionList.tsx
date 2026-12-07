@@ -17,7 +17,7 @@ import { DescriptionList, Grid, GridItem } from '@patternfly/react-core';
 import ResultsStatus from '../ResultsStatus';
 
 import { STATUS_COMPLETION_TIME_STAMP, STATUS_START_TIME_STAMP } from '../../../../../utils/utils';
-import { type JobResults } from '../../../../utils';
+import type { JobResults } from '../../../../utils/constants';
 
 type CheckupsSelfValidationDetailsDescriptionListProps = {
   configMap: IoK8sApiCoreV1ConfigMap;

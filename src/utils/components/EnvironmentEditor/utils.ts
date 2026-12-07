@@ -1,5 +1,5 @@
 import { type V1VirtualMachine, type V1Volume } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
+import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 
 import { ENVIRONMENT_DISK_PREFIX, EnvironmentKind, type EnvironmentVariable } from './constants';
 

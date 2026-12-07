@@ -3,7 +3,7 @@ import type {
   V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 
-import { getChangedNICs } from '../utils/helpers';
+import { getChangedNICs } from '../utils/networkChanges';
 
 type TestData = {
   vm: V1VirtualMachine;

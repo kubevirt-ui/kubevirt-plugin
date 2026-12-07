@@ -1,6 +1,6 @@
 import { PlanModel } from '@forklift-ui/types';
 import { modelToGroupVersionKind } from '@kubevirt-utils/models';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { useK8sModel } from '@openshift-console/dynamic-plugin-sdk';
 
 const useIsMTVInstalled = (): [boolean, boolean] => {

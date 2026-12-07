@@ -7,7 +7,7 @@ import {
   claimPropertySetsToCapabilities,
   mergeProfileDerivedCapabilities,
   stripProfileDerivedCapabilities,
-} from '../../utils';
+} from '../../utils/storageProfileMapping';
 import { buildStorageProfileDerivedKey } from './utils';
 
 /**

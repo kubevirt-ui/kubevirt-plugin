@@ -1,7 +1,7 @@
 import { type FC } from 'react';
 
 import { useInFlightToastStore } from '@kubevirt-utils/hooks/useInFlightToast/inFlightToastStore';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import WatchedResourceToastListenerEntry from '../components/WatchedResourceToastListenerEntry';
 

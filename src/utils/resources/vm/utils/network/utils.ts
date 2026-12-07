@@ -4,13 +4,16 @@ import {
   type V1VirtualMachineInstance,
   type V1VirtualMachineInstanceNetworkInterface,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getInterfaces, getNetworks } from '@kubevirt-utils/resources/vm';
+import {
+  getInterfaces,
+  getNetworks,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import {
   getVMIInterfaces,
   getVMINetworks,
   getVMIStatusInterfaces,
 } from '@kubevirt-utils/resources/vmi/utils/selectors';
-import { sortByDirection, universalComparator } from '@kubevirt-utils/utils/utils';
+import { sortByDirection, universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 import { type SortByDirection } from '@patternfly/react-table';
 
 import { type NetworkPresentation } from './constants';

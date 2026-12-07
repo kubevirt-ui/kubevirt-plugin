@@ -8,7 +8,8 @@ import useNamespaceUDN from '@kubevirt-utils/resources/udn/hooks/useNamespaceUDN
 import { interfaceTypesProxy } from '@kubevirt-utils/resources/vm/utils/network/constants';
 import { FormGroup, Select, SelectOption } from '@patternfly/react-core';
 
-import { getPASSTSelectableOptions, isPodNetworkName } from '../../utils/helpers';
+import { getPASSTSelectableOptions } from '../../utils/nadHelpers';
+import { isPodNetworkName } from '../../utils/networkInterfaceHelpers';
 
 type NetworkInterfacePasstProps = {
   interfaceType: string;

@@ -3,13 +3,13 @@ import { useState } from 'react';
 
 import type { IoK8sApiRbacV1ClusterRoleBinding } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import useActiveNamespace from '@kubevirt-utils/hooks/useActiveNamespace';
-import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
+import { default as useKubevirtToast } from '@kubevirt-utils/hooks/useKubevirtToast/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 
 import CheckupsEmptyState from '../../components/CheckupsEmptyState/CheckupsEmptyState';
 import { CHECKUP_URLS } from '../../utils/constants';
-import { installOrRemoveCheckupsStoragePermissions } from '../utils/utils';
+import { installOrRemoveCheckupsStoragePermissions } from '../utils/storagePermissions';
 
 type CheckupsStorageListEmptyStateProps = {
   clusterRoleBinding: IoK8sApiRbacV1ClusterRoleBinding;

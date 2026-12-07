@@ -22,11 +22,11 @@ import {
   mapCreationMethodToTelemetry,
 } from '@kubevirt-utils/extensions/telemetry/vm-creation';
 import { logResourceCreated } from '@kubevirt-utils/extensions/telemetry/yaml-vs-ui';
-import type { Template } from '@kubevirt-utils/resources/template';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { createHeadlessService } from '@kubevirt-utils/utils/headless-service';
 import { getErrorMessage, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { getVMURL } from '@multicluster/urls';
+import { getVMURL } from '@multicluster/urls/vmUrls';
 import { VMCreationMethod } from '@virtualmachines/wizard/utils/constants';
 import {
   type GetClusterInitialValueParams,

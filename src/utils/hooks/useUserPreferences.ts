@@ -1,6 +1,6 @@
 import { VirtualMachinePreferenceModelGroupVersionKind } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1beta1VirtualMachinePreference } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { type Selector } from '@openshift-console/dynamic-plugin-sdk';
 

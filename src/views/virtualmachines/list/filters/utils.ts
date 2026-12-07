@@ -1,7 +1,7 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getArchitecture } from '@kubevirt-utils/resources/vm/utils/selectors';
+import { getArchitecture } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { numberOperatorInfo } from '@kubevirt-utils/utils/constants';
-import { universalComparator } from '@kubevirt-utils/utils/utils';
+import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 import { type VMIMapper } from '@virtualmachines/utils/mappers';
 
 export const getOperatorChipLabel = (value: string): string => {

@@ -1,5 +1,5 @@
 import { ClusterUserDefinedNetworkModel } from '@kubevirt-utils/models';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { useAccessReview } from '@openshift-console/dynamic-plugin-sdk';
 
 import usePhysicalNetworkOptions from './usePhysicalNetworkOptions';

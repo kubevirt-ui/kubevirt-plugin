@@ -1,7 +1,7 @@
 import { type TFunction } from 'i18next';
 
 import { NumberOperator, numberOperatorInfo } from '@kubevirt-utils/utils/constants';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { SEARCH_KEY_BADGES } from './searchKeyBadges';
 import { type SearchExample, type SearchKeyBadge, type ValueOption } from './types';

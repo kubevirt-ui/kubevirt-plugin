@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { useDataViewFilters } from '@patternfly/react-data-view';
 
 import { useKubevirtTranslation } from '../useKubevirtTranslation';

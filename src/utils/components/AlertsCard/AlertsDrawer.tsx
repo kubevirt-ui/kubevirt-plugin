@@ -6,7 +6,7 @@ import {
   type SimplifiedAlerts,
 } from '@kubevirt-utils/components/AlertsCard/utils/types';
 import { labelStatus, labelText } from '@kubevirt-utils/components/AlertsCard/utils/utils';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   Accordion,
   AccordionContent,

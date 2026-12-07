@@ -4,26 +4,28 @@ import { DataVolumeModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1VirtualMachine, type V1Volume } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import ConfirmActionMessage from '@kubevirt-utils/components/ConfirmActionMessage/ConfirmActionMessage';
 import { CONFIRM_ACTIONS } from '@kubevirt-utils/components/ConfirmActionMessage/constants';
-import {
-  getRemoveHotplugPromise,
-  produceVMDisks,
-} from '@kubevirt-utils/components/DiskModal/utils/helpers';
+import { getRemoveHotplugPromise } from '@kubevirt-utils/components/DiskModal/utils/hotplugHelpers';
+import { produceVMDisks } from '@kubevirt-utils/components/DiskModal/utils/vmProducers';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
-import { TELEMETRY_HOTPLUG_OPERATION } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
+import { TELEMETRY_HOTPLUG_OPERATION } from '@kubevirt-utils/extensions/telemetry/utils/telemetry-event-constants';
 import { logVMDiskHotplug } from '@kubevirt-utils/extensions/telemetry/vm-storage';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import {
   buildOwnerReference,
   compareOwnerReferences,
 } from '@kubevirt-utils/resources/shared/ownerReferences';
-import { getDataVolumeTemplates, getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
+import {
+  getDataVolumeTemplates,
+  getDisks,
+  getVolumes,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sUpdate } from '@multicluster/k8sRequests';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { ButtonVariant, Checkbox, Stack, StackItem } from '@patternfly/react-core';
 
-import { updateDisks } from '../../../details/utils/utils';
+import { updateDisks } from '../../../details/utils/vmDiskUtils';
 import useVolumeOwnedResource from './hooks/useVolumeOwnedResource';
 import { deleteOwnedVolumeResource } from './utils/deleteOwnedVolumeResource';
 

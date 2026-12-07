@@ -2,7 +2,7 @@ import { type FC } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import HidableTooltip from '@kubevirt-utils/components/HidableTooltip/HidableTooltip';
-import { isVSOCKEnabled } from '@kubevirt-utils/resources/vm';
+import { isVSOCKEnabled } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { Switch } from '@patternfly/react-core';
 
 type EnableVSOCKProps = {

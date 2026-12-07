@@ -10,6 +10,8 @@ import { useHubClusterName } from '@stolostron/multicluster-sdk';
 import type useCaExchange from '../hooks/useCaExchange';
 import TargetPlacementForm from './TargetPlacementForm';
 
+import './TargetStep.scss';
+
 type TargetStepProps = {
   advisorBaseURL: null | string;
   caExchange: ReturnType<typeof useCaExchange>;

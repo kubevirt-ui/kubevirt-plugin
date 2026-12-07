@@ -7,8 +7,8 @@ import type {
   OnSetFilters,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { type TemplateOrRequest } from '@kubevirt-utils/resources/template';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import type { TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Stack } from '@patternfly/react-core';
 import { TemplateFilterType } from '@templates/list/filters/types';
 

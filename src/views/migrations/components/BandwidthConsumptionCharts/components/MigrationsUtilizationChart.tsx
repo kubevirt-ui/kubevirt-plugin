@@ -3,7 +3,7 @@ import { type FC } from 'react';
 import { tickLabels } from '@kubevirt-utils/components/Charts/ChartLabels/styleOverrides';
 import useResponsiveCharts from '@kubevirt-utils/components/Charts/hooks/useResponsiveCharts';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Chart, ChartAxis, ChartLine, createContainer } from '@patternfly/react-charts/victory';
 import { HelperText, HelperTextItem } from '@patternfly/react-core';
 

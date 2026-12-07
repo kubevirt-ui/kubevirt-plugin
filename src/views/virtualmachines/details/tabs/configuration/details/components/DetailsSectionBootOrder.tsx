@@ -16,7 +16,7 @@ import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
-import { updateBootOrder } from '../utils/utils';
+import { updateBootOrder } from '../utils/vmPatchUtils';
 
 type DetailsSectionBootOrderProps = {
   canUpdateVM?: boolean;

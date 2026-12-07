@@ -8,7 +8,8 @@ import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getTemplateProviderName, getTemplateURL } from '@kubevirt-utils/resources/template';
+import { getTemplateProviderName } from '@kubevirt-utils/resources/template/utils/selectors';
+import { getTemplateURL } from '@kubevirt-utils/resources/template/utils/url';
 import { getOperatingSystemName } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useIsACMPage from '@multicluster/useIsACMPage';

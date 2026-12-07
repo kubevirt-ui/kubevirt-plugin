@@ -5,7 +5,7 @@ import {
   type V1beta1DataImportCron,
   type V1beta1DataSource,
 } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
-import { DATA_SOURCE_CRONJOB_LABEL } from '@kubevirt-utils/resources/template';
+import { DATA_SOURCE_CRONJOB_LABEL } from '@kubevirt-utils/resources/template/utils/constants';
 import { ensurePath, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { kubevirtK8sCreate, kubevirtK8sDelete, kubevirtK8sPatch } from '@multicluster/k8sRequests';
 

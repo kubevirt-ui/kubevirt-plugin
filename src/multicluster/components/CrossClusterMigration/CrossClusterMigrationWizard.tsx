@@ -13,7 +13,7 @@ import {
   getTargetProviderName,
 } from '@kubevirt-utils/resources/plan/selectors';
 import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import {
   Alert,
@@ -31,7 +31,8 @@ import useAdvisorRouteURL from './hooks/useAdvisorRouteURL';
 import useCaExchange from './hooks/useCaExchange';
 import useCrossClusterMigrationSubmit from './hooks/useCrossClusterMigrationSubmit';
 import useProxyCclmEligibility from './hooks/useProxyCclmEligibility';
-import { getClusterFromProvider, getInitialMigrationPlan } from './utils';
+import { getInitialMigrationPlan } from './migrationPlanUtils';
+import { getClusterFromProvider } from './providerUtils';
 
 import './CrossClusterMigration.scss';
 

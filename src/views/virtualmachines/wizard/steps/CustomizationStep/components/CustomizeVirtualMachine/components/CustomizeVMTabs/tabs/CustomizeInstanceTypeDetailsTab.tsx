@@ -11,7 +11,7 @@ import { useFeatures } from '@kubevirt-utils/hooks/useFeatures/useFeatures';
 import { getPreferredBootmode } from '@kubevirt-utils/resources/preference/helper';
 import usePreference from '@kubevirt-utils/resources/preference/hooks/usePreference';
 import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
-import { getDevices } from '@kubevirt-utils/resources/vm';
+import { getDevices } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { type K8sVerb, useAccessReview } from '@openshift-console/dynamic-plugin-sdk';
 import { Grid } from '@patternfly/react-core';
 import { isDeletionProtectionEnabled } from '@virtualmachines/details/tabs/configuration/details/components/DeletionProtection/utils/utils';

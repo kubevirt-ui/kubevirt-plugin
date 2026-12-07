@@ -10,7 +10,7 @@ import { isDeprecated } from '@kubevirt-utils/resources/bootableresources/helper
 import { isBootableVolumeISO } from '@kubevirt-utils/resources/bootableresources/isoHelpers';
 import type { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { OS_NAMES } from '@kubevirt-utils/resources/template';
+import { OS_NAMES } from '@kubevirt-utils/resources/template/utils/constants';
 import { getArchitecture } from '@kubevirt-utils/utils/architecture';
 import useIsACMPage from '@multicluster/useIsACMPage';
 

@@ -8,18 +8,18 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { ROOTDISK } from '@kubevirt-utils/constants/constants';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
+import { type TemplateBootSource } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
 import {
   BOOT_SOURCE,
   BOOT_SOURCE_LABELS,
   DATA_SOURCE_CRONJOB_LABEL,
-} from '@kubevirt-utils/resources/template';
-import { type TemplateBootSource } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
+} from '@kubevirt-utils/resources/template/utils/constants';
 import {
   getDataVolumeTemplates,
   getRootDataVolumeTemplateSpec,
-} from '@kubevirt-utils/resources/vm';
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 
-import { getBootDisk, getVolumes } from './selectors';
+import { getBootDisk, getVolumes } from './selectors/deviceSelectors';
 
 /**
  * A function to get the data source from a vm and its name and namespace

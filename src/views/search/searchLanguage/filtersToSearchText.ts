@@ -3,10 +3,10 @@ import {
   isExcludedValue,
   stripExclusionPrefix,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/utils';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { SEARCH_KEYS } from '@search/components/SearchDropdown/constants';
 import { FROM_PREFIX, TO_PREFIX } from '@search/utils/dateCreatedValues';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import {
   DATE_CREATED_FILTER_KEYS,

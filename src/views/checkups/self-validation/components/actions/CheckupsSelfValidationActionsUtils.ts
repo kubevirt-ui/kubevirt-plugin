@@ -1,6 +1,6 @@
 import { type IoK8sApiBatchV1Job } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 
-import { extractConfigMapName } from '../../../utils/utils';
+import { extractConfigMapName } from '../../../utils/checkupHelpers';
 
 export const SELF_VALIDATION_ACTION_MODE = {
   RERUN: 'rerun',

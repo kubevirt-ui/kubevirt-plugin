@@ -12,7 +12,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import usePasstFeatureFlag from '@kubevirt-utils/hooks/usePasstFeatureFlag';
 import useVMTemplateFeatureFlag from '@kubevirt-utils/hooks/useVMTemplateFeatureFlag/useVMTemplateFeatureFlag';
 import useIsHyperConvergedV1Available from '@kubevirt-utils/resources/hyperconverged/hooks/useIsHyperConvergedV1Available';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { PREVIEW_FEATURES_TAB_IDS } from '@settings/search/constants';
 
 import PasstPopoverContent from '../PasstPopoverContent';

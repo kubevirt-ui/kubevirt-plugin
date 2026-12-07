@@ -13,7 +13,7 @@ import { getConsoleBasePath } from '@kubevirt-utils/components/Consoles/utils/ut
 import WithPermissionTooltip from '@kubevirt-utils/components/WithPermissionTooltip/WithPermissionTooltip';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useK8sBaseAPIPath from '@multicluster/hooks/useK8sBaseAPIPath';
-import { getConsoleStandaloneURL } from '@multicluster/urls';
+import { getConsoleStandaloneURL } from '@multicluster/urls/vmUrls';
 import { Bullseye, Button, ButtonVariant, Spinner } from '@patternfly/react-core';
 import { ExternalLinkAltIcon } from '@patternfly/react-icons';
 

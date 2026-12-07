@@ -3,7 +3,7 @@ import { type TFunction } from 'i18next';
 import {
   ApplicationAwareClusterResourceQuotaModel,
   ApplicationAwareResourceQuotaModel,
-} from '@kubevirt-utils/models';
+} from '@kubevirt-utils/models/platformModels';
 import {
   type ApplicationAwareQuota,
   type ApplicationAwareResourceQuota,

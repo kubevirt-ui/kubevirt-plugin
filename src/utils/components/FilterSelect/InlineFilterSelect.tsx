@@ -7,7 +7,7 @@ import {
   useState,
 } from 'react';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   Divider,
   MenuSearch,

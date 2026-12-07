@@ -12,12 +12,6 @@ import {
   getPVCStorageClassName,
 } from '@kubevirt-utils/resources/bootableresources/selectors';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import {
-  getBootDisk,
-  getDataVolumeTemplates,
-  getDisks,
-  getVolumes,
-} from '@kubevirt-utils/resources/vm';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import {
   getDataVolumePVCStorageClassName,
@@ -37,6 +31,12 @@ import {
   getPrintableDiskInterface,
   getPVCClaimName,
 } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
+import {
+  getBootDisk,
+  getDataVolumeTemplates,
+  getDisks,
+  getVolumes,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { getHumanizedSize } from '@kubevirt-utils/utils/units';
 
 import { type DiskDevice, type SourceNameByPriority } from './types';

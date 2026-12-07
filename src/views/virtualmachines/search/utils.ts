@@ -1,4 +1,4 @@
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { resolveDateCreatedValue } from '@search/utils/dateCreatedValues';
 import type { AdvancedSearchFilter } from '@stolostron/multicluster-sdk';
 

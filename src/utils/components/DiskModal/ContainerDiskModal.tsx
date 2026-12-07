@@ -1,8 +1,8 @@
 import { type FC } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { isRunning } from '@virtualmachines/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import TabModal from '../TabModal/TabModal';
 import AdvancedSettings from './components/AdvancedSettings/AdvancedSettings';

@@ -1,5 +1,5 @@
 import { type KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getFilterDefinition } from '@search/searchLanguage/utils';
 
 import { type SearchKeyBadge } from '../../types';

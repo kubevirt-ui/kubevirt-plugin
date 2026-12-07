@@ -1,6 +1,6 @@
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 
-import type { VMCallbacks } from '../virtualMachinesDefinition';
+import type { VMCallbacks } from '../vmColumnTypes';
 
 export type VMCellProps = {
   row: V1VirtualMachine;

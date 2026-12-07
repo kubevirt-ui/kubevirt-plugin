@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { OPENSHIFT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { useCanListNamespaces } from '@kubevirt-utils/hooks/useCanListNamespaces';
 import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import { useHubClusterName } from '@stolostron/multicluster-sdk';

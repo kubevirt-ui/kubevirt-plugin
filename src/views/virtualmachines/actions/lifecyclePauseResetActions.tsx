@@ -7,11 +7,11 @@ import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/Mo
 import {
   VirtualMachineInstanceSubresourcesModel,
   VirtualMachineSubresourcesModel,
-} from '@kubevirt-utils/models';
+} from '@kubevirt-utils/models/consoleModels';
 import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 
-import { isRestoring, isRunning, isSnapshotting, printableVMStatus } from '../utils';
-
+import { isRunning } from '../utils/utils';
+import { isRestoring, isSnapshotting, printableVMStatus } from '../utils/virtualMachineStatuses';
 import { pauseVM, resetVM, restartVM, unpauseVM } from './actions';
 import ConfirmVMActionModal from './components/ConfirmVMActionModal/ConfirmVMActionModal';
 import { VM_ACTIONS } from './components/ConfirmVMActionModal/constants';

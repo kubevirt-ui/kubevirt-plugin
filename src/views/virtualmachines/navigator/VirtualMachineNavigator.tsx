@@ -8,7 +8,7 @@ import VMsTabOnboardingPopover from '@kubevirt-utils/components/OnboardingPopove
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { VirtualMachineModelRef } from '@kubevirt-utils/models';
 import { FLEET_VIRTUAL_MACHINES_PATH } from '@multicluster/constants';
-import { isACMPath } from '@multicluster/urls';
+import { isACMPath } from '@multicluster/urls/pathPredicates';
 import { Divider, Tab, Tabs, TabTitleText } from '@patternfly/react-core';
 import { useSignals } from '@preact/signals-react/runtime';
 import { SettingsClusterProvider } from '@settings/context/SettingsClusterContext';

@@ -1,11 +1,8 @@
 import { useMemo } from 'react';
 
 import useIsVMTemplateFeatureEnabled from '@kubevirt-utils/hooks/useVMTemplateFeatureFlag/useIsVMTemplateFeatureEnabled';
-import {
-  sortTemplates,
-  type Template,
-  type TemplateOrRequest,
-} from '@kubevirt-utils/resources/template/utils';
+import { sortTemplates } from '@kubevirt-utils/resources/template/utils/sorting';
+import type { Template, TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
 import { type Selector } from '@openshift-console/dynamic-plugin-sdk';
 
 import { VMTemplateRequestStatus } from '../../components/VirtualMachineTemplateRequest/constants';

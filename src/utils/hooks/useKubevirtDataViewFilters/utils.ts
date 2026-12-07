@@ -1,5 +1,5 @@
 import { ROW_FILTERS_PREFIX } from '@kubevirt-utils/utils/constants';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { EXCLUSION_URL_PREFIX } from '@search/searchLanguage/constants';
 
 import { type FilterableObject, type KubevirtFilter, KubevirtFilterLayout } from './types';

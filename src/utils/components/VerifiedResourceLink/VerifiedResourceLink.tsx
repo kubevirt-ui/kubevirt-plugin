@@ -1,8 +1,8 @@
 import { type FC, type ReactNode } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import isResourceNotFoundError from '@kubevirt-utils/utils/isResourceNotFoundError';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import {

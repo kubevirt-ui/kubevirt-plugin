@@ -8,8 +8,8 @@ import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpa
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getAnnotation, getName } from '@kubevirt-utils/resources/shared/metadata';
-import { DESCRIPTION_ANNOTATION } from '@kubevirt-utils/resources/vm';
-import { updateDescription } from '@virtualmachines/details/tabs/configuration/details/utils/utils';
+import { DESCRIPTION_ANNOTATION } from '@kubevirt-utils/resources/vm/utils/annotations';
+import { updateDescription } from '@virtualmachines/details/tabs/configuration/details/utils/vmUpdateUtils';
 
 import '../../../TopologyVMDetailsPanel.scss';
 

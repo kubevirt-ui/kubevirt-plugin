@@ -4,15 +4,17 @@ import {
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import {
-  getDevices,
   getGPUDevices,
   getHostDevices,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import {
+  getDevices,
   isVSOCKEnabled,
-} from '@kubevirt-utils/resources/vm';
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { getVMIDevices } from '@kubevirt-utils/resources/vmi/utils/selectors';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
-import { isHeadlessMode } from '../../../resources/vm/utils/selectors';
+import { isHeadlessMode } from '../../../resources/vm/utils/selectors/domainSelectors';
 
 export const getChangedGPUDevices = (
   vm: V1VirtualMachine,

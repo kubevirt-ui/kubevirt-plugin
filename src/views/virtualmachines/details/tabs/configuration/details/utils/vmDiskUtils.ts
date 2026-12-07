@@ -1,6 +1,10 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getDataVolumeTemplates, getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
 import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
+import {
+  getDataVolumeTemplates,
+  getDisks,
+  getVolumes,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 
 import { updateBootOrder } from './vmPatchUtils';
 

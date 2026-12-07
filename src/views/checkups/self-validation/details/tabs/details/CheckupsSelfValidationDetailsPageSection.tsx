@@ -15,15 +15,15 @@ import {
   Title,
 } from '@patternfly/react-core';
 
-import { CheckupsStatus, getJobStatus } from '../../../../utils/utils';
+import { CheckupsStatus, getJobStatus } from '../../../../utils/jobStatus';
 import TestStatistics from '../../../components/shared/TestStatistics';
-import type { JobResults } from '../../../utils';
+import type { JobResults } from '../../../utils/constants';
 import {
   TOTAL_TESTS_FAILED_KEY,
   TOTAL_TESTS_PASSED_KEY,
   TOTAL_TESTS_RUN_KEY,
   TOTAL_TESTS_SKIPPED_KEY,
-} from '../../../utils';
+} from '../../../utils/constants';
 import CheckupsSelfValidationDetailsDescriptionList from './components/CheckupsSelfValidationDetailsDescriptionList';
 import { useExpandedSections } from './hooks/useExpandedSections';
 import { useFilteredTestSuites } from './hooks/useFilteredTestSuites';

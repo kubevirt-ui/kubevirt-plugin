@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { type Template } from '@kubevirt-utils/resources/template';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { type NetworkPresentation } from '@kubevirt-utils/resources/vm/utils/network/constants';
 import { type NetworkInterfaceState } from '@kubevirt-utils/resources/vm/utils/network/types';
 

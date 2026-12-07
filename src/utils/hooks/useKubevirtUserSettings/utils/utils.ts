@@ -1,6 +1,6 @@
 import { ConfigMapModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type IoK8sApiCoreV1ConfigMap } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 
 export const parseNestedJSON = <T>(str: string): T => {

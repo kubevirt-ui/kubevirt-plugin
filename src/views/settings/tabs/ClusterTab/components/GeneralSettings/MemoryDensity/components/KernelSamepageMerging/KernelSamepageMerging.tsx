@@ -1,7 +1,6 @@
 import { type FC, useEffect, useState } from 'react';
 
 import SectionWithSwitch from '@kubevirt-utils/components/SectionWithSwitch/SectionWithSwitch';
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getHyperConvergedModelFromResource } from '@kubevirt-utils/resources/hyperconverged/model';
 import {
@@ -9,8 +8,9 @@ import {
   getKsmConfigurationPatchPath,
 } from '@kubevirt-utils/resources/hyperconverged/patchUtils';
 import { getKsmConfiguration } from '@kubevirt-utils/resources/hyperconverged/selectors';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 import { Alert, AlertVariant } from '@patternfly/react-core';
 import { useSettingsCluster } from '@settings/context/SettingsClusterContext';

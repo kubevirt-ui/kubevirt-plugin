@@ -1,7 +1,7 @@
 import { type TFunction } from 'i18next';
 
 import { type V1CPU } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { vCPUCount } from '@kubevirt-utils/resources/template/utils';
+import { vCPUCount } from '@kubevirt-utils/resources/template/utils/flavor';
 import { readableSizeUnit } from '@kubevirt-utils/utils/units';
 
 import { NO_DATA_DASH } from './constants';

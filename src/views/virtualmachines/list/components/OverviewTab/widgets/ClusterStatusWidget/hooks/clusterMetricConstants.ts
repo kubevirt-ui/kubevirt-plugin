@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 
-import type { ScoreStatus } from '../../shared/StatusScoreList/StatusScoreList';
+import type { ScoreStatus } from '../../shared/StatusScoreList/types';
 
 export const THRESHOLD_HIGH = 90;
 export const THRESHOLD_MEDIUM = 50;

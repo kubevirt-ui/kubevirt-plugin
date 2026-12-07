@@ -1,4 +1,4 @@
-import { eventMonitor } from './telemetry';
+import { eventMonitor } from './eventMonitor';
 import {
   FEATURE_DEPTH_MEASURED,
   HELP_ITEM_OPENED,

@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import { getQuotaNumbers, getResourceKeyKind } from 'src/views/quotas/utils/utils';
 
 import type { ResourceInfo } from '@kubevirt-utils/resources/quotas/types';
-import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm';
+import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { HelperText, HelperTextItem, Progress } from '@patternfly/react-core';
 
 import { getCountString, getProgressVariant } from './utils';

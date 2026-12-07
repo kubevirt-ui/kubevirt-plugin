@@ -6,7 +6,7 @@ import {
   modelToGroupVersionKind,
   MultiClusterObservabilityModel,
 } from '@kubevirt-utils/models';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';

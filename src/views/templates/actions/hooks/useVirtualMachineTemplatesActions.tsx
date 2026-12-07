@@ -16,7 +16,7 @@ import {
   getACMTemplateListURL,
   getTemplateListURL,
   getTemplateURL,
-} from '@kubevirt-utils/resources/template/utils';
+} from '@kubevirt-utils/resources/template/utils/url';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sDelete } from '@multicluster/k8sRequests';

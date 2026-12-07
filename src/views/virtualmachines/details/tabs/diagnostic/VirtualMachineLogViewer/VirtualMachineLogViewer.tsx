@@ -2,15 +2,16 @@ import { type JSX } from 'react';
 
 import { type V1Devices, type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
-import { getChangedGuestSystemAccessLog } from '@kubevirt-utils/components/PendingChanges/utils/helpers';
+import { getChangedGuestSystemAccessLog } from '@kubevirt-utils/components/PendingChanges/utils/hardwareChanges';
 import { DISABLED_GUEST_SYSTEM_LOGS_ACCESS } from '@kubevirt-utils/hooks/useFeatures/constants';
 import { useFeatures } from '@kubevirt-utils/hooks/useFeatures/useFeatures';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getDevices, useVMIAndPodForVM } from '@kubevirt-utils/resources/vm';
+import { useVMIAndPodForVM } from '@kubevirt-utils/resources/vm/hooks/useVMIAndPodForVM';
+import { getDevices } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Bullseye, spinnerSize } from '@patternfly/react-core';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import { GUEST_CONSOLE_LOG_CONTAINER_NAME } from './constants';
 import useVirtualMachineLogData from './hooks/useVirtualMachineLogData';

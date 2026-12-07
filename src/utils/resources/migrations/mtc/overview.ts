@@ -1,5 +1,5 @@
-import { MigPlanModel } from '@kubevirt-utils/models';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { MigPlanModel } from '@kubevirt-utils/models/migrationModels';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import {
   K8S_CONDITION_STATUS_TRUE,

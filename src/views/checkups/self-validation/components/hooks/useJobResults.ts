@@ -16,7 +16,8 @@ import {
   STATUS_COMPLETION_TIME_STAMP,
   STATUS_START_TIME_STAMP,
 } from '../../../utils/utils';
-import { type JobResults, parseResults } from '../../utils';
+import type { JobResults } from '../../utils/constants';
+import { parseResults } from '../../utils/selfValidationResults';
 
 type UseJobResultsProps = {
   cluster: string;

@@ -3,7 +3,7 @@ import { useWatch } from 'react-hook-form';
 
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useInFlightToastStore } from '@kubevirt-utils/hooks/useInFlightToast/inFlightToastStore';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import ExitWizardModal from '../components/ExitWizardModal';
 import PendingBootableVolumeUploadsModal from '../components/PendingBootableVolumeUploadsModal/PendingBootableVolumeUploadsModal';

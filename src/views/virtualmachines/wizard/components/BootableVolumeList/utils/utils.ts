@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 import { type TFunction } from 'i18next';
 
 import type {
@@ -17,7 +18,12 @@ import {
 import type { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import type { NamespacedResourceMap, ResourceMap } from '@kubevirt-utils/resources/shared/maps';
 import { getAnnotation, getLabel, getName } from '@kubevirt-utils/resources/shared/metadata';
-import { LINUX, OS_NAME_TYPES, RHEL, WINDOWS } from '@kubevirt-utils/resources/template';
+import {
+  LINUX,
+  OS_NAME_TYPES,
+  RHEL,
+  WINDOWS,
+} from '@kubevirt-utils/resources/template/utils/constants';
 import { OS_IMAGES_NS } from '@kubevirt-utils/utils/utils';
 
 import {

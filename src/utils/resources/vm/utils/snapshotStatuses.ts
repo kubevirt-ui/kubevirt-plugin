@@ -3,7 +3,7 @@ import type {
   V1VolumeSnapshotStatus,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 
-import { getVolumeSnapshotStatuses } from './selectors';
+import { getVolumeSnapshotStatuses } from './selectors/deviceSelectors';
 
 export const getMigratableVolumeSnapshotStatuses = (
   vm: V1VirtualMachine,

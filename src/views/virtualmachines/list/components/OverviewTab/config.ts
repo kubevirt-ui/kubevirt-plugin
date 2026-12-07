@@ -1,6 +1,5 @@
 import type { TFunction } from 'i18next';
 
-import type { OverviewConfig, OverviewLevel, OverviewSectionConfig } from './types';
 import {
   OVERVIEW_LEVEL_CLUSTER,
   OVERVIEW_LEVEL_MULTICLUSTER,
@@ -9,13 +8,12 @@ import {
   SECTION_ID_MIGRATION_STATUS,
   SECTION_ID_RESOURCE_ALLOCATION,
   SECTION_ID_VM_HEALTH,
-} from './types';
-import {
-  ClusterStatusWidget,
-  MigrationStatusSection,
-  ResourceAllocationSection,
-  VirtualMachinesHealthWidget,
-} from './widgets';
+} from './constants';
+import type { OverviewConfig, OverviewLevel, OverviewSectionConfig } from './types';
+import { default as ClusterStatusWidget } from './widgets/ClusterStatusWidget/ClusterStatusWidget';
+import { default as MigrationStatusSection } from './widgets/MigrationStatusSection/MigrationStatusSection';
+import { default as ResourceAllocationSection } from './widgets/ResourceAllocationWidget/components/ResourceAllocationSection/ResourceAllocationSection';
+import { default as VirtualMachinesHealthWidget } from './widgets/VirtualMachinesHealthWidget/VirtualMachinesHealthWidget';
 
 const getSharedSections = (t: TFunction): OverviewSectionConfig[] => [
   {

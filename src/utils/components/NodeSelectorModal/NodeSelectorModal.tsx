@@ -5,9 +5,9 @@ import { type IoK8sApiCoreV1Node } from '@kubevirt-ui-ext/kubevirt-api/kubernete
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getNodeSelector } from '@kubevirt-utils/resources/vm';
+import { getNodeSelector } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 

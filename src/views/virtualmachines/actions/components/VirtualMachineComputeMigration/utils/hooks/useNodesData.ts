@@ -14,7 +14,7 @@ import {
   getVMIArchitecture,
   getVMINodeName,
   getVMINodeSelector,
-} from '@kubevirt-utils/resources/vmi';
+} from '@kubevirt-utils/resources/vmi/utils/selectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useNodesMetrics from '@virtualmachines/actions/components/VirtualMachineComputeMigration/utils/hooks/useNodesMetrics/useNodesMetrics';
 import { type NodeData } from '@virtualmachines/actions/components/VirtualMachineComputeMigration/utils/types';

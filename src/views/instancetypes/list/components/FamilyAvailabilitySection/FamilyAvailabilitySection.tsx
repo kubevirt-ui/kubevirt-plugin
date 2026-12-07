@@ -11,7 +11,7 @@ import { getAllInstanceTypeFamiliesDisabledWarning } from '@kubevirt-utils/hooks
 import useDisabledInstanceTypeFamilies from '@kubevirt-utils/hooks/useInstanceTypeFamilyAvailability/useDisabledInstanceTypeFamilies';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type InstanceTypeSeriesName } from '@kubevirt-utils/resources/instancetype/types';
-import { universalComparator } from '@kubevirt-utils/utils/utils';
+import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 import {
   Alert,
   AlertVariant,

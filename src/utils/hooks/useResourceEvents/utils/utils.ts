@@ -1,6 +1,6 @@
 import { type ResourceOptions } from '@kubevirt-utils/hooks/useResourceEvents/utils/types';
 import { getKind, getName, getUID } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type K8sModel } from '@openshift-console/dynamic-plugin-sdk';
 import { k8sBasePath } from '@openshift-console/dynamic-plugin-sdk/lib/utils/k8s/k8s';
 

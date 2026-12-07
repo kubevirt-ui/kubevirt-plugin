@@ -7,16 +7,21 @@ import {
 import {
   getRunningVMMissingDisksFromVMI,
   getRunningVMMissingVolumesFromVMI,
-} from '@kubevirt-utils/components/DiskModal/utils/helpers';
+} from '@kubevirt-utils/components/DiskModal/utils/diskValidation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import {
   type DiskRawData,
   type DiskRowDataLayout,
 } from '@kubevirt-utils/resources/vm/utils/disk/constants';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
-import { getBootDisk, getDataVolumeTemplates, getDisks, getVolumes } from '../../utils';
 import { getDiskRowDataLayout } from '../../utils/disk/rowData';
+import {
+  getBootDisk,
+  getDataVolumeTemplates,
+  getDisks,
+  getVolumes,
+} from '../../utils/selectors/deviceSelectors';
 import useDisksSources from './useDisksSources';
 import { enrichDisksWithVMIBusInfo, getEjectedCDROMDrives, isStorageVolume } from './utils';
 

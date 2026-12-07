@@ -4,7 +4,9 @@ import { type V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containeri
 import { type V1beta1VirtualMachineClusterPreference } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import type { ResourceMap } from '@kubevirt-utils/resources/shared/maps';
 import { getUID } from '@kubevirt-utils/resources/shared/metadata';
-import { getTemplateName, sortTemplates, type Template } from '@kubevirt-utils/resources/template';
+import { getTemplateName } from '@kubevirt-utils/resources/template/utils/selectors';
+import { sortTemplates } from '@kubevirt-utils/resources/template/utils/sorting';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { Gallery, StackItem } from '@patternfly/react-core';
 
 import { getTemplateClusterPreference } from '../../../../utils/getTemplateClusterPreference';

@@ -8,9 +8,12 @@ import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import WorkloadProfileModal from '@kubevirt-utils/components/WorkloadProfileModal/WorkloadProfileModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { WORKLOADS_LABELS } from '@kubevirt-utils/resources/template';
-import { getInstanceTypeMatcher, getWorkload } from '@kubevirt-utils/resources/vm';
-import { updateWorkload } from '@virtualmachines/details/tabs/configuration/details/utils/utils';
+import { WORKLOADS_LABELS } from '@kubevirt-utils/resources/template/utils/constants';
+import {
+  getInstanceTypeMatcher,
+  getWorkload,
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { updateWorkload } from '@virtualmachines/details/tabs/configuration/details/utils/vmUpdateUtils';
 
 import '../../../TopologyVMDetailsPanel.scss';
 

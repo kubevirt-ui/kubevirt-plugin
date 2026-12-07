@@ -6,10 +6,11 @@ import {
   type V1StopOptions,
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { TELEMETRY_VM_ACTION, type VMActionTelemetry } from '@kubevirt-utils/extensions/telemetry';
+import { TELEMETRY_VM_ACTION } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
+import type { VMActionTelemetry } from '@kubevirt-utils/extensions/telemetry/utils/types';
 import { logVMActionPerformed } from '@kubevirt-utils/extensions/telemetry/vm-actions';
 import { cancelPendingVmUploads } from '@kubevirt-utils/hooks/useInFlightToast/cancel/cancelPendingVmUploads';
-import { getStorageMigrationPlanModelForKind } from '@kubevirt-utils/resources/migrations/backends';
+import { getStorageMigrationPlanModelForKind } from '@kubevirt-utils/resources/migrations/backends/planModels';
 import { type MultiNamespaceVirtualMachineStorageMigrationPlan } from '@kubevirt-utils/resources/migrations/constants';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';

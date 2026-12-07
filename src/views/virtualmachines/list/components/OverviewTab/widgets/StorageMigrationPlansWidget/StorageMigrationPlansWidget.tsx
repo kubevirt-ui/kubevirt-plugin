@@ -2,8 +2,8 @@ import { type FC, type ReactNode, useMemo } from 'react';
 
 import AccessDenied from '@kubevirt-utils/components/AccessDenied/AccessDenied';
 import ErrorAlert from '@kubevirt-utils/components/ErrorAlert/ErrorAlert';
-import { isForbiddenError } from '@kubevirt-utils/errors/clusterMetricsAccess';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { isForbiddenError } from '@kubevirt-utils/resources/errorStatusChecks';
 import { STORAGE_MIGRATION_API } from '@kubevirt-utils/resources/migrations/constants';
 import { vmStatusIcon } from '@kubevirt-utils/resources/vm/vmStatuses/utils/utils';
 import {

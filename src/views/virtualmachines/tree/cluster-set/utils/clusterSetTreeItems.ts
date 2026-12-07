@@ -1,7 +1,8 @@
 import { createElement } from 'react';
 
-import { isEmpty, universalComparator } from '@kubevirt-utils/utils/utils';
-import { getACMVMListURL } from '@multicluster/urls';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
+import { getACMVMListURL } from '@multicluster/urls/vmUrls';
 import { type ClusterSetData } from '@stolostron/multicluster-sdk';
 import { isNativeClusterSet } from '@virtualmachines/tree/multi-cluster/utils/multiClusterTreeChildren';
 import { buildTreeItemQuery } from '@virtualmachines/tree/utils/query-params/treeItemQuery';

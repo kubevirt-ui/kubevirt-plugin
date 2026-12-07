@@ -1,11 +1,11 @@
 import { useParams } from 'react-router';
 
 import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
-import type { Template } from '@kubevirt-utils/resources/template';
 import {
   TemplateModelGroupVersionKind,
   VirtualMachineTemplateGroupVersionKind,
 } from '@kubevirt-utils/resources/template/hooks/constants';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 

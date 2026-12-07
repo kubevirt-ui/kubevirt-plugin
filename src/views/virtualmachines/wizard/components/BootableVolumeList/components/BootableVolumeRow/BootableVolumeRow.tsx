@@ -9,14 +9,14 @@ import {
   getVolumeSnapshotStorageClass,
 } from '@kubevirt-utils/resources/bootableresources/selectors';
 import { getAnnotation, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { ANNOTATIONS } from '@kubevirt-utils/resources/template';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { ARCHITECTURE_ID } from '@kubevirt-utils/utils/architecture';
 import { getHumanizedSize } from '@kubevirt-utils/utils/units';
 import { Tooltip } from '@patternfly/react-core';
 import { TableText, Tr, WrapModifier } from '@patternfly/react-table';
-import { isSameTableRow } from '@virtualmachines/wizard/components/BootableVolumeList/utils/utils';
-import { getGuestOperatingSystemDisplayName } from '@virtualmachines/wizard/steps/InstanceTypesSteps/GuestOSStep/components/PreferenceSelectMenu/hooks/usePreferenceSelectOptions/utils/utils';
+import { isSameTableRow } from '@virtualmachines/wizard/components/BootableVolumeList/utils/tableRowUtils';
+import { getGuestOperatingSystemDisplayName } from '@virtualmachines/wizard/steps/InstanceTypesSteps/GuestOSStep/components/PreferenceSelectMenu/hooks/usePreferenceSelectOptions/utils/preferenceNameUtils';
 import { getBootableVolumeOSIcon } from '@virtualmachines/wizard/utils/os-icons/os-icons';
 import {
   type BootVolumeTableRow,

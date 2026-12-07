@@ -5,7 +5,7 @@ import NoPermissionButton from '@kubevirt-utils/components/NoPermissionButton/No
 import { EditorType } from '@kubevirt-utils/components/SyncedEditor/utils/types';
 import useCanCreateResource from '@kubevirt-utils/hooks/useCanCreateResource';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { ApplicationAwareResourceQuotaModel } from '@kubevirt-utils/models';
+import { ApplicationAwareResourceQuotaModel } from '@kubevirt-utils/models/platformModels';
 import { ListPageCreateDropdown } from '@openshift-console/dynamic-plugin-sdk';
 
 import { getQuotaCreateFormURL, getQuotaCreateFormYAMLURL } from '../../utils/url';

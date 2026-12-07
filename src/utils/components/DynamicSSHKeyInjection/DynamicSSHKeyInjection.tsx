@@ -1,7 +1,7 @@
 import { type FC, useEffect, useState } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getIsDynamicSSHInjectionEnabled } from '@kubevirt-utils/resources/vm';
+import { getIsDynamicSSHInjectionEnabled } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { Switch } from '@patternfly/react-core';
 
 import { hasDynamicSSHInjectionCommand } from './utils';

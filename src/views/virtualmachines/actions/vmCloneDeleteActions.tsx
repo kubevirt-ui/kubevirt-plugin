@@ -17,8 +17,7 @@ import { getMigratableVolumeSnapshotStatuses } from '@kubevirt-utils/resources/v
 import { getNoPermissionTooltipContent } from '@kubevirt-utils/utils/utils';
 import { isDeletionProtectionEnabled } from '@virtualmachines/details/tabs/configuration/details/components/DeletionProtection/utils/utils';
 
-import { isRunning } from '../utils';
-
+import { isRunning } from '../utils/utils';
 import DeleteVMModal from './components/DeleteVMModal/DeleteVMModal';
 import { ACTIONS_ID } from './hooks/constants';
 

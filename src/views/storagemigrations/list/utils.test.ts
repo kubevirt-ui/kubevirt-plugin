@@ -1,7 +1,7 @@
 import {
   MultiNamespaceVirtualMachineStorageMigrationPlanModel,
   VirtualMachineStorageMigrationPlanModel,
-} from '@kubevirt-utils/models';
+} from '@kubevirt-utils/models/migrationModels';
 import type { MultiNamespaceVirtualMachineStorageMigrationPlan } from '@kubevirt-utils/resources/migrations/constants';
 
 import {

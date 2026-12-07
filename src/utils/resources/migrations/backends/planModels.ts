@@ -2,7 +2,7 @@ import {
   MigPlanModel,
   MultiNamespaceVirtualMachineStorageMigrationPlanModel,
   VirtualMachineStorageMigrationPlanModel,
-} from '@kubevirt-utils/models';
+} from '@kubevirt-utils/models/migrationModels';
 import type { K8sModel } from '@openshift-console/dynamic-plugin-sdk';
 
 const STORAGE_MIGRATION_PLAN_MODELS: K8sModel[] = [

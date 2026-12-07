@@ -7,7 +7,7 @@ import {
 } from '@kubevirt-utils/hooks/useDefaultStorage/utils';
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getAnnotation, getName } from '@kubevirt-utils/resources/shared/metadata';
-import { DESCRIPTION_ANNOTATION } from '@kubevirt-utils/resources/vm';
+import { DESCRIPTION_ANNOTATION } from '@kubevirt-utils/resources/vm/utils/annotations';
 
 export const getDefaultStorageClass = (
   storageClasses: IoK8sApiStorageV1StorageClass[],

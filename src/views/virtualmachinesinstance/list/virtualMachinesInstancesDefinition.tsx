@@ -14,15 +14,15 @@ import {
   getName,
   getNamespace,
 } from '@kubevirt-utils/resources/shared/metadata';
+import { getIPAddressesDisplayValue } from '@kubevirt-utils/resources/vmi/utils/ips';
 import {
-  getIPAddressesDisplayValue,
   getVMINodeName,
   getVMIStatusConditions,
-} from '@kubevirt-utils/resources/vmi';
+} from '@kubevirt-utils/resources/vmi/utils/selectors';
 import { ResourceLink } from '@openshift-console/dynamic-plugin-sdk';
 import { GlobeAmericasIcon } from '@patternfly/react-icons';
-import { VMStatusConditionLabelList } from '@virtualmachines/list/components/VMStatusConditionLabel';
 import { getConditionsDisplayValue } from '@virtualmachines/list/components/VMStatusConditionLabel/utils';
+import { VMStatusConditionLabelList } from '@virtualmachines/list/components/VMStatusConditionLabel/VMStatusConditionLabel';
 
 import VirtualMachinesInstancesIP from '../components/VirtualMachinesInstanceIP';
 import VirtualMachinesInstancesStatus from '../components/VirtualMachinesInstancesStatus';

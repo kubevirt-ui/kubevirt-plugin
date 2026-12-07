@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 
 import StateHandler from '@kubevirt-utils/components/StateHandler/StateHandler';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { DataView, DataViewTable } from '@patternfly/react-data-view';
 
 import { useCapabilitiesData } from '../../context/useCapabilitiesData';

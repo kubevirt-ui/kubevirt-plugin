@@ -8,7 +8,7 @@ import useActiveNamespace from '@kubevirt-utils/hooks/useActiveNamespace';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useLocalStorage from '@kubevirt-utils/hooks/useLocalStorage';
 import useActiveClusterParam from '@multicluster/hooks/useActiveClusterParam';
-import { getVMListURL } from '@multicluster/urls';
+import { getVMListURL } from '@multicluster/urls/vmUrls';
 import { DocumentTitle } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Breadcrumb,

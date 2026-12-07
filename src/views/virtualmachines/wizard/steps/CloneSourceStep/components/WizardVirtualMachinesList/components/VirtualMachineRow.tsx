@@ -8,7 +8,7 @@ import { getDescription } from '@kubevirt-utils/resources/shared/metadata';
 import { INTERACTIVE_SELECTOR } from '@kubevirt-utils/utils/constants';
 import { Radio } from '@patternfly/react-core';
 import { Td, Tr } from '@patternfly/react-table';
-import { type VMCallbacks } from '@virtualmachines/list/virtualMachinesDefinition';
+import type { VMCallbacks } from '@virtualmachines/list/vmColumnTypes';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 
 import { getCloneSourceVMName, getVMConfiguration } from '../utils/utils';

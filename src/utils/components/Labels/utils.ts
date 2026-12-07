@@ -1,4 +1,4 @@
-import { getACMTextSearchURL } from '@multicluster/urls';
+import { getACMTextSearchURL } from '@multicluster/urls/vmUrls';
 
 export const getSearchLabelHREF = (
   kind: string,

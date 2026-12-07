@@ -6,7 +6,7 @@ import { buildColumnLayout } from '@kubevirt-utils/components/KubevirtTable/util
 import { type TableExportColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useKubevirtUserSettingsTableColumns from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettingsTableColumns';
-import { type TemplateOrRequest } from '@kubevirt-utils/resources/template/utils';
+import type { TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
 
 import { getTemplateColumns } from '../virtualMachineTemplatesDefinition';
 

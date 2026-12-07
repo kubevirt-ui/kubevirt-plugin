@@ -6,7 +6,7 @@ import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/Mo
 import {
   MigPlanModel,
   MultiNamespaceVirtualMachineStorageMigrationPlanModel,
-} from '@kubevirt-utils/models';
+} from '@kubevirt-utils/models/migrationModels';
 import {
   getStorageMigrationBackend,
   getStorageMigrationPlanModelForKind,

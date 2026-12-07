@@ -1,7 +1,6 @@
 import type { FC } from 'react';
 import { useMemo, useState } from 'react';
 import produce from 'immer';
-import { printableVMStatus } from 'src/views/virtualmachines/utils';
 
 import type {
   V1VirtualMachine,
@@ -13,6 +12,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 import { Checkbox, FormGroup } from '@patternfly/react-core';
+import { printableVMStatus } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import FormGroupHelperText from '../FormGroupHelperText/FormGroupHelperText';
 

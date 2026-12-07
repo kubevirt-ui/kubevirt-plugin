@@ -10,7 +10,7 @@ import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import {
   LABEL_USED_TEMPLATE_NAME,
   LABEL_USED_TEMPLATE_NAMESPACE,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/constants';
 import {
   getGroupVersionKindForModel,
   useK8sWatchResource,

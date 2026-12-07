@@ -1,7 +1,7 @@
 import { type IoK8sApiCoreV1Service } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { NODE_PORT_ADDRESS } from '@kubevirt-utils/hooks/useFeatures/constants';
-import { getCloudInitCredentials } from '@kubevirt-utils/resources/vmi';
+import { getCloudInitCredentials } from '@kubevirt-utils/resources/vmi/utils/cloud-init';
 import { getSSHNodePort } from '@kubevirt-utils/utils/utils';
 
 import { useFeatures } from '../../hooks/useFeatures/useFeatures';

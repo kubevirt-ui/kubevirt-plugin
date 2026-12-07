@@ -7,7 +7,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
 import { type ApplicationAwareQuota } from '@kubevirt-utils/resources/quotas/types';
 import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { kubevirtK8sDelete } from '@multicluster/k8sRequests';
 import { type Action } from '@openshift-console/dynamic-plugin-sdk';
 

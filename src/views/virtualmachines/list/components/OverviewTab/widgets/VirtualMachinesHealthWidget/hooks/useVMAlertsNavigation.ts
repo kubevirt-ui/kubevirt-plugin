@@ -6,7 +6,7 @@ import { getAlertsPath } from '@kubevirt-utils/constants/prometheus';
 import { useMCOInstalled } from '@kubevirt-utils/hooks/useAlerts/utils/useMCOInstalled';
 import useIsAllClustersPage from '@multicluster/hooks/useIsAllClustersPage';
 import useManagedClusterConsoleURLs from '@multicluster/hooks/useManagedClusterConsoleURLs';
-import { buildSpokeConsoleUrl } from '@multicluster/urls';
+import { buildSpokeConsoleUrl } from '@multicluster/urls/vmUrls';
 import { useActivePerspective } from '@openshift-console/dynamic-plugin-sdk';
 
 const buildVMAlertsUrlParams = (): string => {

@@ -3,8 +3,8 @@ import { type VirtualMachineStorageMigrationPlan } from '@kubevirt-utils/resourc
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { vmimStatuses } from '@kubevirt-utils/resources/vmim/statuses';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { printableVMStatus } from '@virtualmachines/utils';
 import { getVMIMFromMapper, type VMIMMapper } from '@virtualmachines/utils/mappers';
+import { printableVMStatus } from '@virtualmachines/utils/virtualMachineStatuses';
 
 export const sortMigPlansByCreationTimestamp = (
   a: VirtualMachineStorageMigrationPlan,

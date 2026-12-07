@@ -1,16 +1,14 @@
 import BootOrderModal from '@kubevirt-utils/components/BootOrderModal/BootOrderModal';
-import {
-  CloudIdentityModal,
-  getCloudIdentityProvider,
-} from '@kubevirt-utils/components/CloudIdentity';
+import { default as CloudIdentityModal } from '@kubevirt-utils/components/CloudIdentity/Modal';
+import { getProvider as getCloudIdentityProvider } from '@kubevirt-utils/components/CloudIdentity/utils/getProvider';
 import CPUMemoryModal from '@kubevirt-utils/components/CPUMemoryModal/CPUMemoryModal';
 import FirmwareBootloaderModal from '@kubevirt-utils/components/FirmwareBootloaderModal/FirmwareBootloaderModal';
 import HostnameModal from '@kubevirt-utils/components/HostnameModal/HostnameModal';
 import StandaloneInstanceTypeModal from '@kubevirt-utils/components/InstanceTypeModal/StandaloneInstanceTypeModal';
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
 import { isInstanceTypeVM } from '@kubevirt-utils/resources/instancetype/helper';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { updatedInstanceType } from '@virtualmachines/details/tabs/configuration/details/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { updatedInstanceType } from '@virtualmachines/details/tabs/configuration/details/utils/vmUpdateUtils';
 
 import { restartRequired } from '../../utils/helpers';
 import { type PendingChange } from '../../utils/types';

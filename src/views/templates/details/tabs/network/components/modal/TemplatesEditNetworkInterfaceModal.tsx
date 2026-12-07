@@ -5,14 +5,12 @@ import { type NetworkInterfaceModalProps } from '@kubevirt-utils/components/Netw
 import {
   createInterface,
   createNetwork,
-} from '@kubevirt-utils/components/NetworkInterfaceModal/utils/helpers';
+} from '@kubevirt-utils/components/NetworkInterfaceModal/utils/networkInterfaceHelpers';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import {
-  getTemplateModel,
-  getTemplateVirtualMachineObject,
-  type Template,
-} from '@kubevirt-utils/resources/template';
+import { getTemplateModel } from '@kubevirt-utils/resources/template/utils/helpers';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { type NetworkPresentation } from '@kubevirt-utils/resources/vm/utils/network/constants';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sUpdate } from '@multicluster/k8sRequests';

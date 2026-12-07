@@ -8,7 +8,7 @@ import {
   type MultiNamespaceVirtualMachineStorageMigrationPlan,
   STORAGE_MIGRATION_API,
 } from '@kubevirt-utils/resources/migrations/constants';
-import { doesMTCPlanTargetVM } from '@kubevirt-utils/resources/migrations/mtc';
+import { doesMTCPlanTargetVM } from '@kubevirt-utils/resources/migrations/mtc/matching';
 import { isMigrationCompleted } from '@kubevirt-utils/resources/migrations/utils';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';

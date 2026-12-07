@@ -9,7 +9,7 @@ import { interfaceTypesProxy } from '@kubevirt-utils/resources/vm/utils/network/
 import { getCluster } from '@multicluster/helpers/selectors';
 import { ValidatedOptions } from '@patternfly/react-core';
 
-import { podNetworkExists } from '../../utils/helpers';
+import { podNetworkExists } from '../../utils/networkInterfaceHelpers';
 import useNADsData from '../hooks/useNADsData';
 import {
   buildNetworkSelectOptions,

@@ -1,4 +1,4 @@
-import { type SelectTypeaheadOptionProps } from '@kubevirt-utils/components/SelectTypeahead/SelectTypeahead';
+import type { SelectTypeaheadOptionProps } from '@kubevirt-utils/components/SelectTypeahead/utils/types';
 
 export const getCategorySelectOptions = (
   categories: string[],

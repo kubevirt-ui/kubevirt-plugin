@@ -7,9 +7,9 @@ import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider
 import useAutoAppliedLabels from '@kubevirt-utils/hooks/useAutoAppliedLabels/useAutoAppliedLabels';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getLabels, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { isSystemKey } from '@kubevirt-utils/utils/labelValidation/labelValidation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { getVMListURL } from '@multicluster/urls';
+import { getVMListURL } from '@multicluster/urls/vmUrls';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { Button, ButtonVariant, Split, SplitItem, Truncate } from '@patternfly/react-core';
 import { VM_LIST_TAB_PARAM, VM_LIST_TAB_VMS } from '@virtualmachines/navigator/constants';

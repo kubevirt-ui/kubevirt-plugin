@@ -2,7 +2,7 @@ import type { ChangeEvent } from 'react';
 import { useCallback, useMemo, useState } from 'react';
 
 import useLocalStorage from '@kubevirt-utils/hooks/useLocalStorage';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import type { TreeViewDataItem } from '@patternfly/react-core';
 import { useSignals } from '@preact/signals-react/runtime';
 
@@ -13,7 +13,7 @@ import {
   filterNamespaceItems,
   getEffectiveShowEmptyProjects,
   shallowCloneTreeViewItems,
-} from '../utils/utils';
+} from '../utils/treeHelpers';
 
 type UseFilteredTreeView = (treeData: TreeViewDataItem[]) => {
   filteredTreeData: TreeViewDataItem[];

@@ -4,7 +4,7 @@ import useDeepCompareMemoize from '@kubevirt-utils/hooks/useDeepCompareMemoize/u
 import useHyperConvergedModel from '@kubevirt-utils/resources/hyperconverged/hooks/useHyperConvergedModel';
 import { type HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
 import { operatorNamespaceSignal } from '@kubevirt-utils/store/operatorNamespace';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 
 export type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';

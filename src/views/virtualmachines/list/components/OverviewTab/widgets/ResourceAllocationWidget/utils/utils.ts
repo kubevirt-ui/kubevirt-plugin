@@ -9,8 +9,8 @@ import { timestampFor } from '@kubevirt-utils/components/Timestamp/utils/datetim
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 
 import { getUnitLabel, UNIT_GIB } from '../hooks/useProjectResourceQuota';
-import { type TopClustersMetricData } from '../hooks/useTopClustersChartData';
 import { CHART_DAYS_WINDOW, MIB_PER_GIB } from './constants';
+import type { TopClustersMetricData } from './topClustersChartUtils';
 
 export const formatTimestamp = (date: Date | undefined): string => {
   if (!(date instanceof Date)) return '';

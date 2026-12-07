@@ -4,7 +4,7 @@ import { type ChartPoint } from '@kubevirt-utils/components/Charts/MetricChartUt
 import { timestampFor } from '@kubevirt-utils/components/Timestamp/utils/datetime';
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 
-import { humanizeSeconds } from '../../../utils/humanize';
+import { humanizeSeconds } from '../../../utils/humanize/formatters';
 
 export const addTimestampToTooltip =
   (formatData: (point: ChartPoint) => string): ((args: { datum: ChartPoint }) => string) =>

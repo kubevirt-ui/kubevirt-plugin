@@ -5,7 +5,7 @@ import { LOAD_BALANCER_ENABLED } from '@kubevirt-utils/hooks/useFeatures/constan
 import useFeaturesConfigMap from '@kubevirt-utils/hooks/useFeatures/useFeaturesConfigMap';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { useMetalLBOperatorInstalled } from '@kubevirt-utils/hooks/useMetalLBOperatorInstalled/useMetalLBOperatorInstalled';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { useSettingsCluster } from '@settings/context/SettingsClusterContext';
 
 import useUpdateSSHConfiguration from '../hooks/useUpdateSSHConfiguration';

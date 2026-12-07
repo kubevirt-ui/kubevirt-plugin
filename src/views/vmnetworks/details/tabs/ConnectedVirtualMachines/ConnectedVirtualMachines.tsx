@@ -13,7 +13,7 @@ import usePaginationWithFilters from '@kubevirt-utils/hooks/usePagination/usePag
 import { paginationDefaultValues } from '@kubevirt-utils/hooks/usePagination/utils/constants';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { type ClusterUserDefinedNetworkKind } from '@kubevirt-utils/resources/udn/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { ListPageBody } from '@openshift-console/dynamic-plugin-sdk';
 import { Flex, Pagination } from '@patternfly/react-core';
 import { VirtualMachineIcon } from '@patternfly/react-icons';

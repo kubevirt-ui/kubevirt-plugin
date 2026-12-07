@@ -1,8 +1,8 @@
 import type { FC } from 'react';
 
 import NetworkIcon from '@kubevirt-utils/components/NetworkIcons/NetworkIcon';
-import type { Template } from '@kubevirt-utils/resources/template';
-import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import type { NetworkPresentation } from '@kubevirt-utils/resources/vm/utils/network/constants';
 import { getConfigInterfaceStateFromVM } from '@kubevirt-utils/resources/vm/utils/network/selectors';
 

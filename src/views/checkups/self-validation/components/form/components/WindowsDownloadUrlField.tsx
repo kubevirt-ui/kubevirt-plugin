@@ -7,7 +7,7 @@ import { FormGroup, TextInput, ValidatedOptions } from '@patternfly/react-core';
 
 import { isValidWinImageDownloadUrl } from '../utils';
 
-import { MAX_WIN_IMAGE_DOWNLOAD_URL_LENGTH } from '../../../utils/constants';
+import { MAX_WIN_IMAGE_DOWNLOAD_URL_LENGTH } from '../../../utils/checkupConfigConstants';
 
 type WindowsDownloadUrlFieldProps = {
   setWinImageDownloadUrl: (url: string) => void;

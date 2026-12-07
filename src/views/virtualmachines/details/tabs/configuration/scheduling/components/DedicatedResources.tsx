@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getCPU } from '@kubevirt-utils/resources/vm';
+import { getCPU } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 
 type DedicatedResourcesProps = {
   vm: V1VirtualMachine;

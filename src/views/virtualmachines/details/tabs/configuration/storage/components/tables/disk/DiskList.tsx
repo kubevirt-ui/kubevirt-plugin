@@ -14,7 +14,7 @@ import WindowsDrivers from '@kubevirt-utils/components/WindowsDrivers/WindowsDri
 import useIsWindowsSupportedArchitecture from '@kubevirt-utils/hooks/useIsWindowsSupportedArchitecture';
 import useKubevirtDataViewFilters from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/useKubevirtDataViewFilters';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { VirtualMachineSubresourcesModel } from '@kubevirt-utils/models';
+import { VirtualMachineSubresourcesModel } from '@kubevirt-utils/models/consoleModels';
 import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import useDisksTableData from '@kubevirt-utils/resources/vm/hooks/disk/useDisksTableData';
@@ -23,8 +23,8 @@ import type { K8sVerb } from '@openshift-console/dynamic-plugin-sdk';
 import { useAccessReview } from '@openshift-console/dynamic-plugin-sdk';
 import { Flex, FlexItem } from '@patternfly/react-core';
 import { useFleetAccessReview } from '@stolostron/multicluster-sdk';
-import { updateDisks } from '@virtualmachines/details/tabs/configuration/details/utils/utils';
-import { isRunning } from '@virtualmachines/utils';
+import { updateDisks } from '@virtualmachines/details/tabs/configuration/details/utils/vmDiskUtils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import useDisksFilters from '../../hooks/useDisksFilters';
 import type { DiskListCallbacks } from './diskListDefinition';

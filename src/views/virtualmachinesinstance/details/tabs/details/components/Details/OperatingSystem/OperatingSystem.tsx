@@ -7,8 +7,8 @@ import type {
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import GuestAgentIsRequiredText from '@kubevirt-utils/components/GuestAgentIsRequiredText/GuestAgentIsRequiredText';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getOSNameFromGuestAgent } from '@kubevirt-utils/resources/vmi';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { getOSNameFromGuestAgent } from '@kubevirt-utils/resources/vmi/utils/guest-agent';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 type OperatingSystemProps = {
   guestAgentData: V1VirtualMachineInstanceGuestAgentInfo;

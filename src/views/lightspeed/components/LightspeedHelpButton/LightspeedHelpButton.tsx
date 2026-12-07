@@ -2,12 +2,13 @@ import { type FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useResourceEvents from '@kubevirt-utils/hooks/useResourceEvents/useResourceEvents';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { isVM } from '@kubevirt-utils/utils/typeGuards';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import AIExperienceIcon from '@lightspeed/components/AIExperienceIcon';
 import useLightspeedActions from '@lightspeed/hooks/useLightspeedActions/useLightspeedActions';
 import { DEFAULT_MAX_EVENTS, RESOURCE_EVENTS_TIMEOUT_MS } from '@lightspeed/utils/constants';
-import { getOLSPrompt, type OLSPromptType } from '@lightspeed/utils/prompts';
+import { getOLSPrompt } from '@lightspeed/utils/promptMessages';
+import type { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import {
   asOLSEventsAttachment,
   asOLSYAMLAttachment,

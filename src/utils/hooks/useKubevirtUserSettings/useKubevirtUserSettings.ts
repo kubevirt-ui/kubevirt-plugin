@@ -7,7 +7,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type IoK8sApiCoreV1ConfigMap } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { operatorNamespaceSignal } from '@kubevirt-utils/store/operatorNamespace';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 
 import { KUBEVIRT_USER_SETTINGS_CONFIG_MAP_NAME } from './utils/const';

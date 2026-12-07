@@ -4,8 +4,9 @@ import {
   type ClusterNamespacedResourceMap,
   getResourceFromClusterMap,
 } from '@kubevirt-utils/resources/shared/maps';
-import { BOOT_SOURCE, type Template } from '@kubevirt-utils/resources/template';
 import { getTemplateBootSourceType } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
+import { BOOT_SOURCE } from '@kubevirt-utils/resources/template/utils/constants';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { getCluster } from '@multicluster/helpers/selectors';
 
 const addTemplateIfHasAvailableDataSource = (

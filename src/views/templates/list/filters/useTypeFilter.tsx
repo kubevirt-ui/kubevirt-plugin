@@ -3,12 +3,12 @@ import { useMemo } from 'react';
 import type { KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useIsVMTemplateFeatureEnabled from '@kubevirt-utils/hooks/useVMTemplateFeatureFlag/useIsVMTemplateFeatureEnabled';
-import type { TemplateOrRequest } from '@kubevirt-utils/resources/template';
-import { isOpenShiftTemplate } from '@kubevirt-utils/resources/template';
 import {
   TemplateModelGroupVersionKind,
   VirtualMachineTemplateGroupVersionKind,
 } from '@kubevirt-utils/resources/template/hooks/constants';
+import type { TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
+import { isOpenShiftTemplate } from '@kubevirt-utils/resources/template/utils/types';
 import { ResourceIcon } from '@openshift-console/dynamic-plugin-sdk';
 
 import { TEMPLATE_TYPE_ID } from './constants';

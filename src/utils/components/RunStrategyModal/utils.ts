@@ -14,7 +14,7 @@ import {
   getEffectiveRunStrategy,
   getRunStrategy,
   getVMRunning,
-} from '@kubevirt-utils/resources/vm/utils/selectors';
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 
 export type { RunStrategyModalProps, WarningMessage } from './types';
 export { getRunStrategyWarningMessage } from './warnings';

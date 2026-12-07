@@ -5,7 +5,7 @@ import useLocalStorage from '@kubevirt-utils/hooks/useLocalStorage';
 import { Content, Split, SplitItem, Switch, Tooltip } from '@patternfly/react-core';
 
 import { HIDE, SHOW, SHOW_EMPTY_PROJECTS_KEY } from '../utils/constants';
-import { isShowOnlyVMProjectsChecked } from '../utils/utils';
+import { isShowOnlyVMProjectsChecked } from '../utils/treeHelpers';
 
 type ShowOnlyVMProjectsSwitchProps = {
   hasVMs: boolean;

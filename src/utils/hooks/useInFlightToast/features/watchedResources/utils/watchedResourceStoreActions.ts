@@ -1,6 +1,6 @@
 import { produce } from 'immer';
 
-import { getRandomChars } from '@kubevirt-utils/utils/utils';
+import { getRandomChars } from '@kubevirt-utils/utils/nameGenerators';
 
 import { type InFlightToastStoreStateSetter } from '../../../types';
 import {

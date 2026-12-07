@@ -4,7 +4,10 @@ import produce from 'immer';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { InterfaceTypes } from '@kubevirt-utils/components/DiskModal/utils/types';
 import { interfaceModelType } from '@kubevirt-utils/components/NetworkInterfaceModal/utils/constants';
-import { getDisks, getInterfaces } from '@kubevirt-utils/resources/vm';
+import {
+  getDisks,
+  getInterfaces,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 
 export type VirtIORecommendationKind = 'disk' | 'network';

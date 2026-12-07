@@ -5,7 +5,7 @@ import type { V1alpha1MigrationPolicy } from '@kubevirt-ui-ext/kubevirt-api/kube
 import { LabelsModal } from '@kubevirt-utils/components/LabelsModal/LabelsModal';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { kubevirtK8sUpdate } from '@multicluster/k8sRequests';
 import {
   Button,

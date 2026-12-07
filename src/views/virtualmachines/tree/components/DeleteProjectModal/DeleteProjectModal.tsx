@@ -6,7 +6,7 @@ import { ProjectModel, VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api
 import DeleteModal from '@kubevirt-utils/components/DeleteModal/DeleteModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { kubevirtK8sDelete, kubevirtK8sListItems } from '@multicluster/k8sRequests';
-import { getVMListURL } from '@multicluster/urls';
+import { getVMListURL } from '@multicluster/urls/vmUrls';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { Content } from '@patternfly/react-core';
 

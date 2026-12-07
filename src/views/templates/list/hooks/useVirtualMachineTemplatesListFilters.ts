@@ -6,8 +6,8 @@ import {
   type OnSetFilters,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import useKubevirtDataViewFilters from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/useKubevirtDataViewFilters';
-import { type Template, type TemplateOrRequest } from '@kubevirt-utils/resources/template/utils';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import type { Template, TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { TemplateFilterType } from '../filters/types';
 import useVirtualMachineTemplatesFilters from '../filters/useVirtualMachineTemplatesFilters';

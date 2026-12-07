@@ -7,8 +7,8 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { logVMDetailTabViewed } from '@kubevirt-utils/extensions/telemetry/dashboard';
 import { type VMDetailTabTelemetry } from '@kubevirt-utils/extensions/telemetry/utils/types';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { isVMWizardURL } from '@multicluster/urls';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { isVMWizardURL } from '@multicluster/urls/pathPredicates';
 import { Badge } from '@patternfly/react-core';
 
 import StateHandler from '../StateHandler/StateHandler';

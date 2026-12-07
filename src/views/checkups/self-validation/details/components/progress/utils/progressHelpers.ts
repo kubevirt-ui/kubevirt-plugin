@@ -1,4 +1,5 @@
-import { TEST_STATUS_COMPLETED, TEST_STATUS_FAILED, TEST_SUITE_OPTIONS } from '../../../../utils';
+import { TEST_SUITE_OPTIONS } from '../../../../utils/checkupConfigConstants';
+import { TEST_STATUS_COMPLETED, TEST_STATUS_FAILED } from '../../../../utils/constants';
 import type { TestSuiteProgress } from './types';
 
 export const getTotalSkippedTests = (suites: TestSuiteProgress[]): number => {

@@ -12,12 +12,9 @@ import {
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import useKubevirtDataViewFilters from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/useKubevirtDataViewFilters';
 import type { ResourceMap } from '@kubevirt-utils/resources/shared/maps';
-import {
-  OS_NAME_TYPES,
-  type Template,
-  type TemplateOrRequest,
-} from '@kubevirt-utils/resources/template';
+import { OS_NAME_TYPES } from '@kubevirt-utils/resources/template/utils/constants';
 import { getTemplateOS } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template, TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
 import useVirtualMachineTemplatesFilters from '@templates/list/filters/useVirtualMachineTemplatesFilters';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 import useTemplatesWithAvailableSource from '@virtualmachines/wizard/steps/TemplateStep/components/TemplatesCatalog/hooks/useTemplatesWithAvailableSource/useTemplatesWithAvailableSource';

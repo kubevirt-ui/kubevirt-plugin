@@ -11,7 +11,8 @@ import { appendBootableVolumeContext } from '@kubevirt-utils/resources/bootabler
 import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { getFleetBootableVolumesURL, getMulticlusterSearchURL, getVMURL } from '@multicluster/urls';
+import { getFleetBootableVolumesURL } from '@multicluster/urls/fleetPageUrls';
+import { getMulticlusterSearchURL, getVMURL } from '@multicluster/urls/vmUrls';
 
 import { type UploadSuccessLink } from '../shared/types/types';
 import { getUploadLinkedResource } from './uploadLinkedResource';

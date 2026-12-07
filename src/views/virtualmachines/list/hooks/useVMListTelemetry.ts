@@ -5,8 +5,8 @@ import { logConsoleUsed } from '@kubevirt-utils/extensions/telemetry/multicluste
 import {
   TELEMETRY_CONSOLE_ACTION,
   TELEMETRY_CONSOLE_TYPE,
-} from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
-import { isACMPath } from '@multicluster/urls';
+} from '@kubevirt-utils/extensions/telemetry/utils/telemetry-event-constants';
+import { isACMPath } from '@multicluster/urls/pathPredicates';
 
 type UseVMListTelemetryParams = {
   loaded: boolean;

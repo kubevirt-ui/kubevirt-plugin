@@ -1,4 +1,5 @@
-import { getSessionStorageItem, isEmpty, setSessionStorageItem } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { getSessionStorageItem, setSessionStorageItem } from '@kubevirt-utils/utils/sessionStorage';
 
 import { OVERVIEW_TAB_INDEX, TAB_KEY_MAP, VM_LIST_TAB_PARAM } from './constants';
 

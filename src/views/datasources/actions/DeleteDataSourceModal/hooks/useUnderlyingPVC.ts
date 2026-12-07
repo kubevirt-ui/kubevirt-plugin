@@ -10,7 +10,7 @@ import {
 import { type IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import useKubevirtWatchResource from '@kubevirt-utils/hooks/useKubevirtWatchResource/useKubevirtWatchResource';
 import { getDataSourcePVCSource } from '@kubevirt-utils/resources/bootableresources/selectors';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 
 type UseUnderlyingPVC = (dataSource: V1beta1DataSource) => {

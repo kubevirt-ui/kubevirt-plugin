@@ -1,7 +1,7 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { escapePromLabelValue } from '@kubevirt-utils/utils/prometheus';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { PrometheusEndpoint } from '@openshift-console/dynamic-plugin-sdk';
 import { useFleetPrometheusPoll, useHubClusterName } from '@stolostron/multicluster-sdk';

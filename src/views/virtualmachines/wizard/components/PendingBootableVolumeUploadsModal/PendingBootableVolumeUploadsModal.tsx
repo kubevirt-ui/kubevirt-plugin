@@ -3,7 +3,8 @@ import { type FC } from 'react';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { Modal, ModalBody, ModalHeader, ModalVariant } from '@patternfly/react-core';
 
-import { PendingBootableVolumeUploadsBody, PendingBootableVolumeUploadsFooter } from './components';
+import { default as PendingBootableVolumeUploadsBody } from './components/Body';
+import { default as PendingBootableVolumeUploadsFooter } from './components/Footer';
 import { useBootableVolumeUploadEntries } from './hooks/useBootableVolumeUploadEntries';
 import { usePendingUploadsCancellation } from './hooks/usePendingUploadsCancellation';
 import { type PendingBootableVolumeUploadsModalProps } from './types';

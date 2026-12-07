@@ -5,7 +5,7 @@ import { KUBEVIRT_HYPERCONVERGED } from '@kubevirt-utils/constants/constants';
 import { ClusterServiceVersionModelGroupVersionKind } from '@kubevirt-utils/models';
 import { operatorNamespaceSignal } from '@kubevirt-utils/store/operatorNamespace';
 import { type ClusterServiceVersionKind, type SubscriptionKind } from '@kubevirt-utils/types/olm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 
 type UseKubevirtClusterServiceVersion = (cluster?: string) => {

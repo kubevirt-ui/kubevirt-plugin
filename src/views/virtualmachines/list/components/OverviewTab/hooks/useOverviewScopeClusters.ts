@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import useSelectedRowFilterClusters from '@kubevirt-utils/hooks/useSelectedRowFilterClusters';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 /**
  * Fleet scope for Overview data: route `/cluster/:name` wins, else URL `?cluster=` values, else full fleet.

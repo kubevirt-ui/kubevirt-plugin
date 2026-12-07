@@ -7,7 +7,8 @@ import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getDisplayName } from '@kubevirt-utils/resources/shared/metadata';
-import { type Template, updateTemplate } from '@kubevirt-utils/resources/template';
+import { updateTemplate } from '@kubevirt-utils/resources/template/utils/helpers';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 
 import { type TemplateDetailsGridProps } from '../TemplateDetailsPage';

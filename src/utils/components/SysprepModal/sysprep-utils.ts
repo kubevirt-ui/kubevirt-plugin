@@ -6,8 +6,8 @@ import {
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
-import { generatePrettyName } from '@kubevirt-utils/utils/utils';
+import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { generatePrettyName } from '@kubevirt-utils/utils/nameGenerators';
 
 import { InterfaceTypes } from '../DiskModal/utils/types';
 import { SYSPREP } from './consts';

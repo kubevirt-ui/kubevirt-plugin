@@ -10,7 +10,7 @@ import {
 import TagsInput from 'react-tagsinput';
 import classNames from 'classnames';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Label as PfLabel } from '@patternfly/react-core';
 
 import { cleanSelectorStr, cleanTags, isTagValid } from './selectorUtils';

@@ -10,7 +10,7 @@ import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata
 
 import { POD_NETWORK_TYPE } from '../constants';
 import { getNetworkDestinationSelectValue, getNetworkMapRowId } from '../mappingDisplayUtils';
-import { getNADNameAndNamespace } from '../utils';
+import { getNADNameAndNamespace } from '../networkMapUtils';
 
 import { type UseNetworkReadinessReturnType } from '../hooks/useNetworkReadiness';
 import ResourceMappingPanel from './ResourceMappingPanel';

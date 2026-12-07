@@ -18,7 +18,7 @@ import SearchBar from '@search/components/SearchBar';
 import VirtualMachineFilterToolbar from '@virtualmachines/search/VirtualMachineFilterToolbar';
 import { type VMIMMapper } from '@virtualmachines/utils/mappers';
 
-import { VM_COLUMN_KEYS, type VMCallbacks } from '../virtualMachinesDefinition';
+import { VM_COLUMN_KEYS, type VMCallbacks } from '../vmColumnTypes';
 
 import VirtIODriversAlert from './VirtIODriversAlert/VirtIODriversAlert';
 import VirtualMachineBulkActionButton from './VirtualMachineBulkActionButton';

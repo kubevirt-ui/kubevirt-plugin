@@ -3,7 +3,7 @@ import { type FC, useMemo } from 'react';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { Modal, ModalBody, ModalHeader, ModalVariant } from '@patternfly/react-core';
 import BootableVolumeList from '@virtualmachines/wizard/components/BootableVolumeList/BootableVolumeList';
-import { createTableRowFromSelection } from '@virtualmachines/wizard/components/BootableVolumeList/utils/utils';
+import { createTableRowFromSelection } from '@virtualmachines/wizard/components/BootableVolumeList/utils/tableRowUtils';
 
 import AddBootableVolumeButton from './components/AddBootableVolumeButton';
 import ChangeBootSourceModalFooter from './components/ChangeBootSourceModalFooter';

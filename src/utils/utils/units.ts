@@ -7,6 +7,7 @@ import {
   humanizeBinaryBytesWithoutB,
   type NumericHumanizeResult,
 } from './humanize.js';
+import { isEmpty } from './isEmpty';
 import {
   BinaryUnit,
   binaryUnitsOrdered,
@@ -19,7 +20,6 @@ import {
   type QuantityUnit,
   UNIT_REGEX,
 } from './unitConstants';
-import { isEmpty } from './utils';
 
 /**
  * A function to return unit for disk size/memory with 'B' suffix.

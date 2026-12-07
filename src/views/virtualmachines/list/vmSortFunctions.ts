@@ -4,9 +4,9 @@ import {
   getInstanceTypeMemory,
 } from '@kubevirt-utils/resources/instancetype/selectors';
 import { getDescription } from '@kubevirt-utils/resources/shared/metadata';
-import { vCPUCount } from '@kubevirt-utils/resources/template';
-import { getCPU, getMemory } from '@kubevirt-utils/resources/vm';
-import { getVMINodeName } from '@kubevirt-utils/resources/vmi';
+import { vCPUCount } from '@kubevirt-utils/resources/template/utils/flavor';
+import { getCPU, getMemory } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { getVMINodeName } from '@kubevirt-utils/resources/vmi/utils/selectors';
 import { convertToBaseValue } from '@kubevirt-utils/utils/humanize.js';
 import { SortByDirection } from '@patternfly/react-table';
 import { getVirtualMachineStorageClasses } from '@virtualmachines/utils/mappers';

@@ -13,7 +13,7 @@ import {
   isVirtualMachineTemplateRequest,
   type TemplateOrRequest,
 } from '@kubevirt-utils/resources/template/utils/types';
-import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm';
+import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { ARCHITECTURE_ID } from '@kubevirt-utils/utils/architecture';
 import { getCluster } from '@multicluster/helpers/selectors';
 import {

@@ -2,9 +2,9 @@ import { ALL_NAMESPACES, ALL_NAMESPACES_SESSION_KEY } from '@kubevirt-utils/hook
 import { SINGLE_CLUSTER_KEY } from '@kubevirt-utils/resources/constants';
 import { isSystemNamespace } from '@kubevirt-utils/resources/namespace/helper';
 import { CLUSTER_LIST_FILTER_TYPE } from '@kubevirt-utils/utils/constants';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { getVMListURL } from '@multicluster/urls';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { getVMListURL } from '@multicluster/urls/vmUrls';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import {
   ALL_CLUSTERS_ID,

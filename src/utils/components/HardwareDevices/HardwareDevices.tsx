@@ -5,8 +5,11 @@ import {
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getGPUDevices, getHostDevices } from '@kubevirt-utils/resources/vm';
 import { hasS390xArchitecture } from '@kubevirt-utils/resources/vm/utils/architecture';
+import {
+  getGPUDevices,
+  getHostDevices,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import {
   DescriptionList,
   DescriptionListDescription,

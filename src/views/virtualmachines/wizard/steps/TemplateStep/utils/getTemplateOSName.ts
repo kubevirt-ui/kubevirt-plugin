@@ -1,10 +1,8 @@
 import { type V1beta1VirtualMachineClusterPreference } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getDisplayName } from '@kubevirt-utils/resources/shared/metadata';
-import {
-  getTemplateOSAnnotation,
-  type Template,
-  WINDOWS,
-} from '@kubevirt-utils/resources/template';
+import { WINDOWS } from '@kubevirt-utils/resources/template/utils/constants';
+import { getTemplateOSAnnotation } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import {
   getOperatingSystemName,
   OS_WINDOWS_PREFIX,

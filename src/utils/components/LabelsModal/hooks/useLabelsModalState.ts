@@ -4,13 +4,13 @@ import { logVMLabelsCollectedIfVirtualMachine } from '@kubevirt-utils/extensions
 import { type AutoAppliedLabel } from '@kubevirt-utils/hooks/useAutoAppliedLabels/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getLabels } from '@kubevirt-utils/resources/shared/metadata';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import {
   hasDuplicateKeys,
   validateLabelEntry,
 } from '@kubevirt-utils/utils/labelValidation/labelValidation';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 import { type LabelEntry } from '../constants';

@@ -12,7 +12,7 @@ import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { useFleetClusterNames } from '@stolostron/multicluster-sdk';
 
 import { PROXY_CCLM_LABEL_KEY } from '../constants';
-import { getClusterFromProvider, getProviderByClusterName } from '../utils';
+import { getClusterFromProvider, getProviderByClusterName } from '../providerUtils';
 
 import useProviders from './useProviders';
 import { getSelectableOptions } from './utils';

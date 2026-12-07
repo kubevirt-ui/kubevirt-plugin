@@ -1,4 +1,3 @@
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { TemplateModel, type V1Template } from '@kubevirt-utils/models';
 import { getHyperConvergedModelFromResource } from '@kubevirt-utils/resources/hyperconverged/model';
 import {
@@ -6,8 +5,9 @@ import {
   getCommonTemplatesNamespacePatchPath,
 } from '@kubevirt-utils/resources/hyperconverged/patchUtils';
 import { getCommonTemplatesNamespace } from '@kubevirt-utils/resources/hyperconverged/selectors';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
 import { type TemplateList } from '@kubevirt-utils/resources/template/utils/types';
-import { getErrorMessage } from '@kubevirt-utils/utils/utils';
+import { getErrorMessage } from '@kubevirt-utils/utils/errorUtils';
 import { kubevirtK8sDelete, kubevirtK8sGet, kubevirtK8sPatch } from '@multicluster/k8sRequests';
 
 const TYPE_LABEL = 'template.kubevirt.io/type';

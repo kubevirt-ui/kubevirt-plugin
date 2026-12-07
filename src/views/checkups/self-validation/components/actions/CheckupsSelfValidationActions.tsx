@@ -8,12 +8,12 @@ import type {
 } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import ActionsDropdown from '@kubevirt-utils/components/ActionsDropdown/ActionsDropdown';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
-import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
+import { default as useKubevirtToast } from '@kubevirt-utils/hooks/useKubevirtToast/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getClusterKey } from '@kubevirt-utils/resources/shared/maps';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 
-import { isJobRunning } from '../../utils';
+import { isJobRunning } from '../../../utils/jobStatus';
 import { useAllRunningSelfValidationJobs } from '../hooks/useAllRunningSelfValidationJobs';
 import { createCheckupsSelfValidationActionFactory } from './CheckupsSelfValidationActionFactory';
 

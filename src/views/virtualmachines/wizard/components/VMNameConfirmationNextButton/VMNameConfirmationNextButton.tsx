@@ -2,7 +2,7 @@ import { type FC, type ReactNode } from 'react';
 import { useFormState, useWatch } from 'react-hook-form';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import VMWizardNextButton from '@virtualmachines/wizard/components/VMWizardNextButton/VMWizardNextButton';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 import { useVMWizardState } from '@virtualmachines/wizard/state/useVMWizardState';

@@ -3,15 +3,15 @@ import {
   type V1VirtualMachineInstance,
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getRunningVMMissingVolumesFromVMI } from '@kubevirt-utils/components/DiskModal/utils/helpers';
-import { getVolumes } from '@kubevirt-utils/resources/vm';
+import { getRunningVMMissingVolumesFromVMI } from '@kubevirt-utils/components/DiskModal/utils/diskValidation';
 import {
   hasContainerDisk,
   hasDataVolume,
   hasPersistentVolumeClaim,
 } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
 import { isEmptyContainerDiskImage } from '@kubevirt-utils/resources/vm/utils/disk/utils';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 type DiskVolumeState = {
   isCDROMMountedState: boolean;

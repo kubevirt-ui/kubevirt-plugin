@@ -10,7 +10,7 @@ import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { Icon as PFIcon, Spinner } from '@patternfly/react-core';
 import { CheckCircleIcon, ExclamationCircleIcon, InProgressIcon } from '@patternfly/react-icons';
 
-import { CheckupsStatus, getConfigMapStatus, getJobStatus } from './utils/utils';
+import { CheckupsStatus, getConfigMapStatus, getJobStatus } from './utils/jobStatus';
 
 import './checkups.scss';
 

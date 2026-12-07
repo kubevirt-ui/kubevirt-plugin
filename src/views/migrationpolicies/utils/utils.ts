@@ -4,9 +4,9 @@ import type { ColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/ty
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { modelToGroupVersionKind } from '@kubevirt-utils/models';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { readableSizeUnit } from '@kubevirt-utils/utils/units';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { getClusterResourceRoute } from '@multicluster/urls';
+import { getClusterResourceRoute } from '@multicluster/urls/fleetResourceRoutes';
 import { type ExtensionK8sModel } from '@openshift-console/dynamic-plugin-sdk';
 import { SortByDirection } from '@patternfly/react-table';
 

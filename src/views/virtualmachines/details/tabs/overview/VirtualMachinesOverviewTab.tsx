@@ -4,7 +4,7 @@ import AlertsCard from '@kubevirt-utils/components/AlertsCard/AlertsCard';
 import useContainerWidth from '@kubevirt-utils/hooks/useContainerWidth';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { useVMIAndPodForVM } from '@kubevirt-utils/resources/vm/hooks/useVMIAndPodForVM';
-import { useGuestOS } from '@kubevirt-utils/resources/vmi';
+import { useGuestOS } from '@kubevirt-utils/resources/vmi/hooks/useGuestOS';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Grid, GridItem, PageSection } from '@patternfly/react-core';
 import { type NavPageComponentProps } from '@virtualmachines/details/utils/types';

@@ -3,7 +3,7 @@ import classNames from 'classnames';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type SubscriptionKind } from '@kubevirt-utils/types/olm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 type SubscriptionStateDefaultProps = {
   subscription: SubscriptionKind;

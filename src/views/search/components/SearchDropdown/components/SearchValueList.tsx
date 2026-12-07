@@ -1,10 +1,10 @@
 import { type FC, Fragment, type ReactElement, useMemo } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Divider, MenuGroup, MenuItem, MenuList } from '@patternfly/react-core';
-import { STATUS_VALUE_GROUPS } from '@virtualmachines/utils';
 import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
+import { STATUS_VALUE_GROUPS } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import { type ValueOption } from '../types';
 import { getFilteredOrderedOptions } from '../utils';

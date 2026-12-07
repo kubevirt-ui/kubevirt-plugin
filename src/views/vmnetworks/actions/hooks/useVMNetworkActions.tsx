@@ -5,7 +5,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { ClusterUserDefinedNetworkModel } from '@kubevirt-utils/models';
 import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 import { type ClusterUserDefinedNetworkKind } from '@kubevirt-utils/resources/udn/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type Action } from '@openshift-console/dynamic-plugin-sdk';
 
 import DeleteVMNetworkModal from '../components/DeleteVMNetworkModal';

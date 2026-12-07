@@ -5,7 +5,7 @@ import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { isAllNamespaces } from '@kubevirt-utils/utils/utils';
-import { getVMWizardURL } from '@multicluster/urls';
+import { getVMWizardURL } from '@multicluster/urls/vmUrls';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { useAccessReview } from '@openshift-console/dynamic-plugin-sdk';
 import { Alert, AlertActionCloseButton, AlertVariant, Skeleton } from '@patternfly/react-core';

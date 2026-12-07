@@ -8,7 +8,8 @@ import { type IoK8sApiStorageV1StorageClass } from '@kubevirt-ui-ext/kubevirt-ap
 import useStorageClasses from '@kubevirt-utils/hooks/useStorageClasses/useStorageClasses';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { type StorageProfile } from '@kubevirt-utils/types/storage';
-import { isEmpty, universalComparator } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 

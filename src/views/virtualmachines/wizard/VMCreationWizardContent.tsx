@@ -4,7 +4,7 @@ import { useWatch } from 'react-hook-form';
 import {
   logVMCreationStarted,
   mapWizardStepToCreationMethodTelemetry,
-} from '@kubevirt-utils/extensions/telemetry';
+} from '@kubevirt-utils/extensions/telemetry/vm-creation';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { Wizard, WizardHeader, WizardStep, type WizardStepType } from '@patternfly/react-core';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';

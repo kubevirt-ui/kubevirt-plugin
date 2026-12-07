@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
-import type { HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
 import ExpandSection from '@settings/ExpandSection/ExpandSection';
 import { CLUSTER_TAB_IDS } from '@settings/search/constants';
 

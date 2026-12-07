@@ -1,6 +1,6 @@
 import { FLEET_WIZARD_PATH } from '../constants';
 
-import { isVMWizardURL } from './vmUrls';
+import { isVMWizardURL } from './pathPredicates';
 
 describe('isVMWizardURL', () => {
   it('should match spoke wizard paths with a path boundary', () => {

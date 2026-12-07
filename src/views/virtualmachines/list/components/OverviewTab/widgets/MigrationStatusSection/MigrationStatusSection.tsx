@@ -7,7 +7,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import useActiveClusterParam from '@multicluster/hooks/useActiveClusterParam';
 import useIsAllClustersPage from '@multicluster/hooks/useIsAllClustersPage';
 import useManagedClusterConsoleURLs from '@multicluster/hooks/useManagedClusterConsoleURLs';
-import { buildSpokeConsoleUrl } from '@multicluster/urls';
+import { buildSpokeConsoleUrl } from '@multicluster/urls/vmUrls';
 import useIsACMPage from '@multicluster/useIsACMPage';
 
 import { determineOverviewLevel } from '../../config';

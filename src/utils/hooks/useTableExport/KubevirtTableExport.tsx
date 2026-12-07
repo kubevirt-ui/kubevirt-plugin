@@ -4,7 +4,7 @@ import ExportTableButton from '@kubevirt-utils/components/ExportTableButton/Expo
 import { getActiveColumns } from '@kubevirt-utils/components/KubevirtTable/utils/getActiveColumns';
 import type { TableExportColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { useDataViewTableSort } from '@kubevirt-utils/hooks/useDataViewTableSort/useDataViewTableSort';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { buildExportFilename, DEFAULT_EXPORT_FILENAME, type ExportTableKey } from './constants';
 import useExportParams from './useExportParams';

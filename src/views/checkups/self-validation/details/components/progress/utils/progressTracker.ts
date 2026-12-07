@@ -2,9 +2,6 @@ import { type IoK8sApiBatchV1Job } from '@kubevirt-ui-ext/kubevirt-api/kubernete
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 
 import {
-  formatGoDuration,
-  getOverallProgressFromJob,
-  getTestSuitesFromJob,
   TEST_PROGRESS_ANNOTATION_PREFIX,
   TEST_STATUS_COMPLETED,
   TEST_STATUS_FAILED,
@@ -12,7 +9,10 @@ import {
   TEST_STATUS_RUNNING,
   type TestProgressAnnotations,
   type TestStatus,
-} from '../../../../utils';
+} from '../../../../utils/constants';
+import { formatGoDuration } from '../../../../utils/selfValidationDuration';
+import { getTestSuitesFromJob } from '../../../../utils/selfValidationJob/jobExtraction';
+import { getOverallProgressFromJob } from '../../../../utils/selfValidationResults';
 import type {
   JobData,
   JobOverallProgressData,

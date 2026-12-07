@@ -6,8 +6,9 @@ import { CpuMemHelperTextResources } from '@kubevirt-utils/components/CPUDescrip
 import { getCPUMemoryTitle } from '@kubevirt-utils/components/CPUMemory/utils';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getCPU, getCPUMemoryDisplayValue, getMemory } from '@kubevirt-utils/resources/vm';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { getCPUMemoryDisplayValue } from '@kubevirt-utils/resources/vm/utils/cpuMemory';
+import { getCPU, getMemory } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 
 type TolerationsProps = {
   vmi: V1VirtualMachineInstance;

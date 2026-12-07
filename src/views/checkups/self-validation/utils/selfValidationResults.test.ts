@@ -1,6 +1,6 @@
 import type { IoK8sApiCoreV1ConfigMap } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 
-import { SELF_VALIDATION_RESULTS_KEY } from './constants';
+import { SELF_VALIDATION_RESULTS_KEY } from './checkupConfigConstants';
 import { parseFailedTest, parseResults } from './selfValidationResults';
 
 describe('parseResults', () => {

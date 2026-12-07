@@ -1,4 +1,4 @@
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 export const FILTERS_SHOWN_VM_LIST = [
   VirtualMachineRowFilterType.Project,

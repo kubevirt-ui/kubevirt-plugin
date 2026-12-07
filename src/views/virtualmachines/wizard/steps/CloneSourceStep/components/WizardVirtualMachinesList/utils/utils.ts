@@ -2,11 +2,12 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type ColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { type PaginationState } from '@kubevirt-utils/hooks/usePagination/utils/types';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { truncateToK8sName } from '@kubevirt-utils/utils/nameGenerators';
 import { isVM } from '@kubevirt-utils/utils/typeGuards';
-import { isEmpty, truncateToK8sName } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { type TableColumn } from '@openshift-console/dynamic-plugin-sdk';
-import { type VMCallbacks } from '@virtualmachines/list/virtualMachinesDefinition';
+import type { VMCallbacks } from '@virtualmachines/list/vmColumnTypes';
 import {
   getVMIFromMapper,
   getVMIMFromMapper,

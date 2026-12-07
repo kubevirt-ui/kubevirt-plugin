@@ -7,12 +7,12 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { type ActionDropdownItemType } from '@kubevirt-utils/components/ActionsDropdown/constants';
 import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
-import { type ToastActions } from '@kubevirt-utils/hooks/useKubevirtToast';
+import type { ToastActions } from '@kubevirt-utils/hooks/useKubevirtToast/types';
 import { getSelfValidationCheckupURL } from '@kubevirt-utils/resources/checkups/urls';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 
 import { createCheckupRerunHandler } from '../../../utils/createCheckupRerunHandler';
-import { rerunSelfValidationCheckup } from '../../utils';
+import { rerunSelfValidationCheckup } from '../../utils/selfValidationJob/rerunJob';
 import { type ActionState, getRerunModeState } from './CheckupsSelfValidationActionsUtils';
 import RunningCheckupWarningDescription from './RunningCheckupWarningDescription';
 

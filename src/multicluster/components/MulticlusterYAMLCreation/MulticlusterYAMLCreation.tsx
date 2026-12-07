@@ -21,7 +21,8 @@ import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
-import { getFleetResourceRoute, getMulticlusterSearchURL } from '@multicluster/urls';
+import { getFleetResourceRoute } from '@multicluster/urls/fleetResourceRoutes';
+import { getMulticlusterSearchURL } from '@multicluster/urls/vmUrls';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { type K8sResourceCommon, ResourceYAMLEditor } from '@openshift-console/dynamic-plugin-sdk';
 

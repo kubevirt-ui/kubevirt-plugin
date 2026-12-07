@@ -6,8 +6,8 @@ import {
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getNetworks } from '@kubevirt-utils/resources/vm/utils/selectors';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { getNetworks } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 export const getNADsFilter = (t: TFunction): KubevirtFilter<V1VirtualMachine> => ({
   categoryLabel: t('NADs'),

@@ -15,11 +15,11 @@ import {
 } from '@kubevirt-utils/resources/vmim/selectors';
 import { getNoPermissionTooltipContent } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { getVMURL } from '@multicluster/urls';
+import { getVMURL } from '@multicluster/urls/vmUrls';
 import { useAccessReview } from '@openshift-console/dynamic-plugin-sdk';
 import { Content, Popover, PopoverPosition, Stack, StackItem } from '@patternfly/react-core';
 import ComputeMigrationModal from '@virtualmachines/actions/components/VirtualMachineComputeMigration/ComputeMigrationModal';
-import { isLiveMigratable } from '@virtualmachines/utils';
+import { isLiveMigratable } from '@virtualmachines/utils/utils';
 
 import { type MigrationTableDataLayout } from '../utils/utils';
 import MigrationFailedStatusPopoverActions from './MigrationFailedStatusPopoverActions';
