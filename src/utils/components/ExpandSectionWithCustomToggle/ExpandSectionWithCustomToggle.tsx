@@ -24,7 +24,11 @@ type ExpandSectionWithCustomToggleProps = {
   helpTextBesideToggle?: boolean;
   helpTextContent?: ReactNode;
   id: string;
+  isExpanded?: boolean;
   isIndented?: boolean;
+  onExpandedChange?: (isExpanded: boolean) => void;
+  onToggle?: (isExpanded: boolean) => void;
+  searchItemId?: string;
   toggleClassname?: string;
   toggleContent: ReactNode;
 };
@@ -37,16 +41,23 @@ const ExpandSectionWithCustomToggle: FC<ExpandSectionWithCustomToggleProps> = ({
   helpTextBesideToggle = false,
   helpTextContent,
   id,
+  isExpanded: controlledIsExpanded,
   isIndented = false,
+  onExpandedChange,
+  onToggle: controlledOnToggle,
+  searchItemId: _searchItemId,
   toggleClassname = '',
   toggleContent,
 }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [internalIsExpanded, setIsExpanded] = useState(false);
+  const isExpanded = controlledIsExpanded ?? internalIsExpanded;
+
   const toggleID = `${id}--toggle`;
   const contentID = `${id}--content`;
 
   const onToggle = (expanded: boolean) => {
-    setIsExpanded(expanded);
+    (controlledOnToggle ?? setIsExpanded)(expanded);
+    onExpandedChange?.(expanded);
   };
 
   return (

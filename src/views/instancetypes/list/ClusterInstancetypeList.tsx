@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React, { FC, useState } from 'react';
 
 import useClusterInstanceTypes from '@catalog/CreateFromInstanceTypes/state/hooks/useClusterInstanceTypes';
 import { VirtualMachineClusterInstancetypeModelRef } from '@kubevirt-ui/kubevirt-api/console';
@@ -41,9 +41,14 @@ const ClusterInstancetypeList: FC<ListPageProps> = ({
     data,
   );
 
+  // Remount VirtualizedTable on expand/collapse so WindowScroller recalculates its offset.
+  const [virtualizedTableKey, setVirtualizedTableKey] = useState(0);
+
   return (
     <ListPageBody>
-      <FamilyAvailabilitySection />
+      <FamilyAvailabilitySection
+        onExpandedChange={() => setVirtualizedTableKey((key) => key + 1)}
+      />
       <div className="list-managment-group">
         <ListPageFilter
           columnLayout={{
@@ -94,6 +99,7 @@ const ClusterInstancetypeList: FC<ListPageProps> = ({
         )}
         columns={activeColumns}
         data={data}
+        key={virtualizedTableKey}
         loaded={loaded && loadedColumns}
         loadError={loadError}
         Row={ClusterInstancetypeRow}

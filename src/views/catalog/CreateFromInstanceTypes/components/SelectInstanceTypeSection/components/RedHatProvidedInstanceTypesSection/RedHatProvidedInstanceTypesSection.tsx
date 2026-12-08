@@ -8,7 +8,10 @@ import { RedHatInstanceTypeMetadata } from '@kubevirt-utils/components/AddBootab
 import { getVisibleRedHatInstanceTypeSeriesItems } from '@kubevirt-utils/hooks/useInstanceTypeFamilyAvailability/getVisibleRedHatInstanceTypeSeriesItems';
 import useDisabledInstanceTypeFamilies from '@kubevirt-utils/hooks/useInstanceTypeFamilyAvailability/useDisabledInstanceTypeFamilies';
 import { getInstanceTypePrefix } from '@kubevirt-utils/resources/bootableresources/helpers';
+import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { Flex } from '@patternfly/react-core';
+
+import RedHatInstanceTypesEmptyState from './components/RedHatInstanceTypesEmptyState/RedHatInstanceTypesEmptyState';
 
 type RedHatProvidedInstanceTypesSectionProps = {
   redHatMenuItems: RedHatInstanceTypeMetadata;
@@ -21,7 +24,7 @@ const RedHatProvidedInstanceTypesSection: FC<RedHatProvidedInstanceTypesSectionP
   const selectedInstanceType = useInstanceTypeVMStore(
     (state) => state.instanceTypeVMState.selectedInstanceType,
   );
-  const { isFamilyVisible, loaded } = useDisabledInstanceTypeFamilies();
+  const { canEdit, canEditLoaded, isFamilyVisible, loaded } = useDisabledInstanceTypeFamilies();
 
   const selectedInstanceTypeName = selectedInstanceType?.name;
   const preserveFamily = selectedInstanceTypeName
@@ -40,6 +43,15 @@ const RedHatProvidedInstanceTypesSection: FC<RedHatProvidedInstanceTypesSectionP
 
   if (!loaded) {
     return null;
+  }
+
+  if (isEmpty(visibleItems)) {
+    return (
+      <RedHatInstanceTypesEmptyState
+        allFamiliesDisabled={!isEmpty(redHatMenuItems?.items)}
+        canEdit={canEdit && canEditLoaded}
+      />
+    );
   }
 
   return (

@@ -1,11 +1,18 @@
-import useFeaturesConfigMap from '@kubevirt-utils/hooks/useFeatures/useFeaturesConfigMap';
+import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
+import { useFleetAccessReview } from '@stolostron/multicluster-sdk';
 import { renderHook } from '@testing-library/react-hooks';
 
 import useDisabledInstanceTypeFamilies from '../useDisabledInstanceTypeFamilies';
 
-jest.mock('@kubevirt-utils/hooks/useFeatures/useFeaturesConfigMap', () => ({
+jest.mock('@multicluster/hooks/useK8sWatchData', () => ({
   __esModule: true,
   default: jest.fn(),
+}));
+
+jest.mock('@stolostron/multicluster-sdk', () => ({ useFleetAccessReview: jest.fn() }));
+
+jest.mock('@openshift-console/dynamic-plugin-sdk', () => ({
+  getGroupVersionKindForModel: jest.fn(() => ({ kind: 'ConfigMap', version: 'v1' })),
 }));
 
 jest.mock('@kubevirt-utils/store/operatorNamespace', () => ({
@@ -22,15 +29,17 @@ jest.mock('@multicluster/k8sRequests', () => ({
   kubevirtK8sPatch: (...args: unknown[]) => mockKubevirtK8sPatch(...args),
 }));
 
-const mockUseFeaturesConfigMap = useFeaturesConfigMap as jest.Mock;
+const mockUseK8sWatchData = useK8sWatchData as jest.Mock;
+const mockUseFleetAccessReview = useFleetAccessReview as jest.Mock;
 
 const configMap = (disabled?: string) => ({
   data: disabled === undefined ? undefined : { disabledInstanceTypeFamilies: disabled },
   metadata: { name: 'kubevirt-ui-features', resourceVersion: '7' },
 });
 
-const mockWatch = (featuresConfigMapData: [unknown, boolean, unknown], isAdmin = true): void => {
-  mockUseFeaturesConfigMap.mockReturnValue({ featuresConfigMapData, isAdmin });
+const mockWatch = (watchResult: [unknown, boolean, unknown], canPatch = true): void => {
+  mockUseK8sWatchData.mockReturnValue(watchResult);
+  mockUseFleetAccessReview.mockReturnValue([canPatch, false]);
 };
 
 describe('useDisabledInstanceTypeFamilies', () => {
@@ -65,24 +74,62 @@ describe('useDisabledInstanceTypeFamilies', () => {
     expect(result.current.isFamilyVisible('u1')).toBe(true);
   });
 
-  it('uses the cluster override over the cluster param', () => {
-    mockWatch([configMap('[]'), true, undefined]);
-    renderHook(() => useDisabledInstanceTypeFamilies('override-cluster'));
+  it('propagates the cluster override to the watch, access review and patch', async () => {
+    mockWatch([configMap('["o1"]'), true, undefined]);
+    mockKubevirtK8sPatch.mockResolvedValue(undefined);
+    const { result } = renderHook(() => useDisabledInstanceTypeFamilies('override-cluster'));
 
-    expect(mockUseFeaturesConfigMap).toHaveBeenCalledWith('override-cluster');
+    expect(mockUseK8sWatchData).toHaveBeenCalledWith(
+      expect.objectContaining({ cluster: 'override-cluster', name: 'kubevirt-ui-features' }),
+    );
+    expect(mockUseFleetAccessReview).toHaveBeenCalledWith(
+      expect.objectContaining({ cluster: 'override-cluster', verb: 'patch' }),
+    );
+
+    await result.current.setFamilyAvailable('m1', false);
+
+    expect(mockKubevirtK8sPatch).toHaveBeenCalledWith(
+      expect.objectContaining({
+        cluster: 'override-cluster',
+        data: [
+          { op: 'test', path: '/metadata/resourceVersion', value: '7' },
+          { op: 'replace', path: '/data/disabledInstanceTypeFamilies', value: '["m1","o1"]' },
+        ],
+      }),
+    );
   });
 
   it('falls back to the cluster param when no override is given', () => {
     mockWatch([configMap('[]'), true, undefined]);
     renderHook(() => useDisabledInstanceTypeFamilies());
 
-    expect(mockUseFeaturesConfigMap).toHaveBeenCalledWith('cluster-from-param');
+    expect(mockUseK8sWatchData).toHaveBeenCalledWith(
+      expect.objectContaining({ cluster: 'cluster-from-param' }),
+    );
+    expect(mockUseFleetAccessReview).toHaveBeenCalledWith(
+      expect.objectContaining({ cluster: 'cluster-from-param' }),
+    );
   });
 
-  it('exposes canEdit from the admin flag', () => {
+  it('exposes canEdit from the patch access review', () => {
     mockWatch([configMap('[]'), true, undefined], false);
     const { result } = renderHook(() => useDisabledInstanceTypeFamilies());
 
+    expect(result.current.canEdit).toBe(false);
+    expect(result.current.canEditLoaded).toBe(true);
+  });
+
+  it('exposes canEditLoaded from the access review loading state', () => {
+    mockUseK8sWatchData.mockReturnValue([configMap('[]'), true, undefined]);
+    mockUseFleetAccessReview.mockReturnValue([false, true]);
+    const { rerender, result } = renderHook(() => useDisabledInstanceTypeFamilies());
+
+    expect(result.current.canEditLoaded).toBe(false);
+
+    mockUseFleetAccessReview.mockReturnValue([false, false]);
+    rerender();
+
+    expect(result.current.canEditLoaded).toBe(true);
     expect(result.current.canEdit).toBe(false);
   });
 
@@ -121,7 +168,23 @@ describe('useDisabledInstanceTypeFamilies', () => {
     );
   });
 
-  it('rejects updates for non-admin users without patching', async () => {
+  it('re-enabling a family removes it from the serialized list', async () => {
+    mockWatch([configMap('["o1"]'), true, undefined]);
+    mockKubevirtK8sPatch.mockResolvedValue(undefined);
+    const { result } = renderHook(() => useDisabledInstanceTypeFamilies());
+
+    await result.current.setFamilyAvailable('o1', true);
+
+    expect(mockKubevirtK8sPatch).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.arrayContaining([
+          { op: 'replace', path: '/data/disabledInstanceTypeFamilies', value: '[]' },
+        ]),
+      }),
+    );
+  });
+
+  it('rejects updates for users who cannot patch the config map without patching', async () => {
     mockWatch([configMap('[]'), true, undefined], false);
     const { result } = renderHook(() => useDisabledInstanceTypeFamilies());
 
