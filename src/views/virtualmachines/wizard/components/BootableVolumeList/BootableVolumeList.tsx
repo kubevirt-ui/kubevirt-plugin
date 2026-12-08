@@ -1,5 +1,6 @@
 import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 
+import { ALL_PROJECTS } from '@kubevirt-utils/hooks/constants';
 import { useCanListNamespaces } from '@kubevirt-utils/hooks/useCanListNamespaces';
 import type { OnSetFilters } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { Card } from '@patternfly/react-core';
@@ -38,14 +39,13 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
 }) => {
   const canListAllNamespaces = useCanListNamespaces();
   const navigatedSelectionKeyRef = useRef<string>();
-  const effectiveNamespace = getEffectiveVolumeNamespace(volumeListNamespace, canListAllNamespaces);
-  const { preferences: preferencesData } = instanceTypesAndPreferencesData;
-  const { loaded } = bootableVolumesData;
+  const effectiveNamespace =
+    getEffectiveVolumeNamespace(volumeListNamespace, canListAllNamespaces) || ALL_PROJECTS;
 
   const { preferencesMap, userPreferencesLoaded, userPreferencesMap } = usePreferencesData(
     cluster,
     effectiveNamespace,
-    preferencesData,
+    instanceTypesAndPreferencesData.preferences,
   );
 
   const {
@@ -103,7 +103,7 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
     navigatedSelectionKeyRef.current = selectionKey;
   }, [cluster, selectedTableRow, setPagination, sortedData]);
 
-  const isVolumesLoaded = loaded && loadedColumns && userPreferencesLoaded;
+  const isVolumesLoaded = bootableVolumesData.loaded && loadedColumns && userPreferencesLoaded;
   const displayVolumes = isVolumesLoaded && !isEmptyVolumes && !isPreferenceFilterEmpty;
   const isVolumeListEmpty = isEmptyVolumes || isPreferenceFilterEmpty;
 
@@ -123,7 +123,7 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
           effectiveNamespace={effectiveNamespace}
           filterDefinitions={filterDefinitions}
           filters={filters}
-          loaded={loaded}
+          loaded={bootableVolumesData.loaded}
           loadedColumns={loadedColumns}
           onSetFilters={handleSetFilters}
           onVolumeListNamespaceChange={onVolumeListNamespaceChange}
@@ -156,7 +156,7 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
             showNoBootSourceHint={showNoBootSourceHint}
             sortedPaginatedData={sortedPaginatedData}
             userPreferencesMap={userPreferencesMap}
-            volumeListNamespace={volumeListNamespace}
+            volumeListNamespace={effectiveNamespace}
           />
         </div>
       </div>
