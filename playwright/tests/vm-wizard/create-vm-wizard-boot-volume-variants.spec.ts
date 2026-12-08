@@ -59,7 +59,7 @@ test.describe(
         );
 
         const columnsVisible = await vmWizardBootSourcePage.verifyBootVolumeTableColumnsVisible();
-        expect(columnsVisible, 'Boot volume table should include the Variant column').toBe(true);
+        expect(columnsVisible, 'Boot volume table should include Variant and Namespace').toBe(true);
 
         const variantRows = await vmWizardBootSourcePage.getBootVolumeVariantRows();
         expect(

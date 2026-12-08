@@ -363,6 +363,7 @@ export default class VmWizardBootSourceComponent extends BaseComponent {
     const expectedColumns = [
       'Volume name',
       'Variant',
+      'Namespace',
       'Operating system',
       'Storage class',
       'Size',
