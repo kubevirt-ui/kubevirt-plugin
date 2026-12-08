@@ -15,6 +15,7 @@ import { MinusCircleIcon } from '@patternfly/react-icons';
 import LabelKeyInput from './LabelKeyInput';
 
 type LabelRowProps = {
+  allowSystemKeys?: boolean;
   autoAppliedKeys?: Set<string>;
   existingKeys: string[];
   initialKeys?: Set<string>;
@@ -26,6 +27,7 @@ type LabelRowProps = {
 };
 
 const LabelRow: FC<LabelRowProps> = ({
+  allowSystemKeys = false,
   autoAppliedKeys,
   existingKeys,
   initialKeys,
@@ -38,8 +40,17 @@ const LabelRow: FC<LabelRowProps> = ({
   const { t } = useKubevirtTranslation();
 
   const error = useMemo(
-    () => validateLabelEntry(label.key, label.value, t, initialKeys, existingKeys, autoAppliedKeys),
-    [label.key, label.value, t, initialKeys, existingKeys, autoAppliedKeys],
+    () =>
+      validateLabelEntry(
+        label.key,
+        label.value,
+        t,
+        initialKeys,
+        existingKeys,
+        autoAppliedKeys,
+        allowSystemKeys,
+      ),
+    [label.key, label.value, t, initialKeys, existingKeys, autoAppliedKeys, allowSystemKeys],
   );
 
   return (

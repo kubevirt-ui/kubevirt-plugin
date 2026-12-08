@@ -66,6 +66,7 @@ export const entriesToLabels = (entries: LabelEntry[]): Record<string, string> =
 export const getProtectedEntryIds = (
   entries: LabelEntry[],
   protectedKeys: Map<string, boolean>,
+  allowSystemKeys = false,
 ): { keyProtectedIds: Set<number>; valueProtectedIds: Set<number> } => {
   const keyProtectedIds = new Set<number>();
   const valueProtectedIds = new Set<number>();
@@ -73,7 +74,7 @@ export const getProtectedEntryIds = (
   for (const { id, key } of entries) {
     if (!key) continue;
 
-    if (protectedKeys.has(key) || isSystemKey(key)) {
+    if (protectedKeys.has(key) || (!allowSystemKeys && isSystemKey(key))) {
       keyProtectedIds.add(id);
     }
 

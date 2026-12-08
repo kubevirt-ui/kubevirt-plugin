@@ -10,7 +10,9 @@ import { PlusCircleIcon } from '@patternfly/react-icons';
 import LabelRow from './components/LabelRow';
 import useLabelsModalState from './hooks/useLabelsModalState';
 
-type NewLabelsModalProps = {
+export type RowLabelsModalProps = {
+  allowSystemKeys?: boolean;
+  enableAutoAppliedLabels?: boolean;
   initialLabels?: Record<string, string>;
   isOpen: boolean;
   obj: K8sResourceCommon;
@@ -18,7 +20,9 @@ type NewLabelsModalProps = {
   onLabelsSubmit: (labels: Record<string, string>) => Promise<unknown>;
 };
 
-const NewLabelsModal: FC<NewLabelsModalProps> = ({
+const RowLabelsModal: FC<RowLabelsModalProps> = ({
+  allowSystemKeys = false,
+  enableAutoAppliedLabels = false,
   initialLabels,
   isOpen,
   obj,
@@ -26,9 +30,11 @@ const NewLabelsModal: FC<NewLabelsModalProps> = ({
   onLabelsSubmit,
 }) => {
   const { t } = useKubevirtTranslation();
-  const { labels: autoAppliedLabels } = useAutoAppliedLabels();
+  const { labels: fetchedAutoAppliedLabels } = useAutoAppliedLabels();
+  const autoAppliedLabels = enableAutoAppliedLabels ? fetchedAutoAppliedLabels : [];
 
   const {
+    allowSystemKeys: systemKeysAllowed,
     autoAppliedKeys,
     existingKeys,
     handleSubmit,
@@ -41,7 +47,13 @@ const NewLabelsModal: FC<NewLabelsModalProps> = ({
     onLabelDelete,
     submitDisabledTooltip,
     valueProtectedIds,
-  } = useLabelsModalState({ autoAppliedLabels, initialLabels, obj, onLabelsSubmit });
+  } = useLabelsModalState({
+    allowSystemKeys,
+    autoAppliedLabels,
+    initialLabels,
+    obj,
+    onLabelsSubmit,
+  });
 
   return (
     <TabModal
@@ -65,6 +77,7 @@ const NewLabelsModal: FC<NewLabelsModalProps> = ({
             <GridItem span={2} />
             {labels.map((entry) => (
               <LabelRow
+                allowSystemKeys={systemKeysAllowed}
                 autoAppliedKeys={autoAppliedKeys}
                 existingKeys={existingKeys}
                 initialKeys={initialKeys}
@@ -93,4 +106,4 @@ const NewLabelsModal: FC<NewLabelsModalProps> = ({
   );
 };
 
-export default NewLabelsModal;
+export default RowLabelsModal;

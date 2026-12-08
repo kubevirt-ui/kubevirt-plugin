@@ -1,7 +1,7 @@
 import { type FC, type ReactElement, type ReactNode } from 'react';
 
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
-import { LabelsModal } from '@kubevirt-utils/components/LabelsModal/LabelsModal';
+import LabelsModal from '@kubevirt-utils/components/LabelsModal/LabelsModal';
 import MetadataLabels from '@kubevirt-utils/components/MetadataLabels/MetadataLabels';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { documentationURL } from '@kubevirt-utils/constants/documentation';
@@ -10,23 +10,30 @@ import { getLabels, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
-import { type K8sModel } from '@openshift-console/dynamic-plugin-sdk';
+import { type K8sModel, type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 type DescriptionItemLabelsProps = {
+  allowSystemKeys?: boolean;
   className?: string;
   descriptionHeaderWrapper?: (children: string) => ReactNode;
   editable?: boolean;
+  enableAutoAppliedLabels?: boolean;
   label?: string;
+  /** When true, opens the classic tags-input labels modal. */
+  legacy?: boolean;
   model: K8sModel;
   onLabelsSubmit?: (labels: { [key: string]: string }) => Promise<K8sResourceCommon | void>;
   resource: K8sResourceCommon;
 };
 
 const DescriptionItemLabels: FC<DescriptionItemLabelsProps> = ({
+  allowSystemKeys = false,
   className,
   descriptionHeaderWrapper,
   editable = true,
+  enableAutoAppliedLabels = false,
   label,
+  legacy = false,
   model,
   onLabelsSubmit,
   resource,
@@ -48,13 +55,18 @@ const DescriptionItemLabels: FC<DescriptionItemLabelsProps> = ({
       resource,
     });
 
+  const submitHandler = onLabelsSubmit ?? onLabelsSubmitInternal;
+
   const onEditClick = (): void =>
     createModal(({ isOpen, onClose }) => (
       <LabelsModal
+        allowSystemKeys={allowSystemKeys}
+        enableAutoAppliedLabels={enableAutoAppliedLabels}
         isOpen={isOpen}
+        legacy={legacy}
         obj={resource}
         onClose={onClose}
-        onLabelsSubmit={onLabelsSubmit ?? onLabelsSubmitInternal}
+        onLabelsSubmit={submitHandler}
       />
     ));
 

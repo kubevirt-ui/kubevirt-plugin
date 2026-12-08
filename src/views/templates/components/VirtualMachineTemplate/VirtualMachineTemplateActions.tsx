@@ -5,7 +5,7 @@ import { type V1beta1VirtualMachineTemplate } from '@kubevirt-ui-ext/kubevirt-ap
 import ActionsDropdown from '@kubevirt-utils/components/ActionsDropdown/ActionsDropdown';
 import DeleteModal from '@kubevirt-utils/components/DeleteModal/DeleteModal';
 import EditCategoryModal from '@kubevirt-utils/components/EditCategoryModal/EditCategoryModal';
-import { LabelsModal } from '@kubevirt-utils/components/LabelsModal/LabelsModal';
+import LabelsModal from '@kubevirt-utils/components/LabelsModal/LabelsModal';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { K8S_OPS } from '@kubevirt-utils/constants/constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
@@ -50,6 +50,7 @@ const VirtualMachineTemplateActions: FC<VirtualMachineTemplateActionsProps> = ({
       cta: (): void => {
         createModal(({ isOpen, onClose }) => (
           <LabelsModal
+            allowSystemKeys
             isOpen={isOpen}
             obj={vmTemplate}
             onClose={onClose}

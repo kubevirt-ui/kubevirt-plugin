@@ -2,7 +2,7 @@ import { type FC, type ReactNode, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router';
 
 import AutoAppliedBadge from '@kubevirt-utils/components/badges/AutoAppliedBadge/AutoAppliedBadge';
-import NewLabelsModal from '@kubevirt-utils/components/LabelsModal/NewLabelsModal';
+import LabelsModal from '@kubevirt-utils/components/LabelsModal/LabelsModal';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import useAutoAppliedLabels from '@kubevirt-utils/hooks/useAutoAppliedLabels/useAutoAppliedLabels';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
@@ -65,7 +65,8 @@ const LabelsTable: FC<LabelsTableProps> = ({ editable = true, onLabelsSubmit, re
   const openLabelsModal = useCallback(
     (): void =>
       createModal(({ isOpen, onClose }) => (
-        <NewLabelsModal
+        <LabelsModal
+          enableAutoAppliedLabels
           isOpen={isOpen}
           obj={resource}
           onClose={onClose}

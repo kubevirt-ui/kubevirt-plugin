@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import { MigrationPolicyModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import type { V1alpha1MigrationPolicy } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { LabelsModal } from '@kubevirt-utils/components/LabelsModal/LabelsModal';
+import LabelsModal from '@kubevirt-utils/components/LabelsModal/LabelsModal';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
@@ -40,6 +40,7 @@ const MigrationPolicyVirtualMachineLabels: FC<MigrationPolicyVirtualMachineLabel
           onClick={() =>
             createModal(({ isOpen, onClose }) => (
               <LabelsModal
+                allowSystemKeys
                 initialLabels={mpVirtualMachineSelector}
                 isOpen={isOpen}
                 obj={mp}

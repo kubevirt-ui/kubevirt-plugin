@@ -6,7 +6,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type ActionDropdownItemType } from '@kubevirt-utils/components/ActionsDropdown/constants';
-import { LabelsModal } from '@kubevirt-utils/components/LabelsModal/LabelsModal';
+import LabelsModal from '@kubevirt-utils/components/LabelsModal/LabelsModal';
 import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import BulkSnapshotModal from '@kubevirt-utils/components/SnapshotModal/BulkSnapshotModal';
 import SnapshotModal from '@kubevirt-utils/components/SnapshotModal/SnapshotModal';
@@ -23,6 +23,17 @@ import {
   getLabelsDiffPatch,
   isBulkDeleteActionDisabled,
 } from './utils';
+
+type Labels = Record<string, string>;
+
+const submitBulkVMLabels = (
+  vms: V1VirtualMachine[],
+  commonLabels: Labels,
+  newLabels: Labels,
+): Promise<unknown[]> =>
+  Promise.all(
+    vms.map((vm) => patchVM(vm, getLabelsDiffPatch(newLabels, commonLabels, getLabels(vm)))),
+  );
 
 export const createControlActionsConfig =
   (t: TFunction) =>
@@ -61,21 +72,17 @@ export const createEditLabelsConfig =
     accessReview: asBulkAccessReview(VirtualMachineModel, vms, 'patch'),
     cta: (): void => {
       const commonLabels = getCommonLabels(vms);
+      const onLabelsSubmit = (newLabels: Labels): Promise<unknown[]> =>
+        submitBulkVMLabels(vms, commonLabels, newLabels);
 
       createModal(({ isOpen, onClose }) => (
         <LabelsModal
+          enableAutoAppliedLabels
           initialLabels={commonLabels}
           isOpen={isOpen}
           obj={vms?.[0]}
           onClose={onClose}
-          // eslint-disable-next-line -- sonarjs/no-nested-functions
-          onLabelsSubmit={(newLabels) => {
-            return Promise.all(
-              vms.map((vm) =>
-                patchVM(vm, getLabelsDiffPatch(newLabels, commonLabels, getLabels(vm))),
-              ),
-            );
-          }}
+          onLabelsSubmit={onLabelsSubmit}
         />
       ));
     },

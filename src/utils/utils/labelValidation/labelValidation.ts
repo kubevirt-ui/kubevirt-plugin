@@ -20,6 +20,7 @@ export const validateLabelEntry = (
   initialKeys?: Set<string>,
   allKeys?: string[],
   autoAppliedKeys?: Set<string>,
+  allowSystemKeys = false,
 ): string | undefined => {
   if (!key.trim()) return undefined;
 
@@ -30,8 +31,10 @@ export const validateLabelEntry = (
 
   if (isInitialKey && isSystemKey(key)) return undefined;
 
-  if (!isInitialKey && isSystemKey(key)) return t('Cannot use system-managed key prefix');
+  if (!allowSystemKeys && !isInitialKey && isSystemKey(key))
+    return t('Cannot use system-managed key prefix');
 
+  // Only fixed-value auto-applied keys are reserved; empty-value (user-supplied) keys may be added.
   if (!isInitialKey && autoAppliedKeys?.has(key))
     return t('This key is reserved for an auto-applied label');
 

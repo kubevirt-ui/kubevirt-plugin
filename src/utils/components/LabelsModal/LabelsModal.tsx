@@ -1,160 +1,65 @@
-import { type ChangeEvent, type FC, memo, type ReactNode, useMemo, useState } from 'react';
-import TagsInput from 'react-tagsinput';
+import { type FC } from 'react';
 
-import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
-import { logVMLabelsCollectedIfVirtualMachine } from '@kubevirt-utils/extensions/telemetry/labels';
-import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
-import { Label as PFLabel, Stack, StackItem, Truncate } from '@patternfly/react-core';
 
-import { isLabelValid, labelsArrayToObject, labelsToArray, processLabelChange } from './utils';
+import { LegacyLabelsModal } from './LegacyLabelsModal';
+import RowLabelsModal from './RowLabelsModal';
 
-import './LabelsModal.scss';
-
-type LabelsModalProps = {
-  initialLabels?: {
-    [key: string]: string;
-  };
+export type LabelsModalProps = {
+  allowSystemKeys?: boolean;
+  enableAutoAppliedLabels?: boolean;
+  initialLabels?: Record<string, string>;
   isOpen: boolean;
   labelClassName?: string;
+  /** When true, renders the classic tags-input modal (Advanced view). */
+  legacy?: boolean;
   modalDescriptionText?: string;
   obj: K8sResourceCommon;
   onClose: () => void;
-  onLabelsSubmit: (labels: { [key: string]: string }) => Promise<unknown>;
+  onLabelsSubmit: (labels: Record<string, string>) => Promise<unknown>;
 };
 
-type RenderTagProps = {
-  getTagDisplayValue: (tagValue: string) => string;
-  key: number;
-  onRemove: (tagKey: number) => void;
-  tag: string;
-};
-
-export const LabelsModal: FC<LabelsModalProps> = memo(
-  ({
-    initialLabels,
-    isOpen,
-    labelClassName,
-    modalDescriptionText,
-    obj,
-    onClose,
-    onLabelsSubmit,
-  }) => {
-    const { t } = useKubevirtTranslation();
-    const [inputValue, setInputValue] = useState('');
-    const [isInputValid, setIsInputValid] = useState(true);
-
-    const initLabels = useMemo(() => {
-      if (initialLabels !== undefined) {
-        return initialLabels;
-      }
-
-      if (!isEmpty(obj?.metadata?.labels)) {
-        return obj?.metadata?.labels;
-      }
-
-      return {};
-    }, [initialLabels, obj?.metadata?.labels]);
-
-    const [initialLabelsArray] = useState<string[]>(() => labelsToArray(initLabels));
-    const [labels, setLabels] = useState<string[]>(initialLabelsArray);
-
-    const isLabelsUnchanged = JSON.stringify(labels) === JSON.stringify(initialLabelsArray);
-
-    const onInputChange = (e: ChangeEvent<HTMLInputElement>): void => {
-      const value = e.target.value;
-
-      if (value === '') {
-        setInputValue(value);
-        setIsInputValid(true);
-        return;
-      }
-      setInputValue(value);
-      setIsInputValid(isLabelValid(value));
-    };
-
-    const handleLabelsChange = (newLabels: string[], changed: string[]): void => {
-      const result = processLabelChange(newLabels, changed);
-      if (!result.isValid) {
-        setIsInputValid(false);
-        return;
-      }
-      setLabels(result.labels);
-      setInputValue('');
-    };
-
-    const renderTag = ({ getTagDisplayValue, key, onRemove, tag }: RenderTagProps): ReactNode => {
-      return (
-        <PFLabel
-          className={'co-label tag-item-content'.concat(labelClassName ?? '')}
-          key={key}
-          onClose={() => onRemove(key)}
-        >
-          <Truncate content={getTagDisplayValue(tag)} />
-        </PFLabel>
-      );
-    };
-
-    const inputProps = {
-      autoFocus: true,
-      className: 'input'.concat(isInputValid ? '' : ' invalid-tag'),
-      ['data-test']: 'tags-input',
-      id: 'tags-input',
-      onChange: onInputChange,
-      placeholder: labels.length === 0 ? 'app=frontend' : '',
-      spellCheck: 'false',
-      value: inputValue,
-    };
-
-    // Keys that add tags: Enter
-    const addKeys = [13];
-    // Backspace deletes tags, but not if there is text being edited in the input field
-    const removeKeys = inputValue.length ? [] : [8];
-
-    const handleSubmit = async (): Promise<unknown> => {
-      const updatedLabels = labelsArrayToObject(labels);
-      const result = await onLabelsSubmit(updatedLabels);
-      logVMLabelsCollectedIfVirtualMachine(obj, updatedLabels);
-      return result;
-    };
-
+/**
+ * Edit labels modal. Defaults to the row-based editor.
+ * Pass `legacy` for the classic tags-input modal.
+ */
+const LabelsModal: FC<LabelsModalProps> = ({
+  allowSystemKeys,
+  enableAutoAppliedLabels,
+  initialLabels,
+  isOpen,
+  labelClassName,
+  legacy = false,
+  modalDescriptionText,
+  obj,
+  onClose,
+  onLabelsSubmit,
+}) => {
+  if (legacy) {
     return (
-      <TabModal
-        headerText={t('Edit labels')}
-        isDisabled={isLabelsUnchanged}
+      <LegacyLabelsModal
+        initialLabels={initialLabels}
         isOpen={isOpen}
+        labelClassName={labelClassName}
+        modalDescriptionText={modalDescriptionText}
         obj={obj}
         onClose={onClose}
-        onSubmit={handleSubmit}
-        submitDisabledTooltip={getNoModalChangesTooltip(t)}
-      >
-        <Stack hasGutter>
-          <StackItem>
-            {modalDescriptionText ??
-              t(
-                'Labels help you organize and select resources. Adding labels below will let you query for objects that have similar, overlapping or dissimilar labels.',
-              )}
-          </StackItem>
-          <StackItem>
-            <div className="kv-labels-modal-body">
-              <tags-input>
-                <TagsInput
-                  addKeys={addKeys}
-                  addOnBlur
-                  className="tags"
-                  inputProps={inputProps}
-                  onChange={handleLabelsChange}
-                  removeKeys={removeKeys}
-                  renderTag={renderTag}
-                  value={labels}
-                />
-              </tags-input>
-            </div>
-          </StackItem>
-        </Stack>
-      </TabModal>
+        onLabelsSubmit={onLabelsSubmit}
+      />
     );
-  },
-);
+  }
+
+  return (
+    <RowLabelsModal
+      allowSystemKeys={allowSystemKeys}
+      enableAutoAppliedLabels={enableAutoAppliedLabels}
+      initialLabels={initialLabels}
+      isOpen={isOpen}
+      obj={obj}
+      onClose={onClose}
+      onLabelsSubmit={onLabelsSubmit}
+    />
+  );
+};
+
+export default LabelsModal;
