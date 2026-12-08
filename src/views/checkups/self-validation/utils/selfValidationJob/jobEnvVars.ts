@@ -1,4 +1,5 @@
 import { type IoK8sApiCoreV1EnvVar } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
+import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 import {
   JOB_ENV_ACCEPT_WINDOWS_EULA,
@@ -51,9 +52,9 @@ export const buildSelfValidationJobEnvVars = ({
 
   if (acceptWindowsEula) {
     envVars.push(envValue(JOB_ENV_ACCEPT_WINDOWS_EULA, acceptWindowsEula.toString()));
-    if (winImageDownloadUrl) {
-      envVars.push(envValue(JOB_ENV_WIN_IMAGE_DOWNLOAD_URL, winImageDownloadUrl));
-    }
+  }
+  if (winImageDownloadUrl) {
+    envVars.push(envValue(JOB_ENV_WIN_IMAGE_DOWNLOAD_URL, winImageDownloadUrl));
   }
 
   envVars.push(
@@ -66,7 +67,7 @@ export const buildSelfValidationJobEnvVars = ({
   if (storageClass) {
     envVars.push(envValue(JOB_ENV_STORAGE_CLASS, storageClass));
   }
-  if (storageCapabilities && storageCapabilities.length > 0) {
+  if (!isEmpty(storageCapabilities)) {
     envVars.push(envValue(JOB_ENV_STORAGE_CAPABILITIES, storageCapabilities.join(',')));
   }
   if (createResultsResources) {

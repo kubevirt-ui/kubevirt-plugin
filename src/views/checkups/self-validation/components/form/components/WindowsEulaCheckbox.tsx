@@ -19,8 +19,9 @@ const WindowsEulaCheckbox: FC<WindowsEulaCheckboxProps> = ({
   const { t } = useKubevirtTranslation();
 
   return (
-    <StackItem className="pf-v6-u-pl-lg">
+    <StackItem>
       <Checkbox
+        data-test="windows-eula-checkbox"
         id="windows-eula-checkbox"
         isChecked={isEulaConfirmed}
         label={
