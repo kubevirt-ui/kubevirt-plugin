@@ -6,7 +6,7 @@ Layout follows **console Virtualization nav** under `playwright/tests/` (`virtua
 
 **Imports:** `@/` → `playwright/src/` (see `playwright/tsconfig.json`).
 
-Global setup patches **`openshift-cnv/kubevirt-hyperconverged`** (native VirtualMachine templates / user templates via `kubevirt.kubevirt.io/jsonpatch`) and **`kubevirt-ui-features`** (`instanceTypesEnabled`, `treeViewFolders`, …) before tests run.
+Global setup patches **`openshift-cnv/kubevirt-hyperconverged`** (Passt via `hco.kubevirt.io/deployPasstNetworkBinding`, native VirtualMachine templates via `kubevirt.kubevirt.io/jsonpatch`) and **`kubevirt-ui-features`** (`instanceTypesEnabled`, `treeViewFolders`, …) before tests run. Global teardown removes those unsupported HCO annotations and waits for `TaintedConfiguration` to clear so shared clusters stay clean for downstream jobs.
 
 Set **`PLAYWRIGHT_CONSOLE_RELEASE=4.22`** so `VmWizardPage` and `ConsoleRoutes.vmWizard()` target `/vm-wizard`. Legacy `/catalog` only with `PLAYWRIGHT_LEGACY_CATALOG=1` or `PLAYWRIGHT_VM_WIZARD=0`.
 

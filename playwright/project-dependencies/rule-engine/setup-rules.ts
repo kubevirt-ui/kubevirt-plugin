@@ -22,6 +22,14 @@ import {
 } from '@/utils/cluster-oc';
 import { EnvVariables } from '@/utils/env-variables';
 import {
+  enableDeclarativeHotplugVolumesOnCluster,
+  enableDeployPasstNetworkBindingOnCluster,
+  enableDeployPasstNetworkBindingViaOc,
+  enableNativeVmTemplatesPreviewOnCluster,
+  resolveTeardownKubeconfigForOc,
+  resolveTeardownKubeconfigPath,
+} from '@/utils/kubevirt-hyperconverged-setup';
+import {
   ensureKubevirtUiFeaturesReaderRbac,
   KUBEVIRT_UI_FEATURES_NAMESPACE,
 } from '@/utils/kubevirt-ui-features';
@@ -318,6 +326,66 @@ export function getSetupRules(): SetupRule[] {
         });
         logger.success(
           'Preview features on (VM tree folders, Passt UDN, advanced CD-ROM, native VM templates); instanceTypesEnabled; user-settings patched for test user',
+        );
+      },
+    },
+    {
+      // Privileged CI: console post-login also enables these, but apply via /tmp/kubeconfig first
+      // so teardown can clear TaintedConfiguration even when browser login fails.
+      guard: () =>
+        !EnvVariables.isNonPrivUser &&
+        !EnvVariables.isLocalMode &&
+        !EnvVariables.isHcE2e &&
+        Boolean(resolveTeardownKubeconfigPath() || resolveTeardownKubeconfigForOc()),
+      id: 'privileged-hco-preview-setup',
+      name: 'Enable HCO preview annotations via cluster API (Passt / native templates / CD-ROM)',
+      onError: 'warn',
+      phase: SetupPhase.CLUSTER,
+      run: async (ctx) => {
+        const tokenKubeconfigPath = resolveTeardownKubeconfigPath();
+        const ocKubeconfigPath = resolveTeardownKubeconfigForOc();
+        if (!tokenKubeconfigPath && !ocKubeconfigPath) {
+          return;
+        }
+        const kubeconfigPath = tokenKubeconfigPath ?? ocKubeconfigPath!;
+        logger.info(
+          `HCO preview setup via cluster API (${kubeconfigPath}): Passt UDN + native templates + CD-ROM...`,
+        );
+        try {
+          if (!tokenKubeconfigPath) {
+            throw new Error('Cluster API auth unavailable (single-file kubeconfig required)');
+          }
+          await enableDeployPasstNetworkBindingOnCluster({
+            cnvNamespace: ctx.cnvNamespace,
+            kubeconfigPath: tokenKubeconfigPath,
+          });
+        } catch (error: unknown) {
+          const detail = error instanceof Error ? error.message : String(error);
+          logger.warn(`Token cluster API Passt enable failed; using oc: ${detail}`);
+          enableDeployPasstNetworkBindingViaOc({
+            cnvNamespace: ctx.cnvNamespace,
+            kubeconfigPath: ocKubeconfigPath,
+          });
+        }
+        if (tokenKubeconfigPath) {
+          try {
+            await enableDeclarativeHotplugVolumesOnCluster({
+              cnvNamespace: ctx.cnvNamespace,
+              kubeconfigPath: tokenKubeconfigPath,
+            });
+            await enableNativeVmTemplatesPreviewOnCluster({
+              cnvNamespace: ctx.cnvNamespace,
+              kubeconfigPath: tokenKubeconfigPath,
+            });
+          } catch (error: unknown) {
+            const detail = error instanceof Error ? error.message : String(error);
+            logger.warn(
+              `Skipping CD-ROM / native-templates cluster API enable (console post-login may apply): ${detail}`,
+            );
+          }
+        }
+        logger.success(
+          'HCO Passt preview annotation applied (native templates / CD-ROM best-effort via cluster API)',
         );
       },
     },
