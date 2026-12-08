@@ -50,20 +50,25 @@ const OpenShiftVirtualizationWidget: FC<OpenShiftVirtualizationWidgetProps> = ({
   const statusMessage = healthMessages[healthState] ?? healthMessages[HealthState.NOT_AVAILABLE];
   const alertsForbidden = isForbiddenError(alertsError);
   const healthForbidden = isForbiddenError(healthError);
+  const csvForbidden = isForbiddenError(csvError);
+  const csvSettled = csvLoaded || Boolean(csvError);
 
   const isLoading = isAllClustersPage
     ? !healthLoaded && !healthForbidden
-    : !csvLoaded || (!alertsLoaded && !alertsForbidden) || (!healthLoaded && !healthForbidden);
+    : !csvSettled || (!alertsLoaded && !alertsForbidden) || (!healthLoaded && !healthForbidden);
 
   const subtitleContent = useMemo(() => {
     if (isAllClustersPage) {
       return NBSP;
     }
-    if (!csvLoaded) {
+    if (!csvSettled) {
       return <Skeleton width="50%" />;
     }
+    if (csvForbidden) {
+      return NBSP;
+    }
     return t('Installed version {{version}}', { version: version ?? t('Unknown') });
-  }, [isAllClustersPage, csvLoaded, version, t]);
+  }, [isAllClustersPage, csvSettled, csvForbidden, version, t]);
 
   return (
     <Card

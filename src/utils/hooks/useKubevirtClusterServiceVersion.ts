@@ -46,6 +46,9 @@ export const useKubevirtClusterServiceVersion: UseKubevirtClusterServiceVersion 
   );
   const loadErrors = loadSubscriptionError || loadCSVError;
 
-  const loaded = loadedSubscription && loadedCSV;
+  const subscriptionWatchSettled = loadedSubscription || Boolean(loadSubscriptionError);
+  const csvWatchSettled = !subscription || loadedCSV || Boolean(loadCSVError);
+  const loaded = subscriptionWatchSettled && csvWatchSettled;
+
   return { installedCSV, loaded, loadErrors, subscription };
 };
