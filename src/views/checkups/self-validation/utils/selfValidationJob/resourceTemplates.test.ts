@@ -38,4 +38,30 @@ describe('selfValidationJob Windows env', () => {
 
     expect(env.some((entry) => entry.name === 'WIN_IMAGE_NAME')).toBe(false);
   });
+
+  it('should include WIN_IMAGE_DOWNLOAD_URL without ACCEPT_WINDOWS_EULA for disconnected runs', () => {
+    const url = 'https://mirror.local/windows.iso';
+    const job = selfValidationJob({
+      ...baseOptions,
+      acceptWindowsEula: false,
+      winImageDownloadUrl: url,
+    });
+    const env = job.spec?.template?.spec?.containers?.[0]?.env ?? [];
+    const downloadEnv = env.find((entry) => entry.name === JOB_ENV_WIN_IMAGE_DOWNLOAD_URL);
+
+    expect(env.some((entry) => entry.name === JOB_ENV_ACCEPT_WINDOWS_EULA)).toBe(false);
+    expect(downloadEnv?.value).toBe(url);
+  });
+
+  it('should omit both EULA and URL when disconnected with no custom URL', () => {
+    const job = selfValidationJob({
+      ...baseOptions,
+      acceptWindowsEula: false,
+      winImageDownloadUrl: undefined,
+    });
+    const env = job.spec?.template?.spec?.containers?.[0]?.env ?? [];
+
+    expect(env.some((entry) => entry.name === JOB_ENV_ACCEPT_WINDOWS_EULA)).toBe(false);
+    expect(env.some((entry) => entry.name === JOB_ENV_WIN_IMAGE_DOWNLOAD_URL)).toBe(false);
+  });
 });

@@ -11,6 +11,7 @@ export type SelfValidationStorageSubmit = {
 };
 
 export type WindowsValidationSubmit = {
+  isDisconnectedEnvironment: boolean;
   isEulaConfirmed: boolean;
   windowsServerTesting: boolean;
   winImageDownloadUrl: string;
@@ -28,6 +29,7 @@ export type AdvancedSettingsProps = {
 
 export type CheckupsSelfValidationFormActionsProps = {
   checkupImage: string;
+  isDisconnectedEnvironment: boolean;
   isDryRun: boolean;
   isEulaConfirmed: boolean;
   name: string;
@@ -91,8 +93,10 @@ export type CheckupFormState = {
   testSkips: string;
   testSuitesToggleTitle: string;
   windowsState: {
+    isDisconnectedEnvironment: boolean;
     isEulaConfirmed: boolean;
     isTier2Selected: boolean;
+    setIsDisconnectedEnvironment: (checked: boolean) => void;
     setIsEulaConfirmed: (checked: boolean) => void;
     setWindowsServerTesting: (checked: boolean) => void;
     setWinImageDownloadUrl: (url: string) => void;

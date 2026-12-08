@@ -3,8 +3,8 @@ import {
   type IoK8sApiBatchV1Job,
   type IoK8sApiCoreV1ConfigMap,
 } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { isEmpty, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 
@@ -40,34 +40,33 @@ export const rerunSelfValidationCheckup = async (
   onWarning?: WarningCallback,
 ): Promise<IoK8sApiBatchV1Job> => {
   const cluster = getCluster(configMap);
-  const name = configMap.metadata?.name;
-  const namespace = configMap.metadata?.namespace;
-  if (!name || !namespace) {
+  const name = getName(configMap);
+  const namespace = getNamespace(configMap);
+  const data = configMap?.data;
+
+  if (isEmpty(name) || isEmpty(namespace)) {
     throw new Error('Cannot rerun checkup: ConfigMap is missing name or namespace');
   }
-  const testSuites = configMap?.data?.[SELF_VALIDATION_TEST_SUITES_KEY]?.split(',');
+  const testSuites = data?.[SELF_VALIDATION_TEST_SUITES_KEY]?.split(',');
 
-  if (!testSuites || testSuites.length === 0) {
+  if (isEmpty(testSuites)) {
     throw new Error('Cannot rerun checkup: ConfigMap is missing test suites data');
   }
 
-  const isDryRun = configMap?.data?.[SELF_VALIDATION_DRY_RUN_KEY] === 'true';
-  const acceptWindowsEula = configMap?.data?.[SELF_VALIDATION_ACCEPT_WINDOWS_EULA_KEY] === 'true';
-  const imageFromConfigMap = configMap?.data?.[SELF_VALIDATION_CHECKUP_IMAGE_KEY];
-  const storageClass = configMap?.data?.[SELF_VALIDATION_STORAGE_CLASS_KEY];
-  const testSkips = configMap?.data?.[SELF_VALIDATION_TEST_SKIPS_KEY];
-  const pvcSize = configMap?.data?.[SELF_VALIDATION_PVC_SIZE_KEY];
-  const storageCapabilities =
-    configMap?.data?.[SELF_VALIDATION_STORAGE_CAPABILITIES_KEY]?.split(',');
-  const winImageDownloadUrl = acceptWindowsEula
-    ? configMap?.data?.[SELF_VALIDATION_WIN_IMAGE_DOWNLOAD_URL_KEY]
-    : undefined;
+  const isDryRun = data?.[SELF_VALIDATION_DRY_RUN_KEY] === 'true';
+  const acceptWindowsEula = data?.[SELF_VALIDATION_ACCEPT_WINDOWS_EULA_KEY] === 'true';
+  const imageFromConfigMap = data?.[SELF_VALIDATION_CHECKUP_IMAGE_KEY];
+  const storageClass = data?.[SELF_VALIDATION_STORAGE_CLASS_KEY];
+  const testSkips = data?.[SELF_VALIDATION_TEST_SKIPS_KEY];
+  const pvcSize = data?.[SELF_VALIDATION_PVC_SIZE_KEY];
+  const storageCapabilities = data?.[SELF_VALIDATION_STORAGE_CAPABILITIES_KEY]?.split(',');
+  const winImageDownloadUrl = data?.[SELF_VALIDATION_WIN_IMAGE_DOWNLOAD_URL_KEY];
 
-  if (!imageFromConfigMap) {
+  if (isEmpty(imageFromConfigMap)) {
     throw new Error('Cannot rerun checkup: no checkup image configured in ConfigMap');
   }
 
-  if (!pvcSize) {
+  if (isEmpty(pvcSize)) {
     throw new Error('Cannot rerun checkup: no PVC size configured in ConfigMap');
   }
 
@@ -84,7 +83,7 @@ export const rerunSelfValidationCheckup = async (
     }
   }
 
-  if (deletionErrors.length > 0) {
+  if (!isEmpty(deletionErrors)) {
     throw new Error(
       `Failed to delete running jobs: ${deletionErrors.join(', ')}. Cannot proceed with rerun.`,
     );
@@ -92,11 +91,11 @@ export const rerunSelfValidationCheckup = async (
 
   const patchOperations: PatchOperation[] = [];
 
-  if (configMap?.data?.[STATUS_COMPLETION_TIME_STAMP]) {
+  if (!isEmpty(data?.[STATUS_COMPLETION_TIME_STAMP])) {
     patchOperations.push({ op: 'remove', path: `/data/${STATUS_COMPLETION_TIME_STAMP}` });
   }
 
-  if (configMap?.data?.[LEGACY_WIN_IMAGE_NAME_KEY]) {
+  if (!isEmpty(data?.[LEGACY_WIN_IMAGE_NAME_KEY])) {
     patchOperations.push({ op: 'remove', path: `/data/${LEGACY_WIN_IMAGE_NAME_KEY}` });
   }
 

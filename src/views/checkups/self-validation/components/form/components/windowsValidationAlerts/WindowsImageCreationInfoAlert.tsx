@@ -23,7 +23,7 @@ const WindowsImageCreationInfoAlert: FC<WindowsImageCreationInfoAlertProps> = ({
   const { t } = useKubevirtTranslation();
 
   return (
-    <StackItem className="pf-v6-u-pl-lg">
+    <StackItem>
       {pipelinesMissing ? (
         <Alert isInline title={getWindowsImageCreationTitle(t)} variant={AlertVariant.info}>
           {getWindowsImageCreationDescription(t)}

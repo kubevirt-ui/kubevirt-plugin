@@ -9,6 +9,40 @@ import { TEST_SUITES } from '../../utils/constants';
 export const isValidWinImageDownloadUrl = (url: string): boolean =>
   isValidUrl(url, { allowEmpty: true });
 
+/** Connected Microsoft download path sends EULA acceptance; disconnected does not. */
+export const shouldAcceptWindowsEula = (
+  windowsServerTesting: boolean,
+  isDisconnectedEnvironment: boolean,
+): boolean => windowsServerTesting && !isDisconnectedEnvironment;
+
+/** EULA is required only for connected Windows testing (Microsoft download path). */
+export const isEulaPendingConfirmation = (
+  windowsServerTesting: boolean,
+  isDisconnectedEnvironment: boolean,
+  isEulaConfirmed: boolean,
+): boolean =>
+  shouldAcceptWindowsEula(windowsServerTesting, isDisconnectedEnvironment) && !isEulaConfirmed;
+
+export const getWinImageDownloadUrlMessages = (
+  t: TFunction,
+  isDisconnectedEnvironment: boolean,
+): { error: string; helper: string } =>
+  isDisconnectedEnvironment
+    ? {
+        error: t(
+          'Enter a valid http or https URL, or apply the golden-image manifest before running.',
+        ),
+        helper: t(
+          'Enter the URL of your Windows ISO, or apply the golden-image manifest before running.',
+        ),
+      }
+    : {
+        error: t('Enter a valid http or https URL, or leave empty to use the default Windows ISO.'),
+        helper: t(
+          'Leave empty to use the default Windows ISO URL, or enter a custom download URL.',
+        ),
+      };
+
 export const addTestSuite = (prev: string[], value: string): string[] => {
   const updated = new Set([...prev, value]);
   return TEST_SUITES.filter((suite) => updated.has(suite));

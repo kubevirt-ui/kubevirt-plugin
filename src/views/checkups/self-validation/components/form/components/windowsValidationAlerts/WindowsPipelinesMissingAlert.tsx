@@ -15,7 +15,7 @@ const WindowsPipelinesMissingAlert: FC = () => {
   const { t } = useKubevirtTranslation();
 
   return (
-    <StackItem className="pf-v6-u-pl-lg">
+    <StackItem>
       <Alert
         isInline
         isLiveRegion

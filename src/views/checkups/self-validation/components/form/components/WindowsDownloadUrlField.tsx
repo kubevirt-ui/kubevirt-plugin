@@ -5,11 +5,12 @@ import FormGroupHelperText from '@kubevirt-utils/components/FormGroupHelperText/
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { FormGroup, TextInput, ValidatedOptions } from '@patternfly/react-core';
 
-import { isValidWinImageDownloadUrl } from '../utils';
+import { getWinImageDownloadUrlMessages, isValidWinImageDownloadUrl } from '../utils';
 
 import { MAX_WIN_IMAGE_DOWNLOAD_URL_LENGTH } from '../../../utils/constants';
 
 type WindowsDownloadUrlFieldProps = {
+  isDisconnectedEnvironment: boolean;
   setWinImageDownloadUrl: (url: string) => void;
   winImageDownloadUrl: string;
 };
@@ -17,6 +18,7 @@ type WindowsDownloadUrlFieldProps = {
 const WIN_IMAGE_DOWNLOAD_URL_HELPER_ID = 'win-image-download-url-helper';
 
 const WindowsDownloadUrlField: FC<WindowsDownloadUrlFieldProps> = ({
+  isDisconnectedEnvironment,
   setWinImageDownloadUrl,
   winImageDownloadUrl,
 }) => {
@@ -24,6 +26,8 @@ const WindowsDownloadUrlField: FC<WindowsDownloadUrlFieldProps> = ({
   const [isInvalid, setIsInvalid] = useState(false);
 
   const validated = isInvalid ? ValidatedOptions.error : ValidatedOptions.default;
+  const { error, helper } = getWinImageDownloadUrlMessages(t, isDisconnectedEnvironment);
+  const helperText = isInvalid ? error : helper;
 
   return (
     <FormGroup fieldId="win-image-download-url" label={t('Windows image download URL')}>
@@ -43,13 +47,7 @@ const WindowsDownloadUrlField: FC<WindowsDownloadUrlFieldProps> = ({
         value={winImageDownloadUrl}
       />
       <div id={WIN_IMAGE_DOWNLOAD_URL_HELPER_ID}>
-        <FormGroupHelperText validated={validated}>
-          {isInvalid
-            ? t('Enter a valid http or https URL, or leave empty to use the default Windows ISO.')
-            : t(
-                'Leave empty to use the default Windows ISO URL, or enter a custom URL for disconnected environments.',
-              )}
-        </FormGroupHelperText>
+        <FormGroupHelperText validated={validated}>{helperText}</FormGroupHelperText>
       </div>
     </FormGroup>
   );
