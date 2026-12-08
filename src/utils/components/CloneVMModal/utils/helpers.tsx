@@ -17,9 +17,9 @@ import {
 } from '@kubevirt-utils/components/RunStrategyModal/utils';
 import { fetchProjectNetworkSettings } from '@kubevirt-utils/resources/namespace/fetchProjectNetworkSettings';
 import { getProjectPodNetworkPatches } from '@kubevirt-utils/resources/namespace/podNetworkPolicy';
-import { getEffectiveRunStrategy } from '@kubevirt-utils/resources/vm/utils/selectors';
+import { getEffectiveRunStrategy } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { getRandomChars, truncateToK8sName } from '@kubevirt-utils/utils/nameGenerators';
 import { isVM } from '@kubevirt-utils/utils/typeGuards';
-import { getRandomChars, truncateToK8sName } from '@kubevirt-utils/utils/utils';
 import { kubevirtK8sCreate, kubevirtK8sGet } from '@multicluster/k8sRequests';
 import { type Patch } from '@openshift-console/dynamic-plugin-sdk';
 

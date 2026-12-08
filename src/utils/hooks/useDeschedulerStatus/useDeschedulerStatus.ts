@@ -11,7 +11,7 @@ import {
   KUBE_DESCHEDULER_NAMESPACE,
 } from '@kubevirt-utils/resources/descheduler/constants';
 import { type SubscriptionKind } from '@kubevirt-utils/types/olm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 

@@ -1,4 +1,4 @@
-import { getRandomChars } from '@kubevirt-utils/utils/utils';
+import { getRandomChars } from '@kubevirt-utils/utils/nameGenerators';
 
 import { CREATE_NEW, INVALID } from './constants';
 import { type SelectTypeaheadOptionProps } from './types';

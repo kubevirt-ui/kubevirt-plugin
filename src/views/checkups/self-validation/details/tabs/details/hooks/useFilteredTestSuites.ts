@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import type { TestSuiteData } from '../TestSuiteCard';
 
-import type { JobResults } from '../../../../utils';
+import type { JobResults } from '../../../../utils/constants';
 
 /**
  * Hook to filter and format test suites from job results

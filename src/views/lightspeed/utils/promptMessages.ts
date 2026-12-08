@@ -1,6 +1,6 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
-import { isErrorPrintableStatus } from '@virtualmachines/utils';
+import { isErrorPrintableStatus } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import { STATIC_PROMPT_MESSAGES_A } from './promptMessagesA';
 import { STATIC_PROMPT_MESSAGES_B } from './promptMessagesB';

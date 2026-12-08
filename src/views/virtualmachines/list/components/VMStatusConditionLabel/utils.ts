@@ -1,6 +1,6 @@
 import { type V1VirtualMachineCondition } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 export const formatConditionLabel = (condition: V1VirtualMachineCondition): string => {
   if (!condition?.type || !condition?.status) {

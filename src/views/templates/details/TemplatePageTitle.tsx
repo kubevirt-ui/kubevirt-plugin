@@ -9,13 +9,13 @@ import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constan
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { useLastNamespacePath } from '@kubevirt-utils/hooks/useLastNamespacePath';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
+import { isDeprecatedTemplate } from '@kubevirt-utils/resources/template/utils/helpers';
 import {
-  getACMTemplateListURL,
-  isDeprecatedTemplate,
   isOpenShiftTemplate,
   isVirtualMachineTemplate,
   type Template,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/types';
+import { getACMTemplateListURL } from '@kubevirt-utils/resources/template/utils/url';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import {
   Breadcrumb,

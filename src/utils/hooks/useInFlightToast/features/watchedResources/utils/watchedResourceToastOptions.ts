@@ -9,7 +9,7 @@ import {
   type ToastOptions,
   type UseKubevirtToastResult,
 } from '@kubevirt-utils/hooks/useKubevirtToast/types';
-import { getErrorMessage } from '@kubevirt-utils/utils/utils';
+import { getErrorMessage } from '@kubevirt-utils/utils/errorUtils';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { AlertVariant } from '@patternfly/react-core';
 

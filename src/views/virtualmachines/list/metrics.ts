@@ -2,9 +2,9 @@ import { type V1CPU, type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api
 import { SINGLE_CLUSTER_KEY } from '@kubevirt-utils/resources/constants';
 import { getClusterKey } from '@kubevirt-utils/resources/shared/maps';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getVCPUCount } from '@kubevirt-utils/resources/vm';
+import { getVCPUCount } from '@kubevirt-utils/resources/vm/utils/utils';
 import { convertToBaseValue } from '@kubevirt-utils/utils/humanize.js';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type PrometheusResponse } from '@openshift-console/dynamic-plugin-sdk';
 import { signal } from '@preact/signals-core';
 

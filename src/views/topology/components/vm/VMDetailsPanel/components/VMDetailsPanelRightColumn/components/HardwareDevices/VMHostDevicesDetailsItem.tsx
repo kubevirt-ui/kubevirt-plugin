@@ -9,8 +9,8 @@ import HardwareDevicesModal from '@kubevirt-utils/components/HardwareDevices/mod
 import { HARDWARE_DEVICE_TYPE } from '@kubevirt-utils/components/HardwareDevices/utils/constants';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getHostDevices } from '@kubevirt-utils/resources/vm';
-import { updateHardwareDevices } from '@virtualmachines/details/tabs/configuration/details/utils/utils';
+import { getHostDevices } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { updateHardwareDevices } from '@virtualmachines/details/tabs/configuration/details/utils/vmPatchUtils';
 
 import '../../../../TopologyVMDetailsPanel.scss';
 

@@ -15,7 +15,7 @@ import { type FleetAccessReviewResourceAttributes } from '@stolostron/multiclust
 import { checkAccess as fleetCheckAccess } from '@stolostron/multicluster-sdk/lib/internal/checkAccess';
 
 import { type ActionDropdownItemType } from '../ActionsDropdown/constants';
-import { type CheckAccess } from './LazyActionMenu';
+import type { CheckAccess } from './LazyActionMenuTypes';
 
 export const checkAccessForFleet = (
   accessReview: AccessReviewResourceAttributes | FleetAccessReviewResourceAttributes,

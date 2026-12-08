@@ -3,7 +3,7 @@ import { type FC } from 'react';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getDNS1123LabelError } from '@kubevirt-utils/utils/validation';
 import PopoverContentWithLightspeedButton from '@lightspeed/components/PopoverContentWithLightspeedButton/PopoverContentWithLightspeedButton';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { FormGroup, TextInput, ValidatedOptions } from '@patternfly/react-core';
 
 import FormGroupHelperText from '../../FormGroupHelperText/FormGroupHelperText';

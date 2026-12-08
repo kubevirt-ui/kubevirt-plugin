@@ -1,7 +1,7 @@
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { type Template } from '@kubevirt-utils/resources/template';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 
-import { eventMonitor } from './telemetry';
+import { eventMonitor } from './eventMonitor';
 import { TEMPLATE_CREATED, TEMPLATE_EDITED } from './utils/constants';
 import { getTemplateTypeTelemetry } from './vm-creation';
 

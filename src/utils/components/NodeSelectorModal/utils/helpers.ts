@@ -2,7 +2,7 @@ import { type TFunction } from 'i18next';
 import { produce } from 'immer';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getNodeSelector } from '@kubevirt-utils/resources/vm';
+import { getNodeSelector } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
 import { ensurePath } from '@kubevirt-utils/utils/utils';

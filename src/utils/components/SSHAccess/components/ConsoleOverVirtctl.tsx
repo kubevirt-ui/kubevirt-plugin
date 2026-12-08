@@ -9,9 +9,10 @@ import { documentationURL } from '@kubevirt-utils/constants/documentation';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import useNamespaceUDN from '@kubevirt-utils/resources/udn/hooks/useNamespaceUDN';
-import { getInterfaces, PASST_BINDING_NAME } from '@kubevirt-utils/resources/vm';
+import { PASST_BINDING_NAME } from '@kubevirt-utils/resources/vm/utils/constants';
+import { getInterfaces } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import PopoverContentWithLightspeedButton from '@lightspeed/components/PopoverContentWithLightspeedButton/PopoverContentWithLightspeedButton';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { getCluster } from '@multicluster/helpers/selectors';
 import {
   Content,

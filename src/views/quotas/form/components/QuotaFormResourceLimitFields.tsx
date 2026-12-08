@@ -4,8 +4,8 @@ import FormGroupHelperText from '@kubevirt-utils/components/FormGroupHelperText/
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import type { ApplicationAwareResourceQuota } from '@kubevirt-utils/resources/quotas/types';
 import { CalculationMethod } from '@kubevirt-utils/resources/quotas/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { Flex, Stack } from '@patternfly/react-core';
 
 import useAAQCalculationMethod from '../../hooks/useAAQCalculationMethod';

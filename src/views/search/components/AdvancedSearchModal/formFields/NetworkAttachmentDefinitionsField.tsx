@@ -8,7 +8,7 @@ import type { NetworkAttachmentDefinitionKind } from '@kubevirt-utils/resources/
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
 import { FormGroup } from '@patternfly/react-core';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { useAdvancedSearchField } from '../store/useAdvancedSearchStore';
 

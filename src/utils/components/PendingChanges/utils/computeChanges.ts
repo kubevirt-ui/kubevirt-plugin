@@ -6,13 +6,18 @@ import {
   getInstanceTypeNameFromAnnotation,
   isInstanceTypeVM,
 } from '@kubevirt-utils/resources/instancetype/helper';
-import { getCPU, getCPUSockets, getMemory } from '@kubevirt-utils/resources/vm';
+import {
+  getCPU,
+  getCPUSockets,
+  getMemory,
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { getVMIBootDisk } from '@kubevirt-utils/resources/vmi/utils/discs';
 import { getVMIBootLoader } from '@kubevirt-utils/resources/vmi/utils/selectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 
-import { getBootDisk, getBootloader, getDisks } from '../../../resources/vm/utils/selectors';
+import { getBootDisk, getDisks } from '../../../resources/vm/utils/selectors/deviceSelectors';
+import { getBootloader } from '../../../resources/vm/utils/selectors/domainSelectors';
 
 export const checkInstanceTypeChanged = (
   vm: V1VirtualMachine,

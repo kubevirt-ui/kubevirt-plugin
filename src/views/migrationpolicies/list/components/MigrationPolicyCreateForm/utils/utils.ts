@@ -1,8 +1,9 @@
 import produce from 'immer';
 
 import { type V1alpha1MigrationPolicy } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { generatePrettyName } from '@kubevirt-utils/utils/nameGenerators';
 import { type BinaryUnit } from '@kubevirt-utils/utils/unitConstants';
-import { generatePrettyName, isEmpty } from '@kubevirt-utils/utils/utils';
 
 import { getEmptyMigrationPolicy } from '../../../../utils/utils';
 

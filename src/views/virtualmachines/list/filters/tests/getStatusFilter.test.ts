@@ -1,7 +1,7 @@
 import { type TFunction } from 'i18next';
 
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { ERROR_STATUS } from '@kubevirt-utils/resources/vm';
+import { ERROR_STATUS } from '@kubevirt-utils/resources/vm/utils/vmStatus';
 import {
   errorPrintableVMStatus,
   printableVMStatus,

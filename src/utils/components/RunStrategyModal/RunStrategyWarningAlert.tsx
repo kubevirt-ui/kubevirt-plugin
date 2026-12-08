@@ -2,7 +2,7 @@ import { type FC } from 'react';
 
 import { Alert, AlertVariant, StackItem } from '@patternfly/react-core';
 
-import { type WarningMessage } from './utils';
+import type { WarningMessage } from './types';
 
 type RunStrategyWarningAlertProps = {
   warningMessage: null | WarningMessage;

@@ -17,7 +17,7 @@ import {
   getNamespace,
 } from '@kubevirt-utils/resources/shared/metadata';
 import { vmBootDiskSourceIsRegistry } from '@kubevirt-utils/resources/vm/utils/source';
-import { generatePrettyName } from '@kubevirt-utils/utils/utils';
+import { generatePrettyName } from '@kubevirt-utils/utils/nameGenerators';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sUpdate } from '@multicluster/k8sRequests';
 import { type K8sModel } from '@openshift-console/dynamic-plugin-sdk';

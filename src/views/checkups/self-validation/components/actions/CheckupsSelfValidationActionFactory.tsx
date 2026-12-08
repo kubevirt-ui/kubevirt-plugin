@@ -8,10 +8,10 @@ import { type ActionDropdownItemType } from '@kubevirt-utils/components/ActionsD
 import DeleteModal from '@kubevirt-utils/components/DeleteModal/DeleteModal';
 import { trimLastHistoryPath } from '@kubevirt-utils/components/HorizontalNavbar/utils/utils';
 import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
-import { type ToastActions } from '@kubevirt-utils/hooks/useKubevirtToast';
+import type { ToastActions } from '@kubevirt-utils/hooks/useKubevirtToast/types';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 
-import { deleteSelfValidationCheckup } from '../../utils';
+import { deleteSelfValidationCheckup } from '../../utils/selfValidationJob/deleteJob';
 import { getConfigMapInfo } from './CheckupsSelfValidationActionsUtils';
 import {
   createGoToRunningCheckupAction,

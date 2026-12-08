@@ -7,7 +7,7 @@ import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
 import {
   getEffectiveRunStrategy,
   isVMNotStopped,
-} from '@kubevirt-utils/resources/vm/utils/selectors';
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
 
 import MoveVMToFolderModal from '../../../utils/components/MoveVMToFolderModal/MoveVMToFolderModal';

@@ -2,7 +2,7 @@ import type { TFunction } from 'i18next';
 
 import type { V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import type { DataVolumeSpecFields } from '@kubevirt-utils/components/AddBootableVolumeModal/bootableVolumeSources/dataVolumeHelpers';
-import type { TLSCertSourceType } from '@kubevirt-utils/components/TLSCertificateSection';
+import type { TLSCertSourceType } from '@kubevirt-utils/components/TLSCertificateSection/constants';
 import type { CdiUploadDataFn } from '@kubevirt-utils/hooks/useCDIUpload/types';
 
 import type { BootableVolumeWizardFormValues } from '../form/types';

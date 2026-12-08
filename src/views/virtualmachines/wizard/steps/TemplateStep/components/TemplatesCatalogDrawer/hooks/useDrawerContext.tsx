@@ -7,11 +7,9 @@ import {
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import useClusterPreferencesByName from '@kubevirt-utils/hooks/useClusterPreferencesByName';
-import {
-  getTemplateVirtualMachineObject,
-  type Template,
-  useVMTemplateSource,
-} from '@kubevirt-utils/resources/template';
+import { useVMTemplateSource } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/useVMTemplateSource';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { useOpenShiftTemplates } from '@templates/list/hooks/useOpenShiftTemplates';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 import useVMTemplateGeneratedParams from '@virtualmachines/wizard/steps/TemplateStep/hooks/useVMTemplateGeneratedParams';

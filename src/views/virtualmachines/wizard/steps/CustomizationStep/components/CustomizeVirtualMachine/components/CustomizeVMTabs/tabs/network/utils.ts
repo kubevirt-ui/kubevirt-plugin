@@ -1,8 +1,8 @@
 import produce from 'immer';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getInterface } from '@kubevirt-utils/resources/vm';
 import { type NetworkInterfaceState } from '@kubevirt-utils/resources/vm/utils/network/types';
+import { getInterface } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 
 export const setInterfaceLinkState = (

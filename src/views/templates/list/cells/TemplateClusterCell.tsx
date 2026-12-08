@@ -1,7 +1,7 @@
 import { type FC } from 'react';
 
 import { modelToGroupVersionKind } from '@kubevirt-ui-ext/kubevirt-api/console';
-import { type TemplateOrRequest } from '@kubevirt-utils/resources/template';
+import type { TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
 import { ManagedClusterModel } from '@multicluster/constants';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { ResourceLink } from '@openshift-console/dynamic-plugin-sdk';

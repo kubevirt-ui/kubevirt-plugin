@@ -1,4 +1,5 @@
-import { isCommonTemplate, type Template } from '@kubevirt-utils/resources/template';
+import { isCommonTemplate } from '@kubevirt-utils/resources/template/utils/helpers';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { VMCreationMethod, VMWizardStep } from '@virtualmachines/wizard/utils/constants';
 
 import { logTaskErrorLogged, logTaskProficiencyMeasured } from './learning';

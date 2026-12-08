@@ -7,7 +7,7 @@ import {
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 export const getGroupFilter = (t: TFunction): KubevirtFilter<V1VirtualMachine> => ({
   categoryLabel: t('Group'),

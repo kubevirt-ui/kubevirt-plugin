@@ -15,7 +15,7 @@ import { useHubClusterName } from '@stolostron/multicluster-sdk';
 
 import CheckupsStatusIcon from './CheckupsStatusIcon';
 import { CHECKUPS_COLUMN_KEYS } from './utils/constants';
-import { getCSVExportStatusLabel, getJobStatus, getJobStatusRank } from './utils/utils';
+import { getCSVExportStatusLabel, getJobStatus, getJobStatusRank } from './utils/jobStatus';
 
 export type CheckupsHistoryCallbacks = {
   customActions?: (job: IoK8sApiBatchV1Job) => ReactNode;

@@ -2,7 +2,7 @@ import { type FC, type ReactElement, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Alert, AlertVariant, Stack, StackItem } from '@patternfly/react-core';
 
 type ErrorAlertError = {

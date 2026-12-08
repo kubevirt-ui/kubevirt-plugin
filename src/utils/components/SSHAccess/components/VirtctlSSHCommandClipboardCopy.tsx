@@ -2,8 +2,8 @@ import type { FC } from 'react';
 
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getVMSSHSecretName } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { getVMSSHSecretName } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { ClipboardCopy } from '@patternfly/react-core';
 
 import { getConsoleVirtctlCommand } from '../utils';

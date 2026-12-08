@@ -6,7 +6,7 @@ import {
   isPodNetwork,
 } from '@kubevirt-utils/resources/vm/utils/network/selectors';
 import { sortNICs } from '@kubevirt-utils/resources/vm/utils/network/utils';
-import { compareWithDirection } from '@kubevirt-utils/utils/utils';
+import { compareWithDirection } from '@kubevirt-utils/utils/sortingUtils';
 import { type TableColumn } from '@openshift-console/dynamic-plugin-sdk';
 import { sortable } from '@patternfly/react-table';
 

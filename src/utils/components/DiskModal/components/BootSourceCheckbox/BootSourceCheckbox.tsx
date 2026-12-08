@@ -4,9 +4,9 @@ import { Controller, useFormContext } from 'react-hook-form';
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import HelpTextIcon from '@kubevirt-utils/components/HelpTextIcon/HelpTextIcon';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getBootDisk } from '@kubevirt-utils/resources/vm';
+import { getBootDisk } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import PopoverContentWithLightspeedButton from '@lightspeed/components/PopoverContentWithLightspeedButton/PopoverContentWithLightspeedButton';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import {
   Alert,
   AlertVariant,

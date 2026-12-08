@@ -2,7 +2,7 @@ import type { ChangeEvent, Dispatch, FC, SetStateAction } from 'react';
 
 import HelpTextIcon from '@kubevirt-utils/components/HelpTextIcon/HelpTextIcon';
 import PopoverContentWithLightspeedButton from '@lightspeed/components/PopoverContentWithLightspeedButton/PopoverContentWithLightspeedButton';
-import type { OLSPromptType } from '@lightspeed/utils/prompts';
+import type { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { NumberInput, PopoverPosition, Skeleton, Title } from '@patternfly/react-core';
 
 type MigrationNumberInputProps = {

@@ -4,10 +4,10 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getPodNetworkName } from '@kubevirt-utils/resources/vm/utils/network/selectors';
 import { removePodNetworkFromVM } from '@kubevirt-utils/resources/vm/utils/network/utils';
 import {
-  getAutoAttachPodInterface,
   getInterfaces,
   getNetworks,
-} from '@kubevirt-utils/resources/vm/utils/selectors';
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { getAutoAttachPodInterface } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { type Patch } from '@openshift-console/dynamic-plugin-sdk';
 
 const getRemovalPatch = (

@@ -1,7 +1,7 @@
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type PrometheusResult } from '@openshift-console/dynamic-plugin-sdk';
 
-import { type ScoreStatus } from '../../shared/StatusScoreList/StatusScoreList';
+import type { ScoreStatus } from '../../shared/StatusScoreList/types';
 import {
   INSTANCE_TO_NODE,
   SEVERITY_HIGH,

@@ -6,10 +6,10 @@ import {
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { getInstanceTypeMemory } from '@kubevirt-utils/resources/instancetype/selectors';
-import { getMemory } from '@kubevirt-utils/resources/vm';
+import { getMemory } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { numberOperatorInfo } from '@kubevirt-utils/utils/constants';
 import { convertToBaseValue } from '@kubevirt-utils/utils/humanize.js';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 import {
   getInstanceTypeFromMapper,
   getVMIFromMapper,

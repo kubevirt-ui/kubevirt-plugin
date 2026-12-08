@@ -1,5 +1,6 @@
 import i18next from 'eslint-plugin-i18next';
 import importX from 'eslint-plugin-import-x';
+import noBarrelFiles from 'eslint-plugin-no-barrel-files';
 import perfectionist from 'eslint-plugin-perfectionist';
 import prettier from 'eslint-plugin-prettier/recommended';
 import promise from 'eslint-plugin-promise';
@@ -55,6 +56,7 @@ const baseConfig = {
   plugins: {
     i18next,
     'import-x': importX,
+    'no-barrel-files': noBarrelFiles,
     perfectionist,
     promise,
     'react-hooks': reactHooks,
@@ -65,6 +67,7 @@ const baseConfig = {
     curly: ['error', 'all'],
     eqeqeq: ['error', 'always', { null: 'ignore' }],
     'i18next/no-literal-string': 'error',
+    'import-x/no-cycle': ['error', { ignoreExternal: true, maxDepth: Infinity }],
     'id-length': [
       'error',
       {
@@ -75,6 +78,7 @@ const baseConfig = {
     ],
     'max-lines': ['error', { max: 150, skipBlankLines: true, skipComments: true }],
     'no-console': 'error',
+    'no-barrel-files/prefer-source-imports': 'warn',
     'no-else-return': ['error', { allowElseIf: false }],
     'no-nested-ternary': 'error',
     'no-param-reassign': ['error', { props: false }],

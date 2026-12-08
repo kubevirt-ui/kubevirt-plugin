@@ -3,7 +3,7 @@ import type { FC } from 'react';
 import { PlanModel } from '@forklift-ui/types';
 import StateHandler from '@kubevirt-utils/components/StateHandler/StateHandler';
 import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { MTV_MIGRATION_NAMESPACE } from '@multicluster/components/CrossClusterMigration/constants';
 
 import CrossClusterMigrationPlansWidget from '../MigrationsWidget/components/CrossClusterMigrationPlansWidget';

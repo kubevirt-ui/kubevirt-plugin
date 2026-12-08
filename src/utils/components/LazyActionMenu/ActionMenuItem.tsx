@@ -11,7 +11,7 @@ import { impersonateStateToProps } from '@openshift-console/dynamic-plugin-sdk/l
 import { type ImpersonateKind } from '@openshift-console/dynamic-plugin-sdk/lib/app/redux-types';
 import { MenuItem, Tooltip } from '@patternfly/react-core';
 
-import { type CheckAccess } from './LazyActionMenu';
+import type { CheckAccess } from './LazyActionMenuTypes';
 import { useCheckAccess } from './overrides';
 
 export type ActionMenuItemProps = {

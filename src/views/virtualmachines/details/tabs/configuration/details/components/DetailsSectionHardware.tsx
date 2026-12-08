@@ -13,19 +13,22 @@ import { HARDWARE_DEVICE_TYPE } from '@kubevirt-utils/components/HardwareDevices
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { ARCHITECTURES } from '@kubevirt-utils/constants/constants';
-import { TELEMETRY_GPU_PASSTHROUGH_TYPE } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
+import { TELEMETRY_GPU_PASSTHROUGH_TYPE } from '@kubevirt-utils/extensions/telemetry/utils/telemetry-event-constants';
 import { logVMGPUAttached } from '@kubevirt-utils/extensions/telemetry/workload';
 import useHcoWorkloadArchitectures from '@kubevirt-utils/hooks/useHcoWorkloadArchitectures';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { useToggle } from '@kubevirt-utils/hooks/useToggle';
-import { getGPUDevices, getHostDevices } from '@kubevirt-utils/resources/vm';
 import { hasS390xArchitecture } from '@kubevirt-utils/resources/vm/utils/architecture';
+import {
+  getGPUDevices,
+  getHostDevices,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Bullseye, Divider, ExpandableSection, Flex, Grid, GridItem } from '@patternfly/react-core';
 
 import { getSearchItemsIds } from '../../search/utils/utils';
 import { expandURLHash, getDetailsTabHardwareIds } from '../../utils/search';
-import { updateHardwareDevices } from '../utils/utils';
+import { updateHardwareDevices } from '../utils/vmPatchUtils';
 
 type DetailsSectionHardwareProps = {
   isEditable?: boolean;

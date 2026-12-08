@@ -2,13 +2,16 @@ import { type FC } from 'react';
 
 import { type V1DataVolumeTemplateSpec } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getDataVolumeTemplates, getVolumes } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import {
+  getDataVolumeTemplates,
+  getVolumes,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 
 import usePVCDiskSource from './hooks/usePVCDiskSource';
+import { getSourceFromVolume } from './utils/diskValidation';
 import { getDiskModalBySource } from './utils/getDiskModalBySource';
-import { getSourceFromVolume } from './utils/helpers';
 import { type V1DiskModalProps, type V1SubDiskModalProps } from './utils/types';
 
 const DiskModal: FC<V1DiskModalProps> = ({

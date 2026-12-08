@@ -1,4 +1,4 @@
-import { OS_NAME_TYPES } from '@kubevirt-utils/resources/template';
+import { OS_NAME_TYPES } from '@kubevirt-utils/resources/template/utils/constants';
 
 type UrlSourceHelperText = {
   afterLabelText: string;

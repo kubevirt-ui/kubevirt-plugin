@@ -2,12 +2,12 @@ import { type FC } from 'react';
 import { Trans } from 'react-i18next';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { ejectISOFromCDROM } from '@kubevirt-utils/components/DiskModal/utils/helpers';
+import { ejectISOFromCDROM } from '@kubevirt-utils/components/DiskModal/utils/diskOperations';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { ButtonVariant } from '@patternfly/react-core';
 
-import { updateDisks } from '../../../details/utils/utils';
+import { updateDisks } from '../../../details/utils/vmDiskUtils';
 
 type EjectCDROMModalProps = {
   cdromName: string;

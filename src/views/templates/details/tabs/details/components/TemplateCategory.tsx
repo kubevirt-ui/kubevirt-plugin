@@ -6,7 +6,8 @@ import EditCategoryModal from '@kubevirt-utils/components/EditCategoryModal/Edit
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getTemplateCategory, updateTemplateCategory } from '@kubevirt-utils/resources/template';
+import { getTemplateCategory } from '@kubevirt-utils/resources/template/utils/selectors';
+import { updateTemplateCategory } from '@kubevirt-utils/resources/template/utils/updateTemplateCategory';
 
 type TemplateCategoryProps = {
   editable?: boolean;

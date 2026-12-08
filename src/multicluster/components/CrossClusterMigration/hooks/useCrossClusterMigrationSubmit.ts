@@ -14,7 +14,7 @@ import { logMigrationPlanCreated } from '@kubevirt-utils/extensions/telemetry/mt
 import { getMtvSourceTelemetry } from '@kubevirt-utils/extensions/telemetry/utils/mtv-provider';
 import { getSourceProviderName } from '@kubevirt-utils/resources/plan/selectors';
 import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
-import { getRandomChars } from '@kubevirt-utils/utils/utils';
+import { getRandomChars } from '@kubevirt-utils/utils/nameGenerators';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
 
 import { MTV_MIGRATION_NAMESPACE } from '../constants';

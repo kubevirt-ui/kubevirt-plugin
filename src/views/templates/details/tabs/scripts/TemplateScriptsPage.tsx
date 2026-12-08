@@ -7,14 +7,14 @@ import CloudinitModal from '@kubevirt-utils/components/CloudinitModal/CloudinitM
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import SidebarEditor from '@kubevirt-utils/components/SidebarEditor/SidebarEditor';
-import useHideYamlTab from '@kubevirt-utils/hooks/useHideYamlTab';
+import { default as useHideYamlTab } from '@kubevirt-utils/hooks/useHideYamlTab/useHideYamlTab';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import type { Template } from '@kubevirt-utils/resources/template';
 import {
-  getTemplateVirtualMachineObject,
   replaceTemplateVM,
   updateTemplate,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/helpers';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import {
   Button,
   ButtonVariant,

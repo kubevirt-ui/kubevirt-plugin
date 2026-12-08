@@ -6,11 +6,10 @@ import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/Mo
 import {
   VirtualMachineInstanceSubresourcesModel,
   VirtualMachineSubresourcesModel,
-} from '@kubevirt-utils/models';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+} from '@kubevirt-utils/models/consoleModels';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
-import { printableVMStatus } from '../utils';
-
+import { printableVMStatus } from '../utils/virtualMachineStatuses';
 import { asBulkAccessReview } from './accessReviewUtils';
 import { pauseVM, resetVM, restartVM, startVM, stopVM, unpauseVM } from './actions';
 import { createConfirmableBulkLifecycleCta } from './bulkLifecycleActionHelpers';

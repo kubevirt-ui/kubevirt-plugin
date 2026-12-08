@@ -11,7 +11,7 @@ import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import {
   TELEMETRY_STATUS,
   TELEMETRY_UNKNOWN_ERROR_MESSAGE,
-} from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
+} from '@kubevirt-utils/extensions/telemetry/utils/telemetry-event-constants';
 import { logVMSnapshotRestored } from '@kubevirt-utils/extensions/telemetry/vm-storage';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';

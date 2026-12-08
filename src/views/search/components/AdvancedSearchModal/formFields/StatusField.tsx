@@ -2,7 +2,8 @@ import type { FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { FormGroup } from '@patternfly/react-core';
-import { STATUS_LIST, VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
+import { STATUS_LIST } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import MultiSelectTypeahead from '../../../../../utils/components/MultiSelectTypeahead/MultiSelectTypeahead';
 import { useAdvancedSearchField } from '../store/useAdvancedSearchStore';

@@ -10,8 +10,8 @@ import {
   type KubevirtFilterState,
   type OnSetFilters,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Badge,

@@ -1,4 +1,4 @@
-import { eventMonitor } from './telemetry';
+import { eventMonitor } from './eventMonitor';
 import {
   VM_GPU_ATTACHED,
   VM_OS_COLLECTED,

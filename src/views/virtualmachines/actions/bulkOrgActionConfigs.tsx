@@ -12,12 +12,11 @@ import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
 import {
   getEffectiveRunStrategy,
   isVMNotStopped,
-} from '@kubevirt-utils/resources/vm/utils/selectors';
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { isEmpty, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
 
-import { isStopped } from '../utils';
-
+import { isStopped } from '../utils/virtualMachineStatuses';
 import { asBulkAccessReview } from './accessReviewUtils';
 import { BULK_ACTIONS_ID } from './hooks/constants';
 

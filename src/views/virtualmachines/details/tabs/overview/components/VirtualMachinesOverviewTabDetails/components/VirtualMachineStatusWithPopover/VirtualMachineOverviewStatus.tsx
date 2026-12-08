@@ -6,9 +6,10 @@ import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import LightspeedCard from '@lightspeed/components/LightspeedCard';
 import LightspeedHelpButton from '@lightspeed/components/LightspeedHelpButton/LightspeedHelpButton';
-import { getOLSPrompt, OLSPromptType } from '@lightspeed/utils/prompts';
+import { getOLSPrompt } from '@lightspeed/utils/promptMessages';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { Content, Popover, PopoverPosition, Split, SplitItem } from '@patternfly/react-core';
-import { isErrorPrintableStatus } from '@virtualmachines/utils';
+import { isErrorPrintableStatus } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import ViewDiagnosticLink from './ViewDiagnosticLink';
 

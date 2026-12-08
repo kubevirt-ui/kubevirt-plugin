@@ -11,11 +11,13 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import HardwareDevices from '@kubevirt-utils/components/HardwareDevices/HardwareDevices';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import {
-  getTemplateSupportLevel,
-  getTemplateVirtualMachineObject,
   replaceTemplateVM,
   updateTemplate,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/helpers';
+import {
+  getTemplateSupportLevel,
+  getTemplateVirtualMachineObject,
+} from '@kubevirt-utils/resources/template/utils/selectors';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { DescriptionList } from '@patternfly/react-core';
 

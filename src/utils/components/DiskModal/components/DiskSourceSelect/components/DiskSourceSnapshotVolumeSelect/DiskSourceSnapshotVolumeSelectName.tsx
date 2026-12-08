@@ -15,8 +15,8 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { getVolumeSnapshotSize } from '@kubevirt-utils/resources/bootableresources/selectors';
 import { convertResourceArrayToMap } from '@kubevirt-utils/resources/shared/maps';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { formatQuantityString } from '@kubevirt-utils/utils/units';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { FormGroup, ValidatedOptions } from '@patternfly/react-core';
 
 import {

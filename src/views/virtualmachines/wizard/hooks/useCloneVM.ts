@@ -12,10 +12,10 @@ import { logVMCreationFailed } from '@kubevirt-utils/extensions/telemetry/vm-cre
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useLocalStorage from '@kubevirt-utils/hooks/useLocalStorage';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { RUNSTRATEGY_HALTED } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { RUNSTRATEGY_HALTED } from '@kubevirt-utils/resources/vm/utils/constants';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { isACMPath } from '@multicluster/urls';
+import { isACMPath } from '@multicluster/urls/pathPredicates';
 import { type VMWizardFormValues } from '@virtualmachines/wizard/form/types';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 import { useWizardNavigationGuard } from '@virtualmachines/wizard/state/useWizardNavigationGuard';

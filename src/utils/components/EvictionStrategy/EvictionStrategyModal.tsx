@@ -6,7 +6,7 @@ import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import useHyperConvergeConfiguration from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getEvictionStrategy as getHCOEvictionStrategy } from '@kubevirt-utils/resources/hyperconverged/selectors';
-import { getEvictionStrategy } from '@kubevirt-utils/resources/vm';
+import { getEvictionStrategy } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
 import { Checkbox, FormGroup } from '@patternfly/react-core';
 

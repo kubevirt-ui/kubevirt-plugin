@@ -3,16 +3,16 @@ import produce from 'immer';
 import { TemplateModel, VirtualMachineTemplateModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
 import {
-  getTemplateVirtualMachineObject,
   isVirtualMachineTemplate,
   type Template,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/types';
 import { updateVM } from '@kubevirt-utils/resources/vm/utils/update';
 import {
   DESCHEDULER_EVICT_ANNOTATION,
   DESCHEDULER_PREFER_NO_EVICTION_ANNOTATION,
-} from '@kubevirt-utils/resources/vmi';
+} from '@kubevirt-utils/resources/vmi/utils/flavor';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sUpdate } from '@multicluster/k8sRequests';

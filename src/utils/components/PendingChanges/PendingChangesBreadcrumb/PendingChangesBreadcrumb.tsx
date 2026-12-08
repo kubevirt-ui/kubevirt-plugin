@@ -1,6 +1,6 @@
 import { type FC, Fragment } from 'react';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Breadcrumb, BreadcrumbHeading, BreadcrumbItem, ListItem } from '@patternfly/react-core';
 
 import { type PendingChange } from '../utils/types';

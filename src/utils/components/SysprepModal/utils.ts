@@ -1,7 +1,7 @@
 import { ConfigMapModel, modelToGroupVersionKind } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type IoK8sApiCoreV1ConfigMap } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { type EnhancedSelectOptionProps } from '../FilterSelect/utils/types';
 import { SysprepSelectionOption } from './types';

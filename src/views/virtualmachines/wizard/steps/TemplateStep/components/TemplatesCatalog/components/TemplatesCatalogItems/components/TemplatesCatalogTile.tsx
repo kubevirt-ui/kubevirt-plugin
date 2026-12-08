@@ -5,13 +5,13 @@ import DeprecatedBadge from '@kubevirt-utils/components/badges/DeprecatedBadge/D
 import TemplateCPUMemoryDisplay from '@kubevirt-utils/components/TemplateCPUMemoryDisplay/TemplateCPUMemoryDisplay';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
+import { getTemplateCategoryDisplay } from '@kubevirt-utils/resources/template/utils/getTemplateCategoryDisplay';
+import { isDeprecatedTemplate } from '@kubevirt-utils/resources/template/utils/helpers';
 import {
-  getTemplateCategoryDisplay,
-  isDeprecatedTemplate,
   isVirtualMachineTemplate,
   type Template,
-} from '@kubevirt-utils/resources/template';
-import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm';
+} from '@kubevirt-utils/resources/template/utils/types';
+import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import {
   Badge,
   Card,

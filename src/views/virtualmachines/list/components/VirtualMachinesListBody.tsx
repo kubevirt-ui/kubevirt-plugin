@@ -6,12 +6,13 @@ import { getK8sRowId } from '@kubevirt-utils/components/KubevirtTable/utils';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import usePagination from '@kubevirt-utils/hooks/usePagination/usePagination';
 import useQuery from '@kubevirt-utils/hooks/useQuery';
-import { EXPORT_TABLE_KEYS, KubevirtTableExport } from '@kubevirt-utils/hooks/useTableExport';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { EXPORT_TABLE_KEYS } from '@kubevirt-utils/hooks/useTableExport/constants';
+import { default as KubevirtTableExport } from '@kubevirt-utils/hooks/useTableExport/KubevirtTableExport';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { DataViewSortParams } from '@patternfly/react-data-view';
 
 import { deselectAllVMs } from '../selectedVMs';
-import { VM_COLUMN_KEYS, type VMCallbacks } from '../virtualMachinesDefinition';
+import { VM_COLUMN_KEYS, type VMCallbacks } from '../vmColumnTypes';
 
 import useExistingSelectedVMs from '../hooks/useExistingSelectedVMs';
 import { useVMListColumns } from '../hooks/useVMListColumns';

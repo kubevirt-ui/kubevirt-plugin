@@ -5,12 +5,12 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { useNoChangesMade } from '@kubevirt-utils/hooks/useNoChangesMade';
 import usePasstFeatureFlag from '@kubevirt-utils/hooks/usePasstFeatureFlag';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getInterfaces } from '@kubevirt-utils/resources/vm';
 import { interfaceTypesProxy } from '@kubevirt-utils/resources/vm/utils/network/constants';
 import { getNetworkInterfaceType } from '@kubevirt-utils/resources/vm/utils/network/selectors';
 import { NetworkInterfaceState } from '@kubevirt-utils/resources/vm/utils/network/types';
+import { getInterfaces } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { generatePrettyName } from '@kubevirt-utils/utils/nameGenerators';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
-import { generatePrettyName } from '@kubevirt-utils/utils/utils';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { Checkbox, FormGroup } from '@patternfly/react-core';
 import {
@@ -23,7 +23,7 @@ import NetworkInterfaceModelSelect from './components/NetworkInterfaceModelSelec
 import NetworkInterfaceNetworkSelect from './components/NetworkInterfaceNetworkSelect/NetworkInterfaceNetworkSelect';
 import { type NetworkInterfaceModalProps } from './types';
 import { interfaceModelType } from './utils/constants';
-import { getNetworkName } from './utils/helpers';
+import { getNetworkName } from './utils/networkInterfaceHelpers';
 
 export type { NetworkInterfaceModalOnSubmit } from './types';
 

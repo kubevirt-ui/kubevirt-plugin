@@ -13,7 +13,7 @@ import {
   convertYAMLUserDataObject,
 } from '@kubevirt-utils/components/CloudinitModal/utils/cloudinit-utils';
 import { decodeSecret } from '@kubevirt-utils/resources/secret/utils';
-import { getAccessCredentials } from '@kubevirt-utils/resources/vm';
+import { getAccessCredentials } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { generatePrettyName, isEmpty, validateSSHPublicKey } from '@kubevirt-utils/utils/utils';
 
 import { DYNAMIC_SSH_INJECTION_CMD, MIN_NAME_LENGTH_FOR_GENERATED_SUFFIX } from './constants';

@@ -6,8 +6,8 @@ import {
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getArchitecture } from '@kubevirt-utils/resources/vm/utils/selectors';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { getArchitecture } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { getArchitectures } from './utils';
 

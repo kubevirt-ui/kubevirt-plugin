@@ -4,15 +4,15 @@ import {
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { K8S_OPS } from '@kubevirt-utils/constants/constants';
-import { type WORKLOADS } from '@kubevirt-utils/resources/template';
+import type { WORKLOADS } from '@kubevirt-utils/resources/template/utils/constants';
+import { DESCRIPTION_ANNOTATION } from '@kubevirt-utils/resources/vm/utils/annotations';
+import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
 import {
-  DESCRIPTION_ANNOTATION,
   getDevices,
   getHostname,
-  getPanicDevices,
   getWorkload,
-} from '@kubevirt-utils/resources/vm';
-import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { getPanicDevices } from '@kubevirt-utils/resources/vm/utils/selectors/panicSelectors';
 import { updateVM } from '@kubevirt-utils/resources/vm/utils/update';
 
 import { buildVirtualMachineResourcePatches } from './vmDataUtils';

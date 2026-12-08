@@ -1,6 +1,6 @@
 import { VM_ERROR_STATUSES, VM_STATUS } from '@kubevirt-utils/resources/vm/utils/vmStatus';
 
-import { TELEMETRY_VM_ERROR_TYPE } from './property-constants';
+import { TELEMETRY_VM_ERROR_TYPE } from './telemetry-event-constants';
 import type { VMErrorTypeTelemetry } from './types';
 
 export const getVMErrorTelemetryType = (printableStatus: string): null | VMErrorTypeTelemetry => {

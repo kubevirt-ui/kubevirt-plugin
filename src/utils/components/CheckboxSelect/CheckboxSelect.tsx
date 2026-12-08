@@ -2,7 +2,7 @@ import { type FC, type ReactNode, useState } from 'react';
 
 import ToolbarFilterToggle from '@kubevirt-utils/components/toggles/ToolbarFilterToggle';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   type MenuToggleProps,
   Select,

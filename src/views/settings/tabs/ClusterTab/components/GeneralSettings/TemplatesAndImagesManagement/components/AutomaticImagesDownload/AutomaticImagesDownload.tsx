@@ -15,14 +15,14 @@ import {
   getSpecDataImportCronTemplates,
 } from '@kubevirt-utils/resources/hyperconverged/selectors';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 import { Divider, Stack } from '@patternfly/react-core';
 import { useSettingsCluster } from '@settings/context/SettingsClusterContext';
 import ExpandSection from '@settings/ExpandSection/ExpandSection';
 import { CLUSTER_TAB_IDS } from '@settings/search/constants';
 
-import { type HyperConvergeConfigurationWatch } from '../../../consts/consts';
+import type { HyperConvergeConfigurationWatch } from '../../../consts/types';
 import { AUTOMATIC_IMAGE_DOWNLOAD_ANNOTATION } from './utils/consts';
 
 type AutomaticImagesDownloadProps = {

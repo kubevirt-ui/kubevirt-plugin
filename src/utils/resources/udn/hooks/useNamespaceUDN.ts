@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 
-import { parseNADConfig } from '@kubevirt-utils/components/NetworkInterfaceModal/utils/helpers';
+import { parseNADConfig } from '@kubevirt-utils/components/NetworkInterfaceModal/utils/nadHelpers';
 import { NetworkAttachmentDefinitionModelGroupVersionKind } from '@kubevirt-utils/models';
 import { type NetworkAttachmentDefinitionKind } from '@kubevirt-utils/resources/nad/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 

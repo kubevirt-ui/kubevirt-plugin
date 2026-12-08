@@ -13,7 +13,7 @@ import {
   PausedIcon,
   UnknownIcon,
 } from '@patternfly/react-icons';
-import { printableVMStatus } from '@virtualmachines/utils';
+import { printableVMStatus } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import { ERROR } from './constants';
 

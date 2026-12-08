@@ -6,7 +6,7 @@ import {
   TAB_BADGE_COLOR_RED,
   TAB_BADGE_COLOR_YELLOW,
 } from '@kubevirt-utils/components/HorizontalNavbar/utils/utils';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import useDiagnosticCounts from './useDiagnosticCounts';
 import useDiagnosticData from './useDiagnosticData';

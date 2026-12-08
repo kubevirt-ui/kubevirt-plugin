@@ -6,11 +6,11 @@ import {
   type V1VirtualMachineInstance,
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getVolumes } from '@kubevirt-utils/resources/vm';
+import { getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { getVMIDisks, getVMIVolumes } from '@kubevirt-utils/resources/vmi/utils/selectors';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
-import { getDisks } from '../../../resources/vm/utils/selectors';
+import { getDisks } from '../../../resources/vm/utils/selectors/deviceSelectors';
 
 export const getChangedEnvDisks = (
   vm: V1VirtualMachine,

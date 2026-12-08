@@ -7,7 +7,7 @@ import { Divider, PageSection } from '@patternfly/react-core';
 
 import CheckupsDetailsPageHistory from '../../../../CheckupsDetailsPageHistory';
 import { CHECKUPS_COLUMN_KEYS } from '../../../../utils/constants';
-import { getIsJobCompleted } from '../../../../utils/utils';
+import { getIsJobCompleted } from '../../../../utils/jobStatus';
 import CheckupsSelfValidationHistoryActions from '../../../components/actions/CheckupsSelfValidationHistoryActions';
 import useJobResults from '../../../components/hooks/useJobResults';
 import useProgressTracking from '../../components/progress/hooks/useProgressTracking';

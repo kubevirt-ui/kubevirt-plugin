@@ -11,8 +11,8 @@ import {
   DASHED_LINE_PATTERN,
   DASHED_LINE_STROKE_WIDTH,
 } from '../../../shared/chartConstants';
-import { type ClusterChartSeries } from '../../hooks/useTopClustersChartData';
 import { CHART_NAME_QUOTA, CHART_NAME_REQUESTED } from '../../utils/constants';
+import type { ClusterChartSeries } from '../../utils/topClustersChartUtils';
 
 type ChartLinesProps = {
   chartSeries?: ClusterChartSeries[];

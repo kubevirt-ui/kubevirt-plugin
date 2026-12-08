@@ -1,6 +1,6 @@
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getHostname } from '@kubevirt-utils/resources/vm';
+import { getHostname } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 
 export const createURL = (append: string, url: string): string =>
   url?.endsWith('/') ? `${url}${append}` : `${url}/${append}`;

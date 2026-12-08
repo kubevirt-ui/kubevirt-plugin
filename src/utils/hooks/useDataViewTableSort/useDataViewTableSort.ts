@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 
-import { universalComparator } from '@kubevirt-utils/utils/utils';
+import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 import { useDataViewSort } from '@patternfly/react-data-view';
 import { type DataViewTh } from '@patternfly/react-data-view/dist/esm/DataViewTable';
 import { type SortByDirection, type ThProps } from '@patternfly/react-table';

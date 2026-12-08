@@ -6,7 +6,7 @@ import {
   type IoK8sApiCoreV1ConfigMap,
 } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { ALL_NAMESPACES_SESSION_KEY } from '@kubevirt-utils/hooks/constants';
-import { sortByDirection, universalComparator } from '@kubevirt-utils/utils/utils';
+import { sortByDirection, universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 import {
   type K8sResourceCommon,
   type Operator,

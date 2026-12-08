@@ -2,9 +2,13 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { InterfaceTypes } from '@kubevirt-utils/components/DiskModal/utils/types';
 import { ROOTDISK } from '@kubevirt-utils/constants/constants';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getDataVolumeTemplates, getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
 import { getDataVolumeStorageClassName } from '@kubevirt-utils/resources/vm/utils/dataVolumeTemplate/selectors';
 import { getDataVolumeName } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
+import {
+  getDataVolumeTemplates,
+  getDisks,
+  getVolumes,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { DNS1123LabelMaxLength } from '@kubevirt-utils/utils/validation';
 import { getIsoBlankDataVolumeName } from '@virtualmachines/wizard/steps/InstanceTypesSteps/hooks/useGenerateVM/utils/bootVolumeNames';
 

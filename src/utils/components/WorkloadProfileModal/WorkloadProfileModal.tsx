@@ -6,7 +6,7 @@ import {
   type WORKLOADS,
   WORKLOADS_DESCRIPTIONS,
   WORKLOADS_LABELS,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/constants';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { FormGroup } from '@patternfly/react-core';

@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next';
 import type { ClaimPropertySets } from '@kubevirt-utils/types/storage';
 import { isValidUrl } from '@kubevirt-utils/utils/validation';
 
-import { TEST_SUITES } from '../../utils/constants';
+import { TEST_SUITES } from '../../utils/checkupConfigConstants';
 
 /** Empty is valid (optional field). Non-empty values must be absolute http(s) URLs. */
 export const isValidWinImageDownloadUrl = (url: string): boolean =>

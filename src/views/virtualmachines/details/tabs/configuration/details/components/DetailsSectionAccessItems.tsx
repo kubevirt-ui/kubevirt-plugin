@@ -9,7 +9,7 @@ import VSOCKDetailsDescriptionItem from '@kubevirt-utils/components/VSOCKDetails
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import DetailsSectionCloudIdentity from '@virtualmachines/details/tabs/configuration/details/components/DetailsSectionCloudIdentity/DetailsSectionCloudIdentity';
 
-import { updatePanicDetection, updateVSOCK } from '../utils/utils';
+import { updatePanicDetection, updateVSOCK } from '../utils/vmUpdateUtils';
 import DeletionProtectionDescriptionItem from './DetailsSectionAccessItems/DeletionProtectionDescriptionItem';
 import GuestSystemLogAccessDescriptionItem from './DetailsSectionAccessItems/GuestSystemLogAccessDescriptionItem';
 import HeadlessModeDescriptionItem from './DetailsSectionAccessItems/HeadlessModeDescriptionItem';

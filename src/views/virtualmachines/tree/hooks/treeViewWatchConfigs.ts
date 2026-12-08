@@ -1,5 +1,5 @@
 import { type WatchK8sResource } from '@openshift-console/dynamic-plugin-sdk';
-import { OBJECTS_FETCHING_LIMIT } from '@virtualmachines/utils';
+import { OBJECTS_FETCHING_LIMIT } from '@virtualmachines/utils/constants';
 
 type NamespacedWatchMap = { [key: string]: WatchK8sResource };
 

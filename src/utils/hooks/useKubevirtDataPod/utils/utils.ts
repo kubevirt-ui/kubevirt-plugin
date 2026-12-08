@@ -1,5 +1,5 @@
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   type K8sResourceCommon,
   type WatchK8sResource,

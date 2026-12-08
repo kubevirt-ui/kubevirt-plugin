@@ -6,7 +6,7 @@ import ErrorAlert from '@kubevirt-utils/components/ErrorAlert/ErrorAlert';
 import KubevirtTable from '@kubevirt-utils/components/KubevirtTable/KubevirtTable';
 import { getNodeSelectorLabel } from '@kubevirt-utils/components/NodeSelectorDetailItem/utils';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { ListPageBody } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Alert,

@@ -17,7 +17,7 @@ import { logVMNetworkCreated } from '@kubevirt-utils/extensions/telemetry/vm-net
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useQuery from '@kubevirt-utils/hooks/useQuery';
 import { ClusterUserDefinedNetworkModel } from '@kubevirt-utils/models';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { k8sCreate } from '@openshift-console/dynamic-plugin-sdk';
 import { Form, FormGroup, ValidatedOptions, Wizard, WizardStep } from '@patternfly/react-core';
 

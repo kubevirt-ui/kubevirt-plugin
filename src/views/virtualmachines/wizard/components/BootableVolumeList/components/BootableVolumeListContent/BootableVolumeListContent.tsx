@@ -7,6 +7,7 @@ import {
 import { type PreferenceOption } from '@kubevirt-utils/components/AddBootableVolumeModal/types';
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import type { TableColumnWithOptionalIndex } from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettingsTableColumns';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import type { NamespacedResourceMap, ResourceMap } from '@kubevirt-utils/resources/shared/maps';
 import { Skeleton } from '@patternfly/react-core';
@@ -17,7 +18,6 @@ import {
   type UseBootableVolumesValues,
 } from '@virtualmachines/wizard/utils/types';
 
-import { type TableColumnWithOptionalIndex } from '../../types';
 import BootableVolumeEmptyState from '../BootableVolumeEmptyState/BootableVolumeEmptyState';
 import BootableVolumeTable from '../BootableVolumeTable/BootableVolumeTable';
 

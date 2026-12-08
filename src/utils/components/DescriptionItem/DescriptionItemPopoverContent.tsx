@@ -3,7 +3,7 @@ import { type FC, type ReactNode } from 'react';
 import { SPACE_SYMBOL } from '@kubevirt-utils/constants/constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import PopoverContentWithLightspeedButton from '@lightspeed/components/PopoverContentWithLightspeedButton/PopoverContentWithLightspeedButton';
-import { type OLSPromptType } from '@lightspeed/utils/prompts';
+import type { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 type DescriptionItemPopoverContentProps = {

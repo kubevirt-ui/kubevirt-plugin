@@ -4,43 +4,48 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getChangedCloudIdentity } from '@kubevirt-utils/components/CloudIdentity';
+import { getChanged as getChangedCloudIdentity } from '@kubevirt-utils/components/CloudIdentity/utils/vm';
 import { EVICTION_STRATEGY_DEFAULT } from '@kubevirt-utils/components/EvictionStrategy/constants';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
-import useHideYamlTab from '@kubevirt-utils/hooks/useHideYamlTab';
+import { default as useHideYamlTab } from '@kubevirt-utils/hooks/useHideYamlTab/useHideYamlTab';
 import useHyperConvergeConfiguration from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useKubevirtUserSettings from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettings';
 import { USER_SETTINGS_KEYS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
 import { getEvictionStrategy as getHCOEvictionStrategy } from '@kubevirt-utils/resources/hyperconverged/selectors';
-import { getCPU } from '@kubevirt-utils/resources/vm';
+import { getCPU } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import {
   checkBootModeChanged,
   checkBootOrderChanged,
   checkCPUMemoryChanged,
   checkInstanceTypeChanged,
-  getChangedAffinity,
-  getChangedAuthorizedSSHKey,
-  getChangedCDROMs,
-  getChangedCloudInit,
   getChangedDedicatedResources,
-  getChangedEnvDisks,
-  getChangedEvictionStrategy,
+} from '../utils/computeChanges';
+import { getChangedAuthorizedSSHKey, getChangedCloudInit } from '../utils/configChanges';
+import {
   getChangedGPUDevices,
   getChangedGuestSystemAccessLog,
   getChangedHeadlessMode,
   getChangedHostDevices,
+  getChangedVSOCK,
+} from '../utils/hardwareChanges';
+import { getChangedNICs } from '../utils/networkChanges';
+import {
+  getChangedAffinity,
+  getChangedEvictionStrategy,
   getChangedHostname,
-  getChangedNICs,
   getChangedNodeSelector,
   getChangedStartStrategy,
   getChangedTolerations,
+} from '../utils/schedulingChanges';
+import {
+  getChangedCDROMs,
+  getChangedEnvDisks,
   getChangedVolumesHotplug,
-  getChangedVSOCK,
-} from '../utils/helpers';
+} from '../utils/storageChanges';
 import { type PendingChange } from '../utils/types';
 import { buildPendingChanges } from './buildPendingChanges';
 

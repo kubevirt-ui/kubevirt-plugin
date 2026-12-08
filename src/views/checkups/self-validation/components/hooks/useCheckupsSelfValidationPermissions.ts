@@ -24,7 +24,7 @@ import {
   SELF_VALIDATION_CLUSTER_ROLE_BINDING,
   SELF_VALIDATION_ROLE,
   SELF_VALIDATION_SA,
-} from '../../utils';
+} from '../../utils/rbacConstants';
 
 const useCheckupsSelfValidationPermissions = (): {
   clusterRoleBinding: IoK8sApiRbacV1ClusterRoleBinding | undefined;

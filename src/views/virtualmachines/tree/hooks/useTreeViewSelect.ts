@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { logTreeViewAction } from '@kubevirt-utils/extensions/telemetry/multicluster';
-import { TELEMETRY_TREE_VIEW_ACTION } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
+import { TELEMETRY_TREE_VIEW_ACTION } from '@kubevirt-utils/extensions/telemetry/utils/telemetry-event-constants';
 
 import type { TreeViewDataItemWithHref } from '../utils/utils';
 

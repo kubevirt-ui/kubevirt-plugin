@@ -21,9 +21,9 @@ import {
 } from '@kubevirt-utils/resources/template/utils/selectors';
 import { isTemplateWithInstanceType } from '@kubevirt-utils/resources/template/utils/templateInstanceType';
 import { isVirtualMachineTemplate } from '@kubevirt-utils/resources/template/utils/types';
-import { getCPU } from '@kubevirt-utils/resources/vm';
 import { networksHavePodNetwork } from '@kubevirt-utils/resources/vm/utils/network/utils';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { getCPU } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { Alert, DescriptionList } from '@patternfly/react-core';
 import useWizardDisksTableData from '@virtualmachines/wizard/components/DisksReviewTable/hooks/useWizardDisksTableData/useWizardDisksTableData';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';

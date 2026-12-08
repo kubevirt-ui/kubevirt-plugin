@@ -7,7 +7,7 @@ import {
   getInterfaces,
   getNetworks,
   getVolumes,
-} from '@kubevirt-utils/resources/vm/utils/selectors';
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 import { reconcileVMDraftUpdate } from '@virtualmachines/wizard/utils/reconcileVMDraftUpdate';
 

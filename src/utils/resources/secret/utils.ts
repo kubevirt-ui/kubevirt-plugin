@@ -7,7 +7,7 @@ import {
   SecretSelectionOption,
   type SSHSecretDetails,
 } from '@kubevirt-utils/components/SSHSecretModal/utils/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate, kubevirtK8sDelete } from '@multicluster/k8sRequests';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';

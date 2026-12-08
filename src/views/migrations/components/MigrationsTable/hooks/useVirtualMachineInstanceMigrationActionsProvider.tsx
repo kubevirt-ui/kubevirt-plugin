@@ -18,11 +18,11 @@ import {
 } from '@kubevirt-utils/resources/vmim/selectors';
 import { vmimStatuses } from '@kubevirt-utils/resources/vmim/statuses';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { getVMURL } from '@multicluster/urls';
+import { getVMURL } from '@multicluster/urls/vmUrls';
 import { type Action, useK8sModel } from '@openshift-console/dynamic-plugin-sdk';
-import { cancelMigration } from '@virtualmachines/actions/actions';
 import ComputeMigrationModal from '@virtualmachines/actions/components/VirtualMachineComputeMigration/ComputeMigrationModal';
-import { isLiveMigratable } from '@virtualmachines/utils';
+import { cancelMigration } from '@virtualmachines/actions/computeMigrationActions';
+import { isLiveMigratable } from '@virtualmachines/utils/utils';
 
 import { type MigrationTableDataLayout } from '../utils/utils';
 

@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import usePVCs from '@kubevirt-utils/hooks/usePVCs';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 type ISOOption = {
   children: string;

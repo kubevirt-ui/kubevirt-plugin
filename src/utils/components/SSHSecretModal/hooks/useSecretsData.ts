@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { modelToGroupVersionKind, SecretModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import type { IoK8sApiCoreV1Secret } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { filterSshKeySecrets } from '@kubevirt-utils/components/SSHSecretModal/utils/utils';
+import { filterSshKeySecrets } from '@kubevirt-utils/components/SSHSecretModal/utils/sshSecretHelpers';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 
 import type { SecretsData } from '../utils/types';

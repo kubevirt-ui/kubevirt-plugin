@@ -9,9 +9,9 @@ import FileSystemList from '@kubevirt-utils/components/FileSystemList/FileSystem
 import type { FileSystemData } from '@kubevirt-utils/components/FileSystemList/fileSystemListDefinition';
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isGuestAgentConnected } from '@kubevirt-utils/resources/vmi';
+import { isGuestAgentConnected } from '@kubevirt-utils/resources/vmi/utils/guest-agent';
 import { Bullseye, Card, CardBody, Divider } from '@patternfly/react-core';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import FilesystemListTitle from './VirtualMachinesOverviewTabFilesystemTitle';
 

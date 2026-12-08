@@ -1,6 +1,6 @@
 import { type TFunction } from 'i18next';
 
-import { type SelectTypeaheadOptionProps } from '@kubevirt-utils/components/SelectTypeahead/SelectTypeahead';
+import type { SelectTypeaheadOptionProps } from '@kubevirt-utils/components/SelectTypeahead/utils/types';
 import { type SelectOptionProps } from '@patternfly/react-core';
 
 import { PROJECT_ROOT_FOLDER_VALUE } from './constants';

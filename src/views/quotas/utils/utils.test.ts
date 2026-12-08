@@ -1,6 +1,6 @@
 import { type TFunction } from 'i18next';
 
-import { ApplicationAwareResourceQuotaModel } from '@kubevirt-utils/models';
+import { ApplicationAwareResourceQuotaModel } from '@kubevirt-utils/models/platformModels';
 import { type ApplicationAwareQuota } from '@kubevirt-utils/resources/quotas/types';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 

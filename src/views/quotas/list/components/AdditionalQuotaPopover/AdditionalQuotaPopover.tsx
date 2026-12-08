@@ -3,8 +3,8 @@ import type { FC } from 'react';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import type { QuotaStatus } from '@kubevirt-utils/resources/quotas/types';
-import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Button, DescriptionList, Popover } from '@patternfly/react-core';
 
 import { getResourceLabel } from '../../../utils/utils';

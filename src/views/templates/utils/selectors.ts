@@ -4,12 +4,10 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
 import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
-import {
-  getTemplateVirtualMachineObject,
-  type Template,
-  WORKLOADS_LABELS,
-} from '@kubevirt-utils/resources/template';
-import { VM_WORKLOAD_ANNOTATION } from '@kubevirt-utils/resources/vm/utils';
+import { WORKLOADS_LABELS } from '@kubevirt-utils/resources/template/utils/constants';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
+import { VM_WORKLOAD_ANNOTATION } from '@kubevirt-utils/resources/vm/utils/annotations';
 
 import { ANNOTATIONS, LABELS } from './constants';
 

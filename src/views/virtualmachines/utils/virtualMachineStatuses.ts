@@ -8,8 +8,8 @@ import {
   getVMSnapshottingStatus,
   getVMStatus,
 } from '@kubevirt-utils/resources/shared/vmAndDataSources';
-import { ERROR_STATUS, VM_ERROR_STATUSES } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { ERROR_STATUS, VM_ERROR_STATUSES } from '@kubevirt-utils/resources/vm/utils/vmStatus';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   HourglassHalfIcon,
   InProgressIcon,

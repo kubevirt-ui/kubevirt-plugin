@@ -7,13 +7,14 @@ import { CONFIRM_VM_ACTIONS, TREE_VIEW_FOLDERS } from '@kubevirt-utils/hooks/use
 import { useFeatures } from '@kubevirt-utils/hooks/useFeatures/useFeatures';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useProviderByClusterName from '@multicluster/components/CrossClusterMigration/hooks/useProviderByClusterName';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { useHubClusterName } from '@stolostron/multicluster-sdk';
-import { isPaused, isRunning, isStopped } from '@virtualmachines/utils';
 import { getVMIMFromMapper, type VMIMMapper } from '@virtualmachines/utils/mappers';
+import { isRunning } from '@virtualmachines/utils/utils';
+import { isPaused, isStopped } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import { createBulkVirtualMachineActionFactory } from '../BulkVirtualMachineActionFactory';
 

@@ -1,7 +1,7 @@
 import type { ComponentClass, FC } from 'react';
 
 import { Button, ButtonVariant } from '@patternfly/react-core';
-import { getVMStatusIcon } from '@virtualmachines/utils';
+import { getVMStatusIcon } from '@virtualmachines/utils/virtualMachineStatuses';
 
 type StatusPopoverButtonProps = {
   displayLabel?: string;

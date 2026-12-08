@@ -6,10 +6,10 @@ import type {
   V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getDisks } from '@kubevirt-utils/resources/vm';
 import type { NameWithPercentages } from '@kubevirt-utils/resources/vm/hooks/types';
 import type { DiskRowDataLayout } from '@kubevirt-utils/resources/vm/utils/disk/constants';
 import { isCDROMDisk } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
+import { getDisks } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import {
   Button,
   ButtonVariant,

@@ -1,5 +1,5 @@
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getVMListNamespacesURL } from '@multicluster/urls';
+import { getVMListNamespacesURL } from '@multicluster/urls/vmUrls';
 import { Tooltip } from '@patternfly/react-core';
 import { FolderIcon, FolderOpenIcon, ProjectDiagramIcon } from '@patternfly/react-icons';
 

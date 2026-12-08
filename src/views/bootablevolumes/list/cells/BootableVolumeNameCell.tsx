@@ -7,6 +7,7 @@ import { DataSourceModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import type { V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import DeprecatedBadge from '@kubevirt-utils/components/badges/DeprecatedBadge/DeprecatedBadge';
 import ISOBadge from '@kubevirt-utils/components/ISOBadge/ISOBadge';
+import { appendBootableVolumeContext } from '@kubevirt-utils/resources/bootableresources/constants';
 import {
   getBootableVolumeGroupVersionKind,
   getDataImportCronFromDataSource,
@@ -27,7 +28,6 @@ import { Flex, Label } from '@patternfly/react-core';
 
 import type { BootableVolumeCallbacks } from '../bootableVolumesDefinition';
 
-import { appendBootableVolumeContext } from '../../../datasources/hooks/useIsBootableVolumeContext';
 import type { BootableResource } from '../../utils/types';
 import { getEffectiveCluster } from '../utils/helpers';
 

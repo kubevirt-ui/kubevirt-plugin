@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import DetailsPageTitle from '@kubevirt-utils/components/DetailsPageTitle/DetailsPageTitle';
 import PaneHeading from '@kubevirt-utils/components/PaneHeading/PaneHeading';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { ApplicationAwareClusterResourceQuotaModel } from '@kubevirt-utils/models';
+import { ApplicationAwareClusterResourceQuotaModel } from '@kubevirt-utils/models/platformModels';
 import type { ApplicationAwareQuota } from '@kubevirt-utils/resources/quotas/types';
 import { Breadcrumb, BreadcrumbItem, Title } from '@patternfly/react-core';
 

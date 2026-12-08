@@ -4,7 +4,7 @@ import {
   VirtualMachineModel,
   VirtualMachineTemplateModel,
 } from '@kubevirt-ui-ext/kubevirt-api/console';
-import { type Template } from '@kubevirt-utils/resources/template';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 
 import { isWizardCatalogTemplateVisibleForDestination } from './isWizardCatalogTemplateVisibleForDestination';
 

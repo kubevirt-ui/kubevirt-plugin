@@ -1,10 +1,10 @@
-import { MigPlanModel } from '@kubevirt-utils/models';
+import { MigPlanModel } from '@kubevirt-utils/models/migrationModels';
 import { migrateVMsMTC } from '@virtualmachines/actions/components/VirtualMachineMigration/backends/mtc/migrateVMs';
 
 import { type MigPlan } from '../constants';
 import { MTC_MIGRATION_NAMESPACE, STORAGE_MIGRATION_API } from '../constants';
-import { normalizeMTCPlanForOverview } from '../mtc';
 
+import { normalizeMTCPlanForOverview } from '../mtc/overview';
 import type {
   StorageMigrationBackendDescriptor,
   StorageMigrationPlanOverviewNormalizer,

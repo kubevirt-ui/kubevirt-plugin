@@ -1,8 +1,9 @@
 import { type KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { universalComparator } from '@kubevirt-utils/utils/utils';
+import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 import { getFilterDefinition } from '@search/searchLanguage/utils';
 import { FROM_PREFIX, isFromValue, isToValue, TO_PREFIX } from '@search/utils/dateCreatedValues';
-import { STATUS_VALUE_GROUPS, VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
+import { STATUS_VALUE_GROUPS } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import { type SearchKeyBadge, type ValueOption } from './types';
 

@@ -7,7 +7,7 @@ import {
   ALL_NAMESPACES_SESSION_KEY,
 } from '@kubevirt-utils/hooks/constants';
 import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type K8sModel } from '@openshift-console/dynamic-plugin-sdk';
 
 import { FLEET_VIRTUAL_MACHINES_PATH, FLEET_WIZARD_PATH } from '../constants';

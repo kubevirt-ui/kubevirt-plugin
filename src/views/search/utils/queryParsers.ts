@@ -1,13 +1,13 @@
 import { CAPACITY_UNITS } from '@kubevirt-utils/components/CapacityInput/utils';
 import { type KubevirtFilterState } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { NumberOperator } from '@kubevirt-utils/utils/constants';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   initialGuestAgent,
   initialHWDevices,
   initialScheduling,
 } from '@search/components/AdvancedSearchModal/constants/initialValues';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { arrayFields, singleStringFields, validSearchQueryParams } from './constants';
 import { type AdvancedSearchQueryInputs, type CPUValue, type MemoryValue } from './types';

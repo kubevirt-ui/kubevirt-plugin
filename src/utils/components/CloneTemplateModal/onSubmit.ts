@@ -8,17 +8,17 @@ import {
   getName,
   getNamespace,
 } from '@kubevirt-utils/resources/shared/metadata';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
 import {
-  ANNOTATIONS,
   APP_NAME_LABEL,
   CUSTOM_TEMPLATES,
-  getTemplateVirtualMachineObject,
   LABEL_USED_TEMPLATE_NAME,
   LABEL_USED_TEMPLATE_NAMESPACE,
   TEMPLATE_DEFAULT_VARIANT_LABEL,
   TEMPLATE_TYPE_VM,
   TEMPLATE_VERSION_LABEL,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/constants';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
 import { LABELS } from '@templates/utils/constants';

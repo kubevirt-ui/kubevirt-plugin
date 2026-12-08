@@ -5,16 +5,16 @@ import {
   type IoK8sApiCoreV1ConfigMap,
 } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
-import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
+import { default as useKubevirtToast } from '@kubevirt-utils/hooks/useKubevirtToast/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { Button, ButtonVariant, FlexItem } from '@patternfly/react-core';
 import { DownloadIcon } from '@patternfly/react-icons';
 
-import { CheckupsStatus, getJobStatus } from '../../../utils/utils';
+import { CheckupsStatus, getJobStatus } from '../../../utils/jobStatus';
 import DownloadResultsErrorModal from '../../components/DownloadResultsErrorModal';
 import { useDownloadResults } from '../../components/hooks/useDownloadResults';
-import { getDefaultErrorMessage } from '../../utils/downloadResults';
+import { getDefaultErrorMessage } from '../../utils/downloadResultsParse';
 
 type DownloadResultsButtonProps = {
   configMap: IoK8sApiCoreV1ConfigMap;

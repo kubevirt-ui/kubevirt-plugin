@@ -4,8 +4,8 @@ import TagsInput from 'react-tagsinput';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { logVMLabelsCollectedIfVirtualMachine } from '@kubevirt-utils/extensions/telemetry/labels';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { Label as PFLabel, Stack, StackItem, Truncate } from '@patternfly/react-core';
 

@@ -4,10 +4,10 @@ import type {
   V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import {
-  getAutoAttachPodInterface,
   getInterfaces,
   getNetworks,
-} from '@kubevirt-utils/resources/vm';
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { getAutoAttachPodInterface } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { isNetworkInterfaceState } from '@kubevirt-utils/utils/typeGuards';
 
 import { NO_DATA_DASH, PASST_BINDING_NAME, UDN_BINDING_NAME } from '../constants';

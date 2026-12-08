@@ -5,14 +5,14 @@ import { useNavigate } from 'react-router';
 import ErrorAlert from '@kubevirt-utils/components/ErrorAlert/ErrorAlert';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import useActiveNamespace from '@kubevirt-utils/hooks/useActiveNamespace';
-import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
+import { default as useKubevirtToast } from '@kubevirt-utils/hooks/useKubevirtToast/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getSelfValidationCheckupURL } from '@kubevirt-utils/resources/checkups/urls';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { ActionGroup, Button, ButtonVariant } from '@patternfly/react-core';
 
-import { createSelfValidationCheckup } from '../../utils';
+import { createSelfValidationCheckup } from '../../utils/selfValidationJob/createJob';
 import {
   getActionState,
   SELF_VALIDATION_ACTION_MODE,

@@ -2,7 +2,8 @@ import { type FC, useMemo } from 'react';
 import { useParams } from 'react-router';
 
 import StateHandler from '@kubevirt-utils/components/StateHandler/StateHandler';
-import useHideYamlTab, { removeYamlTabs } from '@kubevirt-utils/hooks/useHideYamlTab';
+import { default as useHideYamlTab } from '@kubevirt-utils/hooks/useHideYamlTab/useHideYamlTab';
+import { removeYamlTabs } from '@kubevirt-utils/hooks/useHideYamlTab/utils';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { HorizontalNav } from '@openshift-console/dynamic-plugin-sdk';
 

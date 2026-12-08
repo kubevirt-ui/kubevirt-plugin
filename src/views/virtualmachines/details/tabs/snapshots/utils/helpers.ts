@@ -11,8 +11,8 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { VolumeRestorePolicy } from '@kubevirt-utils/components/SnapshotModal/utils/constants';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getVolumeSnapshotStatuses } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { getVolumeSnapshotStatuses } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 export const getVolumeSnapshotStatusesPartition = (
   volumeSnapshotStatuses: V1VolumeSnapshotStatus[],

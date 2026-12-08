@@ -5,12 +5,12 @@ import useKubevirtWatchResource from '@kubevirt-utils/hooks/useKubevirtWatchReso
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { Operator } from '@openshift-console/dynamic-plugin-sdk';
 
+import { isJobRunning } from '../../../utils/jobStatus';
 import { createJobWatchConfig } from '../../../utils/utils';
 import {
   SELF_VALIDATION_LABEL_VALUE,
   SELF_VALIDATION_RESULTS_ONLY_LABEL,
-} from '../../utils/constants';
-import { isJobRunning } from '../../utils/selfValidationJob';
+} from '../../utils/checkupConfigConstants';
 
 /**
  * Hook that watches all running self-validation jobs across the cluster

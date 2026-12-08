@@ -3,7 +3,7 @@ import {
   HyperConvergedV1ModelGroupVersionKind,
   HyperConvergedV1ModelRef,
 } from '@kubevirt-ui-ext/kubevirt-api/console';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { isManagedSpokeCluster } from '@multicluster/helpers/isManagedSpokeCluster';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { useK8sModels } from '@openshift-console/dynamic-plugin-sdk';

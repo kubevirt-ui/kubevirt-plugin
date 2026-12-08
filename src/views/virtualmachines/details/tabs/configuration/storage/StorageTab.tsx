@@ -6,7 +6,7 @@ import useIsVMEditable from '@kubevirt-utils/components/VMEditPermissionContext/
 import { PATHS_TO_HIGHLIGHT } from '@kubevirt-utils/resources/vm/utils/constants';
 import { Divider, Grid, GridItem, PageSection } from '@patternfly/react-core';
 
-import { onSubmitYAML } from '../details/utils/utils';
+import { onSubmitYAML } from '../details/utils/vmUpdateUtils';
 import type { ConfigurationInnerTabProps } from '../utils/types';
 import DiskList from './components/tables/disk/DiskList';
 

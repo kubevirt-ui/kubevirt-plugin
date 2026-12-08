@@ -1,11 +1,14 @@
 import type { TFunction } from 'i18next';
 
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
-import { createDetachDiskCancelCleanup, createEjectMountedDiskCancelCleanup } from './helpers';
-import { addDisk } from './submit';
+import {
+  createDetachDiskCancelCleanup,
+  createEjectMountedDiskCancelCleanup,
+} from './diskOperations';
 import { submitCDROM } from './submitCDROM';
+import { addDisk } from './submitDiskMutations';
 import type { V1DiskFormState } from './types';
 import { runVmCdromBackgroundUpload } from './vmCdromBackgroundUpload';
 

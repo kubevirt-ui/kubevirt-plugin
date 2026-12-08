@@ -3,9 +3,9 @@ import { useMemo } from 'react';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import useQuery from '@kubevirt-utils/hooks/useQuery';
 import { getLabel, getName } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 type UseFolderFilterResult = {
   filteredVMs: V1VirtualMachine[];

@@ -2,7 +2,7 @@ import produce from 'immer';
 import { migrationPolicySpecKeys } from 'src/views/migrationpolicies/utils/constants';
 
 import { type V1alpha1MigrationPolicy } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { DESCRIPTION_ANNOTATION } from '@kubevirt-utils/resources/vm';
+import { DESCRIPTION_ANNOTATION } from '@kubevirt-utils/resources/vm/utils/annotations';
 import { toQuantity } from '@kubevirt-utils/utils/units';
 
 import { getEmptyMigrationPolicy } from '../../../utils/utils';

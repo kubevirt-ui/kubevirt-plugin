@@ -10,7 +10,7 @@ import {
   type PackageManifestKind,
   type SubscriptionKind,
 } from '@kubevirt-utils/types/olm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getGroupVersionKindForModel } from '@openshift-console/dynamic-plugin-sdk';
 import { type FleetWatchK8sResource } from '@stolostron/multicluster-sdk';
 

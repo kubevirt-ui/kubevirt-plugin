@@ -3,8 +3,11 @@ import { type FC, type MouseEvent, useState } from 'react';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import HardwareDevicesList from '@kubevirt-utils/components/HardwareDevices/list/HardwareDevicesList';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getGPUDevices, getHostDevices } from '@kubevirt-utils/resources/vm';
 import { hasS390xArchitecture } from '@kubevirt-utils/resources/vm/utils/architecture';
+import {
+  getGPUDevices,
+  getHostDevices,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import {
   Card,
   CardBody,

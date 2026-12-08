@@ -1,8 +1,9 @@
-import { POD_NETWORK } from '@kubevirt-utils/resources/vm';
+import { POD_NETWORK } from '@kubevirt-utils/resources/vm/utils/constants';
 import { interfaceTypesProxy } from '@kubevirt-utils/resources/vm/utils/network/constants';
 import { Label } from '@patternfly/react-core';
 
-import { getNadType, isNadFullName, isPodNetworkName } from '../../utils/helpers';
+import { getNadType, isNadFullName } from '../../utils/nadHelpers';
+import { isPodNetworkName } from '../../utils/networkInterfaceHelpers';
 import { getNadOptionValue } from './editNetworkSelectUtils';
 import type {
   BuildNetworkSelectOptionsArgs,

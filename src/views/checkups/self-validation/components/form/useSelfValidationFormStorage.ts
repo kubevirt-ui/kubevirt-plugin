@@ -5,10 +5,10 @@ import { getDefaultStorageClass } from '@kubevirt-utils/components/DiskModal/com
 import useStorageProfileClaimPropertySets from '@kubevirt-utils/hooks/useStorageProfileClaimPropertySets';
 import { modelToGroupVersionKind, StorageClassModel } from '@kubevirt-utils/models';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 
-import { calculatePVCStorageSize } from '../../utils/selfValidationJob/resourceTemplates';
+import { calculatePVCStorageSize } from '../../utils/selfValidationJob/pvcTemplate';
 import useStorageProfileCapabilitiesSync from './useStorageProfileCapabilitiesSync';
 
 type UseSelfValidationFormStorage = {

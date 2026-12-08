@@ -1,12 +1,13 @@
 import { type ReactElement } from 'react';
 import { Link } from 'react-router';
 import { type TFunction } from 'i18next';
-import { extractConfigMapName } from 'src/views/checkups/utils/utils';
 
 import { type IoK8sApiBatchV1Job } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { getSelfValidationCheckupURL } from '@kubevirt-utils/resources/checkups/urls';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
+
+import { extractConfigMapName } from '../../utils/checkupHelpers';
 
 export const getRunningCheckupErrorMessage = (
   t: TFunction,

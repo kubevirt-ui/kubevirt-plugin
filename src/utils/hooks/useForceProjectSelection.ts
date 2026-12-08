@@ -5,7 +5,7 @@ import { runningTourSignal } from '@kubevirt-utils/components/GuidedTour/utils/g
 import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { VIRTUALIZATION_PATHS } from '@kubevirt-utils/constants/constants';
 import { useCanListNamespaces } from '@kubevirt-utils/hooks/useCanListNamespaces';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { ALL_NAMESPACES_PATH } from '@virtualmachines/tree/hooks/constants';
 
 import useProjects from './useProjects';

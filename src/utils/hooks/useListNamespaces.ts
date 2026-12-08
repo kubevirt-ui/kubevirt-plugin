@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { isEmpty } from '../utils/utils';
+import { isEmpty } from '../utils/isEmpty';
 import useNamespaceParam from './useNamespaceParam';
 import useSelectedRowFilterProjects from './useSelectedRowFilterProjects';
 

@@ -15,8 +15,8 @@ import {
   UNATTEND,
 } from '@kubevirt-utils/components/SysprepModal/sysprep-utils';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
 import { patchVM } from '@kubevirt-utils/resources/vm/utils/patch';
+import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { ensurePath, isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';

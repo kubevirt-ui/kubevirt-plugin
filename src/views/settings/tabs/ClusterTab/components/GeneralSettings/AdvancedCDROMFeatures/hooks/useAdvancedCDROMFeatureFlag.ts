@@ -2,10 +2,10 @@ import { useState } from 'react';
 
 import useCanPatchHyperConverged from '@kubevirt-utils/hooks/useCanPatchHyperConverged';
 import useHyperConvergeConfiguration from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { buildFeatureGatePatches } from '@kubevirt-utils/resources/hyperconverged/featureGates';
 import { getHyperConvergedModelFromResource } from '@kubevirt-utils/resources/hyperconverged/model';
 import { isFeatureGateEnabled } from '@kubevirt-utils/resources/hyperconverged/selectors';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 
 import { DECLARATIVE_HOTPLUG_VOLUMES_FEATURE_GATE } from './constants';

@@ -1,7 +1,7 @@
 import { type FC } from 'react';
 import { Link } from 'react-router';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type PrometheusResult } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Chart,

@@ -11,7 +11,7 @@ import {
   TextInput,
 } from '@patternfly/react-core';
 
-import { TEST_SUITE_OPTIONS } from '../../../utils';
+import { TEST_SUITE_OPTIONS } from '../../../utils/checkupConfigConstants';
 
 type CheckupsSelfValidationFormFieldsProps = {
   checkupImage: string;

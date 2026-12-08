@@ -11,8 +11,8 @@ import { modelToGroupVersionKind } from '@kubevirt-utils/models';
 import { getPreferenceRevisionName } from '@kubevirt-utils/resources/instancetype/selectors';
 import { getPreferenceModelFromMatcher } from '@kubevirt-utils/resources/preference/helper';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getPreferenceMatcher } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { getPreferenceMatcher } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 

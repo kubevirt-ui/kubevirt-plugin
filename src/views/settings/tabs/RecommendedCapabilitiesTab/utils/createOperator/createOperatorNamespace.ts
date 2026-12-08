@@ -12,7 +12,7 @@ import {
   OPENSHIFT_CLUSTER_MONITORING_ANNOTATION_KEY,
   OPENSHIFT_OPERATORS_NAMESPACE,
 } from './constants';
-import { getPrometheusRole, getPrometheusRoleBinding } from './helpers';
+import { getPrometheusRole, getPrometheusRoleBinding } from './operatorChannelHelpers';
 
 type ConflictError = {
   code?: number;

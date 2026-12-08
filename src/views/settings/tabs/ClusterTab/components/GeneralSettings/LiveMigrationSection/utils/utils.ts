@@ -1,4 +1,3 @@
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { getHyperConvergedModelFromResource } from '@kubevirt-utils/resources/hyperconverged/model';
 import {
   buildHyperConvergedPatch,
@@ -8,6 +7,7 @@ import {
   getLiveMigrationConfig,
   getLiveMigrationNetwork,
 } from '@kubevirt-utils/resources/hyperconverged/selectors';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 

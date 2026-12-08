@@ -10,7 +10,7 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { updateBootOrder } from '@virtualmachines/details/tabs/configuration/details/utils/utils';
+import { updateBootOrder } from '@virtualmachines/details/tabs/configuration/details/utils/vmPatchUtils';
 
 import '../../../TopologyVMDetailsPanel.scss';
 

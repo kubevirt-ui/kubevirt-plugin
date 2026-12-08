@@ -7,9 +7,9 @@ import {
   logVMMigrationNodeLimitReached,
 } from '@kubevirt-utils/extensions/telemetry/vm-migration';
 import { useDebounceCallback } from '@kubevirt-utils/hooks/useDebounceCallback';
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { Content, ContentVariants } from '@patternfly/react-core';
 import { useSettingsCluster } from '@settings/context/SettingsClusterContext';
 

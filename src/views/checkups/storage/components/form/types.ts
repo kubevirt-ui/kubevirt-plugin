@@ -1,4 +1,4 @@
-import { type SkipTeardownOption } from '../../utils/utils';
+import type { SkipTeardownOption } from '../../utils/storageResources';
 
 export type StorageCheckupAdvancedSettings = {
   numOfVMs: string;

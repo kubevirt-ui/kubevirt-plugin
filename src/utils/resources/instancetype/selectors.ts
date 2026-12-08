@@ -1,6 +1,6 @@
 import { type TFunction } from 'i18next';
 
-import { getCPUMemoryDisplayValue } from '@kubevirt-utils/resources/vm';
+import { getCPUMemoryDisplayValue } from '@kubevirt-utils/resources/vm/utils/cpuMemory';
 
 import { type InstanceTypeUnion } from './types';
 

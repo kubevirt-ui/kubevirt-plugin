@@ -16,7 +16,7 @@ import {
   getLabels,
   getName,
 } from '@kubevirt-utils/resources/shared/metadata';
-import { getCPU } from '@kubevirt-utils/resources/vm';
+import { getCPU } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 

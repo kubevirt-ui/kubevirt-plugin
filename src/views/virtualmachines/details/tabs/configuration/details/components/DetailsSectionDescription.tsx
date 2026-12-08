@@ -12,7 +12,7 @@ import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getDescription, getName } from '@kubevirt-utils/resources/shared/metadata';
 
-import { updateDescription } from '../utils/utils';
+import { updateDescription } from '../utils/vmUpdateUtils';
 
 type DetailsSectionDescriptionProps = {
   canUpdateVM: boolean;

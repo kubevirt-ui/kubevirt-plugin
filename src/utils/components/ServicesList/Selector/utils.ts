@@ -1,5 +1,5 @@
 import { ALL_CLUSTERS_KEY } from '@kubevirt-utils/hooks/constants';
-import { getACMTextSearchURL } from '@multicluster/urls';
+import { getACMTextSearchURL } from '@multicluster/urls/vmUrls';
 import {
   type MatchExpression,
   Operator,

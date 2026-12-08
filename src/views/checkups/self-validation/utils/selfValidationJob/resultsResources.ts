@@ -5,7 +5,7 @@ import { kubevirtK8sCreate, kubevirtK8sGet } from '@multicluster/k8sRequests';
 
 import { type ValidatedJobParameters } from '../constants';
 
-import { selfValidationJob } from './resourceTemplates';
+import { selfValidationJob } from './jobTemplate';
 
 /**
  * Creates a self-validation job with CREATE_RESULTS_RESOURCES=true to generate download URL

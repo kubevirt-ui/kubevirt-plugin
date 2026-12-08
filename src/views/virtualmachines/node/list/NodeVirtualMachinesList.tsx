@@ -24,8 +24,8 @@ import {
   paginationInitialState,
 } from '@kubevirt-utils/hooks/usePagination/utils/constants';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getVMINodeName } from '@kubevirt-utils/resources/vmi';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { getVMINodeName } from '@kubevirt-utils/resources/vmi/utils/selectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { DocumentTitle, ListPageBody, type NodeKind } from '@openshift-console/dynamic-plugin-sdk';
 import { Flex, FlexItem, Pagination } from '@patternfly/react-core';
@@ -36,7 +36,7 @@ import useVirtualMachineListColumnUtils from '../../list/hooks/useVirtualMachine
 import useVirtualMachineListColumns from '../../list/hooks/useVirtualMachinesListColumns';
 import useVMMetrics from '../../list/hooks/useVMMetrics';
 import { VM_FILTER_OPTIONS } from '../../list/utils/constants';
-import { VM_COLUMN_KEYS, type VMCallbacks } from '../../list/virtualMachinesDefinition';
+import { VM_COLUMN_KEYS, type VMCallbacks } from '../../list/vmColumnTypes';
 import { useAccessibleResources } from '../../search/hooks/useAccessibleResources';
 import { getVMIFromMapper } from '../../utils/mappers';
 import NodeVirtualMachineEmptyState from '../NodeVirtualMachineEmptyState/NodeVirtualMachineEmptyState';

@@ -12,9 +12,8 @@ import { getNoPermissionTooltipContent } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import ComputeMigrationModal from '@virtualmachines/actions/components/VirtualMachineComputeMigration/ComputeMigrationModal';
 
-import { isLiveMigratable, isRunning } from '../utils';
-
-import { cancelMigration } from './actions';
+import { isLiveMigratable, isRunning } from '../utils/utils';
+import { cancelMigration } from './computeMigrationActions';
 import { ACTIONS_ID } from './hooks/constants';
 import { createMigrateStorageActions } from './migrateStorageActions';
 import { type MigrationActions } from './migrationActionTypes';

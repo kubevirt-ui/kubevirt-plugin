@@ -1,7 +1,7 @@
 import { type Dispatch, type SetStateAction, useCallback, useEffect } from 'react';
 
 import { resolveProjectDefaultNetworkSelectValue } from '@kubevirt-utils/resources/namespace/networkDefault';
-import { POD_NETWORK } from '@kubevirt-utils/resources/vm';
+import { POD_NETWORK } from '@kubevirt-utils/resources/vm/utils/constants';
 
 import { type NetworkSelectTypeaheadOptionProps } from './types';
 

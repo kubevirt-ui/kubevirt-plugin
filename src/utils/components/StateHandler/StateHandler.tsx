@@ -1,7 +1,7 @@
 import { type FC, type ReactNode } from 'react';
 
-import { isForbiddenError } from '@kubevirt-utils/errors/clusterMetricsAccess';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { isForbiddenError } from '@kubevirt-utils/resources/errorStatusChecks';
 import {
   Alert,
   AlertVariant,

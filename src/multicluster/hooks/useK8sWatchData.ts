@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { enrichFleetData } from '@multicluster/utils';
 import { useK8sWatchResource, type WatchK8sResult } from '@openshift-console/dynamic-plugin-sdk';

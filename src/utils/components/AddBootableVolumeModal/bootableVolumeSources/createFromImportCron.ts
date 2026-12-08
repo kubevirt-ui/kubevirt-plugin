@@ -9,8 +9,12 @@ import { OPENSHIFT_CNV } from '@kubevirt-utils/constants/constants';
 import { createUserPasswordSecret } from '@kubevirt-utils/resources/secret/utils';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { buildOwnerReference } from '@kubevirt-utils/resources/shared/ownerReferences';
-import { DATA_SOURCE_CRONJOB_LABEL } from '@kubevirt-utils/resources/template';
-import { appendDockerPrefix, getRandomChars, truncateToK8sName } from '@kubevirt-utils/utils/utils';
+import { DATA_SOURCE_CRONJOB_LABEL } from '@kubevirt-utils/resources/template/utils/constants';
+import {
+  appendDockerPrefix,
+  getRandomChars,
+  truncateToK8sName,
+} from '@kubevirt-utils/utils/nameGenerators';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
 
 import { initialDataImportCron } from '../consts';

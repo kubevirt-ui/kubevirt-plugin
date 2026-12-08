@@ -6,7 +6,10 @@ import { type TreeViewDataItem } from '@patternfly/react-core';
 import { type ClusterSetData } from '@stolostron/multicluster-sdk';
 import { getNavigatorTabSearch } from '@virtualmachines/navigator/tabStorage';
 
-import { createMultiClusterTreeViewData, createSingleClusterTreeViewData } from '../utils/utils';
+import {
+  createMultiClusterTreeViewData,
+  createSingleClusterTreeViewData,
+} from '../utils/treeDataAssembly';
 import { useTreeViewDataResources } from './useTreeViewDataResources';
 
 export type UseTreeViewData = {

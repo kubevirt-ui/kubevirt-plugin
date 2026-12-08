@@ -4,7 +4,8 @@ import isEmpty from 'lodash/isEmpty';
 import {
   MultiNamespaceVirtualMachineStorageMigrationModel,
   MultiNamespaceVirtualMachineStorageMigrationPlanModel,
-} from '@kubevirt-utils/models';
+} from '@kubevirt-utils/models/migrationModels';
+import type { MigrateVMsParams } from '@kubevirt-utils/resources/migrations/backends/types';
 import {
   type MultiNamespaceVirtualMachineStorageMigration,
   type MultiNamespaceVirtualMachineStorageMigrationPlan,
@@ -12,10 +13,8 @@ import {
 } from '@kubevirt-utils/resources/migrations/constants';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { buildOwnerReference } from '@kubevirt-utils/resources/shared/ownerReferences';
-import { getRandomChars, truncateToK8sName } from '@kubevirt-utils/utils/utils';
+import { getRandomChars, truncateToK8sName } from '@kubevirt-utils/utils/nameGenerators';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
-
-import type { MigrateVMsParams } from '../types';
 
 import { MIGPLAN_PREFIX, MIGRATION_PREFIX } from '../../utils/constants';
 

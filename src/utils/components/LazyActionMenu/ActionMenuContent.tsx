@@ -5,7 +5,7 @@ import { MenuOptionType } from '@openshift-console/dynamic-plugin-sdk';
 import { Divider, Menu, MenuContent, MenuGroup, MenuItem, MenuList } from '@patternfly/react-core';
 
 import ActionMenuItem from './ActionMenuItem';
-import type { CheckAccess } from './LazyActionMenu';
+import type { CheckAccess } from './LazyActionMenuTypes';
 import { orderExtensionBasedOnInsertBeforeAndAfter } from './order-extensions';
 import { getMenuOptionType } from './utils';
 

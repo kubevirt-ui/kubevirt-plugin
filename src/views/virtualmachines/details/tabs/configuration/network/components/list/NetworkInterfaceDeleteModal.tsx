@@ -3,12 +3,12 @@ import { type FC } from 'react';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import ConfirmActionMessage from '@kubevirt-utils/components/ConfirmActionMessage/ConfirmActionMessage';
 import DeleteModal from '@kubevirt-utils/components/DeleteModal/DeleteModal';
-import { deleteNetworkInterface } from '@kubevirt-utils/components/NetworkInterfaceModal/utils/helpers';
+import { deleteNetworkInterface } from '@kubevirt-utils/components/NetworkInterfaceModal/utils/nadHelpers';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { type NetworkPresentation } from '@kubevirt-utils/resources/vm/utils/network/constants';
 import { Alert, AlertVariant } from '@patternfly/react-core';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 type NetworkInterfaceDeleteModalProps = {
   isHotPlugNIC: boolean;

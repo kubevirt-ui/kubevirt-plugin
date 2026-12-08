@@ -6,8 +6,11 @@ import {
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { CLOUDINITDISK } from '@kubevirt-utils/constants/constants';
-import { getDisks, getInterfaces } from '@kubevirt-utils/resources/vm';
 import { getPrintableDiskDrive } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
+import {
+  getDisks,
+  getInterfaces,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 
 /**
  * @date 3/20/2022 - 11:34:56 AM

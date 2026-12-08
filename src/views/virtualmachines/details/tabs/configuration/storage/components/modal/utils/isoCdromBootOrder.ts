@@ -1,5 +1,8 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getDisks, getInterfaces } from '@kubevirt-utils/resources/vm';
+import {
+  getDisks,
+  getInterfaces,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 
 const getUsedBootOrders = (vm: V1VirtualMachine): Set<number> => {
   const orders = new Set<number>();

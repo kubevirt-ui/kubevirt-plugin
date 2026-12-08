@@ -18,7 +18,7 @@ import {
   buildCSVContent,
   getExportableColumns,
 } from '@kubevirt-utils/hooks/useTableExport/exportToCSV';
-import { ApplicationAwareResourceQuotaModel } from '@kubevirt-utils/models';
+import { ApplicationAwareResourceQuotaModel } from '@kubevirt-utils/models/platformModels';
 import {
   type ApplicationAwareQuota,
   CalculationMethod,

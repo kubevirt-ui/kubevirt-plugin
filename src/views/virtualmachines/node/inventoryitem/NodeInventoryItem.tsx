@@ -10,8 +10,8 @@ import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getVMStatuses, vmStatusIcon } from '@kubevirt-utils/resources/vm/vmStatuses/utils/utils';
-import { getVMINodeName } from '@kubevirt-utils/resources/vmi';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { getVMINodeName } from '@kubevirt-utils/resources/vmi/utils/selectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import type { NodeKind } from '@openshift-console/dynamic-plugin-sdk';
 import { Flex, FlexItem, Icon, StackItem } from '@patternfly/react-core';
@@ -21,7 +21,7 @@ import { VM_FILTER_OPTIONS } from '@virtualmachines/list/utils/constants';
 import { useAccessibleResources } from '@virtualmachines/search/hooks/useAccessibleResources';
 import { getVMIFromMapper } from '@virtualmachines/utils/mappers';
 
-import { resourcePathFromModel } from '../../../cdi-upload-provider/utils/utils';
+import { resourcePathFromModel } from '../../../cdi-upload-provider/utils/dataVolumeUtils';
 import NodeInventoryStatusItem from './NodeInventoryStatusItem';
 
 export const NodeInventoryItem: FC<{ obj: NodeKind }> = ({ obj }) => {

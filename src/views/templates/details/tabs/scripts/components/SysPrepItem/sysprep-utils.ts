@@ -2,7 +2,7 @@ import produce from 'immer';
 
 import { TemplateModel, VirtualMachineTemplateModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type IoK8sApiCoreV1ConfigMap } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { produceVMDisks } from '@kubevirt-utils/components/DiskModal/utils/helpers';
+import { produceVMDisks } from '@kubevirt-utils/components/DiskModal/utils/vmProducers';
 import {
   addSysprepConfig,
   AUTOUNATTEND,
@@ -12,14 +12,14 @@ import {
 } from '@kubevirt-utils/components/SysprepModal/sysprep-utils';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
+import { replaceTemplateVM } from '@kubevirt-utils/resources/template/utils/helpers';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
 import {
-  getTemplateVirtualMachineObject,
   isOpenShiftTemplate,
   isVirtualMachineTemplate,
-  replaceTemplateVM,
   type Template,
-} from '@kubevirt-utils/resources/template';
-import { getVolumes } from '@kubevirt-utils/resources/vm';
+} from '@kubevirt-utils/resources/template/utils/types';
+import { getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sUpdate } from '@multicluster/k8sRequests';
 

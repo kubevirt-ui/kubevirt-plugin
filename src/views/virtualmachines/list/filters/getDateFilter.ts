@@ -17,7 +17,7 @@ import {
   resolveDateCreatedValue,
   TO_PREFIX,
 } from '@search/utils/dateCreatedValues';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 enum DATE_VARIANT {
   FROM = 'from',

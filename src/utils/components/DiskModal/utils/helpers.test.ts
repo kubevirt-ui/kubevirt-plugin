@@ -1,6 +1,6 @@
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { kubevirtK8sGet } from '@multicluster/k8sRequests';
-import { updateDisks } from '@virtualmachines/details/tabs/configuration/details/utils/utils';
+import { updateDisks } from '@virtualmachines/details/tabs/configuration/details/utils/vmDiskUtils';
 
 import {
   createDataVolumeName,

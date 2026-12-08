@@ -1,6 +1,6 @@
 import { type FC, type JSX } from 'react';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { ResourceLink } from '@openshift-console/dynamic-plugin-sdk';
 
 import { type EnhancedSelectOptionProps } from '../utils/types';

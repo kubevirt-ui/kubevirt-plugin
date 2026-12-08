@@ -6,10 +6,10 @@ import { DEFAULT_NAMESPACE, YAML } from '@kubevirt-utils/constants/constants';
 import { TELEMETRY_VM_CREATION_METHOD } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
 import { logVMCreationStarted } from '@kubevirt-utils/extensions/telemetry/vm-creation';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getVMListPath } from '@kubevirt-utils/resources/vm';
+import { getVMListPath } from '@kubevirt-utils/resources/vm/utils/utils';
 import { isAllNamespaces } from '@kubevirt-utils/utils/utils';
 import useCluster from '@multicluster/hooks/useCluster';
-import { getACMVMListURL, isAllClusters, navigateToVMWizard } from '@multicluster/urls';
+import { getACMVMListURL, isAllClusters, navigateToVMWizard } from '@multicluster/urls/vmUrls';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import {
   Button,

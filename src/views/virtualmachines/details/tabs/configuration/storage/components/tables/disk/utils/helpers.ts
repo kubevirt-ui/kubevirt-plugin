@@ -8,8 +8,8 @@ import {
   CONTAINER_EPHERMAL,
   OTHER,
 } from '@kubevirt-utils/components/DiskModal/components/utils/constants';
-import { getVolumes } from '@kubevirt-utils/resources/vm';
 import { type DiskRowDataLayout } from '@kubevirt-utils/resources/vm/utils/disk/constants';
+import { getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 
 export const isHotplugVolume = (
   vm: V1VirtualMachine,

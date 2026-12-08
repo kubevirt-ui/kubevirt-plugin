@@ -3,7 +3,7 @@ import {
   type PackageManifestKind,
   type SubscriptionKind,
 } from '@kubevirt-utils/types/olm';
-import { type OLSPromptType } from '@lightspeed/utils/prompts';
+import type { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 export type VirtualizationFeatureOperators =

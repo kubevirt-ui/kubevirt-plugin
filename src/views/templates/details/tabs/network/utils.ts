@@ -3,15 +3,15 @@ import { type Draft } from 'immer';
 
 import { TemplateModel, VirtualMachineTemplateModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { produceVMNetworks } from '@kubevirt-utils/components/DiskModal/utils/helpers';
+import { produceVMNetworks } from '@kubevirt-utils/components/DiskModal/utils/vmProducers';
+import { replaceTemplateVM } from '@kubevirt-utils/resources/template/utils/helpers';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
 import {
-  getTemplateVirtualMachineObject,
   isVirtualMachineTemplate,
-  replaceTemplateVM,
   type Template,
-} from '@kubevirt-utils/resources/template';
-import { getInterface } from '@kubevirt-utils/resources/vm';
+} from '@kubevirt-utils/resources/template/utils/types';
 import { type NetworkInterfaceState } from '@kubevirt-utils/resources/vm/utils/network/types';
+import { getInterface } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sUpdate } from '@multicluster/k8sRequests';

@@ -1,5 +1,5 @@
 import { type RedHatInstanceTypeSeries } from '@kubevirt-utils/components/AddBootableVolumeModal/components/VolumeMetadata/components/InstanceTypeDrilldownSelect/utils/types';
-import { universalComparator } from '@kubevirt-utils/utils/utils';
+import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 
 export const getVisibleRedHatInstanceTypeSeriesItems = (
   items: RedHatInstanceTypeSeries[],

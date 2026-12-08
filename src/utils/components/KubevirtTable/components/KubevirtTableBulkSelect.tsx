@@ -5,7 +5,7 @@ import {
   type GetItemId,
 } from '@kubevirt-utils/components/KubevirtTable/utils/getBulkSelectedItems';
 import { type PaginationState } from '@kubevirt-utils/hooks/usePagination/utils/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { BulkSelect } from '@patternfly/react-component-groups';
 
 type KubevirtTableBulkSelectProps<T> = {

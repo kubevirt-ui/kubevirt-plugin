@@ -8,9 +8,10 @@ import {
 import { type EnhancedSelectOptionProps } from '@kubevirt-utils/components/FilterSelect/utils/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { sortTemplates, type Template } from '@kubevirt-utils/resources/template';
 import { TemplateModelGroupVersionKind } from '@kubevirt-utils/resources/template/hooks/constants';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { sortTemplates } from '@kubevirt-utils/resources/template/utils/sorting';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { HelperText, HelperTextItem } from '@patternfly/react-core';
 import { useOpenShiftTemplates } from '@templates/list/hooks/useOpenShiftTemplates';
 

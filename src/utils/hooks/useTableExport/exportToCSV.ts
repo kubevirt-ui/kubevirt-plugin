@@ -5,7 +5,7 @@ import type {
   ExportableColumnConfig,
 } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { ACTIONS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { NON_EXPORTABLE_COLUMN_KEYS } from './constants';
 

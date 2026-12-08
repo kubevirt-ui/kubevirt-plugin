@@ -12,7 +12,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { getInstanceTypeCPUMemoryDisplayText } from '@kubevirt-utils/resources/instancetype/selectors';
 import { type InstanceTypeUnion } from '@kubevirt-utils/resources/instancetype/types';
 import { getAnnotation, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Skeleton } from '@patternfly/react-core';
 import { useWizardVMDraft } from '@virtualmachines/wizard/hooks/useWizardVMDraft';

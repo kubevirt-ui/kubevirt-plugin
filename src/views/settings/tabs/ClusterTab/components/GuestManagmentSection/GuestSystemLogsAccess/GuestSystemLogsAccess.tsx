@@ -3,7 +3,6 @@ import { type FC, useEffect, useState } from 'react';
 import SectionWithSwitch from '@kubevirt-utils/components/SectionWithSwitch/SectionWithSwitch';
 import { DISABLED_GUEST_SYSTEM_LOGS_ACCESS } from '@kubevirt-utils/hooks/useFeatures/constants';
 import { useFeatures } from '@kubevirt-utils/hooks/useFeatures/useFeatures';
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getHyperConvergedModelFromResource } from '@kubevirt-utils/resources/hyperconverged/model';
 import {
@@ -11,12 +10,13 @@ import {
   getVirtualMachineOptionsPatchPath,
 } from '@kubevirt-utils/resources/hyperconverged/patchUtils';
 import { getDisableSerialConsoleLog } from '@kubevirt-utils/resources/hyperconverged/selectors';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 import { Alert, AlertVariant } from '@patternfly/react-core';
 import { useSettingsCluster } from '@settings/context/SettingsClusterContext';
 
-import { type HyperConvergeConfigurationWatch } from '../../GeneralSettings/consts/consts';
+import type { HyperConvergeConfigurationWatch } from '../../GeneralSettings/consts/types';
 
 import './guest-system-logs-access.scss';
 

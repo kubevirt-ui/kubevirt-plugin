@@ -9,7 +9,7 @@ import {
   type V1NodeNetworkConfigurationPolicySpec,
 } from '@kubevirt-ui-ext/kubevirt-api/nmstate';
 import { MAX_MTU } from '@kubevirt-utils/constants/constants';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { ValidatedOptions } from '@patternfly/react-core';
 
 import { MAX_VLAN_ID, MIN_VLAN_ID, OVN_BRIDGE_MAPPINGS, PREFIX_PHYSNET } from '../constants';

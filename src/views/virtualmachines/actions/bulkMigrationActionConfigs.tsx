@@ -5,7 +5,7 @@ import { VirtualMachineInstanceMigrationModel } from '@kubevirt-ui-ext/kubevirt-
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type ActionDropdownItemType } from '@kubevirt-utils/components/ActionsDropdown/constants';
 import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
-import { MultiNamespaceVirtualMachineStorageMigrationPlanModel } from '@kubevirt-utils/models';
+import { MultiNamespaceVirtualMachineStorageMigrationPlanModel } from '@kubevirt-utils/models/migrationModels';
 import { getStorageMigrationBackend } from '@kubevirt-utils/resources/migrations/backends';
 import {
   STORAGE_MIGRATION_API,
@@ -18,8 +18,7 @@ import CrossClusterMigration from '@multicluster/components/CrossClusterMigratio
 import { CROSS_CLUSTER_MIGRATION_ACTION_ID } from '@multicluster/constants';
 import { getCluster } from '@multicluster/helpers/selectors';
 
-import { isLiveMigratable, isRunning } from '../utils';
-
+import { isLiveMigratable, isRunning } from '../utils/utils';
 import ConfirmBulkComputeMigrationModal from './components/ConfirmMultipleVMActionsModal/ConfirmBulkComputeMigrationModal';
 import VirtualMachineMigrateModal from './components/VirtualMachineMigration/VirtualMachineMigrationModal';
 import { BULK_ACTIONS_ID } from './hooks/constants';

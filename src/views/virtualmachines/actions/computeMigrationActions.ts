@@ -4,7 +4,7 @@ import {
   type V1VirtualMachineInstanceMigration,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { isForbiddenError, isK8sNotFoundError } from '@kubevirt-utils/resources/errorStatusChecks';
-import { getRandomChars, truncateToK8sName } from '@kubevirt-utils/utils/utils';
+import { getRandomChars, truncateToK8sName } from '@kubevirt-utils/utils/nameGenerators';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate, kubevirtK8sDelete } from '@multicluster/k8sRequests';
 

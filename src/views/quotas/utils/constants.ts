@@ -1,5 +1,5 @@
 import { CAPACITY_UNITS } from '@kubevirt-utils/components/CapacityInput/utils';
-import { ApplicationAwareResourceQuotaModel } from '@kubevirt-utils/models';
+import { ApplicationAwareResourceQuotaModel } from '@kubevirt-utils/models/platformModels';
 import type { ApplicationAwareResourceQuota } from '@kubevirt-utils/resources/quotas/types';
 
 export const initialQuotaYaml: ApplicationAwareResourceQuota = {

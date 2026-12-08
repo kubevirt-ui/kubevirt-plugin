@@ -1,6 +1,6 @@
 import { getAnnotations } from '@kubevirt-utils/resources/shared/metadata';
-import { isOpenShiftTemplate, type Template } from '@kubevirt-utils/resources/template';
-import { NAME_OS_TEMPLATE_ANNOTATION } from '@kubevirt-utils/resources/vm';
+import { isOpenShiftTemplate, type Template } from '@kubevirt-utils/resources/template/utils/types';
+import { NAME_OS_TEMPLATE_ANNOTATION } from '@kubevirt-utils/resources/vm/utils/annotations';
 
 const NAME_OS_PREFIX = `${NAME_OS_TEMPLATE_ANNOTATION}/`;
 

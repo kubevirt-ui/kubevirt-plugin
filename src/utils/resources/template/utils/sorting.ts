@@ -1,4 +1,4 @@
-import { universalComparator } from '@kubevirt-utils/utils/utils';
+import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 
 import { OS_NAME_TYPES } from './constants';
 import { getTemplateName, getTemplateOS } from './selectors';

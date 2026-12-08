@@ -6,7 +6,7 @@ import {
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 
-import { getCPU, getDomain, getMemory } from './selectors';
+import { getCPU, getDomain, getMemory } from './selectors/domainSelectors';
 
 const quantityToMemoryString = (
   quantity: K8sIoApimachineryPkgApiResourceQuantity | undefined,

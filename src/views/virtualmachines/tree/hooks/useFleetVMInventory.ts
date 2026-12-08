@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { useSignals } from '@preact/signals-react/runtime';
 import { filterVMsByClusterAndNamespace } from '@virtualmachines/list/utils/utils';
 

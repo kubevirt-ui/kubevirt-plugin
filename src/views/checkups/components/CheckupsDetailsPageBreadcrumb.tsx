@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 
 import useActiveNamespace from '@kubevirt-utils/hooks/useActiveNamespace';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
-import { getFleetCheckupsURL } from '@multicluster/urls';
+import { getFleetCheckupsURL } from '@multicluster/urls/fleetPageUrls';
 import { Breadcrumb, BreadcrumbItem, Button, ButtonVariant } from '@patternfly/react-core';
 
 import type { CheckupType } from '../utils/types';

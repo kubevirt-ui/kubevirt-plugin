@@ -11,19 +11,17 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import OwnerDetailsItem from '@kubevirt-utils/components/OwnerDetailsItem/OwnerDetailsItem';
 import TemplateInstanceTypeCPUMemoryItem from '@kubevirt-utils/components/TemplateInstanceTypeCPUMemoryItem/TemplateInstanceTypeCPUMemoryItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import {
-  getTemplateModel,
-  getTemplateVirtualMachineObject,
-  isTemplateWithInstanceType,
-  isVirtualMachineTemplate,
-} from '@kubevirt-utils/resources/template';
-import { getMachineType } from '@kubevirt-utils/resources/vm';
+import { getTemplateModel } from '@kubevirt-utils/resources/template/utils/helpers';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import { isTemplateWithInstanceType } from '@kubevirt-utils/resources/template/utils/templateInstanceType';
+import { isVirtualMachineTemplate } from '@kubevirt-utils/resources/template/utils/types';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import {
   getOperatingSystemName,
   getOSLabel,
 } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { getMachineType } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { DescriptionList } from '@patternfly/react-core';
 
 import { type TemplateDetailsGridProps } from '../TemplateDetailsPage';

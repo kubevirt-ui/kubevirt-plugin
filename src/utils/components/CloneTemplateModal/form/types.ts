@@ -1,4 +1,4 @@
-import { type Template } from '@kubevirt-utils/resources/template';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 
 export type CloneTemplateFormValues = {
   isCloneStorageEnabled: boolean;

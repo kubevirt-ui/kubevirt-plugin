@@ -1,9 +1,9 @@
 import type { FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { OS_NAME_LABELS } from '@kubevirt-utils/resources/template';
+import { OS_NAME_LABELS } from '@kubevirt-utils/resources/template/utils/constants';
 import { FormGroup } from '@patternfly/react-core';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import MultiSelectTypeahead from '../../../../../utils/components/MultiSelectTypeahead/MultiSelectTypeahead';
 import { useAdvancedSearchField } from '../store/useAdvancedSearchStore';

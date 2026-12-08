@@ -9,9 +9,11 @@ import { TELEMETRY_VM_ACTION } from '@kubevirt-utils/extensions/telemetry/utils/
 import { logVMActionPerformed } from '@kubevirt-utils/extensions/telemetry/vm-actions';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getShareableVolumes } from '@kubevirt-utils/resources/vm';
+import { getShareableVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { getVMListURL, isACMPath, isVMDetailsPage } from '@multicluster/urls';
+import { isVMDetailsPage } from '@multicluster/urls/fleetPageUrls';
+import { isACMPath } from '@multicluster/urls/pathPredicates';
+import { getVMListURL } from '@multicluster/urls/vmUrls';
 import { ButtonVariant, Stack, StackItem } from '@patternfly/react-core';
 import { useHubClusterName } from '@stolostron/multicluster-sdk';
 import { deselectVM, isVMSelected } from '@virtualmachines/list/selectedVMs';

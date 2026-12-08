@@ -6,8 +6,8 @@ import getYAxisTicks from '@kubevirt-utils/components/Charts/MetricChartUtils/ho
 import { getLabelUnit } from '@kubevirt-utils/components/Charts/MetricChartUtils/utils';
 import ErrorAlert from '@kubevirt-utils/components/ErrorAlert/ErrorAlert';
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
-import { isForbiddenError } from '@kubevirt-utils/errors/clusterMetricsAccess';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { isForbiddenError } from '@kubevirt-utils/resources/errorStatusChecks';
 import { getNoDataAvailableMessage } from '@kubevirt-utils/utils/utils';
 import { Bullseye, Skeleton } from '@patternfly/react-core';
 

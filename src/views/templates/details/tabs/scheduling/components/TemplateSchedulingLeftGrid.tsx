@@ -4,7 +4,7 @@ import Descheduler from 'src/views/templates/details/tabs/scheduling/components/
 import NodeSelector from 'src/views/templates/details/tabs/scheduling/components/NodeSelector';
 import Tolerations from 'src/views/templates/details/tabs/scheduling/components/Tolerations';
 
-import { updateTemplate } from '@kubevirt-utils/resources/template';
+import { updateTemplate } from '@kubevirt-utils/resources/template/utils/helpers';
 import { DescriptionList } from '@patternfly/react-core';
 
 import { type TemplateSchedulingGridProps } from '../types';

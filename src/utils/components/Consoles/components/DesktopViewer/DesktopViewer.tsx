@@ -15,17 +15,18 @@ import FormPFSelect from '@kubevirt-utils/components/FormPFSelect/FormPFSelect';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import useVMI from '@kubevirt-utils/resources/vm/hooks/useVMI';
-import { getVMIPod } from '@kubevirt-utils/resources/vmi';
+import { getVMIPod } from '@kubevirt-utils/resources/vmi/utils/pod';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import { Form, FormGroup, SelectOption, Stack } from '@patternfly/react-core';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import MultusNetwork from './Components/MultusNetwork';
 import RDPConnector from './Components/RDPConnector';
 import { MULTUS, POD } from './utils/constants';
+import { getDefaultNetwork, getVmRdpNetworks } from './utils/rdpFileUtils';
+import { getRdpAddressPort } from './utils/rdpServiceUtils';
 import { type DesktopViewerProps, type Network } from './utils/types';
-import { getDefaultNetwork, getRdpAddressPort, getVmRdpNetworks } from './utils/utils';
 
 const DesktopViewer: FC<DesktopViewerProps> = ({
   vmCluster,

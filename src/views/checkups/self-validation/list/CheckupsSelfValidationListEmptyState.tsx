@@ -7,12 +7,14 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { Alert, AlertVariant, EmptyStateActions } from '@patternfly/react-core';
 
-import { installSelfValidationPermissions, removeSelfValidationPermissions } from '../utils';
-
 import CheckupsEmptyState from '../../components/CheckupsEmptyState/CheckupsEmptyState';
 import { CHECKUP_URLS } from '../../utils/constants';
 import { useAllRunningSelfValidationJobs } from '../components/hooks/useAllRunningSelfValidationJobs';
 import { getRunningCheckupErrorMessage } from '../utils/selfValidationMessages';
+import {
+  installPermissions as installSelfValidationPermissions,
+  uninstallPermissions as removeSelfValidationPermissions,
+} from '../utils/selfValidationPermissions';
 
 import './CheckupsSelfValidationListEmptyState.scss';
 

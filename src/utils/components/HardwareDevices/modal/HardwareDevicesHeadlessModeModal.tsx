@@ -9,7 +9,7 @@ import FormGroupHelperText from '@kubevirt-utils/components/FormGroupHelperText/
 import ModalPendingChangesAlert from '@kubevirt-utils/components/PendingChanges/ModalPendingChangesAlert/ModalPendingChangesAlert';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isHeadlessMode } from '@kubevirt-utils/resources/vm';
+import { isHeadlessMode } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 import { Checkbox, FormGroup } from '@patternfly/react-core';
 

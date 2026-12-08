@@ -1,12 +1,12 @@
 import { OPENSHIFT_OS_IMAGES_NS } from '@kubevirt-utils/constants/constants';
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { getHyperConvergedModelFromResource } from '@kubevirt-utils/resources/hyperconverged/model';
 import {
   buildHyperConvergedPatch,
   getCommonBootImageNamespacePatchPath,
 } from '@kubevirt-utils/resources/hyperconverged/patchUtils';
 import { getCommonBootImageNamespace } from '@kubevirt-utils/resources/hyperconverged/selectors';
-import { getErrorMessage } from '@kubevirt-utils/utils/utils';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
+import { getErrorMessage } from '@kubevirt-utils/utils/errorUtils';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 
 export const getCurrentBootableVolumesNamespaceFromHCO = (hyperConverged: HyperConverged): string =>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { TEST_SUITE_TIER2 } from '../../utils/constants';
+import { TEST_SUITE_TIER2 } from '../../utils/checkupConfigConstants';
 
 type UseWindowsValidationFormStateReturn = {
   isEulaConfirmed: boolean;

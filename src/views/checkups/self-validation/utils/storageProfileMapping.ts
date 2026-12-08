@@ -9,7 +9,7 @@ import {
   STORAGE_CAPABILITY_STORAGE_RWO_FILESYSTEM,
   STORAGE_CAPABILITY_STORAGE_RWX_BLOCK,
   STORAGE_CAPABILITY_STORAGE_RWX_FILESYSTEM,
-} from './constants';
+} from './checkupConfigConstants';
 
 /** Capability flags that can be inferred from StorageProfile claimPropertySets */
 export const STORAGE_CAPABILITIES_FROM_PROFILE = new Set<string>([

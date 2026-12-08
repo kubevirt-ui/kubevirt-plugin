@@ -4,9 +4,10 @@ import type { V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kub
 import type { KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getAnnotation } from '@kubevirt-utils/resources/shared/metadata';
-import { ANNOTATIONS, OS_NAME_LABELS } from '@kubevirt-utils/resources/template';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
+import { OS_NAME_LABELS } from '@kubevirt-utils/resources/template/utils/constants';
 import { getMatchingOSLabel } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
-import { vmiStatuses } from '@kubevirt-utils/resources/vmi';
+import { vmiStatuses } from '@kubevirt-utils/resources/vmi/utils/status';
 
 const getOSLabel = (obj: V1VirtualMachineInstance): string | undefined =>
   getMatchingOSLabel(getAnnotation(obj as K8sResourceCommon, ANNOTATIONS.os));

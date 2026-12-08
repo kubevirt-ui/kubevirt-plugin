@@ -4,7 +4,8 @@ import {
   type V1VirtualMachineInstance,
   type V1VirtualMachineInstanceGuestAgentInfo,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { isGuestAgentConnected, vmiStatuses } from '@kubevirt-utils/resources/vmi';
+import { isGuestAgentConnected } from '@kubevirt-utils/resources/vmi/utils/guest-agent';
+import { vmiStatuses } from '@kubevirt-utils/resources/vmi/utils/status';
 import useGuestAgentURL from '@multicluster/hooks/useGuestAgentURL';
 import { consoleFetch } from '@openshift-console/dynamic-plugin-sdk';
 

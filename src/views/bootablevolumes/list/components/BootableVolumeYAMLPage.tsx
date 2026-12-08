@@ -11,7 +11,7 @@ import useSelectedCluster from '@kubevirt-utils/hooks/useSelectedCluster';
 import { getLabels, getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { kubevirtK8sCreate, kubevirtK8sDelete } from '@multicluster/k8sRequests';
-import { getFleetBootableVolumesURL } from '@multicluster/urls';
+import { getFleetBootableVolumesURL } from '@multicluster/urls/fleetPageUrls';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { type K8sResourceCommon, ResourceYAMLEditor } from '@openshift-console/dynamic-plugin-sdk';
 

@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import type { KubevirtFilterState, OnSetFilters } from '../types';
 

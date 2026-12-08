@@ -2,11 +2,11 @@ import { useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { isExcludedValue } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/utils';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getRowFilterQueryKey } from '@search/utils/query';
 import { type AdvancedSearchFilter } from '@stolostron/multicluster-sdk';
 import { appendDateCreatedSearchQueries } from '@virtualmachines/search/utils';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 type VMSearchQueries = {
   vmiQueries: AdvancedSearchFilter;

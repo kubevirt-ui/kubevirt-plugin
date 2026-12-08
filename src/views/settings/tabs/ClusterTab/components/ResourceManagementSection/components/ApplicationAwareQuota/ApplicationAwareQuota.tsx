@@ -2,14 +2,14 @@ import { type FC, useEffect, useMemo, useState } from 'react';
 import { getQuotaListURL } from 'src/views/quotas/utils/url';
 
 import SectionWithSwitch from '@kubevirt-utils/components/SectionWithSwitch/SectionWithSwitch';
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getHyperConvergedModelFromResource } from '@kubevirt-utils/resources/hyperconverged/model';
 import {
   getAAQCalculationMethod,
   isAAQEnabled,
-} from '@kubevirt-utils/resources/hyperconverged/selectors';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+} from '@kubevirt-utils/resources/hyperconverged/aaqSelectors';
+import { getHyperConvergedModelFromResource } from '@kubevirt-utils/resources/hyperconverged/model';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 import { Alert, AlertVariant } from '@patternfly/react-core';
 import { useSettingsCluster } from '@settings/context/SettingsClusterContext';

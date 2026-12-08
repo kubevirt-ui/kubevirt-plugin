@@ -1,5 +1,5 @@
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import type {
   MigMigration,
@@ -15,15 +15,14 @@ import {
 } from '../constants';
 import { isMigrationCompleted } from '../utils';
 
+import { doesMTCPlanTargetVM, MTC_WIZARD_PROGRESS_PHASE_TYPE } from './matching';
 import {
-  doesMTCPlanTargetVM,
   isMigMigrationFailed,
   isMigMigrationSucceeded,
   mergeMTCMigMigrationStatusIntoPlan,
-  MTC_WIZARD_PROGRESS_PHASE_TYPE,
-  normalizeMTCPlanForOverview,
   pickLatestMigMigrationForPlan,
-} from './index';
+} from './merge';
+import { normalizeMTCPlanForOverview } from './overview';
 
 const baseVM = (): V1VirtualMachine =>
   ({

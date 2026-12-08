@@ -2,8 +2,8 @@ import { type JSX, useCallback, useMemo } from 'react';
 
 import { type TableExportColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { exportToCSV } from '@kubevirt-utils/hooks/useTableExport';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { exportToCSV } from '@kubevirt-utils/hooks/useTableExport/exportToCSV';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Button, ButtonVariant, ToolbarItem, Tooltip } from '@patternfly/react-core';
 import { ExportIcon } from '@patternfly/react-icons';
 

@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
 import { modelToGroupVersionKind, NodeModel } from '@kubevirt-utils/models';
-import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm';
+import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';
 
 type NodeLinkProps = {

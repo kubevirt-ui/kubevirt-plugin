@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import useDeepCompareMemoize from '@kubevirt-utils/hooks/useDeepCompareMemoize/useDeepCompareMemoize';
 import { type ClusterServiceVersionKind } from '@kubevirt-utils/types/olm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useKubevirtWatchResources from '@multicluster/hooks/useKubevirtWatchResources';
 
 import { type UseOperatorCsvsParams, type UseOperatorCsvsReturn } from './utils/types';

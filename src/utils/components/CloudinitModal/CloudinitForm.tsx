@@ -4,7 +4,7 @@ import RandExp from 'randexp';
 
 import { type V1Volume } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Loading } from '@patternfly/quickstarts';
 import {
   Bullseye,
@@ -21,7 +21,7 @@ import { EyeIcon, EyeSlashIcon } from '@patternfly/react-icons';
 import FormGroupHelperText from '../FormGroupHelperText/FormGroupHelperText';
 import CloudInitEditor from './CloudInitEditor';
 import { CloudinitNetworkForm } from './CloudInitNetworkForm';
-import { type CloudInitNetworkData, type CloudInitUserData } from './utils/cloudinit-utils';
+import type { CloudInitNetworkData, CloudInitUserData } from './utils/types';
 
 type CloudinitFormProps = {
   cloudInitVolume: V1Volume;

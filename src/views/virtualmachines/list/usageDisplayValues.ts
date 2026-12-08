@@ -5,12 +5,12 @@ import {
   getInstanceTypeCPU,
   getInstanceTypeMemory,
 } from '@kubevirt-utils/resources/instancetype/selectors';
-import { vCPUCount } from '@kubevirt-utils/resources/template';
-import { getCPU, getMemory } from '@kubevirt-utils/resources/vm';
+import { vCPUCount } from '@kubevirt-utils/resources/template/utils/flavor';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
+import { getCPU, getMemory } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { readableSizeUnit } from '@kubevirt-utils/utils/units';
-import { isRunning } from '@virtualmachines/utils';
 import { getInstanceTypeFromMapper, type InstanceTypeMapper } from '@virtualmachines/utils/mappers';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import {
   getCPUUsagePercentage,

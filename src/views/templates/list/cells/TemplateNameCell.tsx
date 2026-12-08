@@ -3,11 +3,11 @@ import { type FC } from 'react';
 import VMTemplateLink from '@kubevirt-utils/components/VMTemplateLink/VMTemplateLink';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { isDeprecatedTemplate } from '@kubevirt-utils/resources/template/utils/helpers';
 import {
-  isDeprecatedTemplate,
   isVirtualMachineTemplateRequest,
   type TemplateOrRequest,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/types';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useIsACMPage from '@multicluster/useIsACMPage';

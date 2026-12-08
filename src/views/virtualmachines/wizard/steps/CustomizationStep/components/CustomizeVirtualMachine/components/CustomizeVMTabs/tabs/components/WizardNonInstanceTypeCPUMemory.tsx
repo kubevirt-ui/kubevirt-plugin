@@ -11,8 +11,8 @@ import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getCPU } from '@kubevirt-utils/resources/vm';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { getCPU } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { useWizardVMDraft } from '@virtualmachines/wizard/hooks/useWizardVMDraft';
 
 type WizardNonInstanceTypeCPUMemoryProps = {

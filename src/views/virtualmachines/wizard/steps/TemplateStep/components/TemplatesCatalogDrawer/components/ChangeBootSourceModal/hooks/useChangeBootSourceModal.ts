@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useWatch } from 'react-hook-form';
 
-import {
-  BOOTABLE_VOLUME_SELECTED,
-  logTemplateFlowEvent,
-} from '@kubevirt-utils/extensions/telemetry';
+import { logTemplateFlowEvent } from '@kubevirt-utils/extensions/telemetry/telemetry';
+import { BOOTABLE_VOLUME_SELECTED } from '@kubevirt-utils/extensions/telemetry/utils/constants';
 import { ALL_PROJECTS } from '@kubevirt-utils/hooks/constants';
 import { useCanListNamespaces } from '@kubevirt-utils/hooks/useCanListNamespaces';
 import useInstanceTypesAndPreferences from '@kubevirt-utils/hooks/useInstanceTypesAndPreferences';
