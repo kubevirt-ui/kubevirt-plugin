@@ -1,11 +1,6 @@
 import { type JiraClient } from '../../jira-client';
 import type { JiraIssue, ValidationCheck } from '../../types/index';
-import {
-  MIN_STORY_POINTS,
-  REQUIRED_COMPONENT,
-  UNSET_JIRA_PRIORITY_NAMES,
-  VALID_JIRA_SEVERITY_NAMES,
-} from '../../types/index';
+import { MIN_STORY_POINTS, REQUIRED_COMPONENT, UNSET_JIRA_PRIORITY_NAMES } from '../../types/index';
 import { fixVersionMatchesBranch, suggestBranchForFixVersion } from '../../version-compare';
 import { extractVersionNumber, parseVersionToNumber } from '../../version-parse';
 
@@ -138,62 +133,6 @@ const validatePriority = (issue: JiraIssue): ValidationCheck => {
   };
 };
 
-const readSelectValue = (raw: unknown): null | string => {
-  if (typeof raw === 'string') {
-    const trimmed = raw.trim();
-    return trimmed || null;
-  }
-  if (raw !== null && typeof raw === 'object' && 'value' in raw) {
-    const value = (raw as { value: unknown }).value;
-    if (typeof value === 'string') {
-      const trimmed = value.trim();
-      return trimmed || null;
-    }
-  }
-  return null;
-};
-
-const canonicalSeverity = (value: string): string | undefined =>
-  VALID_JIRA_SEVERITY_NAMES.find((name) => name.toLowerCase() === value.toLowerCase());
-
-const validateSeverity = (
-  issue: JiraIssue,
-  severityFieldId: string | undefined,
-): ValidationCheck => {
-  if (!severityFieldId) {
-    return {
-      message: 'Could not discover "Severity" custom field',
-      name: 'Severity',
-      passed: false,
-    };
-  }
-
-  const raw = issue.fields[severityFieldId as `customfield_${string}`];
-  const value = readSelectValue(raw);
-  if (!value) {
-    return {
-      message: 'Severity is not set on the ticket',
-      name: 'Severity',
-      passed: false,
-    };
-  }
-
-  const canonical = canonicalSeverity(value);
-  if (!canonical) {
-    return {
-      message: `Severity must be Critical, Important, Moderate, or Low (current: ${value})`,
-      name: 'Severity',
-      passed: false,
-    };
-  }
-
-  return {
-    message: `Severity: ${canonical}`,
-    name: 'Severity',
-    passed: true,
-  };
-};
-
 const validateAffectsVersions = (issue: JiraIssue): ValidationCheck => {
   const versions = issue.fields.versions;
   if (versions.length === 0) {
@@ -215,8 +154,8 @@ const isBugIssue = (issue: JiraIssue): boolean =>
   issue.fields.issuetype.name.toLowerCase() === 'bug';
 
 /**
- * Validate story points, fix version, component, activity type, priority, severity, and (for bugs)
- * affects versions on a Jira ticket.
+ * Validate story points, fix version, component, activity type, priority, and (for bugs) affects
+ * versions on a Jira ticket.
  */
 export const validateTicket = async (
   jira: JiraClient,
@@ -265,7 +204,6 @@ export const validateTicket = async (
   });
 
   checks.push(validatePriority(issue));
-  checks.push(validateSeverity(issue, discoveredFields.severityFieldId ?? undefined));
   if (isBugIssue(issue)) {
     checks.push(validateAffectsVersions(issue));
   }
