@@ -45,6 +45,7 @@ export const getDiskRowDataLayout = (
     const volumeSource = Object.keys(volume).find((key) => key !== 'name');
 
     const isDiskConfigured = disk && (disk.disk ?? disk.cdrom ?? disk.lun);
+    const isSourcePendingCreation = Boolean(dataVolumeTemplate) && !dataVolume && !pvc;
 
     const diskRowDataObject: DiskRowDataLayout = {
       drive: isEmpty(disk) || !isDiskConfigured ? NO_DATA_DASH : getPrintableDiskDrive(disk),
@@ -56,6 +57,7 @@ export const getDiskRowDataLayout = (
           : (getPrintableDiskInterface(disk) ?? NO_DATA_DASH),
       isBootDisk: disk?.name === bootDisk?.name,
       isEnvDisk: !!volume?.configMap || !!volume?.secret || !!volume?.serviceAccount,
+      isSourcePendingCreation,
       metadata: { name: volume?.name },
       name: volume?.name,
       namespace: getNamespace(pvc),

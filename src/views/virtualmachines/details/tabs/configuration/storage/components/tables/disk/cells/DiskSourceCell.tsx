@@ -13,16 +13,26 @@ import { Skeleton } from '@patternfly/react-core';
 import { isPVCSource } from '../utils/helpers';
 
 type DiskSourceCellProps = {
+  isSourcePendingCreation?: boolean;
   row: DiskRowDataLayout;
   sourcesLoaded?: boolean;
   vm: V1VirtualMachine;
 };
 
-const DiskSourceCell: FC<DiskSourceCellProps> = ({ row, sourcesLoaded, vm }) => {
+const DiskSourceCell: FC<DiskSourceCellProps> = ({
+  isSourcePendingCreation,
+  row,
+  sourcesLoaded,
+  vm,
+}) => {
   const { hasDataVolume, namespace, source } = row;
   const dataTestId = `disk-source-${row.name}`;
 
   const hasPVC = isPVCSource(row);
+
+  if (isSourcePendingCreation) {
+    return <span data-test-id={dataTestId}>{source ?? NO_DATA_DASH}</span>;
+  }
 
   if (!sourcesLoaded && (hasPVC || hasDataVolume)) {
     return <Skeleton data-test-id={dataTestId} width="200px" />;

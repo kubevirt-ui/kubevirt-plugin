@@ -64,9 +64,18 @@ export const getDiskListColumns = (
     getValue: (row) => row.source ?? '',
     key: 'source',
     label: t('Source'),
-    renderCell: (row, callbacks) => (
-      <DiskSourceCell row={row} sourcesLoaded={callbacks.sourcesLoaded} vm={callbacks.vm} />
-    ),
+    renderCell: (row, callbacks): ReactNode => {
+      const isSourcePendingCreation = Boolean(callbacks.customize && row.isSourcePendingCreation);
+
+      return (
+        <DiskSourceCell
+          isSourcePendingCreation={isSourcePendingCreation}
+          row={row}
+          sourcesLoaded={callbacks.sourcesLoaded}
+          vm={callbacks.vm}
+        />
+      );
+    },
     sortable: true,
   },
   {

@@ -21,6 +21,7 @@ export type DiskRowDataLayout = {
   interface: string;
   isBootDisk: boolean;
   isEnvDisk: boolean;
+  isSourcePendingCreation?: boolean;
   metadata: { name: string };
   name: string;
   namespace?: string;
