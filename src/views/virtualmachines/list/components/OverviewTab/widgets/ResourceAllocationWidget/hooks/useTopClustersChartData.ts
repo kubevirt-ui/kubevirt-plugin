@@ -12,9 +12,11 @@ import {
 } from '@kubevirt-utils/components/Charts/MetricChartUtils/metricQueries';
 import DurationOption from '@kubevirt-utils/components/DurationOption/DurationOption';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { PrometheusEndpoint } from '@openshift-console/dynamic-plugin-sdk';
 import { useFleetPrometheusPoll } from '@stolostron/multicluster-sdk';
 
+import useOverviewScopeClusters from '../../../hooks/useOverviewScopeClusters';
 import { TOP_N } from '../../ClusterStatusWidget/hooks/clusterMetricConstants';
 import {
   buildChartSeries,
@@ -43,7 +45,7 @@ export const useTopClustersChartData = (
 
   const query = useMemo(
     () =>
-      enabled && topClusterNames.length > 0
+      enabled && !isEmpty(topClusterNames)
         ? getFilteredPerClusterQuery(metric, topClusterNames)
         : undefined,
     [enabled, metric, topClusterNames],
@@ -102,10 +104,15 @@ export const useTopClusterNames = (
   rankingMetric: string,
   enabled = true,
 ): { error: unknown; loaded: boolean; topClusterNames: string[] } => {
-  const query = useMemo(
-    () => (enabled ? getTopClusterRankingQuery(rankingMetric, TOP_N) : undefined),
-    [enabled, rankingMetric],
-  );
+  const scopeClusters = useOverviewScopeClusters();
+
+  const query = useMemo(() => {
+    if (!enabled) {
+      return undefined;
+    }
+    const topK = isEmpty(scopeClusters) ? TOP_N : Math.min(TOP_N, scopeClusters?.length ?? 0);
+    return getTopClusterRankingQuery(rankingMetric, topK, scopeClusters);
+  }, [enabled, scopeClusters, rankingMetric]);
 
   const [queryData, loaded, loadError] = useFleetPrometheusPoll({
     allClusters: true,

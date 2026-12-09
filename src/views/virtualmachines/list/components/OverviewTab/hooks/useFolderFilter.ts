@@ -2,10 +2,10 @@ import { useMemo } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import useQuery from '@kubevirt-utils/hooks/useQuery';
-import { getLabel, getName } from '@kubevirt-utils/resources/shared/metadata';
+import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { getVmNames, VirtualMachineRowFilterType } from '@virtualmachines/utils';
 
 type UseFolderFilterResult = {
   filteredVMs: V1VirtualMachine[];
@@ -27,8 +27,9 @@ const useFolderFilter = (vms: undefined | V1VirtualMachine[]): UseFolderFilterRe
 
   const vmNames = useMemo(() => {
     if (isEmpty(folderNames)) return undefined;
-    return filteredVMs.map((vm) => getName(vm)).filter(Boolean);
-  }, [folderNames, filteredVMs]);
+
+    return getVmNames(filteredVMs);
+  }, [filteredVMs, folderNames]);
 
   return { filteredVMs, vmNames };
 };
