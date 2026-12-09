@@ -1,0 +1,50 @@
+Live-cluster verification media for kubevirt-ui/kubevirt-plugin PR #5313
+(CNV-103382, backport to release-5.0)
+
+Media-only orphan branch: no code. Do not merge.
+
+PR branch verified : backport-cnv-103382-release-5.0
+Commit verified    : 256f6032dc67be5902dd65ad2772ce34b7c5315c
+Cluster            : bm07b-tlv2 (OCP 5.1.0-rc.0, CNV v5.1.0), accessed read-only
+Recorded           : 2026-12-09
+
+How it was produced
+- Plugin built from the commit above with webpack (development mode, no source maps, no type-checker
+  plugin, to fit a 6 GiB pod: 79 s, peak RSS 1.67 GiB).
+- Plugin served on localhost:9001. Native OpenShift console bridge (extracted from
+  quay.io/openshift/origin-console:5.1) on localhost:9000 with --user-auth=disabled and a
+  bearer-token to the cluster API, so no login screen, password or token is ever shown.
+- Playwright (bundled Chromium, 1440x900, recordVideo), VP9/WebM output.
+- A safety net blocked every non-GET request to /api/kubernetes and /api/proxy except
+  SelfSubjectAccessReview checks (read-only RBAC checks, nothing persisted). Four
+  SelfSubjectReview (whoami) POSTs were blocked and the console tolerated that.
+- "Create VirtualMachine" was never clicked and the Review step was never opened. The wizard state
+  (description, disk) lives only in the browser. No cluster resources were created or modified.
+- The caption bar at the top of the video is injected for reviewers. It is not part of the product UI.
+
+Walkthrough (project "default")
+1. Create VirtualMachine wizard, Custom configuration (InstanceType path), name cnv-103382-check.
+2. Guest OS: RHEL (rhel.10). Boot source: bootable volume rhel10.
+3. Compute resources: Overcommitted (O series) / medium: 1 CPUs, 4 GiB Memory.
+   The U series card is not offered on this cluster, so the equivalent O series was used.
+4. Customization > Details: Description set to "CNV-103382 persistence check".
+5. Customization > Storage: Add > Empty disk (blank), name "custom-data-disk".
+6. Back to Compute resources (no InstanceType change), then Next to Customization.
+
+Playwright assertions (all PASS)
+- BEFORE Back: Details shows description "CNV-103382 persistence check".
+- BEFORE Back: Storage table renders "custom-data-disk".
+- After Back: InstanceType selection unchanged ("medium: 1 CPUs, 4 GiB Memory").
+- AFTER Back -> Next: Storage tab STILL shows "custom-data-disk".
+- AFTER Back -> Next: Details tab STILL shows description "CNV-103382 persistence check".
+
+Video: pr-5313-verification.webm, 61.9 s, 1440x900, VP9, 25 fps, 4.9 MB.
+The first ~5 s are the console loading.
+
+SHA-256
+3e09ad9268ef88ed01aef2baa04386924b3ba18e37328d5ce0b656285cf75ba5  pr-5313-verification.webm
+31de1ed6181f72f3c5c3c9aa35b1c1f35f5d65b4750cc6632245e0da70a66a44  keyframes/00-details-description-before-back.png
+d7fe9c65a903aeee43ad16d6e23ae0e5e87197c9ac60deadefd3eb81946e9830  keyframes/01-storage-custom-data-disk-before-back.png
+f09d1dc26c58757904b4d2f64f2786d2d271d0886f7ecfdbee9ba29677e23c80  keyframes/02-compute-resources-after-back-unchanged.png
+9704b8d668b9f3ec39470ceeac53cc36c8a096904343d9b0f630d94753c70a8b  keyframes/03-storage-custom-data-disk-after-next.png
+55a054a66dee8c0f8aa116874fdd1bef74d4609dd20866076f8de7ffa3b850fe  keyframes/04-details-description-after-next.png
