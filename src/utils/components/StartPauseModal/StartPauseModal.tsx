@@ -48,6 +48,7 @@ const StartPauseModal: FC<StartPauseModalProps> = ({
     });
     return updatedVM;
   }, [vm, checked]);
+
   return (
     <TabModal
       headerText={headerText}

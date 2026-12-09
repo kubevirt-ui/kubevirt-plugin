@@ -1,7 +1,7 @@
 import { type FC } from 'react';
 import classNames from 'classnames';
 
-import { Card, Tab, Tabs, TabTitleIcon, TabTitleText } from '@patternfly/react-core';
+import { Card, Tab, Tabs, TabTitleText } from '@patternfly/react-core';
 
 import { useSettingsTabs } from './hooks/useSettingsTabs';
 
@@ -24,11 +24,7 @@ const SettingsTab: FC = () => {
               title={
                 <>
                   <TabTitleText>{title}</TabTitleText>
-                  {TitleIcon && (
-                    <TabTitleIcon>
-                      <TitleIcon />
-                    </TabTitleIcon>
-                  )}
+                  {TitleIcon && <TitleIcon />}
                 </>
               }
             />

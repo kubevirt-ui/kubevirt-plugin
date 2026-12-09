@@ -45,6 +45,7 @@ const HardwareDevicesHeadlessModeModal: FC<HardwareDevicesHeadlessModeModalProps
     });
     return updatedVM;
   }, [vm, checked]);
+
   return (
     <TabModal
       headerText={'Headless mode'}
