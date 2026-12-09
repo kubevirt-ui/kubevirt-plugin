@@ -312,6 +312,7 @@ export default class VmActionsComponent extends PageCommons {
       | 'unpause'
       | 'snapshot'
       | 'migrate'
+      | 'edit-labels'
       | 'delete'
       | 'clone',
   ) {
@@ -335,6 +336,7 @@ export default class VmActionsComponent extends PageCommons {
       unpause: 'vm-action-unpause',
       snapshot: 'vm-action-snapshot',
       migrate: 'vm-action-migrate',
+      'edit-labels': 'vm-action-edit-labels',
       delete: 'vm-action-delete',
       clone: 'vm-action-clone',
     };

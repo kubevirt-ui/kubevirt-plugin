@@ -26,7 +26,7 @@ const AdvancedView: FC<AdvancedViewProps> = ({
       <DescriptionItemLabels
         descriptionHeaderWrapper={(children) => <SearchItem id="labels">{children}</SearchItem>}
         editable={isEditable}
-        legacy
+        isLegacy
         model={model}
         onLabelsSubmit={onLabelsSubmit}
         resource={resource}

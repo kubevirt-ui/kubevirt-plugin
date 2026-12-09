@@ -5,6 +5,7 @@
  */
 
 import FilterToolbarComponent from '@/components/shared/filter-toolbar-component';
+import LabelsModalComponent from '@/components/shared/labels-modal-component';
 import ModalComponent from '@/components/shared/modal-component';
 import NavigationComponent from '@/components/shared/navigation-component';
 import PageContentComponent from '@/components/shared/page-content-component';
@@ -26,6 +27,7 @@ export default class PageCommons extends BasePage {
   private readonly _namespaceBarDropdown = this.testId('namespace-bar-dropdown');
   private readonly _roleDialogPfV6CModalBox = this.locator('[role="dialog"], .pf-v6-c-modal-box');
   protected readonly vmActions = new VmActionsComponent(this.page);
+  readonly labelsModal = new LabelsModalComponent(this.page);
   readonly moveToFolderModal = new VmMoveToFolderModalComponent(this.page);
 
   // ============================================================================

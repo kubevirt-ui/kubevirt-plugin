@@ -363,6 +363,7 @@ export default class VmListActionsComponent extends BaseComponent {
       | 'unpause'
       | 'snapshot'
       | 'migrate'
+      | 'edit-labels'
       | 'delete'
       | 'clone',
   ) {
@@ -382,6 +383,7 @@ export default class VmListActionsComponent extends BaseComponent {
       unpause: 'vm-action-unpause',
       snapshot: 'vm-action-snapshot',
       migrate: 'vm-action-migrate',
+      'edit-labels': 'vm-action-edit-labels',
       delete: 'vm-action-delete',
       clone: 'vm-action-clone',
     };

@@ -6,8 +6,8 @@
 - **Route folder:** `tests/virtual-machines/actions/`
 - **Feature Area:** Tier1 — VM actions
 - **Latest version:** CNV 5.1.0
-- **Latest update:** 2026-10-09
-- **Document Status:** Draft
+- **Latest update:** 2026-12-09
+- **Document Status:** Approved
 
 ## 2. Introduction
 
@@ -38,6 +38,13 @@ Automated E2E coverage for console routes under `tests/virtual-machines/actions/
   `apiClient.trackResource(...)`. Tests share that namespace (`test.describe.serial`).
 
 ### vm-lifecycle
+
+### vm-edit-labels
+
+- **Environment:** OpenShift with CNV operator installed; Playwright `Tier1` project.
+- **Configuration:** None beyond default VirtualMachines list actions.
+- **Initial Setup:** Each test creates its own namespace and Halted VMs via API; resources are
+  tracked with `apiClient.trackResource(...)`.
 
 ---
 
@@ -256,3 +263,49 @@ Automated E2E coverage for console routes under `tests/virtual-machines/actions/
 | 3    | Select Project root                                     | Summary mentions Project root; Save is enabled |
 | 4    | Click Save                                              | Modal closes                                   |
 | 5    | Read both VMs from the API                              | Neither VM has a `vm.kubevirt.io/folder` label |
+
+---
+
+### Module: `vm-edit-labels.spec.ts`
+
+**Spec file:** `tests/virtual-machines/actions/vm-edit-labels.spec.ts`
+**Describe:** `Tier1 VM Edit labels` — **Tags:** `@tier1`, `@tier1-vm-actions`, `@CNV-102329`
+**Allure:** suite `VM Edit labels modal`, feature `Tier 1`
+
+---
+
+### `001`: Bulk Edit labels opens the row-based modal and applies a label to selected VMs
+
+- **Objective:** Verify multi-select Edit labels opens the row-based LabelsModal (not the classic tags input) and persists a shared label on all selected VMs.
+- **Target version:** CNV 5.1.0
+- **Jira References:** CNV-102329
+- **Pre-conditions:** Two Halted VMs in a dedicated test namespace.
+- **Tags:** `@nonpriv`, `@CNV-102329`
+
+| Step | Action                                              | Expected Result                                      |
+| :--- | :-------------------------------------------------- | :--------------------------------------------------- |
+| 1    | Create namespace and two Halted VMs via API          | VMs exist in the namespace                            |
+| 2    | Open namespaced VM list and select both VMs         | Both rows are selected                               |
+| 3    | Open Actions and choose Edit labels                 | Row-based Edit labels dialog is visible              |
+| 4    | Assert modal has Add label and no tags-input        | New modal UX is confirmed                            |
+| 5    | Add a unique key/value label and Save               | Modal closes                                         |
+| 6    | Read both VMs from the API                          | Both VMs have the new label key and value            |
+
+---
+
+### `002`: Single VM kebab Edit labels opens the row-based modal and persists a label
+
+- **Objective:** Verify list row kebab Edit labels opens the same row-based modal and persists a label on that VM.
+- **Target version:** CNV 5.1.0
+- **Jira References:** CNV-102329
+- **Pre-conditions:** One Halted VM in a dedicated test namespace.
+- **Tags:** `@nonpriv`, `@CNV-102329`
+
+| Step | Action                                              | Expected Result                                      |
+| :--- | :-------------------------------------------------- | :--------------------------------------------------- |
+| 1    | Create namespace and one Halted VM via API           | VM exists in the namespace                            |
+| 2    | Open namespaced VM list                             | VM row is visible                                    |
+| 3    | Open row kebab and choose Edit labels               | Row-based Edit labels dialog is visible              |
+| 4    | Assert modal has Add label and no tags-input        | New modal UX is confirmed                            |
+| 5    | Add a unique key/value label and Save               | Modal closes                                         |
+| 6    | Read the VM from the API                            | VM has the new label key and value                   |

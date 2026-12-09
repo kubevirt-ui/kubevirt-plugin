@@ -70,14 +70,10 @@ export default class BootableVolumesListPage extends PageCommons {
   }
 
   async addLabelInEditLabelsModalAndSave(labelTag: string): Promise<void> {
-    const tagsInput = this.testId('tags-input');
-    await tagsInput.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
-    await tagsInput.fill(labelTag);
-    await this.page.keyboard.press('Enter');
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-    const saveButton = this.testId('save-button');
-    await saveButton.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
-    await this.robustClick(saveButton);
+    const separatorIndex = labelTag.indexOf('=');
+    const key = separatorIndex === -1 ? labelTag : labelTag.slice(0, separatorIndex);
+    const value = separatorIndex === -1 ? '' : labelTag.slice(separatorIndex + 1);
+    await this.labelsModal.addLabelAndSave(key, value);
   }
 
   async checkDeletePvcCheckbox(): Promise<void> {

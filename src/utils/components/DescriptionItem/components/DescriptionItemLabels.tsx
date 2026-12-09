@@ -18,9 +18,9 @@ type DescriptionItemLabelsProps = {
   descriptionHeaderWrapper?: (children: string) => ReactNode;
   editable?: boolean;
   enableAutoAppliedLabels?: boolean;
-  label?: string;
   /** When true, opens the classic tags-input labels modal. */
-  legacy?: boolean;
+  isLegacy?: boolean;
+  label?: string;
   model: K8sModel;
   onLabelsSubmit?: (labels: { [key: string]: string }) => Promise<K8sResourceCommon | void>;
   resource: K8sResourceCommon;
@@ -32,8 +32,8 @@ const DescriptionItemLabels: FC<DescriptionItemLabelsProps> = ({
   descriptionHeaderWrapper,
   editable = true,
   enableAutoAppliedLabels = false,
+  isLegacy = false,
   label,
-  legacy = false,
   model,
   onLabelsSubmit,
   resource,
@@ -62,8 +62,8 @@ const DescriptionItemLabels: FC<DescriptionItemLabelsProps> = ({
       <LabelsModal
         allowSystemKeys={allowSystemKeys}
         enableAutoAppliedLabels={enableAutoAppliedLabels}
+        isLegacy={isLegacy}
         isOpen={isOpen}
-        legacy={legacy}
         obj={resource}
         onClose={onClose}
         onLabelsSubmit={submitHandler}

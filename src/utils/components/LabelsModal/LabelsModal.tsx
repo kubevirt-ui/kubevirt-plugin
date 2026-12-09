@@ -9,10 +9,10 @@ export type LabelsModalProps = {
   allowSystemKeys?: boolean;
   enableAutoAppliedLabels?: boolean;
   initialLabels?: Record<string, string>;
+  /** When true, renders the classic tags-input modal (Advanced view). */
+  isLegacy?: boolean;
   isOpen: boolean;
   labelClassName?: string;
-  /** When true, renders the classic tags-input modal (Advanced view). */
-  legacy?: boolean;
   modalDescriptionText?: string;
   obj: K8sResourceCommon;
   onClose: () => void;
@@ -21,21 +21,21 @@ export type LabelsModalProps = {
 
 /**
  * Edit labels modal. Defaults to the row-based editor.
- * Pass `legacy` for the classic tags-input modal.
+ * Pass `isLegacy` for the classic tags-input modal.
  */
 const LabelsModal: FC<LabelsModalProps> = ({
   allowSystemKeys,
   enableAutoAppliedLabels,
   initialLabels,
+  isLegacy = false,
   isOpen,
   labelClassName,
-  legacy = false,
   modalDescriptionText,
   obj,
   onClose,
   onLabelsSubmit,
 }) => {
-  if (legacy) {
+  if (isLegacy) {
     return (
       <LegacyLabelsModal
         initialLabels={initialLabels}

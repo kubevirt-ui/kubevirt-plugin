@@ -3,6 +3,7 @@
  */
 
 import BaseComponent from '@/components/shared/base-component';
+import LabelsModalComponent from '@/components/shared/labels-modal-component';
 import { TestTimeouts } from '@/utils/test-config';
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
@@ -61,6 +62,7 @@ async function selectRegistrySourceTypeInAddVolumeModal(
 
 export class BootableVolumesRowActionsComponent extends BaseComponent {
   private readonly _dialogModal = this.testId('dialog-modal');
+  private readonly labelsModal = new LabelsModalComponent(this.page);
 
   private readonly _uploadToRegistryActionSelector =
     '[data-test="bootablevolume-action-upload-to-registry"], ' +
@@ -145,25 +147,14 @@ export class BootableVolumesRowActionsComponent extends BaseComponent {
   }
 
   /**
-   * In the Edit labels modal: fills the tags input with the given label (e.g. "key=value")
-   * and saves with [data-test="save-button"].
-   * Call after clickRowActionEditLabels(volumeName) when the modal is open.
+   * In the row-based Edit labels modal: fills key/value (from "key=value" or key only)
+   * and saves. Call after clickRowActionEditLabels(volumeName) when the modal is open.
    */
   async addLabelInEditLabelsModalAndSave(labelTag: string): Promise<void> {
-    const tagsInput = this.testId('tags-input');
-    await tagsInput.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await tagsInput.fill(labelTag);
-    await this.page.keyboard.press('Enter');
-    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
-    const saveButton = this.testId('save-button');
-    await saveButton.waitFor({
-      state: 'visible',
-      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-    });
-    await this.robustClick(saveButton);
+    const separatorIndex = labelTag.indexOf('=');
+    const key = separatorIndex === -1 ? labelTag : labelTag.slice(0, separatorIndex);
+    const value = separatorIndex === -1 ? '' : labelTag.slice(separatorIndex + 1);
+    await this.labelsModal.addLabelAndSave(key, value);
   }
 
   /**
