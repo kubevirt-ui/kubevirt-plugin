@@ -38,11 +38,7 @@ jest.mock('@openshift-console/dynamic-plugin-sdk', () => ({
 }));
 jest.mock('@stolostron/multicluster-sdk', () => ({
   useFleetAccessReview: jest.fn(),
-  useFleetClusterNames: jest.fn(() => [
-    ['local-cluster', 'spoke-a', 'spoke-b'],
-    true,
-    undefined,
-  ]),
+  useFleetClusterNames: jest.fn(() => [['local-cluster', 'spoke-a', 'spoke-b'], true, undefined]),
   useHubClusterName: jest.fn(() => ['local-cluster', true, undefined]),
 }));
 jest.mock('./components/FamilyAvailabilityClusterSelector', () => ({

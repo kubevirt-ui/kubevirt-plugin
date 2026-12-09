@@ -1,9 +1,9 @@
 import React from 'react';
 
 import { V1beta1VirtualMachineClusterInstancetype } from '@kubevirt-ui/kubevirt-api/kubevirt';
+import useCanPatchFeaturesConfigMap from '@kubevirt-utils/hooks/useCanPatchFeaturesConfigMap';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { operatorNamespaceSignal } from '@kubevirt-utils/store/operatorNamespace';
-import useCanPatchFeaturesConfigMap from '@kubevirt-utils/hooks/useCanPatchFeaturesConfigMap';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import { useFleetAccessReview } from '@stolostron/multicluster-sdk';
 import { render, screen } from '@testing-library/react';
