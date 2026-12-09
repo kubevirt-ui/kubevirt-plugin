@@ -47,6 +47,8 @@ const useVersionReadiness: UseVersionReadinessReturnType = (sourceCluster, targe
 
   const isReady = useMemo(() => {
     return (
+      Boolean(sourceInstalledCSVMajorMinorVersion) &&
+      Boolean(targetInstalledCSVMajorMinorVersion) &&
       targetClusterMajorMinorVersion === sourceClusterMajorMinorVersion &&
       targetInstalledCSVMajorMinorVersion === sourceInstalledCSVMajorMinorVersion
     );
