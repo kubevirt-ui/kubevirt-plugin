@@ -78,7 +78,6 @@ const SSHKeyUpload: FC<SSHKeyUploadProps> = ({ namespace }) => {
       <FormGroup
         className="ssh-key-upload__form-group"
         fieldId="ssh-add-new-secret-name"
-        isInline
         isRequired
         label={t('Secret name')}
       >

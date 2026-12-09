@@ -101,7 +101,11 @@ const TolerationsModal: FC<TolerationsModalProps> = ({
       submitDisabledTooltip={getTolerationsModalSubmitTooltip(isDirty, isIncomplete, t)}
     >
       <Stack hasGutter>
-        <StackItem>{showPendingChangesAlert && <ModalPendingChangesAlert />} </StackItem>
+        {showPendingChangesAlert && (
+          <StackItem>
+            <ModalPendingChangesAlert />
+          </StackItem>
+        )}
         <StackItem>
           <TolerationModalDescriptionText />
         </StackItem>
