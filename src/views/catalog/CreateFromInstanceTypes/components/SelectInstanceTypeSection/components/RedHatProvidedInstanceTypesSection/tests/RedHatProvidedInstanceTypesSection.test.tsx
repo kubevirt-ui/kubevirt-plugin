@@ -3,9 +3,9 @@ import { useNavigate } from 'react-router-dom-v5-compat';
 
 import { RedHatInstanceTypeMetadata } from '@kubevirt-utils/components/AddBootableVolumeModal/components/VolumeMetadata/components/InstanceTypeDrilldownSelect/utils/types';
 import useCanPatchFeaturesConfigMap from '@kubevirt-utils/hooks/useCanPatchFeaturesConfigMap';
+import useDisabledInstanceTypeFamilies from '@kubevirt-utils/hooks/useInstanceTypeFamilyAvailability/useDisabledInstanceTypeFamilies';
 import { operatorNamespaceSignal } from '@kubevirt-utils/store/operatorNamespace';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
-import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { useFleetAccessReview } from '@stolostron/multicluster-sdk';
 import { fireEvent, render, screen } from '@testing-library/react';
@@ -17,10 +17,19 @@ jest.mock('@kubevirt-utils/hooks/useKubevirtTranslation', () => {
   return { __esModule: true, t, useKubevirtTranslation: () => ({ t }) };
 });
 jest.mock('react-router-dom-v5-compat', () => ({ useNavigate: jest.fn() }));
-jest.mock('@multicluster/hooks/useK8sWatchData', () => ({ __esModule: true, default: jest.fn() }));
 jest.mock('@multicluster/hooks/useClusterParam', () => ({ __esModule: true, default: jest.fn() }));
 jest.mock('@multicluster/useIsACMPage', () => ({ __esModule: true, default: jest.fn() }));
-jest.mock('@kubevirt-utils/hooks/useCanPatchFeaturesConfigMap');
+jest.mock('@kubevirt-utils/hooks/useCanPatchFeaturesConfigMap', () => ({
+  __esModule: true,
+  default: jest.fn(() => [true, false]),
+}));
+jest.mock(
+  '@kubevirt-utils/hooks/useInstanceTypeFamilyAvailability/useDisabledInstanceTypeFamilies',
+  () => ({
+    __esModule: true,
+    default: jest.fn(),
+  }),
+);
 jest.mock('@stolostron/multicluster-sdk', () => ({ useFleetAccessReview: jest.fn() }));
 jest.mock('@openshift-console/dynamic-plugin-sdk', () => ({
   getGroupVersionKindForModel: jest.fn(() => ({ kind: 'ConfigMap', version: 'v1' })),
@@ -45,8 +54,8 @@ jest.mock(
   }),
 );
 
-const mockUseK8sWatchData = useK8sWatchData as jest.Mock;
-const mockUseCanPatchFeaturesConfigMap = useCanPatchFeaturesConfigMap as jest.Mock;
+const mockUseCanPatchFeaturesConfigMap = jest.mocked(useCanPatchFeaturesConfigMap);
+const mockUseDisabledInstanceTypeFamilies = jest.mocked(useDisabledInstanceTypeFamilies);
 const mockUseFleetAccessReview = useFleetAccessReview as jest.Mock;
 const mockNavigate = jest.fn();
 
@@ -59,23 +68,37 @@ const redHatMenuItems = {
   })),
 } as unknown as RedHatInstanceTypeMetadata;
 
-const watchDisabled = (disabled: string) =>
-  mockUseK8sWatchData.mockReturnValue([
-    { data: { disabledInstanceTypeFamilies: disabled } },
-    true,
-    undefined,
-  ]);
+const setFamiliesLoaded = ({
+  canEdit = true,
+  canEditLoaded = true,
+  disabled = ['m1'] as string[],
+  loaded = true,
+}: {
+  canEdit?: boolean;
+  canEditLoaded?: boolean;
+  disabled?: string[];
+  loaded?: boolean;
+} = {}) => {
+  const disabledSet = new Set(disabled);
+  mockUseDisabledInstanceTypeFamilies.mockReturnValue({
+    canEdit,
+    canEditLoaded,
+    disabledFamilies: disabledSet,
+    isFamilyVisible: (series: string) => !disabledSet.has(series),
+    loaded,
+    setFamilyAvailable: jest.fn(),
+  } as ReturnType<typeof useDisabledInstanceTypeFamilies>);
+};
 
 describe('RedHatProvidedInstanceTypesSection', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
     operatorNamespaceSignal.value = 'openshift-cnv';
     (useNavigate as jest.Mock).mockReturnValue(mockNavigate);
     (useIsACMPage as jest.Mock).mockReturnValue(false);
     (useClusterParam as jest.Mock).mockReturnValue(undefined);
     mockUseCanPatchFeaturesConfigMap.mockReturnValue([true, false]);
     mockUseFleetAccessReview.mockReturnValue([true, false]);
-    watchDisabled('["m1"]');
+    setFamiliesLoaded();
   });
 
   it('renders only the families that are not disabled', () => {
@@ -88,7 +111,7 @@ describe('RedHatProvidedInstanceTypesSection', () => {
   });
 
   it('renders nothing while the features ConfigMap is loading', () => {
-    mockUseK8sWatchData.mockReturnValue([undefined, false, undefined]);
+    setFamiliesLoaded({ loaded: false });
 
     const { container } = render(
       <RedHatProvidedInstanceTypesSection redHatMenuItems={redHatMenuItems} />,
@@ -98,7 +121,7 @@ describe('RedHatProvidedInstanceTypesSection', () => {
   });
 
   it('fails open when the ConfigMap watch errors: every family is shown', () => {
-    mockUseK8sWatchData.mockReturnValue([undefined, false, new Error('forbidden')]);
+    setFamiliesLoaded({ disabled: [], loaded: true });
 
     render(<RedHatProvidedInstanceTypesSection redHatMenuItems={redHatMenuItems} />);
 
@@ -109,7 +132,7 @@ describe('RedHatProvidedInstanceTypesSection', () => {
   });
 
   describe('all families disabled', () => {
-    beforeEach(() => watchDisabled('["u1","m1","cx1"]'));
+    beforeEach(() => setFamiliesLoaded({ disabled: ['u1', 'm1', 'cx1'] }));
 
     it('shows the empty state and no series cards', () => {
       render(<RedHatProvidedInstanceTypesSection redHatMenuItems={redHatMenuItems} />);
@@ -142,8 +165,7 @@ describe('RedHatProvidedInstanceTypesSection', () => {
     });
 
     it('hides the manage-families CTA while the access review is still loading', () => {
-      mockUseCanPatchFeaturesConfigMap.mockReturnValue([true, true]);
-      mockUseFleetAccessReview.mockReturnValue([true, true]);
+      setFamiliesLoaded({ canEditLoaded: false, disabled: ['u1', 'm1', 'cx1'] });
 
       render(<RedHatProvidedInstanceTypesSection redHatMenuItems={redHatMenuItems} />);
 
@@ -154,8 +176,7 @@ describe('RedHatProvidedInstanceTypesSection', () => {
     });
 
     it('hides the manage-families CTA and points to the administrator without patch access', () => {
-      mockUseCanPatchFeaturesConfigMap.mockReturnValue([false, false]);
-      mockUseFleetAccessReview.mockReturnValue([false, false]);
+      setFamiliesLoaded({ canEdit: false, disabled: ['u1', 'm1', 'cx1'] });
 
       render(<RedHatProvidedInstanceTypesSection redHatMenuItems={redHatMenuItems} />);
 
