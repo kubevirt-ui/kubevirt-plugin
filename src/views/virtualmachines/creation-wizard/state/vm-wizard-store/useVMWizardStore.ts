@@ -24,6 +24,7 @@ const useVMWizardStore = create<VMWizardStore>()((set) => {
     setSelectedTemplate: (selectedTemplate: Template) => set(() => ({ selectedTemplate })),
     setShouldCheckVMNameProperly: (shouldCheckVMNameProperly: boolean) =>
       set({ shouldCheckVMNameProperly }),
+    setTemplateProcessError: (templateProcessError: null | string) => set({ templateProcessError }),
     setTemplatesDrawerIsOpen: (templatesDrawerIsOpen: boolean) =>
       set(() => ({ templatesDrawerIsOpen })),
     setVMDescription: (vmDescription: string) => set({ vmDescription }),
