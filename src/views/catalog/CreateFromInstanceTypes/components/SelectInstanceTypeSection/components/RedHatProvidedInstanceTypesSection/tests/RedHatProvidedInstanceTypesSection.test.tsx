@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom-v5-compat';
 
 import { RedHatInstanceTypeMetadata } from '@kubevirt-utils/components/AddBootableVolumeModal/components/VolumeMetadata/components/InstanceTypeDrilldownSelect/utils/types';
 import { operatorNamespaceSignal } from '@kubevirt-utils/store/operatorNamespace';
+import useCanPatchFeaturesConfigMap from '@kubevirt-utils/hooks/useCanPatchFeaturesConfigMap';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import useIsACMPage from '@multicluster/useIsACMPage';
@@ -19,6 +20,10 @@ jest.mock('react-router-dom-v5-compat', () => ({ useNavigate: jest.fn() }));
 jest.mock('@multicluster/hooks/useK8sWatchData', () => ({ __esModule: true, default: jest.fn() }));
 jest.mock('@multicluster/hooks/useClusterParam', () => ({ __esModule: true, default: jest.fn() }));
 jest.mock('@multicluster/useIsACMPage', () => ({ __esModule: true, default: jest.fn() }));
+jest.mock('@kubevirt-utils/hooks/useCanPatchFeaturesConfigMap', () => ({
+  __esModule: true,
+  default: jest.fn(() => [true, false]),
+}));
 jest.mock('@stolostron/multicluster-sdk', () => ({ useFleetAccessReview: jest.fn() }));
 jest.mock('@openshift-console/dynamic-plugin-sdk', () => ({
   getGroupVersionKindForModel: jest.fn(() => ({ kind: 'ConfigMap', version: 'v1' })),
@@ -44,6 +49,7 @@ jest.mock(
 );
 
 const mockUseK8sWatchData = useK8sWatchData as jest.Mock;
+const mockUseCanPatchFeaturesConfigMap = useCanPatchFeaturesConfigMap as jest.Mock;
 const mockUseFleetAccessReview = useFleetAccessReview as jest.Mock;
 const mockNavigate = jest.fn();
 
@@ -69,7 +75,8 @@ describe('RedHatProvidedInstanceTypesSection', () => {
     operatorNamespaceSignal.value = 'openshift-cnv';
     (useNavigate as jest.Mock).mockReturnValue(mockNavigate);
     (useIsACMPage as jest.Mock).mockReturnValue(false);
-    (useClusterParam as jest.Mock).mockReturnValue(null);
+    (useClusterParam as jest.Mock).mockReturnValue(undefined);
+    mockUseCanPatchFeaturesConfigMap.mockReturnValue([true, false]);
     mockUseFleetAccessReview.mockReturnValue([true, false]);
     watchDisabled('["m1"]');
   });
@@ -138,6 +145,7 @@ describe('RedHatProvidedInstanceTypesSection', () => {
     });
 
     it('hides the manage-families CTA while the access review is still loading', () => {
+      mockUseCanPatchFeaturesConfigMap.mockReturnValue([true, true]);
       mockUseFleetAccessReview.mockReturnValue([true, true]);
 
       render(<RedHatProvidedInstanceTypesSection redHatMenuItems={redHatMenuItems} />);
@@ -149,6 +157,7 @@ describe('RedHatProvidedInstanceTypesSection', () => {
     });
 
     it('hides the manage-families CTA and points to the administrator without patch access', () => {
+      mockUseCanPatchFeaturesConfigMap.mockReturnValue([false, false]);
       mockUseFleetAccessReview.mockReturnValue([false, false]);
 
       render(<RedHatProvidedInstanceTypesSection redHatMenuItems={redHatMenuItems} />);

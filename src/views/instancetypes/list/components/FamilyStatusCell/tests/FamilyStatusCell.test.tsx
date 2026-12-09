@@ -3,6 +3,7 @@ import React from 'react';
 import { V1beta1VirtualMachineClusterInstancetype } from '@kubevirt-ui/kubevirt-api/kubevirt';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { operatorNamespaceSignal } from '@kubevirt-utils/store/operatorNamespace';
+import useCanPatchFeaturesConfigMap from '@kubevirt-utils/hooks/useCanPatchFeaturesConfigMap';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import { useFleetAccessReview } from '@stolostron/multicluster-sdk';
 import { render, screen } from '@testing-library/react';
@@ -16,12 +17,17 @@ jest.mock('@kubevirt-utils/hooks/useKubevirtTranslation', () => {
 
 jest.mock('@multicluster/hooks/useK8sWatchData', () => ({ __esModule: true, default: jest.fn() }));
 jest.mock('@multicluster/hooks/useClusterParam', () => ({ __esModule: true, default: jest.fn() }));
+jest.mock('@kubevirt-utils/hooks/useCanPatchFeaturesConfigMap', () => ({
+  __esModule: true,
+  default: jest.fn(() => [true, false]),
+}));
 jest.mock('@stolostron/multicluster-sdk', () => ({ useFleetAccessReview: jest.fn() }));
 jest.mock('@openshift-console/dynamic-plugin-sdk', () => ({
   getGroupVersionKindForModel: jest.fn(() => ({ kind: 'ConfigMap', version: 'v1' })),
 }));
 
 const mockUseK8sWatchData = useK8sWatchData as jest.Mock;
+const mockUseCanPatchFeaturesConfigMap = useCanPatchFeaturesConfigMap as jest.Mock;
 const mockUseFleetAccessReview = useFleetAccessReview as jest.Mock;
 
 const makeRow = (name: string, cluster?: string, vendor = 'redhat.com') =>
@@ -39,6 +45,7 @@ describe('FamilyStatusCell', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     operatorNamespaceSignal.value = 'openshift-cnv';
+    mockUseCanPatchFeaturesConfigMap.mockReturnValue([true, false]);
     mockUseFleetAccessReview.mockReturnValue([true, false]);
     mockUseK8sWatchData.mockImplementation((resource) => {
       const cluster = (resource as { cluster?: string } | null)?.cluster ?? '';
@@ -74,7 +81,7 @@ describe('FamilyStatusCell', () => {
   });
 
   it('shows "Hidden from selectors" for a disabled Red Hat family', () => {
-    render(<FamilyStatusCell row={makeRow('m1.medium', 'spoke-a')} />);
+    render(<FamilyStatusCell row={makeRow('m1.large', 'spoke-a')} />);
 
     expect(screen.getByText('Hidden from selectors')).toBeInTheDocument();
   });
@@ -112,18 +119,12 @@ describe('FamilyStatusCell', () => {
   it("reviews patch access on the ConfigMap of the row's own cluster", () => {
     render(<FamilyStatusCell row={makeRow('m1.large', 'spoke-a')} />);
 
-    expect(mockUseFleetAccessReview).toHaveBeenCalledWith(
-      expect.objectContaining({
-        cluster: 'spoke-a',
-        name: 'kubevirt-ui-features',
-        namespace: 'openshift-cnv',
-        verb: 'patch',
-      }),
-    );
+    expect(mockUseCanPatchFeaturesConfigMap).toHaveBeenCalledWith('spoke-a');
   });
 
   describe('without permission to patch the features ConfigMap', () => {
     it('shows no family status and does not watch the ConfigMap when the user cannot patch', () => {
+      mockUseCanPatchFeaturesConfigMap.mockReturnValue([false, false]);
       mockUseFleetAccessReview.mockReturnValue([false, false]);
 
       render(<FamilyStatusCell row={makeRow('m1.large', 'spoke-a')} />);
@@ -135,6 +136,7 @@ describe('FamilyStatusCell', () => {
     });
 
     it('shows no family status while the access review is loading', () => {
+      mockUseCanPatchFeaturesConfigMap.mockReturnValue([true, true]);
       mockUseFleetAccessReview.mockReturnValue([true, true]);
 
       render(<FamilyStatusCell row={makeRow('m1.large', 'spoke-a')} />);
@@ -146,6 +148,10 @@ describe('FamilyStatusCell', () => {
     });
 
     it('gates each row on its own cluster', () => {
+      mockUseCanPatchFeaturesConfigMap.mockImplementation((cluster?: string) => [
+        cluster !== 'spoke-a',
+        false,
+      ]);
       mockUseFleetAccessReview.mockImplementation(({ cluster }: { cluster?: string }) => [
         cluster !== 'spoke-a',
         false,

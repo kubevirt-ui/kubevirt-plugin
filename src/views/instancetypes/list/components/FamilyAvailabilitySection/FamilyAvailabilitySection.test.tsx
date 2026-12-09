@@ -33,15 +33,16 @@ jest.mock('@catalog/CreateFromInstanceTypes/state/hooks/useClusterInstanceTypes'
   __esModule: true,
   default: jest.fn(),
 }));
-jest.mock('@overview/SettingsTab/ExpandSection/hooks/useIsExpandedAndHighlighted', () => ({
-  __esModule: true,
-  default: () => ({ isExpanded: true, isHighlighted: false, setIsExpanded: jest.fn() }),
-}));
 jest.mock('@openshift-console/dynamic-plugin-sdk', () => ({
   getGroupVersionKindForModel: jest.fn(() => ({ kind: 'ConfigMap', version: 'v1' })),
 }));
 jest.mock('@stolostron/multicluster-sdk', () => ({
   useFleetAccessReview: jest.fn(),
+  useFleetClusterNames: jest.fn(() => [
+    ['local-cluster', 'spoke-a', 'spoke-b'],
+    true,
+    undefined,
+  ]),
   useHubClusterName: jest.fn(() => ['local-cluster', true, undefined]),
 }));
 jest.mock('./components/FamilyAvailabilityClusterSelector', () => ({
@@ -67,7 +68,8 @@ jest.mock('./components/FamilyAvailabilityClusterSelector', () => ({
   ),
 }));
 
-const SERIES = ['u1', 'm1', 'cx1', 'd1', 'n1', 'o1', 'rt1'];
+const SERIES = ['u1', 'm1', 'cx1', 'gn1', 'n1', 'o1', 'rt1'];
+const seriesSize = (series: string) => (series === 'gn1' ? 'xlarge' : 'large');
 const instanceTypes = SERIES.map((series) => ({
   metadata: {
     annotations: { 'instancetype.kubevirt.io/displayName': series.toUpperCase() },
@@ -75,7 +77,7 @@ const instanceTypes = SERIES.map((series) => ({
       'instancetype.kubevirt.io/class': series,
       'instancetype.kubevirt.io/vendor': 'redhat.com',
     },
-    name: `${series}.large`,
+    name: `${series}.${seriesSize(series)}`,
   },
   spec: { cpu: { guest: 2 }, memory: { guest: '4Gi' } },
 })) as unknown as V1beta1VirtualMachineClusterInstancetype[];
@@ -89,6 +91,13 @@ const configMapFor = (cluster?: string) => ({
   data: { disabledInstanceTypeFamilies: DISABLED_BY_CLUSTER[cluster ?? ''] ?? '[]' },
   metadata: { name: 'kubevirt-ui-features', resourceVersion: '1' },
 });
+
+const expandFamilyAvailabilitySection = () => {
+  const toggle = screen.getByRole('button', { name: /Family availability/i });
+  if (toggle.getAttribute('aria-expanded') !== 'true') {
+    fireEvent.click(toggle);
+  }
+};
 
 describe('FamilyAvailabilitySection', () => {
   beforeEach(() => {
@@ -119,6 +128,7 @@ describe('FamilyAvailabilitySection', () => {
 
     it('standalone: renders the section when the user can patch the features ConfigMap', () => {
       render(<FamilyAvailabilitySection />);
+      expandFamilyAvailabilitySection();
 
       expect(screen.getByText('Family availability')).toBeInTheDocument();
       expect(screen.getAllByRole('switch')).toHaveLength(7);
@@ -132,6 +142,7 @@ describe('FamilyAvailabilitySection', () => {
         >);
 
       render(<FamilyAvailabilitySection />);
+      expandFamilyAvailabilitySection();
 
       expect(screen.getAllByRole('switch')).toHaveLength(7);
       screen.getAllByRole('switch').forEach((toggle) => expect(toggle).toBeChecked());
@@ -180,6 +191,7 @@ describe('FamilyAvailabilitySection', () => {
     jest.mocked(useClusterParam).mockReturnValue('spoke-a');
 
     render(<FamilyAvailabilitySection />);
+    expandFamilyAvailabilitySection();
 
     expect(screen.getByLabelText('cluster-dropdown')).toHaveValue('spoke-a');
     expect(screen.queryByText('Cluster: spoke-a')).not.toBeInTheDocument();
@@ -194,6 +206,7 @@ describe('FamilyAvailabilitySection', () => {
 
     it('defaults to the hub cluster with the selected-cluster help text', () => {
       render(<FamilyAvailabilitySection />);
+      expandFamilyAvailabilitySection();
 
       expect(screen.getByLabelText('cluster-dropdown')).toHaveValue(HUB);
       expect(
@@ -206,6 +219,7 @@ describe('FamilyAvailabilitySection', () => {
 
     it('switching to spoke-a updates the badge and the card state', () => {
       render(<FamilyAvailabilitySection />);
+      expandFamilyAvailabilitySection();
 
       fireEvent.change(screen.getByLabelText('cluster-dropdown'), {
         target: { value: 'spoke-a' },
@@ -220,6 +234,7 @@ describe('FamilyAvailabilitySection', () => {
 
     it('switching to a cluster without patch permission hides all families but keeps the selector', () => {
       render(<FamilyAvailabilitySection />);
+      expandFamilyAvailabilitySection();
 
       fireEvent.change(screen.getByLabelText('cluster-dropdown'), {
         target: { value: 'spoke-b' },
