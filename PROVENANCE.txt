@@ -1,0 +1,101 @@
+PR #5286 live-cluster verification — PROVENANCE
+============================================================
+PR:                 kubevirt-ui/kubevirt-plugin#5286 (release-4.22 backport of #5254, CNV-103365)
+PR head commit:     9ccd101446c66acc50a5f0454d93062ba0db92a5
+dist tarball:       pr-5286-dist.tar.gz (13,571,530 bytes)
+dist SHA256:        35b4383a1a034a833b20ece73c64110cf526e31df416505a6e5cdb245f1ac648  (verified after download; matches expected)
+dist extracted:     /tmp/pr-5286-dist/ (670 files). No npm ci / webpack was run.
+Cluster API URL:    <redacted-cnv-qe-cluster>
+Console:            OKD origin-console:4.22 bridge, run locally on http://127.0.0.1:9010 (user-auth=disabled, off-cluster, bearer-token)
+Plugin served from: http://127.0.0.1:9011/ (Python CORS static server over /tmp/pr-5286-dist)
+
+Mandatory proof (bridge -> PR bundle, NOT the cluster's stock plugin)
+  curl -sf http://127.0.0.1:9010/api/plugins/kubevirt-plugin/plugin-manifest.json
+  => "loadScripts":["plugin-entry.1da2cdc059266d192d27.min.js"]   (checked before recording and again after)
+
+Demo templates verified present (namespace darwin-demo-5286), via read-only GET:
+  darwin-demo-5286-password-tpl      (CLOUD_USER_PASSWORD required=true, no value/generate)
+  darwin-demo-5286-password-tpl-vm   (CLOUD_USER_PASSWORD required=true, no value/generate)
+
+Recording
+  Duration:          88.12 s (WebM) / 88.12 s (MP4)
+  Resolution/fps:    1280x720, 25 fps
+  WebM:              raw Playwright recording (VP9, yuv420p)
+  MP4:               H.264 (libx264, crf 18, preset slow), yuv420p, +faststart, no audio
+  GIF:               palettegen(stats_mode=diff)/paletteuse, 880px wide, 5 fps, loop
+  Encoder note:      Playwright's bundled ffmpeg only has VP9/PNG, so MP4+GIF were encoded with the static ffmpeg v9.0.2 from the
+                     imageio-ffmpeg wheel, pip-installed into /tmp/pylibs-5286 (isolated target dir; nothing installed system-wide).
+  Overlays:          a caption bar and a dashed red outline were injected into the page DOM for reviewers; they are NOT part of the PR UI.
+  Framing:           in Flow A the unrelated OPTIONAL_DESCRIPTION accordion was collapsed (UI-only) so the password section and Save fit on screen.
+
+Files
+  pr-5286-verification.webm
+     size   7,687,271 bytes
+     sha256 e3e991a932189e0dc295fc8f0723de65dc0efc6b91c9b9504c4e792f2cf632fa
+  pr-5286-verification.mp4
+     size   2,198,889 bytes
+     sha256 7a8bd3ef34d15581fdbae375e1b71d7ac5a1d4ca3e92103acd05ff6a47c1be67
+  pr-5286-verification.gif
+     size   7,900,683 bytes
+     sha256 a2c4b76d93c6733a7751392f4e684cf7ab5bc310535d7a8dc035328ac21e270e
+  keyframes/ (9 PNGs, 1280x720, extracted from the .webm at the marks below)
+     01-title-card.png
+     02-flowA-initial-required-checked-type-NONE.png
+     03-flowA-regression-required-unchecked-after-type-switch.png
+     04-flowA-abc-min-length-error-save-disabled.png
+     05-flowA-abcde-error-cleared-save-enabled-not-clicked.png
+     06-flowA-generated-required-still-unchecked.png
+     07-flowB-wizard-drawer-required-parameters.png
+     08-flowB-abc-error-siblings-red-save-disabled.png
+     09-flowB-abcde-all-clear-save-enabled-not-clicked.png
+
+Timeline (seconds from video start)
+    0.02  title
+    9.81  A0-templates-list
+   17.71  A1-initial
+   22.24  A2-dropdown
+   25.64  A3-regression-required-flipped
+   31.32  A4-short-password-error-save-disabled
+   37.29  A5-valid-password
+   42.81  A6-generated-required-still-off
+   51.40  B0-wizard
+   60.01  B1-template-list
+   63.85  B2-drawer-details
+   66.10  B3-required-params
+   70.15  B4-edit-mode
+   74.12  B5-short-password-error-and-siblings-red
+   79.96  B6-valid-password
+   83.96  end
+
+Network / error accounting (Playwright, includes a throwaway warm-up page + the recorded page)
+  kubevirt-plugin asset requests (/api/plugins/kubevirt-plugin/*) HTTP 200: 727
+  kubevirt-plugin asset requests with status != 200:                    0
+  uncaught page errors (pageerror):                                     0
+  console.error messages:                                               58  (404 resource loads: 4; i18next 'Missing i18n key' notices: 54; other: 0)
+  HTTP >= 400 responses seen (none are plugin bundle assets):
+     404 /api/kubernetes/apis/project.openshift.io/v1/projects/all-namespaces
+     404 /api/proxy/plugin/kubevirt-plugin/kubevirt-apiserver-proxy/health
+     - projects/all-namespaces is a console project lookup; kubevirt-apiserver-proxy/health is a plugin-proxy endpoint the off-cluster
+       bridge has no proxy config for (the in-cluster proxy service is unreachable from here). Neither is a plugin-entry/chunk asset.
+  Non-GET requests that are not SelfSubjectAccessReview: 0   (cluster writes from the UI: none)
+  SelfSubjectAccessReview POSTs (console's own read-only permission checks): 132
+
+Scope notes / deviations from the task text (please read)
+  1. GitHub comment 7547871956 is just '/i18n-approved' by upalatucci; it is not a bug report and is NOT cited as the source of the scenarios.
+  2. Auth: 'oc login' was denied by the sidecar hook (developer role). Per FRIDAY's follow-up instruction the OAuth token was obtained over
+     HTTPS (openshift-challenging-client) and held only in memory / the bridge's argv; neither the password nor the token was written to a file
+     or printed. NOTE: requesting an OAuth token makes the cluster's OAuth server create an OAuthAccessToken object (same as 'oc login'),
+     so it is not strictly zero-write on the cluster side. It expires with the cluster's default token lifetime; a sysadmin may revoke it.
+  3. Flow A order: the password validation can only be exercised after switching 'Default value type' NONE -> Value (no Value box in NONE),
+     and that very switch drops Required. So the regression appears BEFORE the abc/abcde validation steps in the video.
+     Observed: Required checked -> unchecked on NONE->Value, and stays unchecked on Value->Generated. 'displayName' is not shown on this tab,
+     so its loss was NOT visually verified (code at parameters/utils.ts:19-23 omits it).
+  4. Flow A uses darwin-demo-5286-password-tpl, which does not appear in the Templates list (only -tpl-vm does); it was opened by URL.
+  5. Flow B was recorded in the VM creation wizard (/vm-wizard -> Create from Template -> Template step -> drawer), which is the component this PR
+     changes. The Catalog page (/k8s/ns/<ns>/catalog, 'Quick create VirtualMachine') is the legacy drawer the PR leaves untouched: there
+     CLOUD_USER_PASSWORD is a plain text input with no validation. In the PR drawer the button that is disabled on a short password is
+     'Save' (after 'Edit parameters'), not 'Quick create VM'. The shared showError side effect WAS reproduced: with 'abc' in
+     CLOUD_USER_PASSWORD the valid DATA_SOURCE_NAME and DATA_SOURCE_NAMESPACE fields also turn red (aria-invalid=true).
+  6. Never clicked: Save (Parameters tab), Save/Edit-Save in the drawer, Next from the Template step (the only Next click was Deployment details -> Template, a local step change), Review and create, Create, Quick create.
+     Only local UI toggles were used (accordion collapse, 'Edit parameters', tab/radio selection).
+  7. Published to orphan branch darwin-media/pr-5286 on kubevirt-ui/kubevirt-plugin for PR #5286 verification (media only; no shared history with the code branches). No PR comment posted at the time of publication; darwin-demo-5286 untouched.
