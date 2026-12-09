@@ -15,6 +15,7 @@ import {
   VMCreationMethod,
   type VMWizardStep,
 } from '@virtualmachines/wizard/utils/constants';
+import { resetGeneratedVMBaseline } from '@virtualmachines/wizard/utils/publishGeneratedVM';
 
 import {
   CREATE_VM_FORM_FIELDS_INSTANCE_TYPE_DATA,
@@ -124,5 +125,6 @@ export const markStepVisited = (
 
 export const clearVMPendingUploadsAndSignal = (): void => {
   setCustomizeWizardVMSignal(null);
+  resetGeneratedVMBaseline();
   cancelAllWizardPendingUploads();
 };
