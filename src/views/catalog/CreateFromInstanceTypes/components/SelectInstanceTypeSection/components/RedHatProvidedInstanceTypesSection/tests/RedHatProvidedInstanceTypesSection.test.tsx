@@ -49,7 +49,7 @@ jest.mock(
   () => ({
     __esModule: true,
     default: ({ rhSeriesItem }: { rhSeriesItem: { seriesName: string } }) => (
-      <div data-testid={`series-${rhSeriesItem.seriesName}`}>{rhSeriesItem.seriesName}</div>
+      <div data-test-id={`series-${rhSeriesItem.seriesName}`}>{rhSeriesItem.seriesName}</div>
     ),
   }),
 );

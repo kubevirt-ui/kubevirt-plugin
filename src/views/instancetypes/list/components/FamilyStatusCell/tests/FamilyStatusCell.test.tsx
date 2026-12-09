@@ -115,10 +115,10 @@ describe('FamilyStatusCell', () => {
   it("reflects each row's own cluster ConfigMap", () => {
     render(
       <>
-        <div data-testid="hub">
+        <div data-test-id="hub">
           <FamilyStatusCell row={makeRow('m1.large', 'local-cluster')} />
         </div>
-        <div data-testid="spoke">
+        <div data-test-id="spoke">
           <FamilyStatusCell row={makeRow('m1.large', 'spoke-a')} />
         </div>
       </>,
@@ -173,10 +173,10 @@ describe('FamilyStatusCell', () => {
 
       render(
         <>
-          <div data-testid="hub">
+          <div data-test-id="hub">
             <FamilyStatusCell row={makeRow('m1.large', 'local-cluster')} />
           </div>
-          <div data-testid="spoke">
+          <div data-test-id="spoke">
             <FamilyStatusCell row={makeRow('m1.large', 'spoke-a')} />
           </div>
         </>,
