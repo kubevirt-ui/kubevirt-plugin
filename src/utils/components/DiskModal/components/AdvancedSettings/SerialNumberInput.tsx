@@ -22,6 +22,7 @@ import { isRunning } from '@virtualmachines/utils';
 
 import type { V1DiskFormState } from '../../utils/types';
 import { DISK_SERIAL_FIELD } from '../utils/constants';
+
 import {
   generateRandomSerial,
   getSerialMaxLength,
@@ -66,15 +67,11 @@ const SerialNumberInput: FC<SerialNumberInputProps> = ({ editDiskName, vm }) => 
 
   return (
     <Controller
-      control={control}
-      name={DISK_SERIAL_FIELD}
       render={({ field: { onChange, value }, fieldState: { error } }) => {
         const serialChanged = isSerialChanged(value);
         const hasHelper = Boolean(error) || (isVMRunning && serialChanged);
         return (
           <FormGroup
-            fieldId="disk-serial-number"
-            label={t('Serial number (optional)')}
             labelHelp={
               <HelpTextIcon
                 bodyContent={t(
@@ -83,6 +80,8 @@ const SerialNumberInput: FC<SerialNumberInputProps> = ({ editDiskName, vm }) => 
                 headerContent={t('Serial number')}
               />
             }
+            fieldId="disk-serial-number"
+            label={t('Serial number (optional)')}
           >
             <InputGroup>
               <InputGroupItem isFill>
@@ -101,8 +100,6 @@ const SerialNumberInput: FC<SerialNumberInputProps> = ({ editDiskName, vm }) => 
               <InputGroupItem>
                 <Tooltip content={t('Generate unique serial number')}>
                   <Button
-                    aria-label={t('Generate unique serial number')}
-                    data-test="generate-serial-btn"
                     onClick={() => {
                       let serial = generateRandomSerial();
                       while (existingSerials.includes(serial)) {
@@ -110,6 +107,8 @@ const SerialNumberInput: FC<SerialNumberInputProps> = ({ editDiskName, vm }) => 
                       }
                       onChange(serial);
                     }}
+                    aria-label={t('Generate unique serial number')}
+                    data-test="generate-serial-btn"
                     variant="control"
                   >
                     <SyncAltIcon />
@@ -138,6 +137,8 @@ const SerialNumberInput: FC<SerialNumberInputProps> = ({ editDiskName, vm }) => 
           </FormGroup>
         );
       }}
+      control={control}
+      name={DISK_SERIAL_FIELD}
       rules={{ validate }}
     />
   );
