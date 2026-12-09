@@ -1,5 +1,5 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { LabelsModal } from '@kubevirt-utils/components/LabelsModal/LabelsModal';
+import LabelsModal from '@kubevirt-utils/components/LabelsModal/LabelsModal';
 import { type ModalComponent } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import RunStrategyModal from '@kubevirt-utils/components/RunStrategyModal/RunStrategyModal';
 import { updateRunStrategy } from '@kubevirt-utils/components/RunStrategyModal/utils';
@@ -18,6 +18,7 @@ export const openLabelsModal = (
 ): void => {
   createModal(({ isOpen, onClose }) => (
     <LabelsModal
+      enableAutoAppliedLabels
       isOpen={isOpen}
       obj={vm}
       onClose={onClose}

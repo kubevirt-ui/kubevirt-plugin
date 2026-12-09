@@ -3,7 +3,7 @@ import { type ReactElement } from 'react';
 import { TemplateModel, type V1Template } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { AnnotationsModal } from '@kubevirt-utils/components/AnnotationsModal/AnnotationsModal';
 import DeleteModal from '@kubevirt-utils/components/DeleteModal/DeleteModal';
-import { LabelsModal } from '@kubevirt-utils/components/LabelsModal/LabelsModal';
+import LabelsModal from '@kubevirt-utils/components/LabelsModal/LabelsModal';
 import { type ModalComponentProps } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
 import { type Action } from '@openshift-console/dynamic-plugin-sdk';
@@ -34,6 +34,7 @@ export const getTemplateMetadataActions = ({
       createModal(
         ({ isOpen, onClose }: ModalComponentProps): ReactElement => (
           <LabelsModal
+            allowSystemKeys
             isOpen={isOpen}
             obj={template}
             onClose={onClose}

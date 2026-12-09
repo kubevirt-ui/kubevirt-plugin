@@ -17,6 +17,7 @@ import { type LabelEntry } from '../constants';
 import { entriesToLabels, getProtectedEntryIds, labelsToEntries } from '../utils';
 
 type UseLabelsModalStateParams = {
+  allowSystemKeys?: boolean;
   autoAppliedLabels?: AutoAppliedLabel[];
   initialLabels?: Record<string, string>;
   obj: K8sResourceCommon;
@@ -24,6 +25,7 @@ type UseLabelsModalStateParams = {
 };
 
 type UseLabelsModalStateReturn = {
+  allowSystemKeys: boolean;
   autoAppliedKeys: Set<string>;
   existingKeys: string[];
   handleSubmit: () => Promise<unknown>;
@@ -39,6 +41,7 @@ type UseLabelsModalStateReturn = {
 };
 
 const useLabelsModalState = ({
+  allowSystemKeys = false,
   autoAppliedLabels = [],
   initialLabels,
   obj,
@@ -58,8 +61,10 @@ const useLabelsModalState = ({
 
   const initialKeys = useMemo(() => new Set(Object.keys(initLabels)), [initLabels]);
 
+  // Only fixed-value auto-applied keys are reserved for new rows; empty-value keys are user-supplied.
   const autoAppliedKeys = useMemo(
-    () => new Set(autoAppliedLabels.map((label) => label.key)),
+    () =>
+      new Set(autoAppliedLabels.filter((label) => Boolean(label.value)).map((label) => label.key)),
     [autoAppliedLabels],
   );
 
@@ -69,8 +74,8 @@ const useLabelsModalState = ({
   );
 
   const { keyProtectedIds, valueProtectedIds } = useMemo(
-    () => getProtectedEntryIds(labelsToEntries(initLabels), protectedKeys),
-    [initLabels, protectedKeys],
+    () => getProtectedEntryIds(labelsToEntries(initLabels), protectedKeys, allowSystemKeys),
+    [allowSystemKeys, initLabels, protectedKeys],
   );
 
   const [labels, setLabels] = useState<LabelEntry[]>(initialEntries);
@@ -82,9 +87,17 @@ const useLabelsModalState = ({
   const hasValidationErrors = useMemo(
     () =>
       labels.some(({ key, value }) =>
-        validateLabelEntry(key, value, t, initialKeys, existingKeys, autoAppliedKeys),
+        validateLabelEntry(
+          key,
+          value,
+          t,
+          initialKeys,
+          existingKeys,
+          autoAppliedKeys,
+          allowSystemKeys,
+        ),
       ),
-    [labels, t, initialKeys, existingKeys, autoAppliedKeys],
+    [labels, t, initialKeys, existingKeys, autoAppliedKeys, allowSystemKeys],
   );
 
   const isDirty = useMemo(() => {
@@ -125,6 +138,7 @@ const useLabelsModalState = ({
   };
 
   return {
+    allowSystemKeys,
     autoAppliedKeys,
     existingKeys,
     handleSubmit,

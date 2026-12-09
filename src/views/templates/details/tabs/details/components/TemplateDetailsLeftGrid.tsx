@@ -50,7 +50,12 @@ const TemplateDetailsLeftGrid: FC<TemplateDetailsGridProps> = ({ template }) => 
       <DescriptionItemCluster resource={template} />
       <DescriptionItemNamespace model={model} resource={template} />
       {isVMTemplate && <TemplateCategory editable={isTemplateEditable} template={template} />}
-      <DescriptionItemLabels editable={isTemplateEditable} model={model} resource={template} />
+      <DescriptionItemLabels
+        allowSystemKeys
+        editable={isTemplateEditable}
+        model={model}
+        resource={template}
+      />
       <DescriptionItemAnnotations editable={isTemplateEditable} model={model} resource={template} />
       <DisplayName editable={isTemplateEditable} template={template} />
       <DescriptionItemDescription editable={isTemplateEditable} model={model} resource={template} />

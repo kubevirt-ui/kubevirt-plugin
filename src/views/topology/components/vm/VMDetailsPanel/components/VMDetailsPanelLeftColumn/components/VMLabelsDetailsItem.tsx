@@ -17,6 +17,7 @@ const VMLabelsDetailsItem: FC<VMLabelsDetailsItemProps> = ({ vm }) => {
     <DescriptionItemLabels
       className="topology-vm-details-panel__item"
       descriptionHeaderWrapper={(children) => <SearchItem id="labels">{children}</SearchItem>}
+      enableAutoAppliedLabels
       model={VirtualMachineModel}
       onLabelsSubmit={(labels) => updateLabels(vm, labels)}
       resource={vm}

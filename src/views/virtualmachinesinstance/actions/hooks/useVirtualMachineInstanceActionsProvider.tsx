@@ -7,7 +7,7 @@ import {
 import type { V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { AnnotationsModal } from '@kubevirt-utils/components/AnnotationsModal/AnnotationsModal';
 import DeleteModal from '@kubevirt-utils/components/DeleteModal/DeleteModal';
-import { LabelsModal } from '@kubevirt-utils/components/LabelsModal/LabelsModal';
+import LabelsModal from '@kubevirt-utils/components/LabelsModal/LabelsModal';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
@@ -29,6 +29,7 @@ const renderLabelsModal =
   (vmi: V1VirtualMachineInstance) =>
   ({ isOpen, onClose }: ModalProps): ReactNode => (
     <LabelsModal
+      enableAutoAppliedLabels
       isOpen={isOpen}
       obj={vmi}
       onClose={onClose}
