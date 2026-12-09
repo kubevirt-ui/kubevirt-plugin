@@ -44,18 +44,18 @@ jest.mock('@stolostron/multicluster-sdk', () => ({
   useFleetAccessReview: jest.fn(),
   useHubClusterName: jest.fn(() => ['local-cluster', true, undefined]),
 }));
-jest.mock('@kubevirt-utils/components/CreateProjectModal/components/SelectCluster', () => ({
+jest.mock('./components/FamilyAvailabilityClusterSelector', () => ({
   __esModule: true,
   default: ({
-    onChange,
+    onClusterChange,
     selectedCluster,
   }: {
-    onChange: (cluster: string) => void;
+    onClusterChange: (cluster: string) => void;
     selectedCluster: string;
   }): ReactNode => (
     <select
       aria-label="cluster-dropdown"
-      onChange={(event) => onChange(event.target.value)}
+      onChange={(event) => onClusterChange(event.target.value)}
       value={selectedCluster}
     >
       {['local-cluster', 'spoke-a', 'spoke-b'].map((name) => (
