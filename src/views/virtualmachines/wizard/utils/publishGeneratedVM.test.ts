@@ -153,3 +153,95 @@ describe('publishGeneratedVM', () => {
     expect(customizeWizardVMSignal.value).toBe(generatedVM);
   });
 });
+
+describe('publishGeneratedVM Back -> Next (CNV-103382)', () => {
+  const CLOUD_INIT_DISK: V1Disk = { disk: { bus: 'virtio' }, name: 'cloudinitdisk' };
+  const CUSTOM_DATA_DISK: V1Disk = { disk: { bus: 'virtio' }, name: 'custom-data-disk' };
+  const CUSTOM_DATA_VOLUME: V1Volume = { emptyDisk: { capacity: '1Gi' }, name: 'custom-data-disk' };
+
+  const createCloudInitVolume = (password: string): V1Volume => ({
+    cloudInitNoCloud: { userData: `#cloud-config\npassword: ${password}` },
+    name: 'cloudinitdisk',
+  });
+
+  const createGeneratedVMWithCloudInit = (password: string): V1VirtualMachine => {
+    const vm = createGeneratedVM();
+
+    return {
+      ...vm,
+      metadata: { ...vm.metadata, annotations: { description: 'generated description' } },
+      spec: {
+        template: {
+          spec: {
+            ...vm.spec.template.spec,
+            domain: {
+              ...vm.spec.template.spec.domain,
+              devices: { disks: [ROOT_DISK, CLOUD_INIT_DISK] },
+            },
+            volumes: [ROOT_VOLUME, createCloudInitVolume(password)],
+          },
+        },
+      },
+    };
+  };
+
+  const createCustomizedVM = (password: string): V1VirtualMachine => {
+    const vm = createGeneratedVMWithCloudInit(password);
+
+    return {
+      ...vm,
+      metadata: { ...vm.metadata, annotations: { description: 'user description' } },
+      spec: {
+        template: {
+          spec: {
+            ...vm.spec.template.spec,
+            domain: {
+              ...vm.spec.template.spec.domain,
+              devices: { disks: [ROOT_DISK, CLOUD_INIT_DISK, CUSTOM_DATA_DISK] },
+            },
+            volumes: [ROOT_VOLUME, createCloudInitVolume(password), CUSTOM_DATA_VOLUME],
+          },
+        },
+      },
+    };
+  };
+
+  beforeEach(() => {
+    setCustomizeWizardVMSignal(null);
+    resetGeneratedVMBaseline();
+  });
+
+  it('keeps custom-data-disk and the description when the regenerated VM is deep-equal', () => {
+    publishGeneratedVM(createGeneratedVMWithCloudInit('abcd-efgh-ijkl'), SCOPE);
+    const customizedVM = createCustomizedVM('abcd-efgh-ijkl');
+    setCustomizeWizardVMSignal(customizedVM);
+
+    // Back -> Next regenerates the VM: a new object reference with identical content.
+    publishGeneratedVM(createGeneratedVMWithCloudInit('abcd-efgh-ijkl'), SCOPE);
+
+    expect(customizeWizardVMSignal.value).toBe(customizedVM);
+    expect(getDisks(customizeWizardVMSignal.value)).toEqual([
+      ROOT_DISK,
+      CLOUD_INIT_DISK,
+      CUSTOM_DATA_DISK,
+    ]);
+    expect(getVolumes(customizeWizardVMSignal.value)).toEqual([
+      ROOT_VOLUME,
+      createCloudInitVolume('abcd-efgh-ijkl'),
+      CUSTOM_DATA_VOLUME,
+    ]);
+    expect(customizeWizardVMSignal.value.metadata.annotations.description).toBe('user description');
+  });
+
+  it('keeps custom-data-disk across several consecutive Back -> Next round trips', () => {
+    publishGeneratedVM(createGeneratedVMWithCloudInit('abcd-efgh-ijkl'), SCOPE);
+    setCustomizeWizardVMSignal(createCustomizedVM('abcd-efgh-ijkl'));
+
+    publishGeneratedVM(createGeneratedVMWithCloudInit('abcd-efgh-ijkl'), SCOPE);
+    publishGeneratedVM(createGeneratedVMWithCloudInit('abcd-efgh-ijkl'), SCOPE);
+    publishGeneratedVM(createGeneratedVMWithCloudInit('abcd-efgh-ijkl'), SCOPE);
+
+    expect(getDisks(customizeWizardVMSignal.value)).toContainEqual(CUSTOM_DATA_DISK);
+    expect(getVolumes(customizeWizardVMSignal.value)).toContainEqual(CUSTOM_DATA_VOLUME);
+  });
+});
