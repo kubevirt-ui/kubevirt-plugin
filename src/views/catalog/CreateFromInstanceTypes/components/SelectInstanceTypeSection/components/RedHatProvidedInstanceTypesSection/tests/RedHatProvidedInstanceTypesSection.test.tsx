@@ -20,10 +20,7 @@ jest.mock('react-router-dom-v5-compat', () => ({ useNavigate: jest.fn() }));
 jest.mock('@multicluster/hooks/useK8sWatchData', () => ({ __esModule: true, default: jest.fn() }));
 jest.mock('@multicluster/hooks/useClusterParam', () => ({ __esModule: true, default: jest.fn() }));
 jest.mock('@multicluster/useIsACMPage', () => ({ __esModule: true, default: jest.fn() }));
-jest.mock('@kubevirt-utils/hooks/useCanPatchFeaturesConfigMap', () => ({
-  __esModule: true,
-  default: jest.fn(() => [true, false]),
-}));
+jest.mock('@kubevirt-utils/hooks/useCanPatchFeaturesConfigMap');
 jest.mock('@stolostron/multicluster-sdk', () => ({ useFleetAccessReview: jest.fn() }));
 jest.mock('@openshift-console/dynamic-plugin-sdk', () => ({
   getGroupVersionKindForModel: jest.fn(() => ({ kind: 'ConfigMap', version: 'v1' })),
