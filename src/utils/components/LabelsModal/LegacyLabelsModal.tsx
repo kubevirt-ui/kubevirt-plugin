@@ -1,9 +1,11 @@
 import { type ChangeEvent, type FC, memo, type ReactNode, useMemo, useState } from 'react';
 import TagsInput from 'react-tagsinput';
+import classNames from 'classnames';
 
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { logVMLabelsCollectedIfVirtualMachine } from '@kubevirt-utils/extensions/telemetry/labels';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { getLabels } from '@kubevirt-utils/resources/shared/metadata';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
@@ -46,17 +48,18 @@ export const LegacyLabelsModal: FC<LegacyLabelsModalProps> = memo(
     const [inputValue, setInputValue] = useState('');
     const [isInputValid, setIsInputValid] = useState(true);
 
+    const objLabels = getLabels(obj);
     const initLabels = useMemo(() => {
       if (initialLabels !== undefined) {
         return initialLabels;
       }
 
-      if (!isEmpty(obj?.metadata?.labels)) {
-        return obj?.metadata?.labels;
+      if (!isEmpty(objLabels)) {
+        return objLabels;
       }
 
       return {};
-    }, [initialLabels, obj?.metadata?.labels]);
+    }, [initialLabels, objLabels]);
 
     const [initialLabelsArray] = useState<string[]>(() => labelsToArray(initLabels));
     const [labels, setLabels] = useState<string[]>(initialLabelsArray);
@@ -64,7 +67,7 @@ export const LegacyLabelsModal: FC<LegacyLabelsModalProps> = memo(
     const isLabelsUnchanged = JSON.stringify(labels) === JSON.stringify(initialLabelsArray);
 
     const onInputChange = (e: ChangeEvent<HTMLInputElement>): void => {
-      const value = e.target.value;
+      const { value } = e.target;
 
       if (value === '') {
         setInputValue(value);
@@ -88,7 +91,7 @@ export const LegacyLabelsModal: FC<LegacyLabelsModalProps> = memo(
     const renderTag = ({ getTagDisplayValue, key, onRemove, tag }: RenderTagProps): ReactNode => {
       return (
         <PFLabel
-          className={'co-label tag-item-content'.concat(labelClassName ?? '')}
+          className={classNames('co-label', 'tag-item-content', labelClassName)}
           key={key}
           onClose={() => onRemove(key)}
         >
@@ -99,11 +102,11 @@ export const LegacyLabelsModal: FC<LegacyLabelsModalProps> = memo(
 
     const inputProps = {
       autoFocus: true,
-      className: 'input'.concat(isInputValid ? '' : ' invalid-tag'),
+      className: classNames('input', { 'invalid-tag': !isInputValid }),
       ['data-test']: 'tags-input',
       id: 'tags-input',
       onChange: onInputChange,
-      placeholder: labels.length === 0 ? 'app=frontend' : '',
+      placeholder: isEmpty(labels) ? 'app=frontend' : '',
       spellCheck: 'false',
       value: inputValue,
     };

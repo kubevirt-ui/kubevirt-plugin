@@ -1,5 +1,5 @@
 /**
- * Shared helpers for the Edit labels modal used in the wizard and VM detail.
+ * Shared helpers for the row-based Edit labels modal (LabelsModal default / RowLabelsModal).
  */
 
 import BaseComponent from '@/components/shared/base-component';
@@ -19,6 +19,10 @@ export default class LabelsModalComponent extends BaseComponent {
     return this.dialog().getByTestId('label-key-input').last().locator('input');
   }
 
+  private newValueInput(): Locator {
+    return this.dialog().getByLabel('label value').last();
+  }
+
   private getSaveButton(): Locator {
     return this.dialog().getByTestId('save-button');
   }
@@ -30,6 +34,33 @@ export default class LabelsModalComponent extends BaseComponent {
     });
   }
 
+  async waitForClosed(): Promise<void> {
+    await this.dialog().waitFor({
+      state: 'hidden',
+      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
+    });
+  }
+
+  /** True when the row-based modal is open (Key/Value + Add label), not the classic tags input. */
+  async isRowModalVisible(): Promise<boolean> {
+    const dialog = this.dialog();
+    const isDialogVisible = await dialog
+      .isVisible({ timeout: TestTimeouts.UI_ELEMENT_VISIBILITY })
+      .catch(() => false);
+    if (!isDialogVisible) return false;
+
+    const hasAddLabel = await dialog
+      .getByRole('button', { exact: true, name: 'Add label' })
+      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
+      .catch(() => false);
+    const hasTagsInput = await dialog
+      .getByTestId('tags-input')
+      .isVisible({ timeout: TestTimeouts.UI_DELAY_SHORT })
+      .catch(() => false);
+
+    return hasAddLabel && !hasTagsInput;
+  }
+
   async addLabelRow(): Promise<void> {
     await this.robustClick(this.dialog().getByRole('button', { exact: true, name: 'Add label' }));
   }
@@ -38,6 +69,46 @@ export default class LabelsModalComponent extends BaseComponent {
     const input = this.newKeyInput();
     await input.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
     await input.fill(key);
+  }
+
+  async fillNewLabelValue(value: string): Promise<void> {
+    const input = this.newValueInput();
+    await input.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
+    await input.fill(value);
+  }
+
+  /**
+   * Fills the empty row (or adds one), then saves.
+   * Reuses the last row only when its key is empty; otherwise adds a new row.
+   */
+  async addLabelAndSave(key: string, value: string): Promise<void> {
+    await this.waitForOpen();
+
+    let keyInput = this.newKeyInput();
+    const keyInputVisible = await keyInput
+      .isVisible({ timeout: TestTimeouts.UI_DELAY_MEDIUM })
+      .catch(() => false);
+    const keyIsEmpty =
+      keyInputVisible && (await keyInput.inputValue().catch(() => '')).trim() === '';
+    if (!keyInputVisible || !keyIsEmpty) {
+      await this.addLabelRow();
+      keyInput = this.newKeyInput();
+    }
+
+    await keyInput.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
+    await keyInput.fill(key);
+    await this.fillNewLabelValue(value);
+
+    const saveButton = this.getSaveButton();
+    await expect
+      .poll(async () => !(await saveButton.isDisabled()), {
+        message: 'Labels modal Save should enable after filling key and value',
+        timeout: TestTimeouts.UI_ACTION_COMPLETE,
+      })
+      .toBe(true);
+
+    await this.robustClick(saveButton);
+    await this.waitForClosed();
   }
 
   async isNewLabelKeyEnabled(): Promise<boolean> {
