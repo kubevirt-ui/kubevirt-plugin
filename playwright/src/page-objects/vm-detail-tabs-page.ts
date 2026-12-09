@@ -267,17 +267,17 @@ export class VmDetailTabsPage extends BasePage {
   private advancedSettingsToggle(): Locator {
     return this.addDiskModal()
       .getByRole('button', { name: /^Advanced settings$/i })
-      .or(this.addDiskModal().locator('button').filter({ hasText: /^Advanced settings$/i }));
+      .or(
+        this.addDiskModal()
+          .locator('button')
+          .filter({ hasText: /^Advanced settings$/i }),
+      );
   }
 
   /**
    * Adds a blank disk with an explicit serial in Advanced settings.
    */
-  async addBlankDiskWithSerial(
-    diskName: string,
-    serial: string,
-    size = '1',
-  ): Promise<boolean> {
+  async addBlankDiskWithSerial(diskName: string, serial: string, size = '1'): Promise<boolean> {
     const diskVisible = async (name: string): Promise<boolean> =>
       !!name &&
       (await this.diskRow(name)
@@ -316,9 +316,9 @@ export class VmDetailTabsPage extends BasePage {
 
     const save = dialog.getByRole('button', { name: /^Save$/i }).first();
     await this.robustClick(save);
-    await dialog.waitFor({ state: 'hidden', timeout: TestTimeouts.LONG_OPERATION }).catch(() => {
-      undefined;
-    });
+    await dialog
+      .waitFor({ state: 'hidden', timeout: TestTimeouts.LONG_OPERATION })
+      .catch(() => undefined);
 
     return diskVisible(diskName);
   }
@@ -365,10 +365,7 @@ export class VmDetailTabsPage extends BasePage {
       },
     );
 
-    const dialog = this.page
-      .getByRole('dialog')
-      .filter({ hasText: /Edit/i })
-      .first();
+    const dialog = this.page.getByRole('dialog').filter({ hasText: /Edit/i }).first();
     await dialog.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
 
     const advanced = dialog
@@ -381,9 +378,9 @@ export class VmDetailTabsPage extends BasePage {
     await serialInput.fill(newSerial);
 
     await this.robustClick(dialog.getByRole('button', { name: /^Save$/i }).first());
-    await dialog.waitFor({ state: 'hidden', timeout: TestTimeouts.LONG_OPERATION }).catch(() => {
-      undefined;
-    });
+    await dialog
+      .waitFor({ state: 'hidden', timeout: TestTimeouts.LONG_OPERATION })
+      .catch(() => undefined);
     return true;
   }
 

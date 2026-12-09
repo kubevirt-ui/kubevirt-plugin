@@ -8,11 +8,7 @@ import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
 import { isWindows } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
 import { ensurePath, getRandomChars } from '@kubevirt-utils/utils/utils';
 
-import {
-  ENVIRONMENT_DISK_PREFIX,
-  EnvironmentKind,
-  EnvironmentVariable,
-} from '../constants';
+import { ENVIRONMENT_DISK_PREFIX, EnvironmentKind, EnvironmentVariable } from '../constants';
 import {
   areEnvironmentsChanged,
   getRandomSerial,
