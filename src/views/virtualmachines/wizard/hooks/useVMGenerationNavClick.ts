@@ -36,11 +36,13 @@ const useVMGenerationNavClick = (creationMethod: VMCreationMethod): WizardStepNa
     activeStep: WizardStepType,
     goToStepByIndex: (index: number) => void,
   ): Promise<void> => {
-    if (isInstanceTypeCreationMethod(creationMethod)) {
+    const isLeavingGenerationStep = VM_GENERATION_STEPS.has(activeStep?.id);
+
+    if (isLeavingGenerationStep && isInstanceTypeCreationMethod(creationMethod)) {
       publishInstanceTypeDraft();
     }
 
-    if (VM_GENERATION_STEPS.has(activeStep?.id) && isTemplateCreationMethod(creationMethod)) {
+    if (isLeavingGenerationStep && isTemplateCreationMethod(creationMethod)) {
       setIsGeneratingVM(true);
       try {
         const success = await createVMFromTemplate();
