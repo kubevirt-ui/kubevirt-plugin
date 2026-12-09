@@ -12,22 +12,27 @@ import useCreateVMFromTemplate from '@virtualmachines/creation-wizard/steps/Temp
 const TemplateStepFooter: FC = ({}) => {
   const hasOLSConsole = useFlag(FLAG_LIGHTSPEED_PLUGIN);
   const { activeStep, goToNextStep, goToPrevStep } = useWizardContext();
-  const { createVMFromTemplate } = useCreateVMFromTemplate();
+  const { createVMFromTemplate, isProcessing } = useCreateVMFromTemplate();
   const closeWizard = useCloseWizard();
   const { selectedTemplate, setTemplatesDrawerIsOpen } = useVMWizardStore();
 
-  const handleGoToNextStep = async () => {
-    await createVMFromTemplate();
+  const handleGoToNextStep = async (): Promise<void> => {
+    if (!(await createVMFromTemplate())) return;
+
     setTemplatesDrawerIsOpen(false);
     goToNextStep();
   };
 
   return (
     <WizardFooter
+      cancelButtonProps={{
+        className: classnames({ 'pf-v6-u-mr-4xl': hasOLSConsole }),
+        isDisabled: isProcessing,
+      }}
       activeStep={activeStep}
-      cancelButtonProps={{ className: classnames({ 'pf-v6-u-mr-4xl': hasOLSConsole }) }}
-      isBackDisabled={activeStep.index === 1}
-      isNextDisabled={isEmpty(selectedTemplate)}
+      isBackDisabled={activeStep.index === 1 || isProcessing}
+      isNextDisabled={isEmpty(selectedTemplate) || isProcessing}
+      nextButtonProps={{ isLoading: isProcessing }}
       onBack={goToPrevStep}
       onClose={closeWizard}
       onNext={handleGoToNextStep}

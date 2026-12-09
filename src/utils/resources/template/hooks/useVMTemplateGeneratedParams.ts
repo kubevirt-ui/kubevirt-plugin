@@ -5,6 +5,7 @@ import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import {
   createProcessedTemplate,
   createTemplateDraft,
+  isVirtualMachineTemplate,
   replaceTemplateParameters,
   Template,
 } from '@kubevirt-utils/resources/template';
@@ -40,8 +41,10 @@ const useVMTemplateGeneratedParams = (
       { excludedParameters: [], parametersToGenerate: [] },
     );
 
-    if (isEmpty(parametersToGenerate)) {
+    // VirtualMachineTemplates are processed on Next (processVirtualMachineTemplate), not on selection.
+    if (isEmpty(parametersToGenerate) || isVirtualMachineTemplate(template)) {
       setError(null);
+      setLoading(false);
       setTemplateWithGeneratedValues(replaceTemplateParameters(template, parameters));
       return;
     }

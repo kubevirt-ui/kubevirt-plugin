@@ -9,6 +9,7 @@ export type VMWizardState = {
   project: string;
   selectedTemplate: Template;
   shouldCheckVMNameProperly: boolean;
+  templateProcessError: null | string;
   templatesDrawerIsOpen: boolean;
   vmDescription: string;
   vmName: string | undefined;
@@ -23,6 +24,7 @@ export type VMWizardActions = {
   setProject: (project: string) => void;
   setSelectedTemplate: (template: Template) => void;
   setShouldCheckVMNameProperly: (shouldCheckVMNameProperly: boolean) => void;
+  setTemplateProcessError: (templateProcessError: null | string) => void;
   setTemplatesDrawerIsOpen: (templatesDrawerIsOpen: boolean) => void;
   setVMDescription: (vmDescription: string) => void;
   setVMName: (vmName: string) => void;

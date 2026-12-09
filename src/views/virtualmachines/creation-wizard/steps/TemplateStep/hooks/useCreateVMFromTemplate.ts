@@ -8,6 +8,7 @@ import {
   CUSTOMIZE_VM_BUTTON_CLICKED,
   CUSTOMIZE_VM_FAILED,
 } from '@kubevirt-utils/extensions/telemetry/utils/constants';
+import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useKubevirtUserSettings from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettings';
 import { getLabel, getLabels, getResourceKey } from '@kubevirt-utils/resources/shared';
 import {
@@ -16,36 +17,56 @@ import {
 } from '@kubevirt-utils/resources/template';
 import { vmSignal } from '@kubevirt-utils/store/customizeInstanceType';
 import useVMWizardStore from '@virtualmachines/creation-wizard/state/vm-wizard-store/useVMWizardStore';
+import { getFirstUnfulfilledRequiredParameter } from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/utils/utils';
 import { resolveVMFromTemplate } from '@virtualmachines/creation-wizard/steps/TemplateStep/hooks/utils';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
 
 type UseCreateVMFromTemplate = () => {
-  createError: any;
-  createVMFromTemplate: () => Promise<void>;
+  createVMFromTemplate: () => Promise<boolean>;
+  isProcessing: boolean;
 };
 
 const useCreateVMFromTemplate: UseCreateVMFromTemplate = () => {
-  const [createError, setCreateError] = useState(undefined);
-  const {
-    cluster,
-    folder,
-    lastProcessedTemplateKey,
-    project: namespace,
-    selectedTemplate,
-    setLastProcessedTemplateKey,
-    vmDescription,
-    vmName,
-  } = useVMWizardStore();
+  const { t } = useKubevirtTranslation();
+  const [isProcessing, setIsProcessing] = useState(false);
+  const cluster = useVMWizardStore((state) => state.cluster);
   const [authorizedSSHKeys] = useKubevirtUserSettings('ssh', cluster);
 
-  const createVMFromTemplate = async () => {
-    setCreateError(undefined);
+  const failWithProcessError = (message: string): false => {
+    const { setTemplateProcessError, setTemplatesDrawerIsOpen } = useVMWizardStore.getState();
+    setTemplateProcessError(message);
+    setTemplatesDrawerIsOpen(true);
+    return false;
+  };
+
+  const createVMFromTemplate = async (): Promise<boolean> => {
+    // Read the store fresh: parameter edits may have been committed right before Next was clicked.
+    const {
+      folder,
+      lastProcessedTemplateKey,
+      project: namespace,
+      selectedTemplate,
+      setLastProcessedTemplateKey,
+      setTemplateProcessError,
+      vmDescription,
+      vmName,
+    } = useVMWizardStore.getState();
+
+    setTemplateProcessError(null);
 
     const selectedKey = getResourceKey(selectedTemplate);
-    if (selectedKey === lastProcessedTemplateKey) return;
+    if (selectedKey === lastProcessedTemplateKey) return true;
+
+    const missingParam = getFirstUnfulfilledRequiredParameter(selectedTemplate);
+    if (missingParam) {
+      return failWithProcessError(
+        t('{{name}} must be filled in to continue.', { name: missingParam.name }),
+      );
+    }
 
     logTemplateFlowEvent(CUSTOMIZE_VM_BUTTON_CLICKED, selectedTemplate);
 
+    setIsProcessing(true);
     try {
       const vmObject = await resolveVMFromTemplate(selectedTemplate, namespace, cluster, vmName);
 
@@ -72,13 +93,16 @@ const useCreateVMFromTemplate: UseCreateVMFromTemplate = () => {
         vmSignal.value = vmObject;
       }
       setLastProcessedTemplateKey(selectedKey);
+      return true;
     } catch (error) {
-      setCreateError(error);
       logTemplateFlowEvent(CUSTOMIZE_VM_FAILED, selectedTemplate);
+      return failWithProcessError((error as Error)?.message ?? String(error));
+    } finally {
+      setIsProcessing(false);
     }
   };
 
-  return { createError, createVMFromTemplate };
+  return { createVMFromTemplate, isProcessing };
 };
 
 export default useCreateVMFromTemplate;

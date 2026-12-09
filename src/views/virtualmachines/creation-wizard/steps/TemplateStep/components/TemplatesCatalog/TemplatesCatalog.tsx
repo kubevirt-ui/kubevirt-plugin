@@ -22,7 +22,13 @@ import {
 import './TemplateCatalog.scss';
 
 const TemplatesCatalog: FC = () => {
-  const { selectedTemplate, setSelectedTemplate, setTemplatesDrawerIsOpen } = useVMWizardStore();
+  const {
+    selectedTemplate,
+    setLastProcessedTemplateKey,
+    setSelectedTemplate,
+    setTemplateProcessError,
+    setTemplatesDrawerIsOpen,
+  } = useVMWizardStore();
 
   const [filters, onFilterChange, clearAll] = useTemplatesFilters();
   const { availableDataSources, availableTemplatesUID, bootSourcesLoaded, loaded, templates } =
@@ -41,6 +47,8 @@ const TemplatesCatalog: FC = () => {
 
   const handleTemplateSelect = (template: V1Template) => {
     setSelectedTemplate(template);
+    setTemplateProcessError(null);
+    setLastProcessedTemplateKey('');
     logTemplateFlowEvent(TEMPLATE_SELECTED, template);
     setTemplatesDrawerIsOpen(true);
   };
