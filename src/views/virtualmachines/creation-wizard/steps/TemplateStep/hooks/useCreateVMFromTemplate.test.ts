@@ -39,6 +39,12 @@ const buildVM = () => ({
   spec: { template: { spec: {} } },
 });
 
+const buildService = () => ({
+  apiVersion: 'v1',
+  kind: 'Service',
+  metadata: { name: 'my-service' },
+});
+
 describe('useCreateVMFromTemplate', () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -74,6 +80,7 @@ describe('useCreateVMFromTemplate', () => {
     useVMWizardStore
       .getState()
       .setSelectedTemplate(buildTemplate([{ name: 'DB_HOST', required: true, value: 'db' }]));
+    useVMWizardStore.getState().setTemplateAdditionalObjects([buildService()]);
     mockResolveVMFromTemplate.mockRejectedValue(new Error('processing exploded'));
     const { result } = renderHook(() => useCreateVMFromTemplate());
 
@@ -84,6 +91,7 @@ describe('useCreateVMFromTemplate', () => {
 
     expect(success).toBe(false);
     expect(useVMWizardStore.getState().templateProcessError).toBe('processing exploded');
+    expect(useVMWizardStore.getState().templateAdditionalObjects).toEqual([]);
     expect(useVMWizardStore.getState().templatesDrawerIsOpen).toBe(true);
     expect(useVMWizardStore.getState().lastProcessedTemplateKey).toBe('');
     expect(result.current.isProcessing).toBe(false);
@@ -94,7 +102,10 @@ describe('useCreateVMFromTemplate', () => {
       .getState()
       .setSelectedTemplate(buildTemplate([{ name: 'DB_HOST', required: true, value: 'db' }]));
     useVMWizardStore.getState().setTemplateProcessError('stale error');
-    mockResolveVMFromTemplate.mockResolvedValue(buildVM() as never);
+    mockResolveVMFromTemplate.mockResolvedValue({
+      additionalObjects: [buildService()],
+      vm: buildVM(),
+    } as never);
     const { result } = renderHook(() => useCreateVMFromTemplate());
 
     let success: boolean;
@@ -109,6 +120,7 @@ describe('useCreateVMFromTemplate', () => {
       'Template//openshift/my-template',
     );
     expect(vmSignal.value?.metadata?.namespace).toBe('my-project');
+    expect(useVMWizardStore.getState().templateAdditionalObjects).toEqual([buildService()]);
     expect(result.current.isProcessing).toBe(false);
   });
 
@@ -117,6 +129,7 @@ describe('useCreateVMFromTemplate', () => {
       .getState()
       .setSelectedTemplate(buildTemplate([{ name: 'DB_HOST', required: true, value: 'db' }]));
     useVMWizardStore.getState().setLastProcessedTemplateKey('Template//openshift/my-template');
+    useVMWizardStore.getState().setTemplateAdditionalObjects([buildService()]);
     const { result } = renderHook(() => useCreateVMFromTemplate());
 
     let success: boolean;
@@ -126,13 +139,17 @@ describe('useCreateVMFromTemplate', () => {
 
     expect(success).toBe(true);
     expect(mockResolveVMFromTemplate).not.toHaveBeenCalled();
+    expect(useVMWizardStore.getState().templateAdditionalObjects).toEqual([buildService()]);
   });
 
   it('reads the latest store state when the callback runs (fresh parameter edits)', async () => {
     useVMWizardStore
       .getState()
       .setSelectedTemplate(buildTemplate([{ name: 'DB_HOST', required: true }]));
-    mockResolveVMFromTemplate.mockResolvedValue(buildVM() as never);
+    mockResolveVMFromTemplate.mockResolvedValue({
+      additionalObjects: [],
+      vm: buildVM(),
+    } as never);
     const { result } = renderHook(() => useCreateVMFromTemplate());
 
     // edit committed after the hook rendered, without re-render

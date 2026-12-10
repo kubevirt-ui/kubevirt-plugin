@@ -47,6 +47,7 @@ const useCreateVMFromTemplate: UseCreateVMFromTemplate = () => {
       project: namespace,
       selectedTemplate,
       setLastProcessedTemplateKey,
+      setTemplateAdditionalObjects,
       setTemplateProcessError,
       vmDescription,
       vmName,
@@ -56,6 +57,9 @@ const useCreateVMFromTemplate: UseCreateVMFromTemplate = () => {
 
     const selectedKey = getResourceKey(selectedTemplate);
     if (selectedKey === lastProcessedTemplateKey) return true;
+
+    // Clear objects from a previously processed template so a failed re-process leaves none behind.
+    setTemplateAdditionalObjects([]);
 
     const missingParam = getFirstUnfulfilledRequiredParameter(selectedTemplate);
     if (missingParam) {
@@ -68,7 +72,12 @@ const useCreateVMFromTemplate: UseCreateVMFromTemplate = () => {
 
     setIsProcessing(true);
     try {
-      const vmObject = await resolveVMFromTemplate(selectedTemplate, namespace, cluster, vmName);
+      const { additionalObjects, vm: vmObject } = await resolveVMFromTemplate(
+        selectedTemplate,
+        namespace,
+        cluster,
+        vmName,
+      );
 
       vmObject.metadata.namespace = namespace;
       vmObject.metadata.labels = {
@@ -92,6 +101,7 @@ const useCreateVMFromTemplate: UseCreateVMFromTemplate = () => {
       } else {
         vmSignal.value = vmObject;
       }
+      setTemplateAdditionalObjects(additionalObjects);
       setLastProcessedTemplateKey(selectedKey);
       return true;
     } catch (error) {

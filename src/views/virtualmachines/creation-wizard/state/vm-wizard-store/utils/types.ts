@@ -1,4 +1,5 @@
 import { Template } from '@kubevirt-utils/resources/template';
+import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { VMCreationMethod } from '@virtualmachines/creation-wizard/utils/constants';
 
 export type VMWizardState = {
@@ -9,6 +10,7 @@ export type VMWizardState = {
   project: string;
   selectedTemplate: Template;
   shouldCheckVMNameProperly: boolean;
+  templateAdditionalObjects: K8sResourceCommon[];
   templateProcessError: null | string;
   templatesDrawerIsOpen: boolean;
   vmDescription: string;
@@ -24,6 +26,7 @@ export type VMWizardActions = {
   setProject: (project: string) => void;
   setSelectedTemplate: (template: Template) => void;
   setShouldCheckVMNameProperly: (shouldCheckVMNameProperly: boolean) => void;
+  setTemplateAdditionalObjects: (templateAdditionalObjects: K8sResourceCommon[]) => void;
   setTemplateProcessError: (templateProcessError: null | string) => void;
   setTemplatesDrawerIsOpen: (templatesDrawerIsOpen: boolean) => void;
   setVMDescription: (vmDescription: string) => void;

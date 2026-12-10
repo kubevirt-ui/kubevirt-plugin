@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 import { Template } from '@kubevirt-utils/resources/template';
 import { clearCustomizeInstanceType } from '@kubevirt-utils/store/customizeInstanceType';
+import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import useInstanceTypeVMStore from '@virtualmachines/creation-wizard/state/instance-type-vm-store/useInstanceTypeVMStore';
 import { initialVMWizardState } from '@virtualmachines/creation-wizard/state/vm-wizard-store/utils/state';
 import { VMWizardStore } from '@virtualmachines/creation-wizard/state/vm-wizard-store/utils/types';
@@ -24,6 +25,8 @@ const useVMWizardStore = create<VMWizardStore>()((set) => {
     setSelectedTemplate: (selectedTemplate: Template) => set(() => ({ selectedTemplate })),
     setShouldCheckVMNameProperly: (shouldCheckVMNameProperly: boolean) =>
       set({ shouldCheckVMNameProperly }),
+    setTemplateAdditionalObjects: (templateAdditionalObjects: K8sResourceCommon[]) =>
+      set({ templateAdditionalObjects }),
     setTemplateProcessError: (templateProcessError: null | string) => set({ templateProcessError }),
     setTemplatesDrawerIsOpen: (templatesDrawerIsOpen: boolean) =>
       set(() => ({ templatesDrawerIsOpen })),
