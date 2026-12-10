@@ -1,11 +1,10 @@
 import React, { FC } from 'react';
 
-import { ALL_PROJECTS } from '@kubevirt-utils/hooks/constants';
 import useInstanceTypesAndPreferences from '@kubevirt-utils/hooks/useInstanceTypesAndPreferences';
 import { useIsAdmin } from '@kubevirt-utils/hooks/useIsAdmin';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useBootableVolumes from '@kubevirt-utils/resources/bootableresources/hooks/useBootableVolumes';
-import { getValidNamespace, OS_IMAGES_NS } from '@kubevirt-utils/utils/utils';
+import { getValidNamespace } from '@kubevirt-utils/utils/utils';
 import {
   Radio,
   Split,
@@ -20,6 +19,7 @@ import useVMWizardStore from '@virtualmachines/creation-wizard/state/vm-wizard-s
 import BootableVolumeList from '@virtualmachines/creation-wizard/steps/InstanceTypesSteps/BootSourceStep/components/BootableVolumeList/BootableVolumeList';
 
 import AddBootableVolumeButton from './components/AddBootableVolumeButton';
+import { getEffectiveVolumeNamespace } from './components/BootableVolumeList/utils/utils';
 
 const BootSourceStep: FC = () => {
   const { t } = useKubevirtTranslation();
@@ -30,12 +30,7 @@ const BootSourceStep: FC = () => {
     getValidNamespace(project),
   );
 
-  // For non-admin users with no explicit selection, always scope to the OS images
-  // namespace — they cannot do cluster-wide watches. Respect any explicit selection.
-  const effectiveNamespace =
-    isAdmin || (volumeListNamespace && volumeListNamespace !== ALL_PROJECTS)
-      ? volumeListNamespace
-      : OS_IMAGES_NS;
+  const effectiveNamespace = getEffectiveVolumeNamespace(volumeListNamespace, isAdmin);
   const bootableVolumesData = useBootableVolumes(effectiveNamespace);
 
   return (

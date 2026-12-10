@@ -2,13 +2,11 @@ import React, { FC } from 'react';
 
 import ListPageFilter from '@kubevirt-utils/components/ListPageFilter/ListPageFilter';
 import ProjectDropdown from '@kubevirt-utils/components/ProjectDropdown/ProjectDropdown';
-import { ALL_PROJECTS } from '@kubevirt-utils/hooks/constants';
 import { useIsAdmin } from '@kubevirt-utils/hooks/useIsAdmin';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useHideDeprecatedBootableVolumes from '@kubevirt-utils/resources/bootableresources/hooks/useHideDeprecatedBootableVolumes';
 import { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import { getName } from '@kubevirt-utils/resources/shared';
-import { OS_IMAGES_NS } from '@kubevirt-utils/utils/utils';
 import { Card, FormGroup, Skeleton, Split, SplitItem } from '@patternfly/react-core';
 import useInstanceTypeVMStore from '@virtualmachines/creation-wizard/state/instance-type-vm-store/useInstanceTypeVMStore';
 import usePreferencesData from '@virtualmachines/creation-wizard/steps/InstanceTypesSteps/BootSourceStep/components/BootableVolumeList/hooks/usePreferencesData';
@@ -23,7 +21,7 @@ import BootableVolumeListPagination from './components/BootableVolumeListPaginat
 import BootableVolumeTable from './components/BootableVolumeTable/BootableVolumeTable';
 import ShowAllBootableVolumesButton from './components/ShowAllBootableVolumesButton/ShowAllBootableVolumesButton';
 import useBootableVolumesTableData from './hooks/useBootableVolumesTableData';
-import { getPaginationFromVolumeIndex } from './utils/utils';
+import { getEffectiveVolumeNamespace, getPaginationFromVolumeIndex } from './utils/utils';
 
 import './BootableVolumeList.scss';
 
@@ -48,11 +46,7 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
   } = useInstanceTypeVMStore();
   const onSelectCreatedVolume = useOnSelectCreatedVolume();
 
-  // Non-admin users cannot list across all projects — default to the OS images
-  // namespace where system bootable volumes live. If they explicitly pick a
-  // different project via the dropdown, respect that choice.
-  const isNamespaceUnset = !volumeListNamespace || volumeListNamespace === ALL_PROJECTS;
-  const effectiveNamespace = !isAdmin && isNamespaceUnset ? OS_IMAGES_NS : volumeListNamespace;
+  const effectiveNamespace = getEffectiveVolumeNamespace(volumeListNamespace, isAdmin);
 
   const { preferences: preferencesData } = instanceTypesAndPreferencesData;
   const { preferencesMap, userPreferencesData, userPreferencesLoaded, userPreferencesMap } =
@@ -170,6 +164,7 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
               selectedBootableVolumeState={[selectedBootableVolume, onSelectCreatedVolume]}
               sortedPaginatedData={sortedPaginatedData}
               userPreferencesMap={userPreferencesMap}
+              volumeListNamespace={effectiveNamespace}
             />
           </>
         )}

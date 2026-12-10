@@ -6,6 +6,7 @@ import {
   DEFAULT_PREFERENCE_LABEL,
   PREFERENCE_DISPLAY_NAME_KEY,
 } from '@kubevirt-utils/constants/instancetypes-and-preferences';
+import { ALL_PROJECTS } from '@kubevirt-utils/hooks/constants';
 import { PaginationState } from '@kubevirt-utils/hooks/usePagination/utils/types';
 import { getPreference } from '@kubevirt-utils/resources/bootableresources/helpers';
 import { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
@@ -16,6 +17,7 @@ import {
   ResourceMap,
 } from '@kubevirt-utils/resources/shared';
 import { OS_NAME_TYPES } from '@kubevirt-utils/resources/template';
+import { OS_IMAGES_NS } from '@kubevirt-utils/utils/utils';
 
 export const isLinuxGenericPreference = (preference: string): boolean =>
   preference === 'linux' || preference.startsWith('linux.') || preference.startsWith('linux-');
@@ -85,4 +87,19 @@ export const getOSFromDefaultPreference = (
     '',
   );
   return defaultPreferenceDisplayName;
+};
+
+// Non-admin users cannot watch across namespaces, so an unset or all-projects selection
+// stays scoped to the OS images namespace. Admins use ALL_PROJECTS when no namespace is selected.
+export const getEffectiveVolumeNamespace = (
+  volumeListNamespace: string,
+  isAdmin: boolean,
+): string => {
+  const isNamespaceUnset = !volumeListNamespace || volumeListNamespace === ALL_PROJECTS;
+
+  if (isNamespaceUnset) {
+    return isAdmin ? ALL_PROJECTS : OS_IMAGES_NS;
+  }
+
+  return volumeListNamespace;
 };
