@@ -1,8 +1,16 @@
+// @ai-rules:
+// 1. [Constraint]: Any object returned by a hook on every render (e.g. subscriptionData from
+//    useRHELAutomaticSubscription) must go through useDeepCompareMemoize before it is used as a
+//    dependency of populatedCloudInitYAML.
+// 2. [Gotcha]: populatedCloudInitYAML embeds a random password. If it is recomputed on re-render,
+//    the generated VM never equals the published baseline and user customizations (e.g. disks added
+//    in the Storage tab) are dropped on Back -> Next. See publishGeneratedVM.
 import { useMemo } from 'react';
 import { useWatch } from 'react-hook-form';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { KUBEVIRT_OS } from '@kubevirt-utils/constants/instancetypes-and-preferences';
+import useDeepCompareMemoize from '@kubevirt-utils/hooks/useDeepCompareMemoize/useDeepCompareMemoize';
 import { useFeatures } from '@kubevirt-utils/hooks/useFeatures/useFeatures';
 import useHyperConvergeConfiguration from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import useIsIPv6SingleStackCluster from '@kubevirt-utils/hooks/useIPStackType/useIsIPv6SingleStackCluster';
@@ -42,6 +50,10 @@ const useGenerateVM = (): UseGenerateVMResult => {
 
   const { featureEnabled: autoUpdateEnabled } = useFeatures(AUTOMATIC_UPDATE_FEATURE_NAME);
   const { subscriptionData } = useRHELAutomaticSubscription();
+  // useRHELAutomaticSubscription returns a new subscriptionData object on every render. Memoizing it
+  // by value keeps populatedCloudInitYAML (which embeds a random password) stable across re-renders,
+  // otherwise every render produces a "changed" generated VM and wipes the user's customizations.
+  const stableSubscriptionData = useDeepCompareMemoize(subscriptionData);
 
   const validNamespace = getValidNamespace(project);
   const [isUDNManagedNamespace] = useNamespaceUDN(validNamespace, cluster);
@@ -61,10 +73,10 @@ const useGenerateVM = (): UseGenerateVMResult => {
       createPopulatedCloudInitYAML(
         selectedPreference,
         osLabel,
-        subscriptionData,
+        stableSubscriptionData,
         autoUpdateEnabled,
       ),
-    [selectedPreference, osLabel, subscriptionData, autoUpdateEnabled],
+    [selectedPreference, osLabel, stableSubscriptionData, autoUpdateEnabled],
   );
   const generatedVMName = useMemo(() => generatePrettyName(osLabel), [osLabel]);
 
