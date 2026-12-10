@@ -10,11 +10,13 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
+import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { buildOwnerReference } from '@kubevirt-utils/resources/shared/ownerReferences';
 import {
   getServicesForVmi,
   getVMILabelForServiceSelector,
 } from '@kubevirt-utils/resources/vmi/utils/services';
+import { generateK8sServiceName, getRandomChars } from '@kubevirt-utils/utils/nameGenerators';
 import { escapeJsonPointerToken, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { k8sCreate, k8sPatch, type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
@@ -44,9 +46,7 @@ export const findRDPServiceAndPort = (
   allServices: IoK8sApiCoreV1Service[],
   pod?: IoK8sApiCoreV1Pod,
 ): [IoK8sApiCoreV1Service | null, IoK8sApiCoreV1ServicePort | null] => {
-  if (!vmi) {
-    return [null, null];
-  }
+  if (!vmi) return [null, null];
   const service = findVMServiceWithPort(vmi, allServices, DEFAULT_RDP_PORT, pod);
   return [service, getServicePort(service, DEFAULT_RDP_PORT)];
 };
@@ -90,9 +90,7 @@ export const getRdpAddressPort = (
       kubevirtConsole.error('Unrecognized Service type: ', rdpService);
   }
 
-  if (!address || !port) {
-    return null;
-  }
+  if (!address || !port) return null;
 
   kubevirtConsole.log('RDP requested for: ', address, port);
   return {
@@ -107,6 +105,7 @@ export const createRDPService = (
   pod?: IoK8sApiCoreV1Pod,
 ): Promise<K8sResourceCommon[]> => {
   const { namespace } = vm?.metadata ?? {};
+  const rdpSuffix = `rdp-${getRandomChars(4)}`;
 
   const labelSelector = getVMILabelForServiceSelector(pod, vm);
 
@@ -142,7 +141,7 @@ export const createRDPService = (
         apiVersion: ServiceModel.apiVersion,
         kind: ServiceModel.kind,
         metadata: {
-          name: `${vm?.metadata?.name}-rdp`,
+          name: generateK8sServiceName({ name: getName(vm), prefix: 'rdp', suffix: rdpSuffix }),
           namespace: vm?.metadata?.namespace,
           ownerReferences: [buildOwnerReference(vm, { blockOwnerDeletion: false })],
         },
