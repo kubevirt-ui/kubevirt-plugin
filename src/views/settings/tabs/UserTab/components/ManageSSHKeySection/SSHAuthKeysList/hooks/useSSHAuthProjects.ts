@@ -5,10 +5,15 @@ import {
   ProjectModel,
   SecretModel,
 } from '@kubevirt-ui-ext/kubevirt-api/console';
+import { checkAccessForFleet } from '@kubevirt-utils/components/LazyActionMenu/overrides';
 import { getName } from '@kubevirt-utils/resources/shared';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
-import { checkAccess, type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
+import {
+  type AccessReviewResourceAttributes,
+  checkAccess,
+  type K8sResourceCommon,
+} from '@openshift-console/dynamic-plugin-sdk';
 import { useSettingsCluster } from '@settings/context/SettingsClusterContext';
 
 import { type AuthKeyRow } from '../utils/types';
@@ -58,14 +63,18 @@ const useSSHAuthProjects: UseSSHAuthProjects = (authKeyRows) => {
       return acc;
     }, []);
 
-    const promises = projectNames.map((projectName) =>
-      checkAccess({
+    const promises = projectNames.map((projectName) => {
+      const accessReview: AccessReviewResourceAttributes = {
         group: SecretModel.apiGroup,
         namespace: projectName,
         resource: SecretModel.plural,
         verb: 'create',
-      }),
-    );
+      };
+
+      return cluster
+        ? checkAccessForFleet({ ...accessReview, cluster })
+        : checkAccess(accessReview);
+    });
 
     void Promise.allSettled(promises)
       .then((settledResults) => {
@@ -96,7 +105,7 @@ const useSSHAuthProjects: UseSSHAuthProjects = (authKeyRows) => {
     return (): void => {
       cancelled = true;
     };
-  }, [projects, selectedProjects, loaded]);
+  }, [cluster, projects, selectedProjects, loaded]);
 
   return { loaded: loaded && !loading, selectableProjects };
 };
