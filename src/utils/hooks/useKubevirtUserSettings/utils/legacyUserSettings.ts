@@ -4,17 +4,18 @@ import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { k8sGet, type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 import { KUBEVIRT_USER_SETTINGS_CONFIG_MAP_NAME } from './const';
-import { type UserSettingsState } from './userSettingsInitialState';
+import {
+  type LegacyUserSettings,
+  sanitizeLegacyUserSettings,
+} from './legacyUserSettingsValidation';
 import { parseNestedJSON } from './utils';
 
-export type LegacyUserSettings = Partial<UserSettingsState>;
-
-const isPlainObject = (value: unknown): value is LegacyUserSettings =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
+export type { LegacyUserSettings };
 
 /**
  * Reads (GET only, never writes) the current user's entry of the legacy shared
- * `kubevirt-user-settings` ConfigMap. It never rejects: any failure resolves to `{}`.
+ * `kubevirt-user-settings` ConfigMap, validated and reduced to the known kubevirt setting keys
+ * (see `sanitizeLegacyUserSettings`). It never rejects: any failure resolves to `{}`.
  */
 export const getLegacyUserSettings = async (namespace: string): Promise<LegacyUserSettings> => {
   try {
@@ -34,7 +35,8 @@ export const getLegacyUserSettings = async (namespace: string): Promise<LegacyUs
 
     const parsed = parseNestedJSON<unknown>(raw);
 
-    return isPlainObject(parsed) ? parsed : {};
+    // The legacy ConfigMap is shared by all users: never trust its content as is
+    return sanitizeLegacyUserSettings(parsed);
   } catch {
     // 403 / 404 / network errors: there is nothing to migrate
     return {};

@@ -4,7 +4,10 @@ import {
   readConsoleUserSettingsLocalStorage,
   writeConsoleUserSettingsLocalStorage,
 } from '@kubevirt-utils/hooks/consoleUserSettings/useConsoleUserSettingLocalStorage/utils';
-import { isConsoleUserSettingsLocalStorage } from '@kubevirt-utils/hooks/consoleUserSettings/utils';
+import {
+  isConsoleUserSettingsLocalStorage,
+  upsertConsoleUserSetting,
+} from '@kubevirt-utils/hooks/consoleUserSettings/utils';
 import {
   CONSOLE_USER_SETTINGS_CONFIG_MAP_PREFIX,
   CONSOLE_USER_SETTINGS_NAMESPACE,
@@ -12,12 +15,9 @@ import {
 import { hashUsernameForSettings } from '@kubevirt-utils/hooks/useConsoleUserSettingsConfigMap/utils';
 import { getName, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
-import {
-  k8sCreate,
-  k8sGet,
-  k8sPatch,
-  type K8sResourceCommon,
-} from '@openshift-console/dynamic-plugin-sdk';
+import { k8sGet, type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
+
+import { markLegacyMigrationSettled, resetLegacyMigrationState } from '../legacyMigrationState';
 
 import { USER_SETTINGS_KEYS } from './const';
 import { getUserPreferenceKey } from './getUserPreferenceKey';
@@ -62,24 +62,85 @@ const omitExistingPreferenceKeys = <T extends Record<string, T[keyof T]>>(
     Object.entries(entries).filter(([key]) => !existingStorageKeys.has(key)),
   ) as Partial<T>;
 
-const getConsoleUserSettingsConfigMap = async (): Promise<IoK8sApiCoreV1ConfigMap | undefined> => {
-  const user = await k8sGet<K8sResourceCommon>({ model: UserModel, name: '~' });
-  const userSettingsId = hashUsernameForSettings(getName(user) ?? '', getUID(user));
+type ConsoleUserSettingsTarget = {
+  configMapName: string;
+  userConfigMap: IoK8sApiCoreV1ConfigMap | undefined;
+  userName: string;
+};
 
-  if (!userSettingsId) {
+const isNotFoundError = (error: unknown): boolean => {
+  const { code, response } = (error ?? {}) as { code?: number; response?: { status?: number } };
+  return code === 404 || response?.status === 404;
+};
+
+/**
+ * Resolves the current user's console settings ConfigMap. `userConfigMap` is undefined only when the
+ * ConfigMap does not exist (404); any other failure (403, 5xx, network) rejects so the migration
+ * aborts instead of trying to create a ConfigMap that may already exist.
+ */
+const getConsoleUserSettingsTarget = async (): Promise<ConsoleUserSettingsTarget | undefined> => {
+  const user = await k8sGet<K8sResourceCommon>({ model: UserModel, name: '~' });
+  const userName = hashUsernameForSettings(getName(user) ?? '', getUID(user));
+
+  if (!userName) {
     return undefined;
   }
 
-  const configMapName = `${CONSOLE_USER_SETTINGS_CONFIG_MAP_PREFIX}${userSettingsId}`;
+  const configMapName = `${CONSOLE_USER_SETTINGS_CONFIG_MAP_PREFIX}${userName}`;
 
   try {
-    return await k8sGet<IoK8sApiCoreV1ConfigMap>({
+    const userConfigMap = await k8sGet<IoK8sApiCoreV1ConfigMap>({
       model: ConfigMapModel,
       name: configMapName,
       ns: CONSOLE_USER_SETTINGS_NAMESPACE,
     });
-  } catch {
-    return undefined;
+
+    return { configMapName, userConfigMap, userName };
+  } catch (error) {
+    if (!isNotFoundError(error)) throw error;
+
+    return { configMapName, userConfigMap: undefined, userName };
+  }
+};
+
+/**
+ * Copies the missing keys one at a time with `upsertConsoleUserSetting`: every key is an atomic
+ * per-key JSON patch (never a whole `/data` replace that could drop keys written concurrently by
+ * the user preferences), and creating the ConfigMap recovers from a concurrent create (409).
+ */
+const migrateToConfigMap = async (legacy: LegacyUserSettings): Promise<void> => {
+  const target = await getConsoleUserSettingsTarget();
+  if (!target) {
+    return;
+  }
+
+  const { configMapName, userName } = target;
+  let { userConfigMap } = target;
+
+  const existingKeys = new Set(Object.keys(userConfigMap?.data ?? {}));
+  const preferenceData = omitExistingPreferenceKeys(
+    legacySettingsToPreferenceEntries(legacy),
+    existingKeys,
+  );
+
+  for (const [key, serializedValue] of Object.entries(preferenceData)) {
+    await upsertConsoleUserSetting({
+      configMapName,
+      key,
+      serializedValue,
+      userConfigMap,
+      userName,
+    });
+
+    // After the first write the ConfigMap exists: following keys are patched instead of created
+    userConfigMap = {
+      ...(userConfigMap ?? {
+        apiVersion: 'v1',
+        kind: 'ConfigMap',
+        metadata: { name: configMapName, namespace: CONSOLE_USER_SETTINGS_NAMESPACE },
+      }),
+      data: { ...(userConfigMap?.data ?? {}), [key]: serializedValue },
+    };
   }
 };
 
@@ -107,53 +168,7 @@ const runLegacyKubevirtUserSettingsMigration = async (operatorNamespace: string)
     return;
   }
 
-  const existingUserConfigMap = await getConsoleUserSettingsConfigMap();
-  const existingKeys = new Set(Object.keys(existingUserConfigMap?.data ?? {}));
-  const preferenceData = omitExistingPreferenceKeys(
-    legacySettingsToPreferenceEntries(legacy),
-    existingKeys,
-  );
-
-  if (isEmpty(preferenceData)) {
-    return;
-  }
-
-  const mergedData = { ...(existingUserConfigMap?.data ?? {}), ...preferenceData };
-
-  if (!existingUserConfigMap) {
-    const user = await k8sGet<K8sResourceCommon>({ model: UserModel, name: '~' });
-    const userSettingsId = hashUsernameForSettings(getName(user) ?? '', getUID(user));
-
-    if (!userSettingsId) {
-      return;
-    }
-
-    await k8sCreate<IoK8sApiCoreV1ConfigMap>({
-      data: {
-        apiVersion: 'v1',
-        data: mergedData,
-        kind: 'ConfigMap',
-        metadata: {
-          name: `${CONSOLE_USER_SETTINGS_CONFIG_MAP_PREFIX}${userSettingsId}`,
-          namespace: CONSOLE_USER_SETTINGS_NAMESPACE,
-        },
-      },
-      model: ConfigMapModel,
-    });
-    return;
-  }
-
-  await k8sPatch<IoK8sApiCoreV1ConfigMap>({
-    data: [
-      {
-        op: existingUserConfigMap.data ? 'replace' : 'add',
-        path: '/data',
-        value: mergedData,
-      },
-    ],
-    model: ConfigMapModel,
-    resource: existingUserConfigMap,
-  });
+  await migrateToConfigMap(legacy);
 };
 
 /**
@@ -161,9 +176,9 @@ const runLegacyKubevirtUserSettingsMigration = async (operatorNamespace: string)
  * Not tied to `useUserPreference`.
  */
 export const startLegacyKubevirtUserSettingsMigration = (operatorNamespace: string): void => {
-  migrationPromise ??= runLegacyKubevirtUserSettingsMigration(operatorNamespace).catch(
-    () => undefined,
-  );
+  migrationPromise ??= runLegacyKubevirtUserSettingsMigration(operatorNamespace)
+    .catch(() => undefined)
+    .finally(markLegacyMigrationSettled);
 };
 
 export const awaitLegacyKubevirtUserSettingsMigration = (): Promise<void> =>
@@ -172,6 +187,7 @@ export const awaitLegacyKubevirtUserSettingsMigration = (): Promise<void> =>
 /** @internal Test helper */
 export const resetLegacyKubevirtUserSettingsMigration = (): void => {
   migrationPromise = undefined;
+  resetLegacyMigrationState();
 };
 
 /** @internal Tests only */

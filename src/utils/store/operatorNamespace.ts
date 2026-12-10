@@ -5,6 +5,7 @@ import {
   OPENSHIFT_CNV,
   OPENSHIFT_OS_IMAGES_NS,
 } from '@kubevirt-utils/constants/constants';
+import { markLegacyMigrationSettled } from '@kubevirt-utils/hooks/useKubevirtUserSettings/legacyMigrationState';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { DEFAULT_OPERATOR_NAMESPACE } from '@kubevirt-utils/utils/utils';
 import { k8sList, type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
@@ -38,7 +39,8 @@ const setOperatorNamespace = (ns: string): void => {
     .then(({ startLegacyKubevirtUserSettingsMigration }) =>
       startLegacyKubevirtUserSettingsMigration(ns),
     )
-    .catch(() => undefined);
+    // A failed chunk load or migration start must not keep user settings waiting for the migration
+    .catch(markLegacyMigrationSettled);
   operatorNamespaceSignal.value = ns;
 };
 

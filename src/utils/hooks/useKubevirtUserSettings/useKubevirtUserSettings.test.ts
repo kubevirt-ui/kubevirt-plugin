@@ -7,6 +7,10 @@ import { k8sGet, useUserPreference } from '@openshift-console/dynamic-plugin-sdk
 import { useHubClusterName } from '@stolostron/multicluster-sdk';
 import { act, renderHook, waitFor } from '@testing-library/react';
 
+import {
+  LEGACY_MIGRATION_FALLBACK_TIMEOUT_MS,
+  markLegacyMigrationSettled,
+} from './legacyMigrationState';
 import useKubevirtUserSettings, { getUserPreferenceKey } from './useKubevirtUserSettings';
 import {
   resetLegacyKubevirtUserSettingsMigration,
@@ -59,6 +63,8 @@ const setterSpy = jest.fn();
 const legacyConfigMap = (data: Record<string, string>) => ({ data });
 const USER_SETTINGS_CONFIG_MAP = 'user-settings-hash-alice';
 
+const notFoundError = () => Object.assign(new Error('not found'), { code: 404 });
+
 const mockK8sGet = (configMap: unknown | Error) => {
   mockedK8sGet.mockImplementation(({ model }: { model: { kind: string } }) => {
     if (model.kind === 'User') return Promise.resolve(USER);
@@ -84,8 +90,7 @@ const mockLegacyMigrationGets = ({
         return Promise.resolve(legacyConfigMap(legacyData ?? {}));
       }
       if (name === USER_SETTINGS_CONFIG_MAP && ns === 'openshift-console-user-settings') {
-        if (Object.keys(userSettingsData).length === 0)
-          return Promise.reject(new Error('not found'));
+        if (Object.keys(userSettingsData).length === 0) return Promise.reject(notFoundError());
         return Promise.resolve({ data: userSettingsData });
       }
       return Promise.reject(new Error('not found'));
@@ -103,6 +108,8 @@ const expectNoWrites = () => {
 beforeEach(() => {
   jest.clearAllMocks();
   resetLegacyKubevirtUserSettingsMigration();
+  // Not under test by default: the migration settled, so `loaded` only depends on the preference
+  markLegacyMigrationSettled();
   operatorNamespaceSignal.value = 'openshift-cnv';
   window.SERVER_FLAGS = {
     authDisabled: false,
@@ -126,7 +133,7 @@ beforeEach(() => {
 
   mockK8sGet(new Error('not found'));
   mockedUseIsACMPage.mockReturnValue(true);
-  mockedUseHubClusterName.mockReturnValue([HUB, true]);
+  mockedUseHubClusterName.mockReturnValue([HUB, true, undefined]);
 });
 
 describe('getUserPreferenceKey', () => {
@@ -373,7 +380,7 @@ describe('legacy kubevirt-user-settings migration', () => {
     resetLegacyKubevirtUserSettingsMigration();
   });
 
-  it('writes all legacy keys in one ConfigMap create', async () => {
+  it('creates the ConfigMap with the first legacy key and patches the others one by one', async () => {
     mockLegacyMigrationGets({
       legacyData: {
         'uid-alice': JSON.stringify({
@@ -391,14 +398,20 @@ describe('legacy kubevirt-user-settings migration', () => {
 
     await waitFor(() => expect(result.current.ssh[2]).toBe(true));
 
+    expect(sdk.k8sCreate).toHaveBeenCalledTimes(1);
     expect(sdk.k8sCreate).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.objectContaining({
-          data: expect.objectContaining({
-            'kubevirt.columns': JSON.stringify({ vms: ['name', 'status'] }),
-            'kubevirt.ssh': JSON.stringify({ ns1: 'secret1' }),
-          }),
+          data: { 'kubevirt.columns': JSON.stringify({ vms: ['name', 'status'] }) },
         }),
+      }),
+    );
+    expect(sdk.k8sPatch).toHaveBeenCalledTimes(1);
+    expect(sdk.k8sPatch).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: [
+          { op: 'add', path: '/data/kubevirt.ssh', value: JSON.stringify({ ns1: 'secret1' }) },
+        ],
       }),
     );
     expect(setterSpy).not.toHaveBeenCalled();
@@ -419,16 +432,14 @@ describe('legacy kubevirt-user-settings migration', () => {
     await waitFor(() => expect(sdk.k8sPatch).toHaveBeenCalled());
 
     expect(sdk.k8sCreate).not.toHaveBeenCalled();
+    expect(sdk.k8sPatch).toHaveBeenCalledTimes(1);
     expect(sdk.k8sPatch).toHaveBeenCalledWith(
       expect.objectContaining({
         data: [
           {
-            op: 'replace',
-            path: '/data',
-            value: expect.objectContaining({
-              'kubevirt.columns': JSON.stringify({ new: ['value'] }),
-              'kubevirt.onboardingPopoversHidden': JSON.stringify({ catalog: true }),
-            }),
+            op: 'add',
+            path: '/data/kubevirt.onboardingPopoversHidden',
+            value: JSON.stringify({ catalog: true }),
           },
         ],
       }),
@@ -473,5 +484,120 @@ describe('useKubevirtUserSettings without legacy migration', () => {
 
     expect(result.current[0]).toBeUndefined();
     expect(mockedK8sGet).not.toHaveBeenCalled();
+  });
+});
+
+describe('useKubevirtUserSettings legacy migration gate', () => {
+  beforeEach(() => {
+    // Un-settle the migration (the global beforeEach marks it settled)
+    resetLegacyKubevirtUserSettingsMigration();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('is not loaded until the legacy migration settled', async () => {
+    const { result } = renderHook(() => useKubevirtUserSettings('columns'));
+
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(result.current[2]).toBe(false);
+
+    act(() => {
+      markLegacyMigrationSettled();
+    });
+
+    expect(result.current[2]).toBe(true);
+  });
+
+  it('becomes loaded once the running migration finishes, with the migrated value', async () => {
+    mockLegacyMigrationGets({
+      legacyData: { 'uid-alice': JSON.stringify({ columns: { vms: ['name'] } }) },
+    });
+    // The fake store is only filled by the (mocked) preference layer, mimic the ConfigMap watch
+    sdk.k8sCreate.mockImplementation(({ data }: { data: { data: Record<string, string> } }) => {
+      store['kubevirt.columns'] = JSON.parse(data.data['kubevirt.columns']);
+      return Promise.resolve(data);
+    });
+
+    const { result } = renderHook(() => useKubevirtUserSettings('columns'));
+    expect(result.current[2]).toBe(false);
+
+    startLegacyKubevirtUserSettingsMigration('openshift-cnv');
+
+    await waitFor(() => expect(result.current[2]).toBe(true));
+    expect(result.current[0]).toEqual({ vms: ['name'] });
+  });
+
+  it('becomes loaded when the migration fails', async () => {
+    mockedK8sGet.mockRejectedValue(Object.assign(new Error('forbidden'), { code: 403 }));
+    const { result } = renderHook(() => useKubevirtUserSettings('columns'));
+
+    startLegacyKubevirtUserSettingsMigration('openshift-cnv');
+
+    await waitFor(() => expect(result.current[2]).toBe(true));
+    expectNoWrites();
+  });
+
+  it('falls back to loaded after the timeout when the migration never starts', () => {
+    jest.useFakeTimers();
+    const { result } = renderHook(() => useKubevirtUserSettings('columns'));
+
+    expect(result.current[2]).toBe(false);
+
+    act(() => {
+      jest.advanceTimersByTime(LEGACY_MIGRATION_FALLBACK_TIMEOUT_MS - 1);
+    });
+    expect(result.current[2]).toBe(false);
+
+    act(() => {
+      jest.advanceTimersByTime(1);
+    });
+    expect(result.current[2]).toBe(true);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  it('disposes the fallback timer when the migration settles and on unmount', () => {
+    jest.useFakeTimers();
+    const { result: settledResult } = renderHook(() => useKubevirtUserSettings('columns'));
+    const { unmount } = renderHook(() => useKubevirtUserSettings('columns'));
+    expect(jest.getTimerCount()).toBe(2);
+
+    unmount();
+    expect(jest.getTimerCount()).toBe(1);
+
+    act(() => {
+      markLegacyMigrationSettled();
+    });
+    expect(settledResult.current[2]).toBe(true);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+});
+
+describe('useKubevirtUserSettings ACM handling', () => {
+  it('does not sync the active perspective from this hook', async () => {
+    const { result } = renderHook(() => useKubevirtUserSettings('columns'));
+    await waitFor(() => expect(result.current[2]).toBe(true));
+
+    expect(mockedUseIsACMPage).toHaveBeenCalledWith({ activePerspectiveSync: false });
+  });
+
+  it('stops waiting for the hub cluster name when it failed to resolve', async () => {
+    mockedUseHubClusterName.mockReturnValue([undefined, false, new Error('hub lookup failed')]);
+    store['kubevirt.ssh.spoke-1'] = { ns1: 'secret1' };
+
+    const { result } = renderHook(() => useKubevirtUserSettings('ssh', 'spoke-1'));
+    await waitFor(() => expect(result.current[2]).toBe(true));
+
+    expect(result.current[0]).toEqual({ ns1: 'secret1' });
+  });
+
+  it('never reports an error', async () => {
+    const { result } = renderHook(() => useKubevirtUserSettings('columns'));
+    await waitFor(() => expect(result.current[2]).toBe(true));
+
+    expect(result.current[3]).toBeUndefined();
   });
 });

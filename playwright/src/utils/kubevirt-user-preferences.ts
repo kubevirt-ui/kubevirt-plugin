@@ -1,10 +1,13 @@
 /**
  * KubeVirt plugin user settings live in the SDK user preferences (CNV-100983): the per-user console
- * ConfigMap `openshift-console-user-settings/user-settings-<user>`, one data key per setting,
+ * ConfigMap `openshift-console-user-settings/user-settings-<user key>` (see
+ * {@link consoleUserSettingsKey}), one data key per setting,
  * named `kubevirt.<setting>` (`kubevirt.ssh.<cluster>` for SSH keys of ACM spoke clusters only; the
  * local cluster and the ACM hub cluster share `kubevirt.ssh`, so never pass the hub name as `cluster`).
  * The legacy shared `openshift-cnv/kubevirt-user-settings` ConfigMap is no longer used by the plugin.
  */
+
+import { hashUsernameForSettings } from '../../../src/utils/hooks/useConsoleUserSettingsConfigMap/utils';
 
 export const CONSOLE_USER_SETTINGS_NAMESPACE = 'openshift-console-user-settings';
 
@@ -37,15 +40,13 @@ export function consoleUserSettingsConfigMapName(userKey: string): string {
 }
 
 /**
- * Console identifier of a user: `kubeadmin` for the kube:admin user, otherwise the user uid
- * (falling back to the sanitized user name).
+ * Console identifier of a user, shared with the plugin (`hashUsernameForSettings`): `kubeadmin` for
+ * the kube:admin user, otherwise the sha256 hash of the user name (not the user uid).
  */
 export function consoleUserSettingsKey(user?: {
   metadata?: { name?: string; uid?: string };
 }): string | undefined {
-  const name = user?.metadata?.name;
-  if (name === 'kube:admin') return 'kubeadmin';
-  return user?.metadata?.uid || name?.replace(/[^-._a-zA-Z0-9]+/g, '-') || undefined;
+  return hashUsernameForSettings(user?.metadata?.name ?? '', user?.metadata?.uid) ?? undefined;
 }
 
 /** Serializes plugin settings into console user-settings ConfigMap data entries. */

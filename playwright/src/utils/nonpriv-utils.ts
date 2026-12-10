@@ -187,14 +187,17 @@ export async function removeNonPrivUser(
   username: string,
   testNamespace: string,
 ): Promise<void> {
-  // The console user-settings ConfigMap is named after the user uid: resolve it before deleting the user.
-  const userSettingsKeys = new Set<string>([username]);
+  // The console user-settings ConfigMap is named after the sha256 hash of the user name (same as the
+  // plugin's hashUsernameForSettings): resolve it before deleting the user.
+  const userSettingsKeys = new Set<string>();
+  const usernameKey = consoleUserSettingsKey({ metadata: { name: username } });
+  if (usernameKey) userSettingsKeys.add(usernameKey);
   try {
     const user = await client.getResource('user.openshift.io', 'v1', 'users', username);
     const key = consoleUserSettingsKey(user ?? undefined);
     if (key) userSettingsKeys.add(key);
   } catch {
-    // user may not exist (partially provisioned) — fall back to the username
+    // user may not exist (partially provisioned) — fall back to the key derived from the username
   }
 
   // 1. Namespace RoleBindings

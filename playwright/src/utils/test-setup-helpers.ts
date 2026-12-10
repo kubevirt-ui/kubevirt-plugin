@@ -180,13 +180,16 @@ type SetupDefaultSSHKeyArgs = DefaultSSHKeyArgs & {
 
 /**
  * Identifier of the current user in the console user-settings ConfigMap
- * (`user-settings-<key>`, SDK user preferences): `kubeadmin`, else the user uid / sanitized name.
+ * (`user-settings-<key>`, SDK user preferences): `kubeadmin` for kube:admin, else the sha256 hash of
+ * the user name (same as the plugin's `hashUsernameForSettings`).
  */
 export async function resolveUserSettingsKey(client: RequestContextClient): Promise<string> {
   const user = await client.getResource('user.openshift.io', 'v1', 'users', '~');
   const key =
     consoleUserSettingsKey(user ?? undefined) ??
-    (EnvVariables.isNonPrivUser ? EnvVariables.testUsername : undefined);
+    (EnvVariables.isNonPrivUser
+      ? consoleUserSettingsKey({ metadata: { name: EnvVariables.testUsername } })
+      : undefined);
 
   if (!key) {
     throw new Error('Could not resolve console user-settings key for the current user');
