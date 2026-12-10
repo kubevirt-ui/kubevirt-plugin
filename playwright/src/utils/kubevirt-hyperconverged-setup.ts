@@ -51,6 +51,18 @@ function isConflictErrorMessage(message: string): boolean {
   return message.includes('(409)') || /object has been modified/i.test(message);
 }
 
+/**
+ * kube-apiserver maps failed JSON-patch apply (missing path, lost race) to a causeless
+ * 422 — same text HCO webhook dry-run races return while KubeVirt is redeploying.
+ */
+function isTransientHcoPatchError(message: string): boolean {
+  return (
+    isConflictErrorMessage(message) ||
+    (message.includes('(422)') &&
+      /the server rejected our request due to an error in our request/i.test(message))
+  );
+}
+
 async function withHcoConflictRetry(operation: () => Promise<void>): Promise<void> {
   let lastError: unknown;
   for (let attempt = 1; attempt <= HCO_CONFLICT_MAX_ATTEMPTS; attempt += 1) {
@@ -60,7 +72,7 @@ async function withHcoConflictRetry(operation: () => Promise<void>): Promise<voi
     } catch (error) {
       lastError = error;
       const message = error instanceof Error ? error.message : String(error);
-      if (!isConflictErrorMessage(message) || attempt === HCO_CONFLICT_MAX_ATTEMPTS) {
+      if (!isTransientHcoPatchError(message) || attempt === HCO_CONFLICT_MAX_ATTEMPTS) {
         throw error;
       }
       await sleep(TestTimeouts.RETRY_DELAY);
@@ -180,13 +192,25 @@ export async function enableDeployPasstNetworkBindingOnCluster(
   options: { cnvNamespace?: string; kubeconfigPath?: string } = {},
 ): Promise<void> {
   const namespace = cnvNamespace(options);
-  await applyReplaceWithAddFallbackOnCluster(
-    namespace,
-    DEPLOY_PASST_JSON_PATCH_PATH,
-    'true',
-    options.kubeconfigPath,
-    DEPLOY_PASST_NETWORK_BINDING_ANNOTATION,
-  );
+  try {
+    const hco = await getHyperConvergedOnCluster(namespace, options.kubeconfigPath);
+    if (hco?.metadata?.annotations?.[DEPLOY_PASST_NETWORK_BINDING_ANNOTATION] === 'true') {
+      return;
+    }
+    await applyReplaceWithAddFallbackOnCluster(
+      namespace,
+      DEPLOY_PASST_JSON_PATCH_PATH,
+      'true',
+      options.kubeconfigPath,
+      DEPLOY_PASST_NETWORK_BINDING_ANNOTATION,
+    );
+  } catch {
+    // Token JSON-patch often 422s while HCO validates related KubeVirt dry-runs; oc annotate is stable.
+    enableDeployPasstNetworkBindingViaOc({
+      cnvNamespace: namespace,
+      kubeconfigPath: options.kubeconfigPath,
+    });
+  }
 }
 
 /**
