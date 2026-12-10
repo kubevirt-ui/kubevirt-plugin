@@ -9,12 +9,17 @@ import {
   IoK8sApiCoreV1ServicePort,
 } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { V1VirtualMachine, V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { buildOwnerReference } from '@kubevirt-utils/resources/shared';
+import { buildOwnerReference, getName } from '@kubevirt-utils/resources/shared';
 import {
   getServicesForVmi,
   getVMILabelForServiceSelector,
 } from '@kubevirt-utils/resources/vmi/utils/services';
-import { escapeJsonPointerToken, kubevirtConsole } from '@kubevirt-utils/utils/utils';
+import {
+  escapeJsonPointerToken,
+  generateK8sServiceName,
+  getRandomChars,
+  kubevirtConsole,
+} from '@kubevirt-utils/utils/utils';
 import { k8sCreate, k8sPatch, K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 import { RDP_CONSOLE_TYPE, SPICE_CONSOLE_TYPE, VNC_CONSOLE_TYPE } from '../../utils/ConsoleConsts';
@@ -235,6 +240,7 @@ export const createRDPService = (
   pod?: IoK8sApiCoreV1Pod,
 ): Promise<K8sResourceCommon[]> => {
   const { namespace } = vm?.metadata || {};
+  const rdpSuffix = `rdp-${getRandomChars(4)}`;
 
   const labelSelector = getVMILabelForServiceSelector(pod, vm);
 
@@ -269,7 +275,7 @@ export const createRDPService = (
       apiVersion: ServiceModel.apiVersion,
       kind: ServiceModel.kind,
       metadata: {
-        name: `${vm?.metadata?.name}-rdp`,
+        name: generateK8sServiceName({ name: getName(vm), prefix: 'rdp', suffix: rdpSuffix }),
         namespace: vm?.metadata?.namespace,
         ownerReferences: [buildOwnerReference(vm, { blockOwnerDeletion: false })],
       },

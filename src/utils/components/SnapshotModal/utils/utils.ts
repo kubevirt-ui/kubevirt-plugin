@@ -3,6 +3,7 @@ import { format } from 'date-fns';
 import { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { buildOwnerReference, getName } from '@kubevirt-utils/resources/shared';
 import { MAX_K8S_NAME_LENGTH } from '@kubevirt-utils/utils/constants';
+import { truncateToK8sName } from '@kubevirt-utils/utils/utils';
 import { deadlineUnits } from '@virtualmachines/details/tabs/snapshots/utils/consts';
 import { getEmptyVMSnapshotResource } from '@virtualmachines/details/tabs/snapshots/utils/helpers';
 
@@ -12,8 +13,14 @@ const RANDOM_CHARS_LENGTH = 8; // -{random 6 characters}-
 
 export const generateSnapshotName = (vm: V1VirtualMachine) => {
   const vmName = getName(vm);
-  return `${vmName.substring(0, MAX_REST_LENGTH - 1)}-${generateSnapshotSuffix()}`;
+  return truncateToK8sName(vmName, generateSnapshotSuffix(), MAX_K8S_NAME_LENGTH);
 };
+
+export const generateBulkSnapshotName = (
+  vmName: string,
+  snapshotSuffix: string,
+  randomSuffix: string,
+): string => truncateToK8sName(vmName, `${randomSuffix}-${snapshotSuffix}`, MAX_K8S_NAME_LENGTH);
 
 export const generateSnapshotSuffix = () => {
   const date = new Date();
@@ -29,10 +36,6 @@ export const getMaxSuffixLength = (vmNameLength: number) => {
   }
 
   return MAX_K8S_NAME_LENGTH - restLength;
-};
-
-export const getMaxVMNameLength = (suffixLength: number) => {
-  return MAX_K8S_NAME_LENGTH - suffixLength - RANDOM_CHARS_LENGTH;
 };
 
 export const generateSnapshot = (
