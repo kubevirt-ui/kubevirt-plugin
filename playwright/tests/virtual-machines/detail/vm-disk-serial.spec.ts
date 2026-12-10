@@ -17,6 +17,11 @@ test.describe(`VM disk serial number ${ROUTE_VIRTUAL_MACHINES_DETAIL_TAG} ${T1_T
       await vmDetailPage.openVm(testNamespace, vmName);
       await tabs.openDisksTab(vmDetailPage);
 
+      test.skip(
+        !(await tabs.hasDiskSerialInput()),
+        'Disk serial UI not in cluster console plugin (needs CNV-103506 build)',
+      );
+
       const serial = 'TEST-SERIAL-01';
       const diskName = await tabs.addBlankDiskWithSerial(serial, '1');
       expect(diskName, 'Blank disk with serial should be added').toBeTruthy();

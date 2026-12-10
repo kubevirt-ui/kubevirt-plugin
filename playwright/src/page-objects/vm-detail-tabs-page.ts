@@ -285,6 +285,36 @@ export class VmDetailTabsPage extends BasePage {
       .first();
   }
 
+  /** True when Add disk → Advanced settings exposes Serial number (CNV-103506 plugin build). */
+  async hasDiskSerialInput(): Promise<boolean> {
+    await this.openAddDiskModal('blank');
+    const modal = this.addDiskModal();
+    const advanced = this.advancedSettingsToggle(modal);
+    if (await advanced.isVisible().catch(() => false)) {
+      if ((await advanced.getAttribute('aria-expanded').catch(() => null)) !== 'true') {
+        await this.robustClick(advanced);
+      }
+    }
+    const serialInput = modal
+      .locator('[data-test="disk-serial-input"]')
+      .or(modal.getByRole('textbox', { name: /^Serial number$/i }))
+      .first();
+    const present = await serialInput.isVisible().catch(() => false);
+    const cancel = modal
+      .locator('[data-test="cancel-button"]')
+      .or(modal.getByRole('button', { name: /^Cancel$/i }))
+      .first();
+    if (await cancel.isVisible().catch(() => false)) {
+      await cancel.click({ force: true }).catch(() => undefined);
+    } else {
+      await this.page.keyboard.press('Escape').catch(() => undefined);
+    }
+    await this.addDiskModalHeading()
+      .waitFor({ state: 'hidden', timeout: TestTimeouts.UI_ACTION_COMPLETE })
+      .catch(() => undefined);
+    return present;
+  }
+
   /**
    * Adds a blank disk with an explicit serial in Advanced settings.
    * Keeps the modal auto-generated disk name (DiskNameInput debounce desync if #name is overwritten).
@@ -352,26 +382,39 @@ export class VmDetailTabsPage extends BasePage {
           }
 
           if (size) {
-            const increment = modal.locator('button[aria-label="Increment"]').first();
-            const increments = Math.max(0, parseInt(size, 10) || 0);
-            for (let i = 0; i < increments; i++) {
-              if (!(await increment.isVisible().catch(() => false))) {
-                break;
-              }
-              await this.robustClick(increment);
+            // Default blank disk size is 30Gi — set the spinbutton directly (do not click Increment).
+            const sizeInput = modal
+              .getByRole('spinbutton')
+              .or(modal.locator('[aria-label="Input"]'))
+              .first();
+            if (await sizeInput.isVisible().catch(() => false)) {
+              await sizeInput.fill(String(size));
+              await sizeInput.blur().catch(() => undefined);
             }
           }
 
           const advanced = this.advancedSettingsToggle(modal);
-          const serialInput = modal.locator('[data-test="disk-serial-input"]');
+          const serialInput = modal
+            .locator('[data-test="disk-serial-input"]')
+            .or(modal.getByRole('textbox', { name: /^Serial number$/i }))
+            .first();
           if (!(await serialInput.isVisible().catch(() => false))) {
             if (!(await advanced.isVisible().catch(() => false))) {
               return false;
             }
-            await advanced.scrollIntoViewIfNeeded().catch(() => undefined);
-            await this.robustClick(advanced);
+            // Only expand — clicking again collapses and hides the serial field.
+            if ((await advanced.getAttribute('aria-expanded').catch(() => null)) !== 'true') {
+              await advanced.scrollIntoViewIfNeeded().catch(() => undefined);
+              await this.robustClick(advanced);
+            }
           }
-          await serialInput.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ACTION_COMPLETE });
+          if (!(await serialInput.isVisible().catch(() => false))) {
+            await serialInput.scrollIntoViewIfNeeded().catch(() => undefined);
+          }
+          // Do not waitFor/throw here — that aborts pollUntil. Retry until serial is actually present.
+          if (!(await serialInput.isVisible().catch(() => false))) {
+            return false;
+          }
           await serialInput.fill(serial);
 
           const save = this.diskModalSaveButton(modal);
@@ -404,12 +447,14 @@ export class VmDetailTabsPage extends BasePage {
             .catch(() => false));
         },
         {
-          message: 'Blank disk with serial should save and appear in storage table',
+          message:
+            'Blank disk with serial should save and appear in storage table (Serial number field missing under Advanced settings?)',
           timeout: TestTimeouts.LONG_OPERATION,
         },
       );
-    } catch {
-      return null;
+    } catch (error: unknown) {
+      const detail = error instanceof Error ? error.message : String(error);
+      throw new Error(`addBlankDiskWithSerial failed: ${detail}`);
     }
 
     return (await diskVisible(savedName)) ? savedName : null;
