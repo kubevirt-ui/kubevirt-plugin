@@ -34,9 +34,13 @@ const useK8sWatchData = <T>(resource: FleetWatchK8sResource | null): WatchK8sRes
     useFleet && !waitingForHubName ? requestWithNoLimit : null,
   ) as FleetWatchK8sResultWithError<T>;
 
+  const group = resource?.groupVersionKind?.group;
+  const kind = resource?.groupVersionKind?.kind ?? '';
+  const version = resource?.groupVersionKind?.version ?? '';
+
   const normalizedFleetData = useMemo(
-    () => enrichFleetData(fleetData, resource?.groupVersionKind),
-    [fleetData, resource?.groupVersionKind],
+    () => enrichFleetData(fleetData, { group, kind, version }),
+    [fleetData, group, kind, version],
   );
 
   const [k8sWatchData, k8sWatchLoaded, k8sWatchError] = useK8sWatchResource<T>(
