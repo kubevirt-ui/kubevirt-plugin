@@ -75,6 +75,7 @@ const SearchTextInput: FC<SearchTextInputProps> = ({
     displayText,
     filterDefinitions,
     inputRef,
+    menuRef,
     onChange,
     onCloseDropdown,
     onInputKeyDown,

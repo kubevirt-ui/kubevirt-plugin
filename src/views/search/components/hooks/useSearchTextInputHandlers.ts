@@ -1,4 +1,4 @@
-import { type FormEvent, type KeyboardEvent, type RefObject, useCallback, useRef } from 'react';
+import { type FormEvent, type KeyboardEvent, type RefObject, useCallback } from 'react';
 
 import { useClickOutside } from '@kubevirt-utils/hooks/useClickOutside/useClickOutside';
 import { type KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
@@ -12,6 +12,7 @@ type UseSearchTextInputHandlersArgs = {
   displayText: string;
   filterDefinitions: KubevirtFilter[];
   inputRef: RefObject<HTMLInputElement>;
+  menuRef: RefObject<HTMLDivElement>;
   onChange: (event: FormEvent<HTMLInputElement>, value: string) => void;
   onCloseDropdown: () => void;
   onInputKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void;
@@ -39,6 +40,7 @@ export const useSearchTextInputHandlers = ({
   displayText,
   filterDefinitions,
   inputRef,
+  menuRef,
   onChange,
   onCloseDropdown,
   onInputKeyDown,
@@ -52,8 +54,6 @@ export const useSearchTextInputHandlers = ({
   showAllExamples,
   toggleRef,
 }: UseSearchTextInputHandlersArgs): UseSearchTextInputHandlersResult => {
-  const menuRef = useRef<HTMLDivElement>(null);
-
   const { handleCursorChange } = useCursorTracking({
     displayText,
     inputRef,
