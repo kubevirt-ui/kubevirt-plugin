@@ -1,4 +1,4 @@
-import React, { FC, FormEvent, MouseEvent, useEffect, useState } from 'react';
+import React, { FC, FormEvent, MouseEvent, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
@@ -40,8 +40,13 @@ const ConfigurationSearch: FC<ConfigurationSearchProps> = ({
   const [value, setValue] = useState<string>('');
   const navigate = useNavigate();
   const location = useLocation();
+
+  const enabledSearchItems = useMemo(
+    () => searchItems.filter(({ element }) => !element.isDisabled),
+    [searchItems],
+  );
   const [autocompleteOptions, setAutocompleteOptions] =
-    useState<{ element: SearchItem; tab: string }[]>(searchItems);
+    useState<{ element: SearchItem; tab: string }[]>(enabledSearchItems);
 
   const [isAutocompleteOpen, setIsAutocompleteOpen] = useState<boolean>(false);
   useEventListener('click', () => setIsAutocompleteOpen(false));
@@ -53,9 +58,9 @@ const ConfigurationSearch: FC<ConfigurationSearchProps> = ({
   // Every click on item set and render as its pushing new url - this is for keeping the select item in search bar
   useEffect(() => {
     const hash = location?.hash;
-    const item = searchItems?.find(({ element }) => element?.id === hash.substring(1));
+    const item = enabledSearchItems?.find(({ element }) => element?.id === hash.substring(1));
     setValue(item?.element?.title || '');
-  }, [location.hash, searchItems]);
+  }, [location.hash, enabledSearchItems]);
 
   const onChange = (_e: FormEvent<HTMLInputElement>, newValue: string) => {
     setIsAutocompleteOpen(true);
@@ -63,12 +68,10 @@ const ConfigurationSearch: FC<ConfigurationSearchProps> = ({
     const isEmptyValue = isEmpty(newValue);
     const options =
       !isEmptyValue &&
-      searchItems.reduce(
+      enabledSearchItems.reduce(
         (acc, item) => {
           const title = item.element.title.toLowerCase();
           const match = newValue.toLowerCase();
-
-          if (item.element.isDisabled) return acc;
 
           if (title.startsWith(match)) {
             acc.startWith.push(item);
@@ -83,7 +86,7 @@ const ConfigurationSearch: FC<ConfigurationSearchProps> = ({
       );
     const autoCompleteOptions =
       options && [...options.startWith, ...options.includes].flat().slice(0, 9);
-    setAutocompleteOptions(isEmptyValue ? searchItems : autoCompleteOptions);
+    setAutocompleteOptions(isEmptyValue ? enabledSearchItems : autoCompleteOptions);
   };
 
   const onSelect = (e: MouseEvent<Element, globalThis.MouseEvent>, itemId: string) => {
@@ -93,8 +96,8 @@ const ConfigurationSearch: FC<ConfigurationSearchProps> = ({
   };
 
   useEffect(() => {
-    setAutocompleteOptions(searchItems);
-  }, [searchItems]);
+    setAutocompleteOptions(enabledSearchItems);
+  }, [enabledSearchItems]);
 
   return (
     <Popper
