@@ -10,7 +10,7 @@ import {
   CONSOLE_USER_SETTINGS_NAMESPACE,
 } from '@kubevirt-utils/hooks/useConsoleUserSettingsConfigMap/useConsoleUserSettingsConfigMap';
 import { hashUsernameForSettings } from '@kubevirt-utils/hooks/useConsoleUserSettingsConfigMap/utils';
-import { getName, getUID } from '@kubevirt-utils/resources/shared';
+import { getName, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import {
   k8sCreate,
