@@ -1,7 +1,7 @@
 import { type FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getDNS1123LabelError } from '@kubevirt-utils/utils/validation';
+import { getDNS1123SubdomainError } from '@kubevirt-utils/utils/dns1123SubdomainValidation';
 import PopoverContentWithLightspeedButton from '@lightspeed/components/PopoverContentWithLightspeedButton/PopoverContentWithLightspeedButton';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import { FormGroup, TextInput, ValidatedOptions } from '@patternfly/react-core';
@@ -11,7 +11,7 @@ import HelpTextIcon from '../../HelpTextIcon/HelpTextIcon';
 
 type SnapshotSuffixFormFieldProps = {
   isSuffixValid: boolean;
-  isSuffixValidDNS1123Label: boolean;
+  isSuffixValidDNS1123Subdomain: boolean;
   isSuffixValidLength: boolean;
   maxSuffixLength: number;
   setSnapshotSuffix: (suffix: string) => void;
@@ -20,7 +20,7 @@ type SnapshotSuffixFormFieldProps = {
 
 const SnapshotSuffixFormField: FC<SnapshotSuffixFormFieldProps> = ({
   isSuffixValid,
-  isSuffixValidDNS1123Label,
+  isSuffixValidDNS1123Subdomain,
   isSuffixValidLength,
   maxSuffixLength,
   setSnapshotSuffix,
@@ -66,9 +66,9 @@ const SnapshotSuffixFormField: FC<SnapshotSuffixFormFieldProps> = ({
           })}
         </FormGroupHelperText>
       )}
-      {snapshotSuffix && !isSuffixValidDNS1123Label && (
+      {snapshotSuffix && !isSuffixValidDNS1123Subdomain && (
         <FormGroupHelperText validated={ValidatedOptions.error}>
-          {getDNS1123LabelError(snapshotSuffix)?.(t)}
+          {getDNS1123SubdomainError(snapshotSuffix)?.(t)}
         </FormGroupHelperText>
       )}
     </FormGroup>

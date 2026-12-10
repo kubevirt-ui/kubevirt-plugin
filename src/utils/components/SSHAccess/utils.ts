@@ -15,9 +15,9 @@ import { getCloudInitCredentials } from '@kubevirt-utils/resources/vmi';
 import { getVMILabelForServiceSelector } from '@kubevirt-utils/resources/vmi/utils/services';
 import {
   ensurePath,
+  generateK8sServiceName,
   getRandomChars,
   isEmpty,
-  truncateToK8sName,
 } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate, kubevirtK8sDelete, kubevirtK8sUpdate } from '@multicluster/k8sRequests';
@@ -38,10 +38,11 @@ const buildSSHServiceFromVM = (
     apiVersion: ServiceModel.apiVersion,
     kind: ServiceModel.kind,
     metadata: {
-      name: truncateToK8sName(
-        `${vm?.metadata?.name}-${type.toLowerCase()}-ssh-service`,
-        getRandomChars(4),
-      ),
+      name: generateK8sServiceName({
+        name: `${getName(vm)}-${type.toLowerCase()}-ssh-service`,
+        prefix: 'ssh',
+        suffix: getRandomChars(4),
+      }),
       namespace: vm?.metadata?.namespace,
       ownerReferences: [buildOwnerReference(vm, { blockOwnerDeletion: false })],
     },
