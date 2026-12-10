@@ -8,6 +8,12 @@ import {
   CUSTOMIZE_VM_FAILED,
   CUSTOMIZE_VM_SUCCEEDED,
 } from '@kubevirt-utils/extensions/telemetry/utils/constants';
+import {
+  getTemplateTypeTelemetry,
+  logVMCreated,
+  logVMCreationFailed,
+  mapCreationMethodToTelemetry,
+} from '@kubevirt-utils/extensions/telemetry/vm-creation';
 import useIsIPv6SingleStackCluster from '@kubevirt-utils/hooks/useIPStackType/useIsIPv6SingleStackCluster';
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared';
@@ -21,6 +27,7 @@ import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
 import { getVMURL } from '@multicluster/urls';
 import { useSignals } from '@preact/signals-react/runtime';
 import useVMWizardStore from '@virtualmachines/creation-wizard/state/vm-wizard-store/useVMWizardStore';
+import { VMCreationMethod } from '@virtualmachines/creation-wizard/utils/constants';
 
 type UseCreateCustomizedVM = () => {
   createCustomizedVM: () => Promise<void>;
@@ -32,7 +39,12 @@ const useCreateCustomizedVM: UseCreateCustomizedVM = () => {
   useSignals();
   const navigate = useNavigate();
   const cluster = useClusterParam();
-  const { project: vmNamespaceTarget, vmName } = useVMWizardStore();
+  const {
+    creationMethod,
+    project: vmNamespaceTarget,
+    selectedTemplate,
+    vmName,
+  } = useVMWizardStore();
   const isIPv6SingleStack = useIsIPv6SingleStackCluster(cluster);
   const [isUDNManagedNamespace] = useNamespaceUDN(vmNamespaceTarget);
 
@@ -50,6 +62,11 @@ const useCreateCustomizedVM: UseCreateCustomizedVM = () => {
       return;
     }
 
+    const telemetryOptions =
+      creationMethod === VMCreationMethod.TEMPLATE && selectedTemplate
+        ? { templateType: getTemplateTypeTelemetry(selectedTemplate) }
+        : undefined;
+
     try {
       const vmToCreate = produce(storeVM, (draft) => {
         if (vmName && vmName !== getName(draft)) draft.metadata.name = vmName;
@@ -63,6 +80,7 @@ const useCreateCustomizedVM: UseCreateCustomizedVM = () => {
       });
 
       logITFlowEvent(CUSTOMIZE_VM_SUCCEEDED, createdVM);
+      logVMCreated(mapCreationMethodToTelemetry(creationMethod), telemetryOptions);
       clearCustomizeInstanceType();
 
       if (!isUDNManagedNamespace) {
@@ -78,6 +96,7 @@ const useCreateCustomizedVM: UseCreateCustomizedVM = () => {
       setError(err);
       kubevirtConsole.error('Error: ', getErrorMessage(err));
       logITFlowEvent(CUSTOMIZE_VM_FAILED, storeVM);
+      logVMCreationFailed(mapCreationMethodToTelemetry(creationMethod), err, telemetryOptions);
     } finally {
       setIsSubmitting(false);
     }
