@@ -196,13 +196,82 @@ export function ensureNonPrivUserExists(
   return changed;
 }
 
-/** Wait for OAuth server deployment after IDP/htpasswd changes. */
+interface AuthOperatorStatus {
+  available: boolean;
+  degraded: boolean;
+  progressing: boolean;
+}
+
+function readAuthenticationOperatorStatus(kubeconfig: string): AuthOperatorStatus | undefined {
+  try {
+    const raw = runOcArgv(
+      ['get', 'clusteroperator', 'authentication', '-o', 'json'],
+      kubeconfig,
+      30_000,
+    );
+    const co = JSON.parse(raw) as {
+      status?: { conditions?: Array<{ status?: string; type?: string }> };
+    };
+    const conditions = co.status?.conditions ?? [];
+    const statusOf = (type: string): string | undefined =>
+      conditions.find((c) => c.type === type)?.status;
+    return {
+      available: statusOf('Available') === 'True',
+      degraded: statusOf('Degraded') === 'True',
+      progressing: statusOf('Progressing') === 'True',
+    };
+  } catch {
+    return undefined;
+  }
+}
+
+/** Wait for OAuth server deployment and authentication operator after IDP/htpasswd changes. */
 export async function waitForOAuthRollout(
   kubeconfig: string,
   timeoutMs = 3 * MINUTE,
+  expectNewRollout = false,
 ): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  const pollMs = timeoutMs <= 20_000 ? 300 : 2_000;
   const timeoutSec = Math.max(30, Math.floor(timeoutMs / 1000));
   logger.info(`Waiting for OAuth rollout in ${OAUTH_AUTH_NS} (up to ${timeoutSec}s)...`);
+
+  // When OAuth/htpasswd was just patched, cluster-authentication-operator reconciles asynchronously;
+  // an immediate `oc rollout status` can return prematurely on the old Deployment generation.
+  let coSupported = false;
+  if (expectNewRollout) {
+    const startObserveWindow = Math.min(20_000, Math.floor(timeoutMs / 3));
+    const observeDeadline = Date.now() + startObserveWindow;
+    while (Date.now() < observeDeadline) {
+      const co = readAuthenticationOperatorStatus(kubeconfig);
+      if (!co) {
+        break;
+      }
+      coSupported = true;
+      if (co.progressing) {
+        break;
+      }
+      await sleep(pollMs);
+    }
+  } else {
+    coSupported = readAuthenticationOperatorStatus(kubeconfig) !== undefined;
+  }
+
+  if (coSupported) {
+    while (Date.now() < deadline) {
+      const co = readAuthenticationOperatorStatus(kubeconfig);
+      if (!co) {
+        break;
+      }
+      if (co.available && !co.progressing && !co.degraded) {
+        break;
+      }
+      await sleep(pollMs);
+    }
+  }
+
+  const remainingMs = Math.max(30_000, deadline - Date.now());
+  const remainingSec = Math.max(30, Math.floor(remainingMs / 1000));
   try {
     runOcArgv(
       [
@@ -211,10 +280,10 @@ export async function waitForOAuthRollout(
         'deployment/oauth-openshift',
         '-n',
         OAUTH_AUTH_NS,
-        `--timeout=${timeoutSec}s`,
+        `--timeout=${remainingSec}s`,
       ],
       kubeconfig,
-      timeoutMs + 15_000,
+      remainingMs + 15_000,
     );
     logger.success('OAuth deployment rollout complete');
     return;
@@ -222,7 +291,6 @@ export async function waitForOAuthRollout(
     // Some clusters use a different deployment name — poll Ready pods.
   }
 
-  const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {
       const raw = runOcArgv(
@@ -248,7 +316,7 @@ export async function waitForOAuthRollout(
     } catch {
       // keep polling
     }
-    await sleep(2_000);
+    await sleep(pollMs);
   }
   logger.warn('OAuth rollout did not complete in time — login may fail until pods stabilize');
 }
