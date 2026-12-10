@@ -1,4 +1,11 @@
-import React, { FC, FormEvent, MouseEvent, useCallback, useState } from 'react';
+import React, {
+  type FC,
+  type FormEvent,
+  type MouseEvent,
+  useCallback,
+  useMemo,
+  useState,
+} from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
@@ -17,8 +24,7 @@ import {
 } from '@patternfly/react-core';
 import { SearchIcon } from '@patternfly/react-icons';
 
-import { SearchItemWithTab } from '../../../views/virtualmachines/details/tabs/configuration/utils/search';
-
+import { type SearchItemWithTab } from '../../../views/virtualmachines/details/tabs/configuration/utils/search';
 import { getOptions } from './utils/configurationSearch';
 
 import './configuration-search.scss';
@@ -40,7 +46,12 @@ const ConfigurationSearch: FC<ConfigurationSearchProps> = ({
 
   const [value, setValue] = useState<string>('');
   const [isPopperVisible, setIsPopperVisible] = useState(false);
-  const [searchResultOptions, setSearchResultOptions] = useState(searchItems);
+
+  const enabledSearchItems = useMemo(
+    () => searchItems.filter(({ element }) => !element.isDisabled),
+    [searchItems],
+  );
+  const [searchResultOptions, setSearchResultOptions] = useState(enabledSearchItems);
 
   const onClear = useCallback(() => setValue(''), []);
 
@@ -48,10 +59,10 @@ const ConfigurationSearch: FC<ConfigurationSearchProps> = ({
     (_e: FormEvent<HTMLInputElement>, newValue: string) => {
       setIsPopperVisible(true);
       setValue(newValue);
-      const options = getOptions(searchItems, newValue);
+      const options = getOptions(enabledSearchItems, newValue);
       setSearchResultOptions(options);
     },
-    [searchItems],
+    [enabledSearchItems],
   );
 
   const onSelect = useCallback((e: MouseEvent<Element, globalThis.MouseEvent>, itemId: string) => {
@@ -64,6 +75,7 @@ const ConfigurationSearch: FC<ConfigurationSearchProps> = ({
 
   return (
     <Popper
+      isVisible={isPopperVisible}
       popper={
         <Menu isScrollable onMouseDown={preventBlur} onSelect={onSelect}>
           <MenuContent>
@@ -103,7 +115,6 @@ const ConfigurationSearch: FC<ConfigurationSearchProps> = ({
           value={value}
         />
       }
-      isVisible={isPopperVisible}
     />
   );
 };

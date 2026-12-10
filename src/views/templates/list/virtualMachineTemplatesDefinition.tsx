@@ -2,6 +2,7 @@ import React, { type ReactNode } from 'react';
 import { type TFunction } from 'i18next';
 
 import ArchitectureLabel from '@kubevirt-utils/components/ArchitectureLabel/ArchitectureLabel';
+import { getCPUMemoryTitle } from '@kubevirt-utils/components/CPUMemory/utils';
 import { getK8sRowId } from '@kubevirt-utils/components/KubevirtTable/utils';
 import { type ColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
 import { ACTIONS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
@@ -134,7 +135,7 @@ export const getTemplateColumns = (
     {
       additional: true,
       key: TEMPLATE_COLUMN_KEYS.cpu,
-      label: t('CPU | Memory'),
+      label: getCPUMemoryTitle(t),
       renderCell: (row) => <TemplateCPUMemoryCell row={row} />,
     },
     {

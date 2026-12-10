@@ -1,5 +1,5 @@
 import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { SearchItemWithTab } from '@virtualmachines/details/tabs/configuration/utils/search';
+import { type SearchItemWithTab } from '@virtualmachines/details/tabs/configuration/utils/search';
 
 const MAX_RESULTS_TO_DISPLAY = 9;
 
@@ -13,10 +13,7 @@ export const getOptions = (
   const lowerCaseQueryValue = query.toLowerCase();
 
   const filteredAndSortedItems = searchItems
-    .filter(
-      ({ element }) =>
-        !element?.isDisabled && element?.title?.toLowerCase().includes(lowerCaseQueryValue),
-    )
+    .filter(({ element }) => element?.title?.toLowerCase().includes(lowerCaseQueryValue))
     .sort((firstItem, secondItem) => {
       const firstItemStartsWith = firstItem.element.title
         .toLowerCase()

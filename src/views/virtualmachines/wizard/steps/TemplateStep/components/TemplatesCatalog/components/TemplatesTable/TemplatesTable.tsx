@@ -2,6 +2,7 @@ import React, { type FC, useMemo } from 'react';
 import { useWatch } from 'react-hook-form';
 
 import { type V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
+import { getCPUMemoryTitle } from '@kubevirt-utils/components/CPUMemory/utils';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getUID } from '@kubevirt-utils/resources/shared';
 import { getTemplateName, type Template } from '@kubevirt-utils/resources/template';
@@ -71,7 +72,7 @@ const TemplatesTable: FC<TemplatesTableProps> = ({
           </Th>
           <Th id="source">{t('Boot source')}</Th>
           <Th id="cpu-memory" width={20}>
-            {t('CPU | Memory')}
+            {getCPUMemoryTitle(t)}
           </Th>
         </Tr>
       </Thead>
