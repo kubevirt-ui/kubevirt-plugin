@@ -2,8 +2,6 @@ import { UserModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { CONSOLE_USER_SETTINGS } from '@kubevirt-utils/hooks/consoleUserSettings/useConsoleUserSettingLocalStorage/consts';
 import { k8sCreate, k8sGet, k8sPatch } from '@openshift-console/dynamic-plugin-sdk';
 
-import { isLegacyMigrationSettled } from '../legacyMigrationState';
-
 import {
   ensureLegacyKubevirtUserSettingsMigrated,
   resetLegacyKubevirtUserSettingsMigration,
@@ -204,7 +202,6 @@ describe('ensureLegacyKubevirtUserSettingsMigrated', () => {
 
       expect(mockedK8sCreate).not.toHaveBeenCalled();
       expect(mockedK8sPatch).not.toHaveBeenCalled();
-      expect(isLegacyMigrationSettled()).toBe(true);
     },
   );
 
@@ -215,16 +212,6 @@ describe('ensureLegacyKubevirtUserSettingsMigrated', () => {
 
     expect(mockedK8sCreate).toHaveBeenCalledTimes(1);
     expect(mockedK8sPatch).not.toHaveBeenCalled();
-  });
-
-  it('settles the migration state even when a write fails', async () => {
-    mockGets({ legacy: { columns: { vms: ['name'] } }, userSettings: httpError(404) });
-    mockedK8sCreate.mockRejectedValue(httpError(500));
-
-    expect(isLegacyMigrationSettled()).toBe(false);
-    await ensureLegacyKubevirtUserSettingsMigrated('openshift-cnv');
-
-    expect(isLegacyMigrationSettled()).toBe(true);
   });
 
   it('only imports whitelisted, valid legacy settings', async () => {

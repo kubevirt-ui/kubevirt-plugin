@@ -5,7 +5,6 @@ import { useUserPreference } from '@openshift-console/dynamic-plugin-sdk';
 import { useSignals } from '@preact/signals-react/runtime';
 import { useHubClusterName } from '@stolostron/multicluster-sdk';
 
-import { useLegacyMigrationSettled } from './legacyMigrationState';
 import { USER_SETTINGS_KEYS } from './utils/const';
 import { getUserPreferenceKey } from './utils/getUserPreferenceKey';
 import { type UserSettingsState } from './utils/userSettingsInitialState';
@@ -29,8 +28,7 @@ export type KubevirtUserSettingResult<T> = [
  * only managed spoke clusters use `kubevirt.ssh.<cluster>`.
  *
  * Legacy values are copied in one shot at plugin load (see `operatorNamespace`); this hook only
- * reads and updates via `useUserPreference`, and reports `loaded` only once that migration settled
- * (bounded by a fallback timeout) so consumers never act on defaults that are about to be filled in.
+ * reads and updates via `useUserPreference`.
  */
 const useKubevirtUserSettings = <K extends keyof UserSettingsState>(
   key: K,
@@ -42,7 +40,6 @@ const useKubevirtUserSettings = <K extends keyof UserSettingsState>(
   // The SDK types the error as `any`
   // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
   const [hubClusterName, hubClusterLoaded, hubClusterError] = useHubClusterName();
-  const legacyMigrationSettled = useLegacyMigrationSettled();
 
   // Without ACM, useHubClusterName never loads, so only wait for it on ACM pages. A failed lookup
   // must not keep the setting waiting forever.
@@ -62,7 +59,7 @@ const useKubevirtUserSettings = <K extends keyof UserSettingsState>(
   );
 
   const value = waitingForHubClusterName ? undefined : preference;
-  const loaded = preferenceLoaded && !waitingForHubClusterName && legacyMigrationSettled;
+  const loaded = preferenceLoaded && !waitingForHubClusterName;
 
   return [value, setPreference, loaded, undefined];
 };

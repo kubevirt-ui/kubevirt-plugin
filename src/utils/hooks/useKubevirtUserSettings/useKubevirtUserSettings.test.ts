@@ -7,10 +7,6 @@ import { k8sGet, useUserPreference } from '@openshift-console/dynamic-plugin-sdk
 import { useHubClusterName } from '@stolostron/multicluster-sdk';
 import { act, renderHook, waitFor } from '@testing-library/react';
 
-import {
-  LEGACY_MIGRATION_FALLBACK_TIMEOUT_MS,
-  markLegacyMigrationSettled,
-} from './legacyMigrationState';
 import useKubevirtUserSettings, { getUserPreferenceKey } from './useKubevirtUserSettings';
 import {
   resetLegacyKubevirtUserSettingsMigration,
@@ -108,8 +104,6 @@ const expectNoWrites = () => {
 beforeEach(() => {
   jest.clearAllMocks();
   resetLegacyKubevirtUserSettingsMigration();
-  // Not under test by default: the migration settled, so `loaded` only depends on the preference
-  markLegacyMigrationSettled();
   operatorNamespaceSignal.value = 'openshift-cnv';
   window.SERVER_FLAGS = {
     authDisabled: false,
@@ -484,95 +478,6 @@ describe('useKubevirtUserSettings without legacy migration', () => {
 
     expect(result.current[0]).toBeUndefined();
     expect(mockedK8sGet).not.toHaveBeenCalled();
-  });
-});
-
-describe('useKubevirtUserSettings legacy migration gate', () => {
-  beforeEach(() => {
-    // Un-settle the migration (the global beforeEach marks it settled)
-    resetLegacyKubevirtUserSettingsMigration();
-  });
-
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-
-  it('is not loaded until the legacy migration settled', async () => {
-    const { result } = renderHook(() => useKubevirtUserSettings('columns'));
-
-    await act(async () => {
-      await Promise.resolve();
-    });
-    expect(result.current[2]).toBe(false);
-
-    act(() => {
-      markLegacyMigrationSettled();
-    });
-
-    expect(result.current[2]).toBe(true);
-  });
-
-  it('becomes loaded once the running migration finishes, with the migrated value', async () => {
-    mockLegacyMigrationGets({
-      legacyData: { 'uid-alice': JSON.stringify({ columns: { vms: ['name'] } }) },
-    });
-    // The fake store is only filled by the (mocked) preference layer, mimic the ConfigMap watch
-    sdk.k8sCreate.mockImplementation(({ data }: { data: { data: Record<string, string> } }) => {
-      store['kubevirt.columns'] = JSON.parse(data.data['kubevirt.columns']);
-      return Promise.resolve(data);
-    });
-
-    const { result } = renderHook(() => useKubevirtUserSettings('columns'));
-    expect(result.current[2]).toBe(false);
-
-    startLegacyKubevirtUserSettingsMigration('openshift-cnv');
-
-    await waitFor(() => expect(result.current[2]).toBe(true));
-    expect(result.current[0]).toEqual({ vms: ['name'] });
-  });
-
-  it('becomes loaded when the migration fails', async () => {
-    mockedK8sGet.mockRejectedValue(Object.assign(new Error('forbidden'), { code: 403 }));
-    const { result } = renderHook(() => useKubevirtUserSettings('columns'));
-
-    startLegacyKubevirtUserSettingsMigration('openshift-cnv');
-
-    await waitFor(() => expect(result.current[2]).toBe(true));
-    expectNoWrites();
-  });
-
-  it('falls back to loaded after the timeout when the migration never starts', () => {
-    jest.useFakeTimers();
-    const { result } = renderHook(() => useKubevirtUserSettings('columns'));
-
-    expect(result.current[2]).toBe(false);
-
-    act(() => {
-      jest.advanceTimersByTime(LEGACY_MIGRATION_FALLBACK_TIMEOUT_MS - 1);
-    });
-    expect(result.current[2]).toBe(false);
-
-    act(() => {
-      jest.advanceTimersByTime(1);
-    });
-    expect(result.current[2]).toBe(true);
-    expect(jest.getTimerCount()).toBe(0);
-  });
-
-  it('disposes the fallback timer when the migration settles and on unmount', () => {
-    jest.useFakeTimers();
-    const { result: settledResult } = renderHook(() => useKubevirtUserSettings('columns'));
-    const { unmount } = renderHook(() => useKubevirtUserSettings('columns'));
-    expect(jest.getTimerCount()).toBe(2);
-
-    unmount();
-    expect(jest.getTimerCount()).toBe(1);
-
-    act(() => {
-      markLegacyMigrationSettled();
-    });
-    expect(settledResult.current[2]).toBe(true);
-    expect(jest.getTimerCount()).toBe(0);
   });
 });
 

@@ -17,8 +17,6 @@ import { getName, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { k8sGet, type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
-import { markLegacyMigrationSettled, resetLegacyMigrationState } from '../legacyMigrationState';
-
 import { USER_SETTINGS_KEYS } from './const';
 import { getUserPreferenceKey } from './getUserPreferenceKey';
 import { getLegacyUserSettings, type LegacyUserSettings } from './legacyUserSettings';
@@ -176,9 +174,9 @@ const runLegacyKubevirtUserSettingsMigration = async (operatorNamespace: string)
  * Not tied to `useUserPreference`.
  */
 export const startLegacyKubevirtUserSettingsMigration = (operatorNamespace: string): void => {
-  migrationPromise ??= runLegacyKubevirtUserSettingsMigration(operatorNamespace)
-    .catch(() => undefined)
-    .finally(markLegacyMigrationSettled);
+  migrationPromise ??= runLegacyKubevirtUserSettingsMigration(operatorNamespace).catch(
+    () => undefined,
+  );
 };
 
 export const awaitLegacyKubevirtUserSettingsMigration = (): Promise<void> =>
@@ -187,7 +185,6 @@ export const awaitLegacyKubevirtUserSettingsMigration = (): Promise<void> =>
 /** @internal Test helper */
 export const resetLegacyKubevirtUserSettingsMigration = (): void => {
   migrationPromise = undefined;
-  resetLegacyMigrationState();
 };
 
 /** @internal Tests only */
