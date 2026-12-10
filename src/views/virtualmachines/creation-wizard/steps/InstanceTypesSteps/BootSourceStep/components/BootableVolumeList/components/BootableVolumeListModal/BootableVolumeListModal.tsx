@@ -2,6 +2,7 @@ import React, { FC } from 'react';
 
 import { V1beta1VirtualMachinePreference } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
+import { useIsAdmin } from '@kubevirt-utils/hooks/useIsAdmin';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { UserSettingFavorites } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/types';
 import useBootableVolumes from '@kubevirt-utils/resources/bootableresources/hooks/useBootableVolumes';
@@ -14,6 +15,7 @@ import {
 } from '@virtualmachines/creation-wizard/utils/types';
 
 import BootableVolumeList from '../../BootableVolumeList';
+import { getEffectiveVolumeNamespace } from '../../utils/utils';
 
 type BootableVolumeListModalProps = {
   bootableVolumesData: UseBootableVolumesValues;
@@ -32,8 +34,11 @@ const BootableVolumeListModal: FC<BootableVolumeListModalProps> = ({
   preferencesData,
 }) => {
   const { t } = useKubevirtTranslation();
+  const isAdmin = useIsAdmin();
   const { selectedBootableVolume, volumeListNamespace } = useInstanceTypeVMStore();
-  const bootableVolumesData = useBootableVolumes(volumeListNamespace);
+  const bootableVolumesData = useBootableVolumes(
+    getEffectiveVolumeNamespace(volumeListNamespace, isAdmin),
+  );
 
   const onSave = () => {
     if (!selectedBootableVolume) {

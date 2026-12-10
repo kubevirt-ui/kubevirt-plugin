@@ -34,7 +34,6 @@ import { ARCHITECTURE_ID, getArchitecture } from '@kubevirt-utils/utils/architec
 import { getHumanizedSize } from '@kubevirt-utils/utils/units';
 import { Content, ContentVariants, Flex, FlexItem, Label } from '@patternfly/react-core';
 import { TableText, Tr, WrapModifier } from '@patternfly/react-table';
-import useInstanceTypeVMStore from '@virtualmachines/creation-wizard/state/instance-type-vm-store/useInstanceTypeVMStore';
 import { InstanceTypeVMStore } from '@virtualmachines/creation-wizard/state/instance-type-vm-store/utils/types';
 import {
   getTemplateOSIcon,
@@ -58,6 +57,7 @@ type BootableVolumeRowProps = {
     pvcSource: IoK8sApiCoreV1PersistentVolumeClaim;
     volumeSnapshotSource: VolumeSnapshotKind;
   };
+  volumeListNamespace: string;
 };
 
 const BootableVolumeRow: FC<BootableVolumeRowProps> = ({
@@ -72,9 +72,9 @@ const BootableVolumeRow: FC<BootableVolumeRowProps> = ({
     pvcSource,
     volumeSnapshotSource,
   },
+  volumeListNamespace,
 }) => {
   const { t } = useKubevirtTranslation();
-  const volumeListNamespace = useInstanceTypeVMStore((state) => state.volumeListNamespace);
   const bootVolumeName = getName(bootableVolume);
   const bootVolumeNamespace = getNamespace(bootableVolume);
   const sizeData = getHumanizedSize(getDiskSize(dvSource, pvcSource, volumeSnapshotSource)).string;

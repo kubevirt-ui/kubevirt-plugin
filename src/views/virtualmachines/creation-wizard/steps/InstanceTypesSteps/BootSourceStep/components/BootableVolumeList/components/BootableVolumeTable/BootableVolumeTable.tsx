@@ -32,6 +32,7 @@ type BootableVolumeTableProps = {
   selectedBootableVolumeState?: [BootableVolume, InstanceTypeVMStore['onSelectCreatedVolume']];
   sortedPaginatedData: BootableVolume[];
   userPreferencesMap: NamespacedResourceMap<V1beta1VirtualMachinePreference>;
+  volumeListNamespace: string;
 };
 
 const BootableVolumeTable: FC<BootableVolumeTableProps> = ({
@@ -43,6 +44,7 @@ const BootableVolumeTable: FC<BootableVolumeTableProps> = ({
   selectedBootableVolumeState,
   sortedPaginatedData,
   userPreferencesMap,
+  volumeListNamespace,
 }) => {
   const [volumeFavorites, updateFavorites] = favorites;
   const { dataImportCrons, dvSources, pvcSources, volumeSnapshotSources } = bootableVolumesData;
@@ -96,6 +98,7 @@ const BootableVolumeTable: FC<BootableVolumeTableProps> = ({
               activeColumnIDs={activeColumns?.map((col) => col?.id)}
               bootableVolume={bootSource}
               key={bootSourceName}
+              volumeListNamespace={volumeListNamespace}
             />
           );
         })}
