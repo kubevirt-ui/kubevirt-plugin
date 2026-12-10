@@ -1,20 +1,20 @@
 import {
-  V1beta1VirtualMachineClusterPreference,
-  V1beta1VirtualMachinePreference,
+  type V1beta1VirtualMachineClusterPreference,
+  type V1beta1VirtualMachinePreference,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import {
   DEFAULT_PREFERENCE_LABEL,
   PREFERENCE_DISPLAY_NAME_KEY,
 } from '@kubevirt-utils/constants/instancetypes-and-preferences';
 import { ALL_PROJECTS } from '@kubevirt-utils/hooks/constants';
-import { PaginationState } from '@kubevirt-utils/hooks/usePagination/utils/types';
+import { type PaginationState } from '@kubevirt-utils/hooks/usePagination/utils/types';
 import { getPreference } from '@kubevirt-utils/resources/bootableresources/helpers';
-import { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
+import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import {
   getAnnotation,
   getLabel,
-  NamespacedResourceMap,
-  ResourceMap,
+  type NamespacedResourceMap,
+  type ResourceMap,
 } from '@kubevirt-utils/resources/shared';
 import { LINUX, OS_NAME_TYPES } from '@kubevirt-utils/resources/template';
 import { OS_IMAGES_NS } from '@kubevirt-utils/utils/utils';
@@ -102,13 +102,17 @@ export const getOSFromDefaultPreference = (
   return defaultPreferenceDisplayName;
 };
 
-// For non-admin users with no explicit selection, always scope to the OS images
-// namespace — they cannot do cluster-wide watches. Respect any explicit selection.
+// Non-admin users cannot watch across namespaces, so an unset or all-projects selection
+// stays scoped to the OS images namespace. Admins use ALL_PROJECTS when no namespace is selected.
 export const getEffectiveVolumeNamespace = (
   volumeListNamespace: string,
   isAdmin: boolean,
 ): string => {
   const isNamespaceUnset = !volumeListNamespace || volumeListNamespace === ALL_PROJECTS;
 
-  return !isAdmin && isNamespaceUnset ? OS_IMAGES_NS : volumeListNamespace;
+  if (isNamespaceUnset) {
+    return isAdmin ? ALL_PROJECTS : OS_IMAGES_NS;
+  }
+
+  return volumeListNamespace;
 };
