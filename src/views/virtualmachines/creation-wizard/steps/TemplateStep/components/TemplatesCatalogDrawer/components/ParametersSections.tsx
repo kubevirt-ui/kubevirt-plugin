@@ -6,7 +6,10 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { Button, ButtonVariant, Form, Stack, StackItem } from '@patternfly/react-core';
 import useVMWizardStore from '@virtualmachines/creation-wizard/state/vm-wizard-store/useVMWizardStore';
 import { useDrawerContext } from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/hooks/useDrawerContext';
-import { changeTemplateParameterValue } from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/utils/utils';
+import {
+  changeTemplateParameterValue,
+  hasInvalidPasswordParameter,
+} from '@virtualmachines/creation-wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/utils/utils';
 
 import FieldGroup from './FieldGroup';
 
@@ -24,6 +27,7 @@ const ParametersSections: FC<ParametersSectionProps> = ({
   const { setLastProcessedTemplateKey, setSelectedTemplate, setTemplateProcessError } =
     useVMWizardStore();
   const [isEdit, setIsEdit] = useState<boolean>(showValidation);
+  const hasInvalidPassword = hasInvalidPasswordParameter(requiredParameters, t);
 
   useEffect(() => {
     if (showValidation) {
@@ -60,6 +64,7 @@ const ParametersSections: FC<ParametersSectionProps> = ({
         <StackItem>
           <Button
             data-test="edit-parameters-button"
+            isDisabled={isEdit && hasInvalidPassword}
             onClick={() => setIsEdit((prev) => !prev)}
             size="sm"
             variant={ButtonVariant.primary}

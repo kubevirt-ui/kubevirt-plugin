@@ -76,6 +76,51 @@ describe('useCreateVMFromTemplate', () => {
     expect(useVMWizardStore.getState().lastProcessedTemplateKey).toBe('');
   });
 
+  it('blocks a too-short required password, even when the parameter is generated', async () => {
+    useVMWizardStore
+      .getState()
+      .setSelectedTemplate(
+        buildTemplate([
+          { generate: 'expression', name: 'CLOUD_USER_PASSWORD', required: true, value: 'abc' },
+        ]),
+      );
+    const { result } = renderHook(() => useCreateVMFromTemplate());
+
+    let success: boolean;
+    await act(async () => {
+      success = await result.current.createVMFromTemplate();
+    });
+
+    expect(success).toBe(false);
+    expect(mockResolveVMFromTemplate).not.toHaveBeenCalled();
+    expect(useVMWizardStore.getState().templateProcessError).toContain(
+      'Minimum password length is',
+    );
+    expect(useVMWizardStore.getState().templatesDrawerIsOpen).toBe(true);
+    expect(useVMWizardStore.getState().lastProcessedTemplateKey).toBe('');
+  });
+
+  it('does not block a required generated password with an empty value', async () => {
+    useVMWizardStore
+      .getState()
+      .setSelectedTemplate(
+        buildTemplate([
+          { generate: 'expression', name: 'CLOUD_USER_PASSWORD', required: true, value: '' },
+        ]),
+      );
+    mockResolveVMFromTemplate.mockResolvedValue(buildVM() as never);
+    const { result } = renderHook(() => useCreateVMFromTemplate());
+
+    let success: boolean;
+    await act(async () => {
+      success = await result.current.createVMFromTemplate();
+    });
+
+    expect(success).toBe(true);
+    expect(mockResolveVMFromTemplate).toHaveBeenCalledTimes(1);
+    expect(useVMWizardStore.getState().templateProcessError).toBeNull();
+  });
+
   it('sets templateProcessError, reopens the drawer and returns false when processing fails', async () => {
     useVMWizardStore
       .getState()

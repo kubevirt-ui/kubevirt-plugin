@@ -1289,6 +1289,7 @@
   "MigrationPolicy values": "MigrationPolicy の値",
   "Migrations": "移行",
   "Migrations table": "移行テーブル",
+  "Minimum password length is {{ minLength }} characters": "Minimum password length is {{ minLength }} characters",
   "Missing field": "Missing field",
   "Missing fields in {{kind}} labels": "{{kind}} ラベルに未入力のフィールドがあります",
   "Missing fields in Node fields": "ノードフィールドにフィールドがありません",
