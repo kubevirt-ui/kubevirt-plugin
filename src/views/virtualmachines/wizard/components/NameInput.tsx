@@ -4,6 +4,7 @@ import { Controller, useWatch } from 'react-hook-form';
 import FormGroupHelperText from '@kubevirt-utils/components/FormGroupHelperText/FormGroupHelperText';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { useNameValidation } from '@kubevirt-utils/hooks/useNameValidation';
+import { patchCustomizeWizardVMSignal } from '@kubevirt-utils/signals/customizeWizardVMSignal';
 import {
   getVMNameError,
   getVMNameErrorLenient,
@@ -32,6 +33,7 @@ const NameInput: FC = () => {
     (newName: string) => {
       setValue(CREATE_VM_FORM_FIELDS_UI_STATE.SHOULD_CHECK_VM_NAME_PROPERLY, false);
       setValue(CREATE_VM_FORM_FIELDS_VM_DATA.NAME, newName);
+      patchCustomizeWizardVMSignal([{ data: newName, path: 'metadata.name' }]);
     },
     [setValue],
   );
