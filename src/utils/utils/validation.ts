@@ -10,12 +10,13 @@ const dns1123LabelErrMsg = (t: TFunction) =>
   );
 
 // DNS1123LabelMaxLength is a label's max length in DNS (RFC 1123)
-const DNS1123LabelMaxLength = 63;
+export const DNS1123LabelMaxLength = 63;
 
-const maxNameLengthErrorMsg = (t: TFunction) =>
-  t('Maximum name length is {{ maxNameLength }} characters', {
-    maxNameLength: DNS1123LabelMaxLength,
-  });
+export const getMaxNameLengthErrorMsg = (t: TFunction, maxNameLength: number): string =>
+  t('Maximum name length is {{ maxNameLength }} characters', { maxNameLength });
+
+const maxNameLengthErrorMsg = (t: TFunction): string =>
+  getMaxNameLengthErrorMsg(t, DNS1123LabelMaxLength);
 
 // IsDNS1123Label tests for a string that conforms to the definition of a label in
 // DNS (RFC 1123).
