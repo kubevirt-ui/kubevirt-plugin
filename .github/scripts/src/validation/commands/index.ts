@@ -92,7 +92,15 @@ export const main = async (): Promise<void> => {
     });
   };
   const recheckJira = async (): Promise<void> => {
-    await executeJiraValidation({ baseBranch, config, headSha, prNumber, prTitle });
+    await executeJiraValidation({
+      baseBranch,
+      config,
+      headSha,
+      prAuthor,
+      prNumber,
+      prTitle,
+      triggerJiraAutofix: true,
+    });
   };
   const skipJiraCheck = async (): Promise<void> => {
     await applySkipJiraCheck(approvalCtx);
