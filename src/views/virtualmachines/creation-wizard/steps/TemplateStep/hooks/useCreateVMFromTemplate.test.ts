@@ -108,7 +108,7 @@ describe('useCreateVMFromTemplate', () => {
           { generate: 'expression', name: 'CLOUD_USER_PASSWORD', required: true, value: '' },
         ]),
       );
-    mockResolveVMFromTemplate.mockResolvedValue(buildVM() as never);
+    mockResolveVMFromTemplate.mockResolvedValue({ additionalObjects: [], vm: buildVM() } as never);
     const { result } = renderHook(() => useCreateVMFromTemplate());
 
     let success: boolean;
