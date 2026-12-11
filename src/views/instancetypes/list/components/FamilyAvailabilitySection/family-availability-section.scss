@@ -8,4 +8,13 @@
   &__content {
     width: 100%;
   }
+
+  &__cluster-row {
+    flex-wrap: wrap;
+  }
+
+  &__cluster-select {
+    max-width: 16rem;
+    min-width: 12rem;
+  }
 }

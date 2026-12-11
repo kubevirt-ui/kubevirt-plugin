@@ -7,10 +7,16 @@ import { Selector } from '@openshift-console/dynamic-plugin-sdk';
 type UseClusterInstanceTypes = (
   fieldSelector?: string,
   selector?: Selector,
+  clusterOverride?: string,
 ) => [instanceTypes: V1beta1VirtualMachineClusterInstancetype[], loaded: boolean, loadError: Error];
 
-const useClusterInstanceTypes: UseClusterInstanceTypes = (fieldSelector, selector) => {
-  const cluster = useClusterParam();
+const useClusterInstanceTypes: UseClusterInstanceTypes = (
+  fieldSelector,
+  selector,
+  clusterOverride,
+) => {
+  const clusterParam = useClusterParam();
+  const cluster = clusterOverride ?? clusterParam;
   const [instanceTypes, loaded, loadError] = useK8sWatchData<
     V1beta1VirtualMachineClusterInstancetype[]
   >({
