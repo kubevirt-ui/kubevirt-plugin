@@ -3,10 +3,14 @@ import { useCallback, useMemo } from 'react';
 import { type ActionDropdownItemType } from '@kubevirt-utils/components/ActionsDropdown/constants';
 import CreateProjectModal from '@kubevirt-utils/components/CreateProjectModal/CreateProjectModal';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
+import { ensureAndRefreshAllowedNamespace } from '@kubevirt-utils/hooks/useAllowedNamespaces/allowedNamespacesFetchSignal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { ProjectRequestModel } from '@kubevirt-utils/models';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { useActiveNamespace } from '@openshift-console/dynamic-plugin-sdk';
+import { isDNS1123Label } from '@kubevirt-utils/utils/validation';
+import { getCluster } from '@multicluster/helpers/selectors';
+import { type K8sResourceCommon, useActiveNamespace } from '@openshift-console/dynamic-plugin-sdk';
+import { getVmCreateFleetAccessReview } from '@virtualmachines/list/utils/utils';
 
 const useClusterActions = (cluster?: string): ActionDropdownItemType[] => {
   const { t } = useKubevirtTranslation();
@@ -15,9 +19,18 @@ const useClusterActions = (cluster?: string): ActionDropdownItemType[] => {
 
   const onProjectCreated = useCallback(
     (namespace: K8sResourceCommon): void => {
-      setActiveNamespace(getName(namespace));
+      const projectName = getName(namespace);
+      if (!projectName || !isDNS1123Label(projectName)) {
+        return;
+      }
+
+      ensureAndRefreshAllowedNamespace(
+        getVmCreateFleetAccessReview(getCluster(namespace) ?? cluster),
+        projectName,
+      );
+      setActiveNamespace(projectName);
     },
-    [setActiveNamespace],
+    [cluster, setActiveNamespace],
   );
 
   const openCreateProjectModal = useCallback(
