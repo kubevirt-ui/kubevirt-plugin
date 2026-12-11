@@ -6,12 +6,13 @@ import {
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import {
+  generateBulkSnapshotName,
   generateSnapshot,
   generateSnapshotSuffix,
 } from '@kubevirt-utils/components/SnapshotModal/utils/utils';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared';
-import { addRandomSuffix } from '@kubevirt-utils/utils/utils';
+import { getRandomChars } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
 import { FormGroup, List, ListItem, Stack, StackItem, TextArea } from '@patternfly/react-core';
@@ -37,13 +38,8 @@ const BulkSnapshotModal: FC<BulkSnapshotModalProps> = ({ isOpen, onClose, vms })
   const { t } = useKubevirtTranslation();
 
   const [snapshotSuffix, setSnapshotSuffix] = useState<string>(() => generateSnapshotSuffix());
-  const {
-    isSuffixValid,
-    isSuffixValidDNS1123Label,
-    isSuffixValidLength,
-    maxSuffixLength,
-    maxVMNameLength,
-  } = useSuffixValidation(vms, snapshotSuffix);
+  const { isSuffixValid, isSuffixValidDNS1123Subdomain, isSuffixValidLength, maxSuffixLength } =
+    useSuffixValidation(vms, snapshotSuffix);
 
   const [description, setDescription] = useState<string>(undefined);
   const [deadline, setDeadline] = useState<string>(undefined);
@@ -56,8 +52,11 @@ const BulkSnapshotModal: FC<BulkSnapshotModalProps> = ({ isOpen, onClose, vms })
   const onSubmit = (): Promise<V1beta1VirtualMachineSnapshot[]> => {
     return Promise.all(
       vms.map((vm) => {
-        const shortenVMName = getName(vm).substring(0, maxVMNameLength);
-        const snapshotName = `${addRandomSuffix(shortenVMName)}-${snapshotSuffix}`;
+        const snapshotName = generateBulkSnapshotName(
+          getName(vm),
+          snapshotSuffix,
+          getRandomChars(),
+        );
         const snapshot = generateSnapshot(vm, snapshotName, description, deadline, deadlineUnit);
 
         return kubevirtK8sCreate<V1beta1VirtualMachineSnapshot>({
@@ -80,7 +79,7 @@ const BulkSnapshotModal: FC<BulkSnapshotModalProps> = ({ isOpen, onClose, vms })
     >
       <SnapshotSuffixFormField
         isSuffixValid={isSuffixValid}
-        isSuffixValidDNS1123Label={isSuffixValidDNS1123Label}
+        isSuffixValidDNS1123Subdomain={isSuffixValidDNS1123Subdomain}
         isSuffixValidLength={isSuffixValidLength}
         maxSuffixLength={maxSuffixLength}
         setSnapshotSuffix={setSnapshotSuffix}
