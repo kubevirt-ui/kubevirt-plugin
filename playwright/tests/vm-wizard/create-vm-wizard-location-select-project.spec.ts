@@ -89,10 +89,9 @@ test.describe(
         await vmWizardNavigationPage.selectLocationProject(existingProject);
 
         const locationProject = await vmWizardNavigationPage.getLocationProject();
-        expect(
-          locationProject,
-          'Location should show the selected project name',
-        ).toContain(existingProject);
+        expect(locationProject, 'Location should show the selected project name').toContain(
+          existingProject,
+        );
       });
     });
 
@@ -123,13 +122,26 @@ test.describe(
       });
 
       await test.step('Location → Project: create missing project and verify it is selected', async () => {
-        await createProjectFromLocationProjectDropdown(page, vmWizardNavigationPage, newProjectName);
+        await createProjectFromLocationProjectDropdown(
+          page,
+          vmWizardNavigationPage,
+          newProjectName,
+        );
 
         const locationProject = await vmWizardNavigationPage.getLocationProject();
         expect(
           locationProject,
           'Location should show the new project name after create-from-dropdown',
         ).toContain(newProjectName);
+
+        const projectToggle = page
+          .locator('.vm-creation-wizard')
+          .getByTestId('namespace-dropdown-menu-toggle')
+          .first();
+        await projectToggle.click();
+        await expect(
+          page.getByRole('menuitem', { name: newProjectName, exact: true }),
+        ).toBeVisible();
       });
 
       await test.step('Verify the new project exists in the cluster', async () => {
@@ -187,9 +199,7 @@ test.describe(
         const filter = page.getByTestId('dropdown-text-filter');
         await filter.clear();
         await filter.fill(userProject);
-        await expect(
-          page.getByRole('menuitem', { name: userProject, exact: true }),
-        ).toBeVisible();
+        await expect(page.getByRole('menuitem', { name: userProject, exact: true })).toBeVisible();
       });
     });
 
@@ -213,7 +223,10 @@ test.describe(
       await test.step('Create control is enabled', async () => {
         const createButton = page.getByTestId('item-create').first();
         await createButton.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
-        await expect(createButton, 'Create should be enabled in all-namespaces scope').toBeEnabled();
+        await expect(
+          createButton,
+          'Create should be enabled in all-namespaces scope',
+        ).toBeEnabled();
       });
 
       await test.step('Create opens the VM wizard', async () => {
@@ -260,9 +273,7 @@ test.describe(
 
       await test.step('Open wizard; project is not forced to default', async () => {
         await vmWizardNavigationPage.openWizardFromCreateDropdown();
-        expect(await vmWizardNavigationPage.verifyWizardVisible(), 'Wizard should open').toBe(
-          true,
-        );
+        expect(await vmWizardNavigationPage.verifyWizardVisible(), 'Wizard should open').toBe(true);
         expect(
           await vmWizardNavigationPage.verifyLocationSectionVisible(),
           'Location section should be visible',

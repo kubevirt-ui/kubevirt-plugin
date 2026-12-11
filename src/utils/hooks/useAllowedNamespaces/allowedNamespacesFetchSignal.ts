@@ -1,8 +1,30 @@
-import { signal } from '@preact/signals-react';
+import { isDNS1123Label } from '@kubevirt-utils/utils/validation';
 import { type FleetAccessReviewResourceAttributes } from '@stolostron/multicluster-sdk';
 
-import { type AllowedNamespacesFetchEntry, type UseFetchAllowedNamespacesResult } from './types';
-import { getAllowedNamespacesRequestKey, requestAllowedNamespaces } from './utils';
+import {
+  startAllowedNamespacesFetch,
+  withPendingAllowedNamespaces,
+} from './allowedNamespacesFetchRequest';
+import {
+  addPendingAllowedNamespace,
+  decrementConsumerCount,
+  getAllowedNamespacesCacheEntry,
+  getCacheKey,
+  getConsumerCount,
+  hasAllowedNamespacesCacheEntry,
+  incrementConsumerCount,
+  nextFetchGeneration,
+  removeAllowedNamespacesCacheEntry,
+  setAllowedNamespacesCacheEntry,
+} from './allowedNamespacesFetchState';
+import { type UseFetchAllowedNamespacesResult } from './types';
+
+export {
+  allowedNamespacesFetchCache,
+  getAllowedNamespacesCacheEntry,
+  hasAllowedNamespacesCacheEntry,
+  resetAllowedNamespacesFetchCache,
+} from './allowedNamespacesFetchState';
 
 export const allowedNamespacesFetchNotLoaded: UseFetchAllowedNamespacesResult = {
   data: undefined,
@@ -10,74 +32,57 @@ export const allowedNamespacesFetchNotLoaded: UseFetchAllowedNamespacesResult = 
   loaded: false,
 };
 
-type FetchCacheEntry = AllowedNamespacesFetchEntry & { loading: boolean };
-
-export const allowedNamespacesFetchCache = signal<ReadonlyMap<string, FetchCacheEntry>>(new Map());
-
-const consumerCountByKey = new Map<string, number>();
-
-const toFetchError = (reason: unknown): Error =>
-  reason instanceof Error ? reason : new Error(String(reason));
-
-const getCacheKey = (accessReview: FleetAccessReviewResourceAttributes): string =>
-  getAllowedNamespacesRequestKey(accessReview);
-
-export const hasAllowedNamespacesCacheEntry = (
-  accessReview: FleetAccessReviewResourceAttributes,
-): boolean => allowedNamespacesFetchCache.value.has(getCacheKey(accessReview));
-
-export const getAllowedNamespacesCacheEntry = (
-  accessReview: FleetAccessReviewResourceAttributes,
-): FetchCacheEntry | undefined => allowedNamespacesFetchCache.value.get(getCacheKey(accessReview));
-
-const setAllowedNamespacesCacheEntry = (
-  accessReview: FleetAccessReviewResourceAttributes,
-  entry: FetchCacheEntry,
-): void => {
-  allowedNamespacesFetchCache.value = new Map(allowedNamespacesFetchCache.value).set(
-    getCacheKey(accessReview),
-    entry,
-  );
-};
-
-const removeAllowedNamespacesCacheEntry = (
-  accessReview: FleetAccessReviewResourceAttributes,
-): void => {
-  const key = getCacheKey(accessReview);
-  const next = new Map(allowedNamespacesFetchCache.value);
-  next.delete(key);
-  allowedNamespacesFetchCache.value = next;
-};
-
 export const loadAllowedNamespaces = (accessReview: FleetAccessReviewResourceAttributes): void => {
   if (hasAllowedNamespacesCacheEntry(accessReview)) {
     return;
   }
 
-  setAllowedNamespacesCacheEntry(accessReview, {
-    data: undefined,
-    error: null,
-    loading: true,
-  });
+  startAllowedNamespacesFetch(accessReview, false);
+};
 
-  void requestAllowedNamespaces(accessReview)
-    .then((data) => {
-      setAllowedNamespacesCacheEntry(accessReview, { data, error: null, loading: false });
-    })
-    .catch((reason) => {
-      setAllowedNamespacesCacheEntry(accessReview, {
-        data: undefined,
-        error: toFetchError(reason),
-        loading: false,
-      });
-    });
+export const ensureAllowedNamespace = (
+  accessReview: FleetAccessReviewResourceAttributes,
+  namespaceName: string,
+): void => {
+  if (!isDNS1123Label(namespaceName)) {
+    return;
+  }
+
+  addPendingAllowedNamespace(getCacheKey(accessReview), namespaceName);
+
+  const entry = getAllowedNamespacesCacheEntry(accessReview);
+  if (!entry?.data) {
+    return;
+  }
+
+  setAllowedNamespacesCacheEntry(accessReview, {
+    ...entry,
+    data: withPendingAllowedNamespaces(accessReview, entry.data.allowedNamespaces),
+  });
+};
+
+export const refreshAllowedNamespacesFetch = (
+  accessReview: FleetAccessReviewResourceAttributes,
+): void => {
+  if (getConsumerCount(getCacheKey(accessReview)) <= 0) {
+    return;
+  }
+
+  startAllowedNamespacesFetch(accessReview, true);
+};
+
+export const ensureAndRefreshAllowedNamespace = (
+  accessReview: FleetAccessReviewResourceAttributes,
+  namespaceName: string,
+): void => {
+  ensureAllowedNamespace(accessReview, namespaceName);
+  refreshAllowedNamespacesFetch(accessReview);
 };
 
 export const retainAllowedNamespacesFetch = (
   accessReview: FleetAccessReviewResourceAttributes,
 ): void => {
-  const key = getCacheKey(accessReview);
-  consumerCountByKey.set(key, (consumerCountByKey.get(key) ?? 0) + 1);
+  incrementConsumerCount(getCacheKey(accessReview));
   loadAllowedNamespaces(accessReview);
 };
 
@@ -85,15 +90,14 @@ export const releaseAllowedNamespacesFetch = (
   accessReview: FleetAccessReviewResourceAttributes,
 ): void => {
   const key = getCacheKey(accessReview);
-  const nextCount = (consumerCountByKey.get(key) ?? 0) - 1;
-
-  if (nextCount <= 0) {
-    consumerCountByKey.delete(key);
-    removeAllowedNamespacesCacheEntry(accessReview);
+  if (decrementConsumerCount(key) > 0) {
     return;
   }
 
-  consumerCountByKey.set(key, nextCount);
+  // Invalidate in-flight requests so a released consumer cannot complete after
+  // a new consumer retains the same cache key.
+  nextFetchGeneration(key);
+  removeAllowedNamespacesCacheEntry(accessReview);
 };
 
 export const getAllowedNamespacesFetchResult = (
@@ -104,14 +108,21 @@ export const getAllowedNamespacesFetchResult = (
   }
 
   const entry = getAllowedNamespacesCacheEntry(accessReview);
-  if (!entry || entry.loading) {
+  if (!entry?.data) {
+    if (entry?.error) {
+      return {
+        data: undefined,
+        error: entry.error,
+        loaded: true,
+      };
+    }
+
     return allowedNamespacesFetchNotLoaded;
   }
 
-  return { data: entry.data, error: entry.error, loaded: true };
-};
-
-export const resetAllowedNamespacesFetchCache = (): void => {
-  consumerCountByKey.clear();
-  allowedNamespacesFetchCache.value = new Map();
+  return {
+    data: withPendingAllowedNamespaces(accessReview, entry.data.allowedNamespaces),
+    error: entry.error,
+    loaded: true,
+  };
 };
