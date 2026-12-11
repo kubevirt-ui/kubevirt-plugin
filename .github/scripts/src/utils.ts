@@ -46,6 +46,16 @@ export const resolveLabelWriteToken = (): string => {
   return requireEnv('GITHUB_TOKEN');
 };
 
+/**
+ * Optional installation token for a second GitHub App that submits APPROVE
+ * reviews after OWNERS `/lgtm` / `/approve`. Must not be the same App that
+ * opens `/clone` backport PRs (kubevirt-plugin-bot cannot approve its own PRs).
+ */
+export const resolveApprovalReviewToken = (): string | undefined => {
+  const token = process.env.APPROVAL_BOT_TOKEN;
+  return token ? token : undefined;
+};
+
 /** Extract a safe error message without leaking headers or response bodies. */
 export const safeErrorMessage = (err: unknown): string => {
   if (err instanceof Error) {

@@ -1,7 +1,7 @@
 import { upsertComment } from '../github-comments';
 import { createOctokit } from '../github-repo';
 import { JiraClient } from '../jira-client';
-import { requireEnv, safeErrorMessage } from '../utils';
+import { requireEnv, resolveLabelWriteToken, safeErrorMessage } from '../utils';
 
 import { failStep } from '../shared/output';
 import type { CherryPickResult, GitHubConfig } from '../types/index';
@@ -15,10 +15,11 @@ import { setupRepositoryForCherryPick } from './git-helpers';
 
 /** Parse /clone command, clone Jira tickets, cherry-pick, and open a new PR. */
 export const runClone = async (): Promise<void> => {
+  const botToken = resolveLabelWriteToken();
   const ghConfig: GitHubConfig = {
     owner: requireEnv('REPO_OWNER'),
     repo: requireEnv('REPO_NAME'),
-    token: requireEnv('GITHUB_TOKEN'),
+    token: botToken,
   };
 
   const prNumber = parseInt(requireEnv('PR_NUMBER'), 10);
@@ -80,7 +81,7 @@ export const runClone = async (): Promise<void> => {
       owner: ghConfig.owner,
       repo: ghConfig.repo,
       targetBranch,
-      token: ghConfig.token,
+      token: botToken,
     });
 
     result = performCherryPick(targetBranch, commitSha, cherryPickBranch, clonedTickets);

@@ -10,4 +10,5 @@ describe('executeClone', () => {
     assert.doesNotMatch(source, /setupRepositoryForCherryPick/);
     assert.match(source, /await runClone\(\)/);
   });
+
 });

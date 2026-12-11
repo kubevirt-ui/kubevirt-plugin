@@ -71,6 +71,7 @@ const baseCtx = (
   author: string,
   prAuthor = 'pr-author',
 ): ApprovalContext => ({
+  approvalReviewOctokit: octokit,
   author,
   baseBranch: 'main',
   commentId: 123,

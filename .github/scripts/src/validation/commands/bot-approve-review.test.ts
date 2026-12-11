@@ -35,8 +35,10 @@ const fakeOctokit = (calls: Call[], reviews: unknown[] = []): Octokit =>
 
 describe('ensureBotApprovingReview', () => {
   it('submits APPROVE when no approving review exists', async () => {
-    const calls: Call[] = [];
-    const result = await ensureBotApprovingReview(fakeOctokit(calls), {
+    const reviewCalls: Call[] = [];
+    const commentCalls: Call[] = [];
+    const reviewOctokit = fakeOctokit(reviewCalls);
+    const result = await ensureBotApprovingReview(fakeOctokit(commentCalls), reviewOctokit, {
       author: 'alice',
       command: '/lgtm',
       headSha: 'deadbeef',
@@ -46,40 +48,34 @@ describe('ensureBotApprovingReview', () => {
     });
 
     assert.equal(result, 'approved');
-    const review = calls.find((c) => c.method === 'createReview');
+    const review = reviewCalls.find((c) => c.method === 'createReview');
     assert.equal((review?.args as { event: string }).event, 'APPROVE');
     assert.match((review?.args as { body: string }).body, /@alice via `\/lgtm`/);
   });
 
   it('skips createReview when an approving review already exists', async () => {
-    const calls: Call[] = [];
-    const result = await ensureBotApprovingReview(
-      fakeOctokit(calls, [{ state: 'APPROVED', user: { login: 'bob' } }]),
-      {
-        author: 'alice',
-        command: '/approve',
-        headSha: 'deadbeef',
-        owner: 'kubevirt-ui',
-        prNumber: 42,
-        repo: 'kubevirt-plugin',
-      },
-    );
+    const reviewCalls: Call[] = [];
+    const reviewOctokit = fakeOctokit(reviewCalls, [{ state: 'APPROVED', user: { login: 'bob' } }]);
+    const result = await ensureBotApprovingReview(fakeOctokit([]), reviewOctokit, {
+      author: 'alice',
+      command: '/approve',
+      headSha: 'deadbeef',
+      owner: 'kubevirt-ui',
+      prNumber: 42,
+      repo: 'kubevirt-plugin',
+    });
 
     assert.equal(result, 'already-approved');
     assert.equal(
-      calls.some((c) => c.method === 'createReview'),
+      reviewCalls.some((c) => c.method === 'createReview'),
       false,
     );
   });
 
   it('soft-fails with a warning comment when createReview throws', async () => {
-    const calls: Call[] = [];
-    const octokit = {
-      issues: {
-        createComment: async (args: unknown) => {
-          calls.push({ args, method: 'createComment' });
-        },
-      },
+    const commentCalls: Call[] = [];
+    const commentOctokit = fakeOctokit(commentCalls);
+    const reviewOctokit = {
       paginate: {
         iterator: async function* () {
           yield { data: [] };
@@ -87,13 +83,13 @@ describe('ensureBotApprovingReview', () => {
       },
       pulls: {
         createReview: async () => {
-          throw new Error('Reviewers must have write access');
+          throw new Error('Review Can not approve your own pull request');
         },
         listReviews: async () => ({ data: [] }),
       },
     } as unknown as Octokit;
 
-    const result = await ensureBotApprovingReview(octokit, {
+    const result = await ensureBotApprovingReview(commentOctokit, reviewOctokit, {
       author: 'alice',
       command: '/lgtm',
       headSha: 'deadbeef',
@@ -104,7 +100,7 @@ describe('ensureBotApprovingReview', () => {
 
     assert.equal(result, 'failed');
     assert.equal(
-      calls.some((c) => c.method === 'createComment'),
+      commentCalls.some((c) => c.method === 'createComment'),
       true,
     );
   });

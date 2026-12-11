@@ -4,7 +4,12 @@ import { deleteCommentByMarker, findCommentByMarker, upsertComment } from '../..
 import { createOctokit, createStatusOctokit } from '../../github-repo';
 import type { GitHubConfig } from '../../types/index';
 import { COMMAND_FAILURE_SUMMARY_MARKER, VALIDATION_COMMENT_MARKER } from '../../types/index';
-import { requireEnv, resolveLabelWriteToken, safeErrorMessage } from '../../utils';
+import {
+  requireEnv,
+  resolveApprovalReviewToken,
+  resolveLabelWriteToken,
+  safeErrorMessage,
+} from '../../utils';
 import { AI_CONFIG_EVENT_ACTIONS } from '../ai-config-validation/constants';
 import { executeJiraValidation } from '../jira-validation/execute';
 import { HandledValidationError } from '../pr-path-validation/errors';
@@ -50,13 +55,28 @@ export const main = async (): Promise<void> => {
   const commentId = parseInt(requireEnv('COMMENT_ID'), 10);
   const prAuthor = requireEnv('PR_AUTHOR');
 
+  const labelOctokit = createOctokit(config);
+  const approvalReviewToken = resolveApprovalReviewToken();
+  const approvalReviewOctokit = approvalReviewToken
+    ? createOctokit({ owner: config.owner, repo: config.repo, token: approvalReviewToken })
+    : labelOctokit;
+
+  if (!approvalReviewToken) {
+    console.warn(
+      'APPROVAL_BOT_TOKEN not set -- GitHub APPROVE reviews after /lgtm or /approve use ' +
+        'kubevirt-plugin-bot and will fail on PRs opened by that bot (e.g. /clone backports). ' +
+        'Configure APPROVAL_BOT_APP_ID and APPROVAL_BOT_PRIVATE_KEY.',
+    );
+  }
+
   const approvalCtx: ApprovalContext = {
     author,
+    approvalReviewOctokit,
     baseBranch,
     commentId,
     contentsOctokit: createStatusOctokit(config),
     headSha: headSha ?? '',
-    octokit: createOctokit(config),
+    octokit: labelOctokit,
     owner: config.owner,
     prAuthor,
     prNumber,

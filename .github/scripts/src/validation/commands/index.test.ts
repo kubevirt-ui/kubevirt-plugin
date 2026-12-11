@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Octokit } from '@octokit/rest';
-import {
-  COMMAND_FAILURE_SUMMARY_MARKER,
-  VALIDATION_COMMENT_MARKER,
-} from '../../types/index';
+import { COMMAND_FAILURE_SUMMARY_MARKER, VALIDATION_COMMENT_MARKER } from '../../types/index';
 import { handleCommandOutcomes } from './index';
 import { HandledValidationError } from '../pr-path-validation/errors';
 
@@ -68,9 +65,7 @@ describe('handleCommandOutcomes', () => {
     const { octokit } = createMockOctokit([summary], { deleteThrows: true });
 
     // Must resolve despite the delete throwing -- successful commands aren't failed by cleanup.
-    await assert.doesNotReject(
-      handleCommandOutcomes(octokit, 'o', 'r', 1, [{ command: 'lgtm' }]),
-    );
+    await assert.doesNotReject(handleCommandOutcomes(octokit, 'o', 'r', 1, [{ command: 'lgtm' }]));
   });
 
   it('posts the failure summary and throws HandledValidationError when all failures are handled', async () => {
@@ -108,9 +103,7 @@ describe('handleCommandOutcomes', () => {
       (err: unknown) => err instanceof Error && !(err instanceof HandledValidationError),
     );
 
-    const posts = calls.filter(
-      (c) => c.method === 'createComment' || c.method === 'updateComment',
-    );
+    const posts = calls.filter((c) => c.method === 'createComment' || c.method === 'updateComment');
     assert.strictEqual(posts.length, 0, 'no summary comment on unhandled failure');
   });
 });

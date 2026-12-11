@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { afterEach, describe, it } from 'node:test';
 
-import { requireEnv, resolveLabelWriteToken } from './utils';
+import { requireEnv, resolveApprovalReviewToken, resolveLabelWriteToken } from './utils';
 
 describe('requireEnv', () => {
   const KEY = 'REQUIRE_ENV_TEST_VAR';
@@ -31,6 +31,30 @@ describe('requireEnv', () => {
   it('throws when set to an empty string', () => {
     process.env[KEY] = '';
     assert.throws(() => requireEnv(KEY), /Missing required environment variable/);
+  });
+});
+
+describe('resolveApprovalReviewToken', () => {
+  const original = process.env.APPROVAL_BOT_TOKEN;
+
+  afterEach(() => {
+    if (original === undefined) {
+      delete process.env.APPROVAL_BOT_TOKEN;
+    } else {
+      process.env.APPROVAL_BOT_TOKEN = original;
+    }
+  });
+
+  it('returns the token when APPROVAL_BOT_TOKEN is set', () => {
+    process.env.APPROVAL_BOT_TOKEN = 'approval-app-token';
+    assert.equal(resolveApprovalReviewToken(), 'approval-app-token');
+  });
+
+  it('returns undefined when APPROVAL_BOT_TOKEN is unset or empty', () => {
+    delete process.env.APPROVAL_BOT_TOKEN;
+    assert.equal(resolveApprovalReviewToken(), undefined);
+    process.env.APPROVAL_BOT_TOKEN = '';
+    assert.equal(resolveApprovalReviewToken(), undefined);
   });
 });
 
