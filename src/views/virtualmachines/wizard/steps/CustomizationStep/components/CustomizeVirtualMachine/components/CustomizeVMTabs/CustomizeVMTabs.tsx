@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 
 import ConfigurationSearch from '@kubevirt-utils/components/ConfigurationSearch/ConfigurationSearch';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
+import { COLON, HASH } from '@kubevirt-utils/constants/constants';
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { PageSection, Tab, Tabs, TabTitleText } from '@patternfly/react-core';
@@ -47,20 +48,18 @@ const CustomizeVMTabs: FC = () => {
     appliedHashRef.current = hash;
   }, [location, searchItems, tabs]);
 
-  // Strip the hash after the selected tab has committed so it cannot reselect later.
-  // Waits until activeTabKey matches so #tab:elementId can highlight on first paint.
+  // Strip the hash only when the elementId in #tab:elementId is not present
+  // This is for navigation to the tab without highlighting a section
   useEffect(() => {
-    if (!location.hash || appliedHashRef.current !== location.hash) {
-      return;
-    }
+    const { hash, pathname, search } = location;
+    const activeTabHash = `${HASH}${activeTabKey}`;
+    const isActiveTabHashWithoutElementId =
+      hash === activeTabHash || hash === `${activeTabHash}${COLON}`;
 
-    const targetTab = getActiveTabFromLocation(location, searchItems, tabs);
-    if (!targetTab || targetTab !== activeTabKey) {
-      return;
+    if (isActiveTabHashWithoutElementId) {
+      navigate(`${pathname}${search}`, { replace: true });
     }
-
-    navigate(`${location.pathname}${location.search}`, { replace: true });
-  }, [activeTabKey, location, navigate, searchItems, tabs]);
+  }, [activeTabKey, location, navigate]);
 
   const onTabClick = (tabName: string): void => {
     setActiveTabKey(tabName);

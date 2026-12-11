@@ -148,6 +148,7 @@ test.describe(
       vmListPage,
       vmWizardNavigationPage,
       vmWizardComputePage,
+      page,
       apiClient,
       utils,
     }) => {
@@ -204,6 +205,7 @@ test.describe(
 
         const storageSelected = await vmWizardComputePage.isCustomizationTabSelected('Storage');
         expect(storageSelected, 'Storage tab should be selected').toBe(true);
+        await expect(page).toHaveURL(/\/vm-wizard(?:\?[^#]*)?$/);
 
         const diskAlertVisible =
           await vmWizardComputePage.isVirtioRecommendationAlertVisible('disk');
@@ -225,6 +227,7 @@ test.describe(
 
         const networkSelected = await vmWizardComputePage.isCustomizationTabSelected('Network');
         expect(networkSelected, 'Network tab should be selected').toBe(true);
+        await expect(page).toHaveURL(/\/vm-wizard(?:\?[^#]*)?$/);
 
         const networkAlertVisible =
           await vmWizardComputePage.isVirtioRecommendationAlertVisible('network');
