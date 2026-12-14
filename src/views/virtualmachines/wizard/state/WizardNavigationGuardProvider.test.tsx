@@ -12,6 +12,7 @@ import { act, renderHook } from '@testing-library/react';
 import ExitWizardModal from '../components/ExitWizardModal';
 import PendingBootableVolumeUploadsModal from '../components/PendingBootableVolumeUploadsModal/PendingBootableVolumeUploadsModal';
 import { useVMWizardForm } from '../form/VMWizardFormProvider';
+import useWizardExitURL from '../hooks/useWizardExitURL';
 import { useWizardNavigationGuard } from './useWizardNavigationGuard';
 import WizardNavigationGuardProvider from './WizardNavigationGuardProvider';
 
@@ -36,12 +37,28 @@ jest.mock('../hooks/useWizardBeforeUnload', () => ({
   default: jest.fn(),
 }));
 
+jest.mock('../hooks/useWizardExitURL', () => ({
+  __esModule: true,
+  default: jest.fn(),
+}));
+
+jest.mock('../hooks/utils/navigateExitFromWizard', () => ({
+  navigateExitFromWizard: jest.fn((navigate, destination: string) =>
+    navigate(destination, { replace: true }),
+  ),
+  navigateReplaceExitFromWizard: jest.fn((navigate, destination: string) =>
+    navigate(destination, { replace: true }),
+  ),
+}));
+
 const mockUseModal = useModal as jest.Mock;
 const mockUseVMWizardForm = useVMWizardForm as jest.Mock;
 const mockUseNavigate = useNavigate as jest.Mock;
 const mockUseWatch = useWatch as jest.Mock;
+const mockUseWizardExitURL = useWizardExitURL as jest.Mock;
 
 const OFF_WIZARD_PATH = '/k8s/ns/ns/virtualmachines';
+const VM_LIST_EXIT_URL = '/k8s/ns/test-ns/kubevirt.io~v1~VirtualMachine';
 
 type GuardMocks = {
   createModal: jest.Mock;
@@ -64,6 +81,7 @@ const installMocks = ({
 
   mockUseVMWizardForm.mockReturnValue({ control: {}, formState: { isDirty }, getValues, setValue });
   mockUseWatch.mockImplementation(() => currentPendingUploadKeys);
+  mockUseWizardExitURL.mockReturnValue(VM_LIST_EXIT_URL);
   mockUseModal.mockReturnValue({ createModal });
   mockUseNavigate.mockReturnValue(navigate);
 
@@ -156,7 +174,7 @@ describe('WizardNavigationGuardProvider', () => {
   });
 
   it('should leave on browser Back without confirmation when the form is clean', () => {
-    const { createModal } = installMocks({ isDirty: false });
+    const { createModal, navigate } = installMocks({ isDirty: false });
     const goSpy = jest.spyOn(window.history, 'go');
 
     renderGuard();
@@ -166,7 +184,8 @@ describe('WizardNavigationGuardProvider', () => {
     });
 
     expect(createModal).not.toHaveBeenCalled();
-    expect(goSpy).toHaveBeenCalledWith(-1);
+    expect(navigate).toHaveBeenCalledWith(VM_LIST_EXIT_URL, { replace: true });
+    expect(goSpy).not.toHaveBeenCalledWith(-1);
 
     goSpy.mockRestore();
   });
@@ -183,6 +202,32 @@ describe('WizardNavigationGuardProvider', () => {
 
     expect(createModal).toHaveBeenCalledTimes(1);
     expect(goSpy).not.toHaveBeenCalled();
+
+    goSpy.mockRestore();
+  });
+
+  it('should navigate to the VM list URL when confirming browser Back exit', () => {
+    const { createModal, navigate } = installMocks({ isDirty: true });
+    const goSpy = jest.spyOn(window.history, 'go');
+
+    renderGuard();
+
+    act(() => {
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+
+    const exitModal = createModal.mock.calls[0][0]({
+      appendTo: () => document.body,
+      isOpen: true,
+      onClose: jest.fn(),
+    });
+
+    act(() => {
+      exitModal.props.onExit();
+    });
+
+    expect(navigate).toHaveBeenCalledWith(VM_LIST_EXIT_URL, { replace: true });
+    expect(goSpy).not.toHaveBeenCalledWith(-2);
 
     goSpy.mockRestore();
   });

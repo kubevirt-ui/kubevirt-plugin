@@ -12,6 +12,7 @@ import useIsACMPage from '@multicluster/useIsACMPage';
 
 import { type FilterSyncPrevState } from './types/types';
 import {
+  areToolbarFiltersSyncedWithPathScope,
   getListClusterProjectQueryFilterValues,
   navigateToWidenedVmListPath,
   syncFleetToolbarFromQuery,
@@ -37,9 +38,10 @@ const useFilterSync = (onSetFilters: OnSetFilters): void => {
   const cluster = useClusterParam();
   const isACMPage = useIsACMPage();
 
+  const initialQuery = getListClusterProjectQueryFilterValues(searchParams, namespace);
   const prevFilterSyncRef = useRef<FilterSyncPrevState>({
     cluster,
-    clusterProjectQueryKey: undefined,
+    clusterProjectQueryKey: initialQuery.clusterProjectQueryKey,
     namespace,
   });
   const pathChangedAutomaticallyRef = useRef(false);
@@ -61,10 +63,20 @@ const useFilterSync = (onSetFilters: OnSetFilters): void => {
     }
 
     if (pathChanged) {
-      onSetFilters({
-        [CLUSTER_LIST_FILTER_TYPE]: cluster ? [cluster] : clusterFilterValues,
-        [PROJECT_LIST_FILTER_TYPE]: namespace ? [namespace] : projectFilterValues,
-      });
+      if (
+        !areToolbarFiltersSyncedWithPathScope(
+          searchParams,
+          namespace,
+          cluster,
+          clusterFilterValues,
+          projectFilterValues,
+        )
+      ) {
+        onSetFilters({
+          [CLUSTER_LIST_FILTER_TYPE]: cluster ? [cluster] : clusterFilterValues,
+          [PROJECT_LIST_FILTER_TYPE]: namespace ? [namespace] : projectFilterValues,
+        });
+      }
       return;
     }
 
@@ -81,7 +93,18 @@ const useFilterSync = (onSetFilters: OnSetFilters): void => {
       return;
     }
 
-    if (!cluster && !pathChanged && clusterProjectQueryKeyChanged) {
+    if (
+      !cluster &&
+      !pathChanged &&
+      clusterProjectQueryKeyChanged &&
+      !areToolbarFiltersSyncedWithPathScope(
+        searchParams,
+        namespace,
+        cluster,
+        clusterFilterValues,
+        projectFilterValues,
+      )
+    ) {
       syncFleetToolbarFromQuery({ namespace, onSetFilters, searchParams });
     }
   }, [searchParams, namespace, cluster, isACMPage, navigate, onSetFilters]);

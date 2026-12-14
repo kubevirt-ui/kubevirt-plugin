@@ -54,12 +54,17 @@ type NavigateToVMWizardParams = {
   navigate: NavigateFunction;
 };
 
+export const getWizardNavigationReturnTo = (): string =>
+  `${window.location.pathname}${window.location.search}`;
+
 export const navigateToVMWizard = ({
   cluster,
   namespace,
   navigate,
 }: NavigateToVMWizardParams): void => {
-  navigate(getVMWizardURL(!isEmpty(cluster)), { state: { cluster, namespace } });
+  navigate(getVMWizardURL(!isEmpty(cluster)), {
+    state: { cluster, namespace, returnTo: getWizardNavigationReturnTo() },
+  });
 };
 
 export const getConsoleStandaloneURL = (

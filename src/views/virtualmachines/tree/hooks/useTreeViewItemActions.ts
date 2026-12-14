@@ -7,6 +7,7 @@ import { type TreeViewDataItem, type TreeViewProps } from '@patternfly/react-cor
 import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
 
 import { CLUSTER_SELECTOR_PREFIX } from '../utils/constants';
+import { navigateTreeItemHref } from '../utils/navigateTreeItemHref';
 import {
   getAllRightClickableTreeViewItems,
   getAllTreeViewFolderItems,
@@ -92,7 +93,7 @@ const useTreeViewItemActions: UseTreeViewItemActions = (treeData) => {
   const addListeners = useCallback(
     (_event: MouseEvent, item: TreeViewDataItem) => {
       if (item.id.startsWith(CLUSTER_SELECTOR_PREFIX) && (item as TreeViewDataItemWithHref).href)
-        navigate((item as TreeViewDataItemWithHref).href);
+        navigateTreeItemHref(navigate, (item as TreeViewDataItemWithHref).href);
 
       // wait for children elements to show
       setTimeout(() => {

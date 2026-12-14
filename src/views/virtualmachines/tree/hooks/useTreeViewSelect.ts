@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 import { logTreeViewAction } from '@kubevirt-utils/extensions/telemetry/multicluster';
 import { TELEMETRY_TREE_VIEW_ACTION } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
 
+import { navigateTreeItemHref } from '../utils/navigateTreeItemHref';
 import type { TreeViewDataItemWithHref } from '../utils/utils';
 
 const useTreeViewSelect = (): [
@@ -22,7 +23,9 @@ const useTreeViewSelect = (): [
         treeViewItem.href ? TELEMETRY_TREE_VIEW_ACTION.NAVIGATE : TELEMETRY_TREE_VIEW_ACTION.FILTER,
       );
 
-      if (treeViewItem.href) navigate(treeViewItem.href);
+      if (treeViewItem.href) {
+        navigateTreeItemHref(navigate, treeViewItem.href);
+      }
     },
     [navigate],
   );

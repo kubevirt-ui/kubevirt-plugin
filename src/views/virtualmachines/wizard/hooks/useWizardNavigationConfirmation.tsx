@@ -18,7 +18,7 @@ import {
 type WizardNavigationConfirmation = {
   confirmWizardCompletion: (onComplete: () => void) => void;
   hasActiveBootableVolumeUploads: boolean;
-  openWizardExitConfirmation: (onContinueCreating: () => void, onExit: () => void) => void;
+  openWizardExitConfirmation: (onContinueCreating: () => void, onExit: () => void) => boolean;
 };
 
 const useWizardNavigationConfirmation = (): WizardNavigationConfirmation => {
@@ -76,10 +76,14 @@ const useWizardNavigationConfirmation = (): WizardNavigationConfirmation => {
   );
 
   const openWizardExitConfirmation = useCallback(
-    (onContinueCreating: () => void, onExit: () => void): void => {
+    (onContinueCreating: () => void, onExit: () => void): boolean => {
+      if (!createModal) {
+        return false;
+      }
+
       const { activeKeys, trackedKeys } = getWizardBootableVolumeUploadKeys(getValues);
 
-      createModal?.(({ isOpen, onClose }) => {
+      createModal(({ isOpen, onClose }) => {
         const continueCreating = (): void => {
           onClose();
           onContinueCreating();
@@ -110,6 +114,8 @@ const useWizardNavigationConfirmation = (): WizardNavigationConfirmation => {
           />
         );
       });
+
+      return true;
     },
     [createModal, getValues, setValue],
   );

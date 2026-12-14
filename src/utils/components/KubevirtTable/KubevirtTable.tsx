@@ -1,7 +1,8 @@
-import { type ReactElement, useMemo } from 'react';
+import { type ReactElement, useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { useDataViewTableSort } from '@kubevirt-utils/hooks/useDataViewTableSort/useDataViewTableSort';
+import { areSearchParamsEqual } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/hooks/searchParamsEqual';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 
 import StateHandler from '../StateHandler/StateHandler';
@@ -42,6 +43,19 @@ const KubevirtTable = <TData, TCallbacks = undefined>(
   } = props;
 
   const [searchParams, setSearchParams] = useSearchParams();
+  const setSortSearchParams = useCallback(
+    (params: URLSearchParams) => {
+      window.setTimeout(() => {
+        const currentParams = new URLSearchParams(window.location.search);
+        if (areSearchParamsEqual(currentParams, params)) {
+          return;
+        }
+
+        setSearchParams(params, { replace: true });
+      }, 0);
+    },
+    [setSearchParams],
+  );
 
   const isSelectable = props.selectable === true;
   const onSelect = isSelectable ? props.onSelect : undefined;
@@ -68,7 +82,7 @@ const KubevirtTable = <TData, TCallbacks = undefined>(
     initialSortDirection,
     callbacks,
     persistSortInUrl ? searchParams : undefined,
-    persistSortInUrl ? setSearchParams : undefined,
+    persistSortInUrl ? setSortSearchParams : undefined,
   );
 
   const paginatedData = useMemo(() => {

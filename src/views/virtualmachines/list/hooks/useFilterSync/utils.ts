@@ -26,6 +26,33 @@ export const hasMismatch = (targetValue: string | undefined, filterValues: strin
   !!targetValue &&
   (isEmpty(filterValues) || filterValues.length > 1 || !filterValues.includes(targetValue));
 
+const sortedFilterKey = (values: string[]): string =>
+  [...values].sort((left, right) => left.localeCompare(right)).join('\0');
+
+const queryFilterValuesMatch = (
+  searchParams: URLSearchParams,
+  key: string,
+  expected: string[],
+): boolean =>
+  sortedFilterKey(searchParams.getAll(key).filter(Boolean)) === sortedFilterKey(expected);
+
+/** True when the URL query already matches the path's project and cluster filters. */
+export const areToolbarFiltersSyncedWithPathScope = (
+  searchParams: URLSearchParams,
+  namespace: string | undefined,
+  cluster: string | undefined,
+  clusterFilterValues: string[],
+  projectFilterValues: string[],
+): boolean => {
+  const expectedProject = namespace ? [namespace] : projectFilterValues;
+  const expectedCluster = cluster ? [cluster] : clusterFilterValues;
+
+  return (
+    queryFilterValuesMatch(searchParams, PROJECT_LIST_FILTER_TYPE, expectedProject) &&
+    queryFilterValuesMatch(searchParams, CLUSTER_LIST_FILTER_TYPE, expectedCluster)
+  );
+};
+
 export const widenUrlPathForToolbarFilters = (
   pathScope: PathScope,
   clusterFilterValues: string[],
