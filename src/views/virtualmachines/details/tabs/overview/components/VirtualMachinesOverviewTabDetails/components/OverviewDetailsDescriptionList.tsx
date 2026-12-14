@@ -107,15 +107,15 @@ const OverviewDetailsDescriptionList: FC<OverviewDetailsDescriptionListProps> = 
         }
         descriptionHeader={getCPUMemoryTitle(t)}
       />
-      <DescriptionItem
-        descriptionData={guestAgentData?.timezone?.split(',')[0] ?? NO_DATA_DASH}
-        descriptionHeader={t('Time zone')}
-      />
       {getInstanceTypeMatcher(vm) ? (
         <InstanceTypeDescription vm={vm} />
       ) : (
         <TemplateDescription vm={vm} />
       )}
+      <DescriptionItem
+        descriptionData={guestAgentData?.timezone?.split(',')[0] ?? NO_DATA_DASH}
+        descriptionHeader={t('Time zone')}
+      />
       <DescriptionItem
         data-test="virtual-machine-overview-details-host"
         descriptionData={hostname}

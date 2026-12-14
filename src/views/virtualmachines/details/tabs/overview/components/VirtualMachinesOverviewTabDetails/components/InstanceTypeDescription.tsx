@@ -1,14 +1,16 @@
 import type { FC } from 'react';
 
-import { ControllerRevisionModelGroupVersionKind } from '@kubevirt-ui-ext/kubevirt-api/console';
+import {
+  modelToGroupVersionKind,
+  VirtualMachineInstancetypeModel,
+  VirtualMachinePreferenceModel,
+} from '@kubevirt-ui-ext/kubevirt-api/console';
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import {
-  getInstanceTypeRevisionName,
-  getPreferenceRevisionName,
-} from '@kubevirt-utils/resources/instancetype/selectors';
+import { getInstanceTypeModelFromMatcher } from '@kubevirt-utils/resources/instancetype/helper';
+import { getPreferenceModelFromMatcher } from '@kubevirt-utils/resources/preference/helper';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getInstanceTypeMatcher, getPreferenceMatcher } from '@kubevirt-utils/resources/vm';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
@@ -25,22 +27,27 @@ const InstanceTypeDescription: FC<InstanceTypeDescriptionProps> = ({ vm }) => {
 
   const itMatcher = getInstanceTypeMatcher(vm);
   const preferenceMatcher = getPreferenceMatcher(vm);
+  const instanceTypeModel = getInstanceTypeModelFromMatcher(itMatcher);
+  const preferenceModel = getPreferenceModelFromMatcher(preferenceMatcher);
+  const cluster = getCluster(vm);
+  const namespace = getNamespace(vm);
 
   return (
     <>
       <DescriptionItem
         bodyContent={t(
-          'A ControllerRevision resource is cloned from the InstanceType when creating the VirtualMachine',
+          'An InstanceType defines a VirtualMachine’s compute resources, such as vCPU count and memory.',
         )}
         data-test="virtual-machine-overview-details-instance-type"
         descriptionData={
           itMatcher ? (
             <MulticlusterResourceLink
-              cluster={getCluster(vm)}
-              displayName={itMatcher.name}
-              groupVersionKind={ControllerRevisionModelGroupVersionKind}
-              name={getInstanceTypeRevisionName(vm)}
-              namespace={getNamespace(vm)}
+              cluster={cluster}
+              groupVersionKind={modelToGroupVersionKind(instanceTypeModel)}
+              name={itMatcher.name}
+              namespace={
+                instanceTypeModel === VirtualMachineInstancetypeModel ? namespace : undefined
+              }
             />
           ) : (
             None
@@ -51,16 +58,15 @@ const InstanceTypeDescription: FC<InstanceTypeDescriptionProps> = ({ vm }) => {
       />
       <DescriptionItem
         bodyContent={t(
-          'A ControllerRevision resource is cloned from the Preference when creating the VirtualMachine',
+          'A Preference provides default VirtualMachine settings, such as device models and firmware options, for a guest operating system or workload.',
         )}
         descriptionData={
           preferenceMatcher ? (
             <MulticlusterResourceLink
-              cluster={getCluster(vm)}
-              displayName={preferenceMatcher.name}
-              groupVersionKind={ControllerRevisionModelGroupVersionKind}
-              name={getPreferenceRevisionName(vm)}
-              namespace={getNamespace(vm)}
+              cluster={cluster}
+              groupVersionKind={modelToGroupVersionKind(preferenceModel)}
+              name={preferenceMatcher.name}
+              namespace={preferenceModel === VirtualMachinePreferenceModel ? namespace : undefined}
             />
           ) : (
             None
