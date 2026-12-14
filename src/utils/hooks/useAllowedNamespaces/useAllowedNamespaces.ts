@@ -38,10 +38,20 @@ const useAllowedNamespaces = (
 
   const namespacesError = namespacesWatchError ?? (useAllowedNamespacesApi ? error : null);
 
-  if (!useAllowedNamespacesApi || error) {
+  if (!useAllowedNamespacesApi) {
     return { namespaces, namespacesError, namespacesLoaded };
   }
-  const allowedNamespaces = new Set(data?.allowedNamespaces ?? []);
+
+  // API is enabled: never fail open to the unfiltered watch list.
+  if (error || !loaded || !data) {
+    return {
+      namespaces: error ? [] : undefined,
+      namespacesError,
+      namespacesLoaded: Boolean(error),
+    };
+  }
+
+  const allowedNamespaces = new Set(data.allowedNamespaces ?? []);
 
   return {
     namespaces: (namespaces ?? []).filter((namespace) => allowedNamespaces.has(getName(namespace))),
