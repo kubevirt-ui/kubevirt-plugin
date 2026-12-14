@@ -83,6 +83,7 @@ export class VirtualMachineDetailConfigurationCdromComponent extends BaseCompone
     }
 
     if (diskName) {
+      await this._tabModal.getByRole('button', { name: 'Advanced settings' }).click();
       await this._nameInput.waitFor({
         state: 'visible',
         timeout: TestTimeouts.INSTANCE_TYPE_VERIFICATION,

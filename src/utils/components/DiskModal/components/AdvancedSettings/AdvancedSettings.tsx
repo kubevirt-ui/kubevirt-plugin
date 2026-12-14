@@ -17,6 +17,7 @@ import DiskNameInput from '../DiskNameInput/DiskNameInput';
 import ApplyStorageProfileSettings from '../StorageProfileSettings/ApplyStorageProfileSettings';
 import { LUN_RESERVATION_FIELD, SHARABLE_FIELD } from '../utils/constants';
 import { getDiskSharable, getLunReservation } from '../utils/selectors';
+import AdvancedSettingsToggleContent from './AdvancedSettingsToggleContent';
 import SerialNumberInput from './SerialNumberInput';
 
 type AdvancedSettingsProps = {
@@ -49,11 +50,13 @@ const AdvancedSettings: FC<AdvancedSettingsProps> = ({
   const { featureEnabled } = useFeatures(FEATURE_HCO_PERSISTENT_RESERVATION);
 
   const hasSerialError = Boolean(errors?.disk?.serial);
+  const hasNameError = Boolean(errors?.disk?.name);
+  const hasError = hasSerialError || hasNameError;
   const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
-    if (hasSerialError) setIsExpanded(true);
-  }, [hasSerialError]);
+    if (hasError) setIsExpanded(true);
+  }, [hasError]);
 
   const isLunType = diskType === diskTypes.lun;
   return (
@@ -61,7 +64,7 @@ const AdvancedSettings: FC<AdvancedSettingsProps> = ({
       isExpanded={isExpanded}
       isIndented
       onToggle={(_event, expanded) => setIsExpanded(expanded)}
-      toggleText={t('Advanced settings')}
+      toggleContent={<AdvancedSettingsToggleContent hasError={hasError} isExpanded={isExpanded} />}
     >
       <Stack hasGutter>
         <DiskNameInput editDiskName={editDiskName} vm={vm} />
