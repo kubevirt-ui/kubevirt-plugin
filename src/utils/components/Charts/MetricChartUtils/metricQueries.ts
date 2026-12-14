@@ -67,11 +67,10 @@ export const getTopClusterRankingQuery = (
   num: number,
   scopeClusters?: string[],
 ): string | undefined => {
-  const topK = isEmpty(scopeClusters) ? num : Math.min(num, scopeClusters?.length ?? 0);
   const base = isEmpty(scopeClusters)
     ? perClusterQueries[metric]?.('')
     : getFilteredPerClusterQuery(metric, scopeClusters ?? []);
-  return base ? `topk(${topK}, ${base})` : undefined;
+  return base ? `topk(${num}, ${base})` : undefined;
 };
 
 const buildVMNameFilter = (vmNames: string[]): string => {
