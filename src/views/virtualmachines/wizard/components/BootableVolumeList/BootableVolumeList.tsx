@@ -1,4 +1,4 @@
-import { type FC, useCallback, useEffect, useRef, useState } from 'react';
+import { type FC, useCallback, useState } from 'react';
 
 import { ALL_PROJECTS } from '@kubevirt-utils/hooks/constants';
 import { useCanListNamespaces } from '@kubevirt-utils/hooks/useCanListNamespaces';
@@ -9,12 +9,10 @@ import BootableVolumeListContent from './components/BootableVolumeListContent/Bo
 import BootableVolumeListToolbar from './components/BootableVolumeListToolbar/BootableVolumeListToolbar';
 import useBootableVolumesTableData from './hooks/useBootableVolumesTableData';
 import usePreferencesData from './hooks/usePreferencesData';
+import useSyncPaginationToSelectedBootVolume from './hooks/useSyncPaginationToSelectedBootVolume';
+import useWindowsVirtioBootVolumeDefault from './hooks/useWindowsVirtioBootVolumeDefault';
 import { type BootableVolumeListProps } from './types';
-import {
-  getEffectiveVolumeNamespace,
-  getPaginationFromVolumeIndex,
-  isSameTableRow,
-} from './utils/utils';
+import { getEffectiveVolumeNamespace } from './utils/utils';
 
 import './BootableVolumeList.scss';
 
@@ -38,7 +36,6 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
   volumeListNamespace,
 }) => {
   const canListAllNamespaces = useCanListNamespaces();
-  const navigatedSelectionKeyRef = useRef<string>();
   const effectiveNamespace =
     getEffectiveVolumeNamespace(volumeListNamespace, canListAllNamespaces) || ALL_PROJECTS;
 
@@ -83,27 +80,25 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
     [onSetFilters, setPagination],
   );
 
-  useEffect(() => {
-    const selectionKey = selectedTableRow?.rowKey && `${cluster ?? ''}/${selectedTableRow.rowKey}`;
-
-    if (!selectionKey) {
-      navigatedSelectionKeyRef.current = undefined;
-      return;
-    }
-
-    if (selectionKey === navigatedSelectionKeyRef.current) return;
-
-    const selectedVolumeIndex = sortedData.findIndex((row) =>
-      isSameTableRow(selectedTableRow, row),
-    );
-
-    if (selectedVolumeIndex < 0) return;
-
-    setPagination(getPaginationFromVolumeIndex(selectedVolumeIndex));
-    navigatedSelectionKeyRef.current = selectionKey;
-  }, [cluster, selectedTableRow, setPagination, sortedData]);
+  useSyncPaginationToSelectedBootVolume({
+    cluster,
+    selectedTableRow,
+    setPagination,
+    sortedData,
+  });
 
   const isVolumesLoaded = bootableVolumesData.loaded && loadedColumns && userPreferencesLoaded;
+  useWindowsVirtioBootVolumeDefault({
+    bootableVolumesData,
+    guestOperatingSystem,
+    isVolumesLoaded,
+    onSelectBootableVolume,
+    preferencesMap,
+    selectedTableRow,
+    tableRows: unfilteredData,
+    userPreferencesMap,
+    volumeListNamespace: effectiveNamespace,
+  });
   const displayVolumes = isVolumesLoaded && !isEmptyVolumes && !isPreferenceFilterEmpty;
   const isVolumeListEmpty = isEmptyVolumes || isPreferenceFilterEmpty;
 
