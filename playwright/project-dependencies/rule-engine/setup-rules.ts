@@ -12,6 +12,7 @@ import {
   ensureKubeconfigAuthenticated,
   isKubeconfigAuthenticated,
   ocLoginToCluster,
+  patchKubevirtUserSettingsHideWelcomeForUser,
   pinKubeconfigToProcess,
 } from '@/utils/cluster-oc';
 import { EnvVariables } from '@/utils/env-variables';
@@ -28,6 +29,7 @@ import {
   waitForOAuthRollout,
 } from '@/utils/nonpriv-user-setup';
 import { storageStateExists } from '@/utils/storage-state';
+import { MINUTE, TestTimeouts } from '@/utils/test-config';
 import { getTestResultsDir } from '@/utils/test-results-dir';
 import { type Browser, type BrowserContext, chromium, type Page } from '@playwright/test';
 
@@ -215,11 +217,11 @@ export function getSetupRules(): SetupRule[] {
         );
         const changed = ensureNonPrivUserExists(username, password, kubeconfig);
         if (changed) {
-          await waitForOAuthRollout(kubeconfig);
-          await sleep(30_000);
+          await waitForOAuthRollout(kubeconfig, 3 * MINUTE, true);
+          await sleep(10_000);
         } else {
           // OAuth pods may still be rolling after long admin tiers; stabilize before browser login.
-          await waitForOAuthRollout(kubeconfig, 90_000);
+          await waitForOAuthRollout(kubeconfig, 90_000, false);
           await sleep(5_000);
         }
         logger.success(`Non-priv user "${username}" is available via IDP "${NONPRIV_IDP_NAME}"`);
@@ -345,10 +347,55 @@ export function getSetupRules(): SetupRule[] {
           ignoreHTTPSErrors: true,
           viewport: { height: 1080, width: 1920 },
         });
+        context.setDefaultTimeout(TestTimeouts.ELEMENT_WAIT);
+        context.setDefaultNavigationTimeout(TestTimeouts.CONSOLE_LOGIN);
         const page = await context.newPage();
         browserState = { browser, context, page };
         try {
-          await loginToOpenShiftConsole(page, baseURL);
+          const maxLoginAttempts = 2;
+          let lastLoginError: unknown;
+          for (let attempt = 1; attempt <= maxLoginAttempts; attempt += 1) {
+            try {
+              await loginToOpenShiftConsole(page, baseURL);
+              lastLoginError = undefined;
+              break;
+            } catch (err) {
+              lastLoginError = err;
+              const currentUrl = page.url();
+              const msg = err instanceof Error ? err.message : String(err);
+              if (attempt < maxLoginAttempts) {
+                logger.warn(
+                  `Console login attempt ${attempt}/${maxLoginAttempts} failed at ${currentUrl}: ${msg} — clearing cookies and retrying...`,
+                );
+                await context.clearCookies().catch(() => undefined);
+                await sleep(TestTimeouts.RETRY_DELAY);
+              }
+            }
+          }
+          if (lastLoginError) {
+            const currentUrl = page.url();
+            const pageTitle = await page.title().catch(() => '');
+            const resultsDir = getTestResultsDir(ctx.projectRoot);
+            fs.mkdirSync(resultsDir, { recursive: true });
+            const screenshotPath = path.join(resultsDir, 'global-setup-login-failure.png');
+            await page.screenshot({ fullPage: true, path: screenshotPath }).catch(() => undefined);
+            logger.error(
+              `Console login failed after ${maxLoginAttempts} attempts (url="${currentUrl}", title="${pageTitle}", screenshot="${screenshotPath}")`,
+            );
+            throw lastLoginError;
+          }
+
+          if (
+            EnvVariables.isNonPrivUser &&
+            !EnvVariables.skipOcInvocations &&
+            ctx.effectiveKubeConfigPath
+          ) {
+            // First OAuth login creates User/<testUsername>; re-patch so UID-keyed entry is present.
+            patchKubevirtUserSettingsHideWelcomeForUser(
+              ctx.effectiveKubeConfigPath,
+              EnvVariables.testUsername,
+            );
+          }
           if (!EnvVariables.isLocalMode) {
             logger.info(
               EnvVariables.isNonPrivUser
