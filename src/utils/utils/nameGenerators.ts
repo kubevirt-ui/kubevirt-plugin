@@ -12,6 +12,17 @@ export const getRandomChars = (len = 6): string => {
 
 export const addRandomSuffix = (str: string): string => str.concat(`-${getRandomChars()}`);
 
+export const sanitizeToDNS1123Label = (value: string, maxLength = MAX_K8S_NAME_LENGTH): string => {
+  const sanitizedValue = value
+    .toLowerCase()
+    .split(/[^a-z0-9]/)
+    .filter(Boolean)
+    .join('-')
+    .slice(0, maxLength);
+
+  return sanitizedValue.endsWith('-') ? sanitizedValue.slice(0, -1) : sanitizedValue;
+};
+
 export const truncateToK8sName = (
   name: string,
   suffix: string = getRandomChars(),
@@ -22,8 +33,30 @@ export const truncateToK8sName = (
   if (fullName.length <= maxLength) return fullName;
 
   const availableLength = maxLength - suffix.length - separator.length;
-  const truncatedName = name.slice(0, Math.max(1, availableLength)).replace(/-$/, '');
+  let truncatedName = name.slice(0, Math.max(1, availableLength));
+  while (truncatedName.endsWith('.') || truncatedName.endsWith('-')) {
+    truncatedName = truncatedName.slice(0, -1);
+  }
   return `${truncatedName}${separator}${suffix}`;
+};
+
+type GenerateK8sServiceNameParams = {
+  name: string;
+  prefix: string;
+  suffix: string;
+};
+
+export const generateK8sServiceName = ({
+  name,
+  prefix,
+  suffix,
+}: GenerateK8sServiceNameParams): string => {
+  const sanitizedName = sanitizeToDNS1123Label(name);
+  const nameWithValidStart = /^[a-z]/.test(sanitizedName)
+    ? sanitizedName
+    : `${prefix}-${sanitizedName}`;
+
+  return truncateToK8sName(nameWithValidStart, suffix);
 };
 
 export const generatePrettyName = (prefix?: string): string => {
