@@ -1,5 +1,5 @@
 import { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { ensurePath, isIPV6LinkLocal } from '@kubevirt-utils/utils/utils';
+import { ensurePath, generateK8sServiceName, isIPV6LinkLocal } from '@kubevirt-utils/utils/utils';
 
 describe('Test ensurePath', () => {
   describe('Only one path', () => {
@@ -85,5 +85,24 @@ describe('Test isIPV6LinkLocal', () => {
     expect(isIPV6LinkLocal(undefined)).toBe(false);
     expect(isIPV6LinkLocal(null)).toBe(false);
     expect(isIPV6LinkLocal('')).toBe(false);
+  });
+});
+
+describe('generateK8sServiceName', () => {
+  it('keeps normalized RDP Service names unique through their suffixes', () => {
+    const firstName = generateK8sServiceName({
+      name: 'win-vm',
+      prefix: 'rdp',
+      suffix: 'rdp-a1b2',
+    });
+    const secondName = generateK8sServiceName({
+      name: 'win--vm',
+      prefix: 'rdp',
+      suffix: 'rdp-c3d4',
+    });
+
+    expect(firstName).toBe('win-vm-rdp-a1b2');
+    expect(secondName).toBe('win-vm-rdp-c3d4');
+    expect(firstName).not.toBe(secondName);
   });
 });

@@ -12,7 +12,8 @@ import {
 import { VolumeRestorePolicy } from '@kubevirt-utils/components/SnapshotModal/utils/constants';
 import { getName } from '@kubevirt-utils/resources/shared';
 import { getVolumeSnapshotStatuses } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { DNS1123SubdomainMaxLength } from '@kubevirt-utils/utils/dns1123SubdomainValidation';
+import { isEmpty, truncateToK8sName } from '@kubevirt-utils/utils/utils';
 
 export const getVolumeSnapshotStatusesPartition = (
   volumeSnapshotStatuses: V1VolumeSnapshotStatus[],
@@ -85,11 +86,16 @@ export const getEmptyVMSnapshotResource = (vm: V1VirtualMachine): V1beta1Virtual
 export const getVMRestoreSnapshotResource = (
   snapshot: V1beta1VirtualMachineSnapshot,
 ): V1beta1VirtualMachineRestore => {
+  const restoreName = truncateToK8sName(
+    `restore-${snapshot.metadata.name}`,
+    new Date().getTime().toString(),
+    DNS1123SubdomainMaxLength,
+  );
   const restoreResource: V1beta1VirtualMachineRestore = {
     apiVersion: `${VirtualMachineRestoreModel.apiGroup}/${VirtualMachineRestoreModel.apiVersion}`,
     kind: VirtualMachineRestoreModel.kind,
     metadata: {
-      name: `restore-${snapshot.metadata.name}-${new Date().getTime()}`,
+      name: restoreName,
       namespace: snapshot.metadata.namespace,
       ownerReferences: [...(snapshot.metadata.ownerReferences || [])],
     },

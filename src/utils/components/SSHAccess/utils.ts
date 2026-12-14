@@ -6,7 +6,12 @@ import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { IoK8sApiCoreV1Service } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { V1VirtualMachine, V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getCloudInitCredentials } from '@kubevirt-utils/resources/vmi';
-import { ensurePath, getRandomChars, isEmpty } from '@kubevirt-utils/utils/utils';
+import {
+  ensurePath,
+  generateK8sServiceName,
+  getRandomChars,
+  isEmpty,
+} from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sCreate, kubevirtK8sDelete, kubevirtK8sUpdate } from '@multicluster/k8sRequests';
 import { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
@@ -18,10 +23,11 @@ const buildSSHServiceFromVM = (vm: V1VirtualMachine, type: SERVICE_TYPES) => ({
   apiVersion: ServiceModel.apiVersion,
   kind: ServiceModel.kind,
   metadata: {
-    // max name length is 63 characters
-    name: `${vm?.metadata?.name}-${type.toLowerCase()}-ssh-service`
-      .substring(0, 56)
-      .concat(`-${getRandomChars(4)}`),
+    name: generateK8sServiceName({
+      name: `${getName(vm)}-${type.toLowerCase()}-ssh-service`,
+      prefix: 'ssh',
+      suffix: getRandomChars(4),
+    }),
     namespace: vm?.metadata?.namespace,
     ownerReferences: [buildOwnerReference(vm, { blockOwnerDeletion: false })],
   },
