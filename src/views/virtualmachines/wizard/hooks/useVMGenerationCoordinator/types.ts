@@ -2,7 +2,7 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type VMWizardFormValues } from '@virtualmachines/wizard/form/types';
 import { type VMGenerationSource } from '@virtualmachines/wizard/steps/InstanceTypesSteps/hooks/useGenerateVM/utils/getVMGenerationSource';
 
-import { type TemplateGeneratedDraftSource } from './utils/getTemplateGenerationSource';
+import { type TemplateGeneratedDraftSource } from './utils/getTemplateGeneratedDraftSource';
 
 export type GeneratedDraftSource = VMGenerationSource | TemplateGeneratedDraftSource;
 
