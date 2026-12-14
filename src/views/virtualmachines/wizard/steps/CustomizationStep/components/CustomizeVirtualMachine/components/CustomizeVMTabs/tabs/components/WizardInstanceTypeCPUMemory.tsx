@@ -15,7 +15,11 @@ import { getAnnotation, getName, getNamespace } from '@kubevirt-utils/resources/
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Skeleton } from '@patternfly/react-core';
+import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 import { useWizardVMDraft } from '@virtualmachines/wizard/hooks/useWizardVMDraft';
+import { VMCreationMethod } from '@virtualmachines/wizard/utils/constants';
+
+import { getInstanceTypeSelection } from './utils/getInstanceTypeSelection';
 
 type WizardInstanceTypeCPUMemoryProps = {
   vm: V1VirtualMachine;
@@ -24,6 +28,7 @@ type WizardInstanceTypeCPUMemoryProps = {
 const WizardInstanceTypeCPUMemory: FC<WizardInstanceTypeCPUMemoryProps> = ({ vm }) => {
   const { t } = useKubevirtTranslation();
   const { createModal } = useModal();
+  const { getValues, setValue } = useVMWizardForm();
   const { replaceDraft } = useWizardVMDraft();
   const vmName = getName(vm);
   const namespace = getNamespace(vm);
@@ -63,9 +68,19 @@ const WizardInstanceTypeCPUMemory: FC<WizardInstanceTypeCPUMemoryProps> = ({ vm 
         },
       };
       replaceDraft(updatedVM, vm);
+
+      // Keep the Compute resources step (instanceType.compute) in sync with the
+      // selection made here, so stepping back shows the same InstanceType.
+      if (getValues('creationMethod') === VMCreationMethod.INSTANCE_TYPE) {
+        const computeSelection = getInstanceTypeSelection(selectedInstanceType);
+        if (computeSelection) {
+          setValue('instanceType.compute', computeSelection, { shouldValidate: true });
+        }
+      }
+
       return Promise.resolve(updatedVM);
     },
-    [replaceDraft, vm],
+    [getValues, replaceDraft, setValue, vm],
   );
 
   const descriptionData: ReactNode = ((): ReactNode => {
