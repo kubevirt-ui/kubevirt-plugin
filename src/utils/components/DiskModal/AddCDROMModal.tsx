@@ -1,9 +1,10 @@
-import { type FC } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import { FormProvider } from 'react-hook-form';
 
-import { ButtonVariant, Stack, StackItem } from '@patternfly/react-core';
+import { ButtonVariant, ExpandableSection, Stack, StackItem } from '@patternfly/react-core';
 
 import TabModal from '../TabModal/TabModal';
+import AdvancedSettingsToggleContent from './components/AdvancedSettings/AdvancedSettingsToggleContent';
 import CDROMRestartRequiredAlert from './components/CDROMRestartRequiredAlert/CDROMRestartRequiredAlert';
 import CDROMSourceOptions from './components/CDROMSourceOptions/CDROMSourceOptions';
 import DiskNameInput from './components/DiskNameInput/DiskNameInput';
@@ -32,6 +33,13 @@ const AddCDROMModal: FC<V1SubDiskModalProps> = (props) => {
     uploadEnabled,
   } = useAddCDROMModalState(props);
 
+  const [isAdvancedExpanded, setIsAdvancedExpanded] = useState(false);
+  const hasNameError = Boolean(methods.formState.errors.disk?.name);
+
+  useEffect(() => {
+    if (hasNameError) setIsAdvancedExpanded(true);
+  }, [hasNameError]);
+
   return (
     <FormProvider {...methods}>
       <TabModal
@@ -51,9 +59,6 @@ const AddCDROMModal: FC<V1SubDiskModalProps> = (props) => {
             isVMRunning={isVMRunning}
             variant="add"
           />
-          <StackItem>
-            <DiskNameInput vm={vm} />
-          </StackItem>
           <CDROMSourceOptions
             emptyDriveOption={emptyDriveOption}
             existingISOSelected={existingISOSelected}
@@ -66,6 +71,21 @@ const AddCDROMModal: FC<V1SubDiskModalProps> = (props) => {
             selectedISO={selectedISO}
             uploadEnabled={uploadEnabled}
           />
+          <StackItem>
+            <ExpandableSection
+              isExpanded={isAdvancedExpanded}
+              isIndented
+              onToggle={(_event, expanded) => setIsAdvancedExpanded(expanded)}
+              toggleContent={
+                <AdvancedSettingsToggleContent
+                  hasError={hasNameError}
+                  isExpanded={isAdvancedExpanded}
+                />
+              }
+            >
+              <DiskNameInput vm={vm} />
+            </ExpandableSection>
+          </StackItem>
         </Stack>
       </TabModal>
     </FormProvider>

@@ -365,6 +365,8 @@ export class TemplateCustomizeWizardComponent extends BaseComponent {
       await cdromOption.first().click({ force: true });
     }
 
+    await this.robustClick(this._advancedSettingsBtn);
+
     const nameInput = this.locator('input[aria-label="Disk name"], input[id="name"]');
     await nameInput.waitFor({ state: 'visible', timeout: TestTimeouts.RESOURCE_CREATION });
     await nameInput.clear();

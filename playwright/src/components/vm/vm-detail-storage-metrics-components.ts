@@ -660,6 +660,7 @@ export class VmStorageAddDiskComponent extends BaseComponent {
       await cdromOption.first().click({ force: true });
     }
 
+    await this.robustClick(this._advancedSettingsButton);
     await this._nameInput.waitFor({
       state: 'visible',
       timeout: TestTimeouts.INSTANCE_TYPE_VERIFICATION,
