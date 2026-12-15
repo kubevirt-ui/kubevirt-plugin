@@ -174,40 +174,45 @@ test.describe(SUITE, { tag: [ROUTE_VIRTUAL_MACHINES_LIST_TAG, GATING_TAG, VM_SEA
         tags: [GATING_TAG, VM_SEARCH_TAG, ADMIN_ONLY_TAG],
       });
 
+      const { page } = vmListPage;
+      const timeout = { timeout: TestTimeouts.UI_ELEMENT_VISIBILITY };
+      const groupChip = expect.stringContaining(GROUP_ALPHA);
+
       await test.step('Apply group filter', async () => {
+        await expect(page.getByTestId(vmBeta1)).toBeVisible(timeout);
         await vmListPage.fillVmSearchInput(`group:${GROUP_ALPHA}`);
+        await expect(page).toHaveURL(
+          (url) => url.searchParams.get('group') === GROUP_ALPHA,
+          timeout,
+        );
+        await expect.poll(() => vmListPage.getFilterChipTexts(), timeout).toContainEqual(groupChip);
+        await expect(page.getByTestId(vmAlpha1)).toBeVisible(timeout);
+        await expect(page.getByTestId(vmBeta1)).toBeHidden(timeout);
       });
 
       await test.step('Clear search', async () => {
         await vmListPage.clickClearSearchButton();
+        await expect(page).toHaveURL(
+          (url) => url.pathname.includes('/all-namespaces/') && !url.searchParams.has('group'),
+          timeout,
+        );
+        await expect.poll(() => vmListPage.verifyVmSearchInputEmpty(), timeout).toBe(true);
         await expect
-          .poll(
-            async () =>
-              (await vmListPage.getFilterChipTexts()).some((chip) => chip.includes(GROUP_ALPHA)),
-            { timeout: TestTimeouts.UI_ELEMENT_VISIBILITY },
-          )
-          .toBe(false);
+          .poll(() => vmListPage.getFilterChipTexts(), timeout)
+          .not.toContainEqual(groupChip);
       });
 
       await test.step('All VMs are visible again', async () => {
-        // Clearing a group filter can widen scope to all-namespaces; re-select the project.
+        // Clearing filters will widen scope to all-namespaces; re-select the project.
         await vmListPage.clickProjectNode(testNamespace);
 
-        await expect
-          .poll(async () => await vmListPage.isVmVisibleByDataTest(vmAlpha1), {
-            timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-          })
-          .toBe(true);
-        await expect
-          .poll(async () => await vmListPage.isVmVisibleByDataTest(vmBeta1), {
-            timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-          })
-          .toBe(true);
-        await expect
-          .poll(async () => await vmListPage.isVmVisibleByDataTest(vmGamma1), {
-            timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
-          })
-          .toBe(true);
+        await expect(page).toHaveURL(
+          (url) => url.pathname.includes(`/ns/${testNamespace}/`),
+          timeout,
+        );
+        for (const name of [vmAlpha1, vmAlpha2, vmBeta1, vmGamma1]) {
+          await expect(page.getByTestId(name)).toBeVisible(timeout);
+        }
       });
     });
   });
