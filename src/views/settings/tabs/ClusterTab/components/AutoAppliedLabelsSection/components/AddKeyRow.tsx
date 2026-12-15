@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import LabelKeyInput from '@kubevirt-utils/components/LabelsModal/components/LabelKeyInput';
 import type { AutoAppliedLabel } from '@kubevirt-utils/hooks/useAutoAppliedLabels/types';
+import { useDeferredFieldError } from '@kubevirt-utils/hooks/useDeferredFieldError';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { validateLabelEntry } from '@kubevirt-utils/utils/labelValidation/labelValidation';
 import {
@@ -34,6 +35,7 @@ const AddKeyRow: FC<AddKeyRowProps> = ({ existingKeys, isDisabled, onAdd, onCanc
     () => validateLabelEntry(key, '', t, undefined, [...existingKeys, key]),
     [existingKeys, key, t],
   );
+  const { errorText, onValueChange, revealError } = useDeferredFieldError(keyError);
   const canConfirm = Boolean(key.trim()) && !keyError && !isDisabled;
 
   const onConfirm = useCallback((): void => {
@@ -48,7 +50,15 @@ const AddKeyRow: FC<AddKeyRowProps> = ({ existingKeys, isDisabled, onAdd, onCanc
       <GridItem span={5}>
         <Split hasGutter>
           <SplitItem isFilled>
-            <LabelKeyInput existingKeys={existingKeys} onChange={setKey} value={key} />
+            <LabelKeyInput
+              existingKeys={existingKeys}
+              onBlur={revealError}
+              onChange={(newKey) => {
+                onValueChange();
+                setKey(newKey);
+              }}
+              value={key}
+            />
           </SplitItem>
           <SplitItem>
             <Flex flexWrap={{ default: 'nowrap' }} spaceItems={{ default: 'spaceItemsNone' }}>
@@ -73,9 +83,9 @@ const AddKeyRow: FC<AddKeyRowProps> = ({ existingKeys, isDisabled, onAdd, onCanc
             </Flex>
           </SplitItem>
         </Split>
-        {keyError && (
+        {errorText && (
           <HelperText>
-            <HelperTextItem variant="error">{keyError}</HelperTextItem>
+            <HelperTextItem variant="error">{errorText}</HelperTextItem>
           </HelperText>
         )}
       </GridItem>

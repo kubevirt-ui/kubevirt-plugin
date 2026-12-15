@@ -1,5 +1,6 @@
 import { type FC, useMemo } from 'react';
 
+import { useDeferredFieldError } from '@kubevirt-utils/hooks/useDeferredFieldError';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { validateLabelEntry } from '@kubevirt-utils/utils/labelValidation/labelValidation';
 import {
@@ -53,6 +54,8 @@ const LabelRow: FC<LabelRowProps> = ({
     [label.key, label.value, t, initialKeys, existingKeys, autoAppliedKeys, allowSystemKeys],
   );
 
+  const { errorText, onValueChange, revealError, validated } = useDeferredFieldError(error);
+
   return (
     <>
       <GridItem span={5}>
@@ -66,7 +69,11 @@ const LabelRow: FC<LabelRowProps> = ({
         ) : (
           <LabelKeyInput
             existingKeys={existingKeys}
-            onChange={(newKey) => onChange({ ...label, key: newKey })}
+            onBlur={revealError}
+            onChange={(newKey) => {
+              onValueChange();
+              onChange({ ...label, key: newKey });
+            }}
             value={label.key}
           />
         )}
@@ -75,10 +82,14 @@ const LabelRow: FC<LabelRowProps> = ({
         <TextInput
           aria-label={t('label value')}
           isDisabled={isValueProtected}
-          onChange={(_event, newValue) => onChange({ ...label, value: newValue })}
+          onBlur={revealError}
+          onChange={(_event, newValue) => {
+            onValueChange();
+            onChange({ ...label, value: newValue });
+          }}
           placeholder={t('Value')}
           type="text"
-          validated={error ? 'error' : 'default'}
+          validated={validated}
           value={label.value}
         />
       </GridItem>
@@ -92,10 +103,10 @@ const LabelRow: FC<LabelRowProps> = ({
           variant={ButtonVariant.plain}
         />
       </GridItem>
-      {error && (
+      {errorText && (
         <GridItem span={12}>
           <HelperText data-test="label-row-error">
-            <HelperTextItem variant="error">{error}</HelperTextItem>
+            <HelperTextItem variant="error">{errorText}</HelperTextItem>
           </HelperText>
         </GridItem>
       )}

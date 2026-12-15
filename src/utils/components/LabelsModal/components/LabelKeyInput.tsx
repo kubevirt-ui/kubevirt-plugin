@@ -25,11 +25,12 @@ import { SUGGESTED_LABEL_KEYS } from '../constants';
 
 type LabelKeyInputProps = {
   existingKeys: string[];
+  onBlur?: () => void;
   onChange: (key: string) => void;
   value: string;
 };
 
-const LabelKeyInput: FC<LabelKeyInputProps> = ({ existingKeys, onChange, value }) => {
+const LabelKeyInput: FC<LabelKeyInputProps> = ({ existingKeys, onBlur, onChange, value }) => {
   const { t } = useKubevirtTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const skipNextFocusRef = useRef(false);
@@ -103,6 +104,7 @@ const LabelKeyInput: FC<LabelKeyInputProps> = ({ existingKeys, onChange, value }
           <TextInputGroup data-test="label-key-input">
             <TextInputGroupMain
               aria-label={t('Label key')}
+              onBlur={onBlur}
               onChange={onInputChange}
               onFocus={onInputFocus}
               placeholder={t('Search or create')}

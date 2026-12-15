@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 
 import LabelKeyInput from '@kubevirt-utils/components/LabelsModal/components/LabelKeyInput';
 import type { AutoAppliedLabel } from '@kubevirt-utils/hooks/useAutoAppliedLabels/types';
+import { useDeferredFieldError } from '@kubevirt-utils/hooks/useDeferredFieldError';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { validateLabelEntry } from '@kubevirt-utils/utils/labelValidation/labelValidation';
 import {
@@ -43,6 +44,7 @@ const AutoAppliedLabelKeyCell: FC<AutoAppliedLabelKeyCellProps> = ({
   const keyError = isEditing
     ? validateLabelEntry(editKey, '', t, undefined, [...otherKeys, editKey])
     : undefined;
+  const { errorText, onValueChange, revealError } = useDeferredFieldError(keyError);
   const canSave = Boolean(editKey.trim()) && !keyError && !isDisabled;
 
   const onSave = useCallback((): void => {
@@ -56,7 +58,15 @@ const AutoAppliedLabelKeyCell: FC<AutoAppliedLabelKeyCellProps> = ({
       <Split className="settings-label-cell__row" hasGutter>
         <SplitItem isFilled>
           {isEditing ? (
-            <LabelKeyInput existingKeys={otherKeys} onChange={setEditKey} value={editKey} />
+            <LabelKeyInput
+              existingKeys={otherKeys}
+              onBlur={revealError}
+              onChange={(newKey) => {
+                onValueChange();
+                setEditKey(newKey);
+              }}
+              value={editKey}
+            />
           ) : (
             label.key
           )}
@@ -97,9 +107,9 @@ const AutoAppliedLabelKeyCell: FC<AutoAppliedLabelKeyCellProps> = ({
           )}
         </SplitItem>
       </Split>
-      {keyError && (
+      {errorText && (
         <HelperText>
-          <HelperTextItem variant="error">{keyError}</HelperTextItem>
+          <HelperTextItem variant="error">{errorText}</HelperTextItem>
         </HelperText>
       )}
     </>
