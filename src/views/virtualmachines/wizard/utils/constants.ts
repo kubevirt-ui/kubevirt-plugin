@@ -42,6 +42,15 @@ export const VM_GENERATION_STEPS = new Set<number | string>([
   VMWizardStep.COMPUTE_RESOURCES,
 ]);
 
+// InstanceType steps whose form inputs feed useGenerateVM. Leaving any of them for Customization or
+// Review must publish the regenerated VM (publishGeneratedVM is a no-op when it is unchanged).
+export const INSTANCE_TYPE_GENERATION_INPUT_STEPS = new Set<number | string>([
+  VMWizardStep.BOOT_SOURCE,
+  VMWizardStep.COMPUTE_RESOURCES,
+  VMWizardStep.DEPLOYMENT_DETAILS,
+  VMWizardStep.GUEST_OS,
+]);
+
 export const SELECTED_CLUSTER = {
   LOCAL_STORAGE_KEY: 'kubevirt.fleet.lastUsedCluster',
 };

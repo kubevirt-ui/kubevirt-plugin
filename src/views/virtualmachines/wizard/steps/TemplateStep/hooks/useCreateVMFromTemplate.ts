@@ -1,3 +1,9 @@
+// @ai-rules:
+// 1. [Constraint]: The VM resolved from a template must be written to the wizard draft through
+//    publishGeneratedVM, never by assigning customizeWizardVMSignal directly. A direct write
+//    discards Customization-only edits (e.g. Description) when the user switches templates.
+// 2. [Gotcha]: createVMFromTemplate returns early when the selected template was already processed
+//    (LAST_PROCESSED_TEMPLATE_KEY), so a republish only happens on a real template switch.
 import { useState } from 'react';
 import { useWatch } from 'react-hook-form';
 
@@ -12,7 +18,6 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import useKubevirtUserSettings from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettings';
 import { USER_SETTINGS_KEYS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
 import { getResourceKey } from '@kubevirt-utils/resources/shared';
-import { customizeWizardVMSignal } from '@kubevirt-utils/signals/customizeWizardVMSignal';
 import { useVMWizard } from '@virtualmachines/wizard/state/vm-wizard-context/VMWizardContext';
 import {
   CREATE_VM_FORM_FIELDS_UI_STATE,
@@ -23,6 +28,7 @@ import {
   getVMObjectFromTemplate,
   resolveVMFromTemplate,
 } from '@virtualmachines/wizard/steps/TemplateStep/hooks/utils';
+import { publishGeneratedVM } from '@virtualmachines/wizard/utils/publishGeneratedVM';
 
 type UseCreateVMFromTemplate = () => {
   createVMFromTemplate: () => Promise<boolean>;
@@ -44,6 +50,7 @@ const useCreateVMFromTemplate: UseCreateVMFromTemplate = () => {
 
   const createVMFromTemplate = async (): Promise<boolean> => {
     const {
+      creationMethod,
       description,
       folder,
       name: vmName,
@@ -77,14 +84,17 @@ const useCreateVMFromTemplate: UseCreateVMFromTemplate = () => {
         vmName,
       );
 
-      customizeWizardVMSignal.value = getVMObjectFromTemplate({
-        description,
-        folder,
-        namespace,
-        selectedTemplate,
-        sshSecretName: authorizedSSHKeys?.[namespace],
-        vm,
-      });
+      publishGeneratedVM(
+        getVMObjectFromTemplate({
+          description,
+          folder,
+          namespace,
+          selectedTemplate,
+          sshSecretName: authorizedSSHKeys?.[namespace],
+          vm,
+        }),
+        { cluster, creationMethod, project },
+      );
       setValue(CREATE_VM_FORM_FIELDS_UI_STATE.LAST_PROCESSED_TEMPLATE_KEY, selectedKey);
       setValue(CREATE_VM_FORM_FIELDS_UI_STATE.TEMPLATE_ADDITIONAL_OBJECTS, additionalObjects);
       return true;

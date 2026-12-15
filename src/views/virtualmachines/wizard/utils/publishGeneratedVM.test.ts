@@ -245,3 +245,83 @@ describe('publishGeneratedVM Back -> Next (CNV-103382)', () => {
     expect(getVolumes(customizeWizardVMSignal.value)).toContainEqual(CUSTOM_DATA_VOLUME);
   });
 });
+
+describe('publishGeneratedVM template switch (CNV-103382)', () => {
+  const TEMPLATE_SCOPE: GeneratedVMScope = { ...SCOPE, creationMethod: VMCreationMethod.TEMPLATE };
+  const ROOTDISK_VOLUME_A: V1Volume = {
+    dataVolume: { name: 'template-a-rootdisk' },
+    name: 'rootdisk',
+  };
+  const ROOTDISK_VOLUME_B: V1Volume = {
+    dataVolume: { name: 'template-b-rootdisk' },
+    name: 'rootdisk',
+  };
+
+  const createTemplateVM = (
+    templateName: string,
+    rootVolume: V1Volume,
+    annotations: Record<string, string>,
+  ): V1VirtualMachine => {
+    const vm = createGeneratedVM();
+
+    return {
+      ...vm,
+      metadata: {
+        ...vm.metadata,
+        annotations,
+        labels: { 'vm.kubevirt.io/template': templateName },
+      },
+      spec: {
+        dataVolumeTemplates: [
+          {
+            metadata: { name: rootVolume.dataVolume.name },
+            spec: {
+              source: {
+                pvc: { name: templateName, namespace: 'openshift-virtualization-os-images' },
+              },
+            },
+          },
+        ],
+        template: {
+          spec: { ...vm.spec.template.spec, volumes: [rootVolume] },
+        },
+      },
+    } as V1VirtualMachine;
+  };
+
+  beforeEach(() => {
+    setCustomizeWizardVMSignal(null);
+    resetGeneratedVMBaseline();
+  });
+
+  it('preserves the Customization Description and applies the new template', () => {
+    const templateAVM = createTemplateVM('template-a', ROOTDISK_VOLUME_A, {
+      'template-a-only/annotation': 'a',
+    });
+    const templateBVM = createTemplateVM('template-b', ROOTDISK_VOLUME_B, {
+      'template-b-only/annotation': 'b',
+    });
+
+    publishGeneratedVM(templateAVM, TEMPLATE_SCOPE);
+    setCustomizeWizardVMSignal({
+      ...customizeWizardVMSignal.value,
+      metadata: {
+        ...customizeWizardVMSignal.value.metadata,
+        annotations: {
+          ...customizeWizardVMSignal.value.metadata.annotations,
+          description: 'user description',
+        },
+      },
+    });
+
+    publishGeneratedVM(templateBVM, TEMPLATE_SCOPE);
+
+    const published = customizeWizardVMSignal.value;
+    expect(published.metadata.annotations.description).toBe('user description');
+    expect(published.metadata.annotations['template-b-only/annotation']).toBe('b');
+    expect(published.metadata.annotations['template-a-only/annotation']).toBeUndefined();
+    expect(published.metadata.labels['vm.kubevirt.io/template']).toBe('template-b');
+    expect(getVolumes(published)).toEqual([ROOTDISK_VOLUME_B]);
+    expect(published.spec.dataVolumeTemplates).toEqual(templateBVM.spec.dataVolumeTemplates);
+  });
+});

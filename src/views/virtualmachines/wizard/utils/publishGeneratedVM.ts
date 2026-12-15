@@ -1,7 +1,8 @@
 // @ai-rules:
-// 1. [Constraint]: Every write of a generated InstanceType VM into customizeWizardVMSignal must go
-//    through publishGeneratedVM. Calling setCustomizeWizardVMSignal(generatedVM) directly discards
-//    the user's Customization edits (e.g. disks added in the Storage tab).
+// 1. [Constraint]: Every write of a generated VM (InstanceType or Template) into
+//    customizeWizardVMSignal must go through publishGeneratedVM. Calling
+//    setCustomizeWizardVMSignal(generatedVM) directly discards the user's Customization edits
+//    (e.g. disks added in the Storage tab or the Description).
 // 2. [Pattern]: The baseline is the last generated VM that was published, not the current draft.
 //    It is the "original" side of the three-way merge in reconcileGeneratedVM.
 // 3. [Gotcha]: Call resetGeneratedVMBaseline() whenever the draft is discarded or the wizard

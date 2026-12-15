@@ -1,3 +1,13 @@
+// @ai-rules:
+// 1. [Constraint]: useGenerateVM must have a single long-lived owner (this hook). Each instance
+//    memoizes its own cloud-init password and pretty VM name, so mounting another one regenerates
+//    them and the generated VM never equals the published baseline.
+// 2. [Pattern]: handleNavItemClick is only wired to the Customization and Review nav items (see
+//    utils/displaySteps.ts), so every click is a jump from activeStep to one of those two steps.
+// 3. [Gotcha]: InstanceType publishing is gated on INSTANCE_TYPE_GENERATION_INPUT_STEPS, not only
+//    on the Compute Resources step, because a sidebar jump from any generation-input step must
+//    publish the regenerated VM. Customization <-> Review must not publish: the draft is
+//    user-owned there.
 import { useState } from 'react';
 
 import { type WizardStepType } from '@patternfly/react-core';
@@ -5,6 +15,7 @@ import { useVMWizard } from '@virtualmachines/wizard/state/vm-wizard-context/VMW
 import { CREATE_VM_FORM_FIELDS_VM_DATA } from '@virtualmachines/wizard/state/vm-wizard-form/consts';
 import useCreateVMFromTemplate from '@virtualmachines/wizard/steps/TemplateStep/hooks/useCreateVMFromTemplate';
 import {
+  INSTANCE_TYPE_GENERATION_INPUT_STEPS,
   VM_GENERATION_STEPS,
   type VMCreationMethod,
 } from '@virtualmachines/wizard/utils/constants';
@@ -17,8 +28,6 @@ import {
 import useGenerateVM from '../steps/InstanceTypesSteps/hooks/useGenerateVM/useGenerateVM';
 import { type WizardStepNavItemConfig } from '../utils/types';
 
-// useGenerateVM must have a single long-lived owner: each instance memoizes its own cloud-init
-// password and pretty VM name, so mounting another one regenerates them.
 const useVMGenerationNavClick = (creationMethod: VMCreationMethod): WizardStepNavItemConfig => {
   const { getValues } = useVMWizard();
   const { generatedVM, loaded } = useGenerateVM();
@@ -36,13 +45,14 @@ const useVMGenerationNavClick = (creationMethod: VMCreationMethod): WizardStepNa
     activeStep: WizardStepType,
     goToStepByIndex: (index: number) => void,
   ): Promise<void> => {
-    const isLeavingGenerationStep = VM_GENERATION_STEPS.has(activeStep?.id);
-
-    if (isLeavingGenerationStep && isInstanceTypeCreationMethod(creationMethod)) {
+    if (
+      isInstanceTypeCreationMethod(creationMethod) &&
+      INSTANCE_TYPE_GENERATION_INPUT_STEPS.has(activeStep?.id)
+    ) {
       publishInstanceTypeDraft();
     }
 
-    if (isLeavingGenerationStep && isTemplateCreationMethod(creationMethod)) {
+    if (isTemplateCreationMethod(creationMethod) && VM_GENERATION_STEPS.has(activeStep?.id)) {
       setIsGeneratingVM(true);
       try {
         const success = await createVMFromTemplate();
@@ -51,6 +61,7 @@ const useVMGenerationNavClick = (creationMethod: VMCreationMethod): WizardStepNa
         setIsGeneratingVM(false);
       }
     }
+
     goToStepByIndex(step.index);
   };
 
