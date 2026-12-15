@@ -12,16 +12,13 @@ export const getRandomChars = (len = 6): string => {
 
 export const addRandomSuffix = (str: string): string => str.concat(`-${getRandomChars()}`);
 
-export const sanitizeToDNS1123Label = (value: string, maxLength = MAX_K8S_NAME_LENGTH): string => {
-  const sanitizedValue = value
+export const sanitizeToDNS1123Label = (value: string, maxLength = MAX_K8S_NAME_LENGTH): string =>
+  value
     .toLowerCase()
-    .split(/[^a-z0-9]/)
-    .filter(Boolean)
-    .join('-')
-    .slice(0, maxLength);
-
-  return sanitizedValue.endsWith('-') ? sanitizedValue.slice(0, -1) : sanitizedValue;
-};
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+/, '')
+    .slice(0, maxLength)
+    .replace(/-+$/, '');
 
 export const truncateToK8sName = (
   name: string,
@@ -33,10 +30,7 @@ export const truncateToK8sName = (
   if (fullName.length <= maxLength) return fullName;
 
   const availableLength = maxLength - suffix.length - separator.length;
-  let truncatedName = name.slice(0, Math.max(1, availableLength));
-  while (truncatedName.endsWith('.') || truncatedName.endsWith('-')) {
-    truncatedName = truncatedName.slice(0, -1);
-  }
+  const truncatedName = name.slice(0, Math.max(1, availableLength)).replace(/[.-]+$/, '');
   return `${truncatedName}${separator}${suffix}`;
 };
 
