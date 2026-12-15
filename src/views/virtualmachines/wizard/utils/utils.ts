@@ -107,6 +107,23 @@ export const applySelectedBootableVolumeToForm = ({
   });
 };
 
+export const resetBootableVolumeFields = (
+  getValues: UseFormGetValues<VMWizardFormValues>,
+  setValue: UseFormSetValue<VMWizardFormValues>,
+): void => {
+  setValue(CREATE_VM_FORM_FIELDS_INSTANCE_TYPE_DATA.ROOT, {
+    ...getValues(CREATE_VM_FORM_FIELDS_INSTANCE_TYPE_DATA.ROOT),
+    customDiskSize: '',
+    dvSource: null,
+    pvcSource: null,
+    selectedBootableVolume: null,
+    selectedInstanceType: null,
+    selectedSeries: '',
+    selectedSize: '',
+    volumeSnapshotSource: null,
+  });
+};
+
 export const markStepVisited = (
   stepId: string,
   getValues: UseFormGetValues<VMWizardFormValues>,
