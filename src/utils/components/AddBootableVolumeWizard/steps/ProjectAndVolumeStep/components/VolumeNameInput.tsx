@@ -2,8 +2,8 @@ import type { FC } from 'react';
 import { useController } from 'react-hook-form';
 
 import FormGroupHelperText from '@kubevirt-utils/components/FormGroupHelperText/FormGroupHelperText';
+import { useDeferredFieldError } from '@kubevirt-utils/hooks/useDeferredFieldError';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getFieldValidationState } from '@kubevirt-utils/utils/getFieldValidationState';
 import { FormGroup, TextInput } from '@patternfly/react-core';
 
 import { useBootableVolumeWizardForm } from '../../../form/BootableVolumeWizardFormProvider';
@@ -15,7 +15,10 @@ const VolumeNameInput: FC = () => {
     field,
     fieldState: { error },
   } = useController({ control, name: 'projectAndVolume.volumeName' });
-  const { message, validated } = getFieldValidationState(error);
+
+  const { errorText, onValueChange, revealError, validated } = useDeferredFieldError(
+    error?.message,
+  );
 
   return (
     <FormGroup fieldId="volume-name" isRequired label={t('Volume name')}>
@@ -23,12 +26,19 @@ const VolumeNameInput: FC = () => {
         data-test="volume-name"
         id="volume-name"
         {...field}
-        onChange={(_event, value) => field.onChange(value)}
+        onBlur={() => {
+          field.onBlur();
+          revealError();
+        }}
+        onChange={(_event, value) => {
+          onValueChange();
+          field.onChange(value);
+        }}
         type="text"
         validated={validated}
         value={field.value ?? ''}
       />
-      {message && <FormGroupHelperText validated={validated}>{message}</FormGroupHelperText>}
+      {errorText && <FormGroupHelperText validated={validated}>{errorText}</FormGroupHelperText>}
     </FormGroup>
   );
 };
