@@ -5,13 +5,17 @@ import {
   isVMName,
   VMNameMaxLength,
 } from '@kubevirt-utils/utils/dns1123SubdomainValidation';
-import { getMaxNameLengthErrorMsg } from '@kubevirt-utils/utils/validation';
+import {
+  getFieldRequiredMessage,
+  getMaxNameLengthErrorMsg,
+} from '@kubevirt-utils/utils/validation';
 import * as yup from '@kubevirt-utils/yup';
 
 export const createVMNameSchema = (t: TFunction): yup.StringSchema<string> =>
   yup
     .string()
-    .required(dns1123SubdomainErrMsg(t))
+    .required(getFieldRequiredMessage(t))
+    .nonBlank()
     .max(VMNameMaxLength, getMaxNameLengthErrorMsg(t, VMNameMaxLength))
     .test(
       'dns-1123-vm-name',
