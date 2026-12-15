@@ -13,7 +13,7 @@ import { useCanListNamespaces } from '@kubevirt-utils/hooks/useCanListNamespaces
 import { TREE_VIEW_FOLDERS } from '@kubevirt-utils/hooks/useFeatures/constants';
 import { useFeatures } from '@kubevirt-utils/hooks/useFeatures/useFeatures';
 import useKubevirtWatchResource from '@kubevirt-utils/hooks/useKubevirtWatchResource/useKubevirtWatchResource';
-import useProjects from '@kubevirt-utils/hooks/useProjects';
+import useProjectResources from '@kubevirt-utils/hooks/useProjectResources';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty, universalComparator } from '@kubevirt-utils/utils/utils';
 import useMulticlusterNamespaces from '@multicluster/hooks/useMulticlusterNamespaces';
@@ -48,7 +48,11 @@ export const useTreeViewDataResources = (): UseTreeViewDataResources => {
   const isACMTreeView = useIsACMPage();
   const isTourRunning = runningTourSignal.value;
   const { featureEnabled: treeViewFoldersEnabled } = useFeatures(TREE_VIEW_FOLDERS);
-  const [projectNames, projectNamesLoaded, projectNamesError] = useProjects();
+  const [projects, projectNamesLoaded, projectNamesError] = useProjectResources();
+  const projectNames = useMemo(
+    () => (projects ?? []).map(getName).filter((name): name is string => Boolean(name)),
+    [projects],
+  );
   const namespacesResult = useMulticlusterNamespaces();
   const { loaded: multiclusterNamespacesLoaded, namespacesByCluster } = namespacesResult;
 
@@ -157,7 +161,7 @@ export const useTreeViewDataResources = (): UseTreeViewDataResources => {
     loadError:
       projectNamesError ?? toUnknown(namespacesResult.error ?? hardVMError) ?? clusterSetLoadError,
     namespacesByCluster,
-    projectNames,
+    projects,
     treeViewFoldersEnabled,
     vms: displayVMs,
   };

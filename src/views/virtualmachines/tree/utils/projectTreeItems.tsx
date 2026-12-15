@@ -77,6 +77,7 @@ export const createProjectTreeItem = (
   clusterSelected = true,
   isTourRunning = false,
   currentFolderName?: string,
+  isTerminating = false,
 ): TreeViewDataItemWithHref => {
   const projectFolders = createFolderTreeItems(
     projectMap[project]?.folders ?? {},
@@ -99,7 +100,7 @@ export const createProjectTreeItem = (
   const projectTreeItemID = getProjectTreeViewItemID(cluster, project);
   const projectTreeItem: TreeViewDataItemWithHref = {
     children: projectChildren,
-    customBadgeContent: projectMap[project]?.count ?? '0',
+    customBadgeContent: isTerminating ? t('Deleting') : (projectMap[project]?.count ?? '0'),
     defaultExpanded: (currentPageNamespace === project && clusterSelected) || isTourRunning,
     href: `${getVMListNamespacesURL(cluster, project)}${buildTreeItemQuery({
       cluster,
@@ -112,6 +113,8 @@ export const createProjectTreeItem = (
       </Tooltip>
     ),
     id: projectTreeItemID,
+    isDisabled: isTerminating,
+    isToggleDisabled: isTerminating,
     name: project,
   };
 

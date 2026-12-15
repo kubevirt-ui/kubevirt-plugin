@@ -27,6 +27,8 @@ export const isProjectVisibleInTree = (
   projectTreeItem: TreeViewDataItemWithHref,
   showEmptyProjects: string,
 ): boolean => {
+  if (projectTreeItem.isDisabled) return false;
+
   const hasVMs = !isEmpty(projectTreeItem.children);
   if (hasVMs) return true;
 

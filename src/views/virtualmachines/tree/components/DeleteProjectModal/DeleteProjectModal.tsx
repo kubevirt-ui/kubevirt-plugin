@@ -5,6 +5,8 @@ import { useNavigate } from 'react-router';
 import { ProjectModel, VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import DeleteModal from '@kubevirt-utils/components/DeleteModal/DeleteModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
+import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { kubevirtK8sDelete, kubevirtK8sListItems } from '@multicluster/k8sRequests';
 import { getVMListURL } from '@multicluster/urls';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
@@ -27,6 +29,8 @@ const DeleteProjectModal: FC<DeleteProjectModalProps> = ({
 }) => {
   const { t } = useKubevirtTranslation();
   const navigate = useNavigate();
+  const activeCluster = useClusterParam();
+  const activeNamespace = useNamespaceParam();
 
   const onDeleteSubmit = useCallback(async (): Promise<void> => {
     const vms = await kubevirtK8sListItems({
@@ -40,8 +44,11 @@ const DeleteProjectModal: FC<DeleteProjectModalProps> = ({
     }
 
     await kubevirtK8sDelete({ cluster, model: ProjectModel, resource });
-    navigate(getVMListURL(cluster));
-  }, [cluster, namespace, navigate, resource, t]);
+
+    if (activeNamespace === namespace && activeCluster === cluster) {
+      navigate(getVMListURL(cluster));
+    }
+  }, [activeCluster, activeNamespace, cluster, namespace, navigate, resource, t]);
 
   return (
     <DeleteModal
