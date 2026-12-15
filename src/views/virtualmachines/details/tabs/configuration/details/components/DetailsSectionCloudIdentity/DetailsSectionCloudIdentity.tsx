@@ -6,13 +6,15 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import {
   CloudIdentityDescription,
+  CloudIdentityIndicator,
   CloudIdentityModal,
-  getCloudIdentityProvider,
+  useCloudIdentityProvider,
 } from '@kubevirt-utils/components/CloudIdentity';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { getCluster } from '@multicluster/helpers/selectors';
 
 type DetailsSectionCloudIdentityProps = {
   canUpdateVM: boolean;
@@ -27,12 +29,14 @@ const DetailsSectionCloudIdentity: FC<DetailsSectionCloudIdentityProps> = ({
 }) => {
   const { t } = useKubevirtTranslation();
   const { createModal } = useModal();
-  const provider = getCloudIdentityProvider();
+  const provider = useCloudIdentityProvider(getCluster(vm));
 
   if (!provider) return null;
 
   return (
     <DescriptionItem
+      additionalContent={<CloudIdentityIndicator vm={vm} vmi={vmi} />}
+      alwaysShowAdditionalContent
       descriptionData={<CloudIdentityDescription provider={provider} vm={vm} />}
       descriptionHeader={<SearchItem id="cloud-identity">{t('Cloud identity')}</SearchItem>}
       isEdit={canUpdateVM}

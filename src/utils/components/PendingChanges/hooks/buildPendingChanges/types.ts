@@ -6,6 +6,7 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
+import { type CloudIdentityProvider } from '@kubevirt-utils/components/CloudIdentity';
 import {
   getVirtualMachineDetailsTabLabel,
   type VirtualMachineDetailsTab,
@@ -21,6 +22,7 @@ export type BuildPendingChangesParams = {
   bootModeChanged: boolean;
   bootOrderChanged: boolean;
   cloudIdentityChanged: boolean;
+  cloudIdentityProvider?: CloudIdentityProvider;
   cloudInitChanged: boolean;
   cluster: string;
   cpuMemoryChanged: boolean;

@@ -1,5 +1,5 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getCloudIdentityProvider } from '@kubevirt-utils/components/CloudIdentity';
+import { type CloudIdentityProvider } from '@kubevirt-utils/components/CloudIdentity';
 import {
   type SearchItem,
   type SearchItemWithTab,
@@ -14,7 +14,10 @@ export type {
   SearchItemWithTab,
 } from '@kubevirt-utils/components/ConfigurationSearch/types';
 
-export type SearchItemGetter = (vm?: V1VirtualMachine) => SearchItem[];
+export type SearchItemGetter = (
+  vm?: V1VirtualMachine,
+  cloudIdentityProvider?: CloudIdentityProvider,
+) => SearchItem[];
 
 export const getDetailsTabBootIds: SearchItemGetter = () => [
   { description: t('Change boot mode'), id: 'boot-mode', title: t('Boot mode') },
@@ -33,8 +36,8 @@ export const getDetailsTabHardwareIds: SearchItemGetter = (vm) => [
   { id: 'host-devices', title: t('Host devices') },
 ];
 
-export const getDetailsTabMainIds: SearchItemGetter = (vm) => [
-  ...(getCloudIdentityProvider() ? [{ id: 'cloud-identity', title: t('Cloud identity') }] : []),
+export const getDetailsTabMainIds: SearchItemGetter = (vm, cloudIdentityProvider) => [
+  ...(cloudIdentityProvider ? [{ id: 'cloud-identity', title: t('Cloud identity') }] : []),
   { id: 'deletion-protection', title: t('Deletion protection') },
   { id: 'enable-vsock', title: t('Enable VSOCK') },
   { id: 'guest-system-log-access', title: t('Guest system log access') },
@@ -91,11 +94,14 @@ export const getInitialRunTabIds: SearchItemGetter = () => [
   { id: 'initial-run', title: t('Initial run') },
 ];
 
-const getTabsIds = (vm: V1VirtualMachine): { [key: string]: SearchItem[] } => ({
+const getTabsIds = (
+  vm: V1VirtualMachine,
+  cloudIdentityProvider?: CloudIdentityProvider,
+): { [key: string]: SearchItem[] } => ({
   details: [
     ...getDetailsTabBootIds(),
     ...getDetailsTabHardwareIds(vm),
-    ...getDetailsTabMainIds(vm),
+    ...getDetailsTabMainIds(vm, cloudIdentityProvider),
   ],
   initial: getInitialRunTabIds(),
   metadata: getMetadataTabIds(),
@@ -105,8 +111,11 @@ const getTabsIds = (vm: V1VirtualMachine): { [key: string]: SearchItem[] } => ({
   storage: getStorageTabIds(),
 });
 
-export const getSearchItems = (vm: V1VirtualMachine): SearchItemWithTab[] =>
-  Object.entries(getTabsIds(vm))
+export const getSearchItems = (
+  vm: V1VirtualMachine,
+  cloudIdentityProvider?: CloudIdentityProvider,
+): SearchItemWithTab[] =>
+  Object.entries(getTabsIds(vm, cloudIdentityProvider))
     .map(([tab, value]) => value.map((element) => ({ element, tab })))
     .flat()
     .sort((a, b) => a.element.title.localeCompare(b.element.title));

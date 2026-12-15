@@ -44,19 +44,17 @@ const ConfigurationSearch: FC<ConfigurationSearchProps> = ({
     () => searchItems.filter(({ element }) => !element.isDisabled),
     [searchItems],
   );
-  const [searchResultOptions, setSearchResultOptions] = useState(enabledSearchItems);
+  const searchResultOptions = useMemo(
+    () => getOptions(enabledSearchItems, value),
+    [enabledSearchItems, value],
+  );
 
   const onClear = useCallback(() => setValue(''), []);
 
-  const onChange = useCallback(
-    (_event: FormEvent<HTMLInputElement>, newValue: string) => {
-      setIsPopperVisible(true);
-      setValue(newValue);
-      const options = getOptions(enabledSearchItems, newValue);
-      setSearchResultOptions(options);
-    },
-    [enabledSearchItems],
-  );
+  const onChange = useCallback((_event: FormEvent<HTMLInputElement>, newValue: string) => {
+    setIsPopperVisible(true);
+    setValue(newValue);
+  }, []);
 
   const onSelect = useCallback((e: MouseEvent<Element, globalThis.MouseEvent>, itemId: string) => {
     e.stopPropagation();

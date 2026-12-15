@@ -55,15 +55,15 @@ Automated E2E coverage for console routes under `tests/virtual-machines/detail/c
 - **Objective:** Verify that a compatible existing ServiceAccount can be attached to a VM as its cloud identity and detached without deleting the ServiceAccount
 - **Target version:** CNV 5.1.0
 - **Jira References:** —
-- **Pre-conditions:** ROSA branding, a stopped RHEL9 VM, and an AWS-compatible ServiceAccount in the same test namespace
+- **Pre-conditions:** `cloudIdentityProvider: aws` is published in the `kubevirt-ui-features` ConfigMap, a stopped RHEL9 VM, and an AWS-compatible ServiceAccount in the same test namespace
 - **Tags:** `@tier1`, `@nonpriv`
 
-| Step | Action                                                                   | Expected Result                                                       |
-| :--- | :----------------------------------------------------------------------- | :-------------------------------------------------------------------- |
-| 1    | Open Cloud identity from the VM Configuration details                    | The Add cloud identity modal opens                                    |
-| 2    | Select the existing compatible ServiceAccount, then save                 | The VM references the ServiceAccount and the UI displays the identity |
-| 3    | Reopen Cloud identity and confirm Detach identity                        | The cloud identity is removed from the VM                             |
-| 4    | Verify the ServiceAccount and the Configuration details after detachment | The ServiceAccount still exists and the UI displays Not configured    |
+| Step | Action                                                                   | Expected Result                                                                                        |
+| :--- | :----------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
+| 1    | Open Cloud identity from the VM Configuration details                    | The Add cloud identity modal opens                                                                     |
+| 2    | Select the existing compatible ServiceAccount, then save                 | The VM references the ServiceAccount, has the injection opt-in label, and the UI displays the identity |
+| 3    | Reopen Cloud identity and confirm Detach identity                        | The ServiceAccount reference and injection opt-in label are removed from the VM                        |
+| 4    | Verify the ServiceAccount and the Configuration details after detachment | The ServiceAccount still exists and the UI displays Not configured                                     |
 
 ---
 
