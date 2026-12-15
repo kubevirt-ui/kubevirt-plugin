@@ -18,26 +18,27 @@ export const getMaxNameLengthErrorMsg = (t: TFunction, maxNameLength: number): s
 const maxNameLengthErrorMsg = (t: TFunction): string =>
   getMaxNameLengthErrorMsg(t, DNS1123LabelMaxLength);
 
+export const getFieldRequiredMessage = (t: TFunction): string => t('This field is required');
+
 // DNS-1123 (RFC 1123) is the Kubernetes resource naming convention.
 // The "DNS1123" prefix mirrors Kubernetes' own naming (e.g. IsDNS1123Label in apimachinery).
 export const isDNS1123Label = (value: string): boolean => !getDNS1123LabelError(value);
 
 export const getDNS1123LabelError = (value: string): ((t: TFunction) => string) | undefined => {
-  if (value?.length > DNS1123LabelMaxLength) {
+  if (!value?.trim()) {
+    return getFieldRequiredMessage;
+  }
+  if (value.length > DNS1123LabelMaxLength) {
     return maxNameLengthErrorMsg;
   }
-  if (!dns1123LabelRegexp.test(value ?? '')) {
+  if (!dns1123LabelRegexp.test(value)) {
     return dns1123LabelErrMsg;
   }
   return undefined;
 };
 
-export const validateDNS1123Label = (t: TFunction, value: string): string | undefined => {
-  const errorFn = getDNS1123LabelError(value);
-  return errorFn ? errorFn(t) : undefined;
-};
-
-export const getFieldRequiredMessage = (t: TFunction): string => t('This field is required');
+export const validateDNS1123Label = (t: TFunction, value: string): string | undefined =>
+  getDNS1123LabelError(value)?.(t);
 
 export const isDigitsOnly = (value: string): boolean => /^\d+$/.test(value);
 

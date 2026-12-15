@@ -48,6 +48,11 @@ describe('getDNS1123LabelError', () => {
     expect(getDNS1123LabelError('my-vm')).toBeUndefined();
   });
 
+  it('should return the required field message for empty values', () => {
+    expect(getDNS1123LabelError('')?.(t)).toBe(getFieldRequiredMessage(t));
+    expect(getDNS1123LabelError('   ')?.(t)).toBe(getFieldRequiredMessage(t));
+  });
+
   it('should return the max length error for overly long labels', () => {
     const error = getDNS1123LabelError('a'.repeat(64));
     expect(error?.(t)).toBe('Maximum name length is {{ maxNameLength }} characters');
@@ -62,6 +67,10 @@ describe('getDNS1123LabelError', () => {
 describe('validateDNS1123Label', () => {
   it('should return undefined for a valid label', () => {
     expect(validateDNS1123Label(t, 'my-vm')).toBeUndefined();
+  });
+
+  it('should return the required field message for empty values', () => {
+    expect(validateDNS1123Label(t, '')).toBe(getFieldRequiredMessage(t));
   });
 
   it('should return an error message for an invalid label', () => {

@@ -1,6 +1,10 @@
 import { type TFunction } from 'i18next';
 
-import { DNS1123LabelMaxLength, getMaxNameLengthErrorMsg } from './validation';
+import {
+  DNS1123LabelMaxLength,
+  getFieldRequiredMessage,
+  getMaxNameLengthErrorMsg,
+} from './validation';
 
 // follow the backend validations
 // https://github.com/kubernetes/kubernetes/blob/8d7d7a5e0d4d7e75f5a860574346944b8cc0fc43/staging/src/k8s.io/apimachinery/pkg/util/validation/validation.go#L163-L180
@@ -26,10 +30,13 @@ export const getDNS1123SubdomainErrorWithMaxLength = (
   value: string,
   maxLength: number,
 ): ((t: TFunction) => string) | undefined => {
-  if (value?.length > maxLength) {
+  if (!value?.trim()) {
+    return getFieldRequiredMessage;
+  }
+  if (value.length > maxLength) {
     return getMaxLengthErrorMsg(maxLength);
   }
-  if (!dns1123SubdomainRegexp.test(value ?? '')) {
+  if (!dns1123SubdomainRegexp.test(value)) {
     return dns1123SubdomainErrMsg;
   }
   return undefined;

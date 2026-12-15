@@ -11,6 +11,7 @@ import {
   isVMNameLenient,
   VMNameMaxLength,
 } from './dns1123SubdomainValidation';
+import { getFieldRequiredMessage } from './validation';
 
 const t = ((key: string) => key) as TFunction;
 
@@ -59,6 +60,11 @@ describe('isDNS1123Subdomain', () => {
 describe('getDNS1123SubdomainError', () => {
   it('should return undefined for a valid subdomain', () => {
     expect(getDNS1123SubdomainError('my.vm')).toBeUndefined();
+  });
+
+  it('should return the required field message for empty values', () => {
+    expect(getDNS1123SubdomainError('')?.(t)).toBe(getFieldRequiredMessage(t));
+    expect(getDNS1123SubdomainError('   ')?.(t)).toBe(getFieldRequiredMessage(t));
   });
 
   it('should return the max length error for overly long subdomains', () => {
