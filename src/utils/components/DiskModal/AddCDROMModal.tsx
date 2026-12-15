@@ -5,6 +5,7 @@ import { ButtonVariant, ExpandableSection, Stack, StackItem } from '@patternfly/
 
 import TabModal from '../TabModal/TabModal';
 import AdvancedSettingsToggleContent from './components/AdvancedSettings/AdvancedSettingsToggleContent';
+import SerialNumberInput from './components/AdvancedSettings/SerialNumberInput';
 import CDROMRestartRequiredAlert from './components/CDROMRestartRequiredAlert/CDROMRestartRequiredAlert';
 import CDROMSourceOptions from './components/CDROMSourceOptions/CDROMSourceOptions';
 import DiskNameInput from './components/DiskNameInput/DiskNameInput';
@@ -34,11 +35,13 @@ const AddCDROMModal: FC<V1SubDiskModalProps> = (props) => {
   } = useAddCDROMModalState(props);
 
   const [isAdvancedExpanded, setIsAdvancedExpanded] = useState(false);
-  const hasNameError = Boolean(methods.formState.errors.disk?.name);
+  const hasAdvancedError = Boolean(
+    methods.formState.errors.disk?.name ?? methods.formState.errors.disk?.serial,
+  );
 
   useEffect(() => {
-    if (hasNameError) setIsAdvancedExpanded(true);
-  }, [hasNameError]);
+    if (hasAdvancedError) setIsAdvancedExpanded(true);
+  }, [hasAdvancedError]);
 
   return (
     <FormProvider {...methods}>
@@ -78,12 +81,19 @@ const AddCDROMModal: FC<V1SubDiskModalProps> = (props) => {
               onToggle={(_event, expanded) => setIsAdvancedExpanded(expanded)}
               toggleContent={
                 <AdvancedSettingsToggleContent
-                  hasError={hasNameError}
+                  hasError={hasAdvancedError}
                   isExpanded={isAdvancedExpanded}
                 />
               }
             >
-              <DiskNameInput vm={vm} />
+              <Stack hasGutter>
+                <StackItem>
+                  <DiskNameInput vm={vm} />
+                </StackItem>
+                <StackItem>
+                  <SerialNumberInput vm={vm} />
+                </StackItem>
+              </Stack>
             </ExpandableSection>
           </StackItem>
         </Stack>
