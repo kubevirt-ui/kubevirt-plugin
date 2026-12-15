@@ -1,24 +1,12 @@
-/* eslint-disable max-lines -- Keep template processing and its request lifecycle together. */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import isEqual from 'lodash/isEqual';
 
-import { logTemplateFlowEvent } from '@kubevirt-utils/extensions/telemetry/telemetry';
-import {
-  CUSTOMIZE_VM_BUTTON_CLICKED,
-  CUSTOMIZE_VM_FAILED,
-} from '@kubevirt-utils/extensions/telemetry/utils/constants';
-import { logVMCreationFailedFromTemplate } from '@kubevirt-utils/extensions/telemetry/vm-creation';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useKubevirtUserSettings from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettings';
 import { USER_SETTINGS_KEYS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 import { useVMWizardState } from '@virtualmachines/wizard/state/useVMWizardState';
 import { getFirstUnfulfilledRequiredParameter } from '@virtualmachines/wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/utils/utils';
-import {
-  applyBootSourceOverrideToVM,
-  getVMObjectFromTemplate,
-  resolveVMFromTemplate,
-} from '@virtualmachines/wizard/steps/TemplateStep/hooks/utils';
 
 import { type GeneratedVMDraft, type GenerationScope, type TemplateVMGeneration } from './types';
 import {
@@ -26,6 +14,7 @@ import {
   getTemplateGenerationSource,
   type TemplateGenerationSource,
 } from './utils/getTemplateGenerationSource';
+import { runTemplateGeneration } from './utils/runTemplateGeneration';
 
 type UseTemplateVMGenerationArgs = GeneratedVMDraft & GenerationScope;
 
@@ -146,45 +135,16 @@ const useTemplateVMGeneration = ({
       );
     };
 
-    const processTemplate = async (): Promise<boolean> => {
-      logTemplateFlowEvent(CUSTOMIZE_VM_BUTTON_CLICKED, processingTemplate);
-
-      try {
-        const { additionalObjects, vm } = await resolveVMFromTemplate(
-          processingTemplate,
-          namespace,
-          requestSnapshot.cluster,
-          requestSnapshot.vmName,
-        );
-
-        const generatedVM = applyBootSourceOverrideToVM(
-          getVMObjectFromTemplate({
-            description: requestSnapshot.description,
-            folder: requestSnapshot.folder,
-            namespace,
-            selectedTemplate: processingTemplate,
-            sshSecretName: requestSnapshot.authorizedSSHKey,
-            vm,
-          }),
-          values.template.bootSourceOverride,
-        );
-
-        if (!isRequestCurrent()) return false;
-
-        publishGeneratedVM(generatedVM, generatedDraftKey);
-        setValue('customization.templateAdditionalObjects', additionalObjects);
-
-        return true;
-      } catch (error) {
-        if (!isRequestCurrent()) return false;
-
-        logTemplateFlowEvent(CUSTOMIZE_VM_FAILED, processingTemplate);
-        logVMCreationFailedFromTemplate(processingTemplate, error);
-        return failTemplateGeneration((error as Error)?.message ?? String(error));
-      }
-    };
-
-    const promise = processTemplate().finally(() => {
+    const promise = runTemplateGeneration({
+      bootSourceOverride: values.template.bootSourceOverride,
+      failTemplateGeneration,
+      generatedDraftKey,
+      isRequestCurrent,
+      namespace,
+      publishGeneratedVM,
+      requestSnapshot,
+      setValue,
+    }).finally(() => {
       // An older request must not clear a newer request's loading state.
       if (activeRequestRef.current?.token === token) {
         activeRequestRef.current = null;

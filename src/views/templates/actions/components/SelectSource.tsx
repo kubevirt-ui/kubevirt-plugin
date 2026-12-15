@@ -1,16 +1,14 @@
-/* eslint-disable max-lines */
 import { type FC, type ReactNode } from 'react';
 
 import { type V1beta1DataVolumeSpec } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import CapacityInput from '@kubevirt-utils/components/CapacityInput/CapacityInput';
 import { DEFAULT_DISK_SIZE } from '@kubevirt-utils/components/DiskModal/utils/constants';
-import FormGroupHelperText from '@kubevirt-utils/components/FormGroupHelperText/FormGroupHelperText';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { FormGroup, TextInput, ValidatedOptions } from '@patternfly/react-core';
 
 import { SOURCE_TYPES, type SourceOptionsIds } from '../../utils/constants';
 import { PersistentVolumeClaimSelect } from './PersistentVolumeClaimSelect/PersistentVolumeClaimSelect';
 import SelectSourceOption from './SelectSourceOption';
+import { SelectSourceURLFields } from './SelectSourceURLFields';
 import {
   getGenericSourceCustomization,
   getPVCSource,
@@ -121,44 +119,14 @@ export const SelectSource: FC<SelectSourceProps> = ({
         />
       )}
 
-      {selectedSourceType === SOURCE_TYPES.registrySource && (
-        <FormGroup
-          className="disk-source-form-group"
-          fieldId={`disk-source-required-${selectedSourceType}`}
-          isRequired
-          label={t('Container image')}
-        >
-          <TextInput
-            aria-label={t('Container image')}
-            onChange={(_event, newContainerURL) => onContainerChange(newContainerURL)}
-            type="text"
-            value={containerImage}
-          />
-          <FormGroupHelperText>
-            {t('Example: {{exampleURL}}', {
-              exampleURL: 'quay.io/containerdisks/fedora:latest',
-            })}
-          </FormGroupHelperText>
-        </FormGroup>
-      )}
-
-      {selectedSourceType === SOURCE_TYPES.httpSource && (
-        <FormGroup
-          className="disk-source-form-group"
-          fieldId={`disk-source-required-${selectedSourceType}`}
-          isRequired
-          label={t('Image URL')}
-        >
-          <TextInput
-            aria-label={t('Image URL')}
-            onChange={(_event, newUrl) => onURLChange(newUrl)}
-            type="text"
-            validated={!httpURL ? ValidatedOptions.error : ValidatedOptions.default}
-            value={httpURL}
-          />
-          <FormGroupHelperText>{httpSourceHelperText}</FormGroupHelperText>
-        </FormGroup>
-      )}
+      <SelectSourceURLFields
+        containerImage={containerImage}
+        httpSourceHelperText={httpSourceHelperText}
+        httpURL={httpURL}
+        onContainerChange={onContainerChange}
+        onURLChange={onURLChange}
+        selectedSourceType={selectedSourceType}
+      />
 
       {withSize && selectedSourceType !== SOURCE_TYPES.defaultSource && (
         <CapacityInput

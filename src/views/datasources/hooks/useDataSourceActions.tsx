@@ -1,11 +1,7 @@
-/* eslint-disable max-lines -- Keep the upload permission guard with the existing DataSource actions. */
-import { useCallback, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
-import { DataImportCronModel, DataSourceModel } from '@kubevirt-ui-ext/kubevirt-api/console';
-import {
-  type V1beta1DataImportCron,
-  type V1beta1DataSource,
-} from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
+import { DataSourceModel } from '@kubevirt-ui-ext/kubevirt-api/console';
+import { type V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import { AnnotationsModal } from '@kubevirt-utils/components/AnnotationsModal/AnnotationsModal';
 import useCanExport from '@kubevirt-utils/components/ExportModal/hooks/useCanExport';
 import LabelsModal from '@kubevirt-utils/components/LabelsModal/LabelsModal';
@@ -13,20 +9,15 @@ import Loading from '@kubevirt-utils/components/Loading/Loading';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { asAccessReview } from '@kubevirt-utils/resources/shared/accessReview';
-import {
-  getNoPermissionTooltipContent,
-  isEmpty,
-  kubevirtConsole,
-} from '@kubevirt-utils/utils/utils';
+import { getNoPermissionTooltipContent, isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { kubevirtK8sGet, kubevirtK8sPatch } from '@multicluster/k8sRequests';
+import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 import { type Action } from '@openshift-console/dynamic-plugin-sdk';
 import { Split, SplitItem } from '@patternfly/react-core';
 
-import { getDataSourceCronJob, isDataResourceOwnedBySSP } from '../utils';
-
 import DeleteDataSourceModal from '../actions/DeleteDataSourceModal/DeleteDataSourceModal';
 import { DataImportCronManageModal } from '../dataimportcron/details/DataImportCronManageModal/DataImportCronManageModal';
+import useLazyLoadDataImportCron from './useLazyLoadDataImportCron';
 import useUploadToRegistry from './useUploadToRegistry';
 
 type UseDataSourceActionsProvider = (
@@ -40,29 +31,13 @@ export const useDataSourceActionsProvider: UseDataSourceActionsProvider = (
 ) => {
   const { t } = useKubevirtTranslation();
   const { createModal } = useModal();
-  const [dataImportCron, setDataImportCron] = useState<V1beta1DataImportCron>();
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const isOwnedBySSP = isDataResourceOwnedBySSP(dataSource);
-  const dataImportCronName = getDataSourceCronJob(dataSource);
+  const { clearDataImportCron, dataImportCron, isLoading, isOwnedBySSP, lazyLoadDataImportCron } =
+    useLazyLoadDataImportCron(dataSource);
   const handleUploadToRegistry = useUploadToRegistry(createModal, dataSource);
   const exportNamespace = isEmpty(dataSource?.spec?.source?.snapshot?.name)
     ? dataSource?.spec?.source?.pvc?.namespace
     : dataSource?.spec?.source?.snapshot?.namespace;
   const canExport = useCanExport(getCluster(dataSource), exportNamespace);
-
-  const lazyLoadDataImportCron = useCallback(() => {
-    if (dataImportCronName && !dataImportCron && !isOwnedBySSP) {
-      setIsLoading(true);
-      kubevirtK8sGet<V1beta1DataImportCron>({
-        model: DataImportCronModel,
-        name: dataImportCronName,
-        ns: dataSource?.metadata?.namespace,
-      })
-        .then((dic) => setDataImportCron(dic))
-        .catch(kubevirtConsole.error)
-        .finally(() => setIsLoading(false));
-    }
-  }, [dataImportCron, dataImportCronName, dataSource?.metadata?.namespace, isOwnedBySSP]);
 
   const actions = useMemo(() => {
     const handleLabelsSubmit = (labels: { [key: string]: string }): Promise<unknown> =>
@@ -79,7 +54,7 @@ export const useDataSourceActionsProvider: UseDataSourceActionsProvider = (
       });
     const handleManageClose = (modalClose: () => void): void => {
       modalClose();
-      setDataImportCron(undefined);
+      clearDataImportCron();
     };
 
     return [
@@ -164,6 +139,7 @@ export const useDataSourceActionsProvider: UseDataSourceActionsProvider = (
     dataSource,
     isOwnedBySSP,
     dataImportCron,
+    clearDataImportCron,
     isLoading,
     isBootableVolume,
     createModal,
