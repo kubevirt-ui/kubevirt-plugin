@@ -2,8 +2,10 @@
 set -euo pipefail
 
 # Reduce root package.json to Playwright E2E deps only (console webpack/Jest stack excluded).
+# Keep js-sha256: playwright imports src/.../useConsoleUserSettingsConfigMap/utils.ts.
 jq '
   .dependencies = ({
+    "js-sha256": .dependencies["js-sha256"],
     "js-yaml": .dependencies["js-yaml"],
     "undici": (.dependencies["undici"] // "^7.19.0"),
   } | with_entries(select(.value != null))) |
