@@ -7,6 +7,7 @@ import {
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import {
+  getDataVolumeTemplates,
   getDisks,
   getInterfaces,
   getNetworks,
@@ -309,6 +310,217 @@ describe('reconcileGeneratedVM', () => {
     const snapshots = inputs.map((vm) => JSON.stringify(vm));
 
     reconcileGeneratedVM(previousGeneratedVM, customizedVM, nextGeneratedVM);
+
+    expect(inputs.map((vm) => JSON.stringify(vm))).toEqual(snapshots);
+  });
+});
+
+describe('reconcileGeneratedVM name-only change (CNV-103382)', () => {
+  const OLD_NAME = 'old-vm';
+  const NEW_NAME = 'new-vm';
+
+  type NamedVMOptions = {
+    disks?: V1Disk[];
+    isIso?: boolean;
+    volumes?: V1Volume[];
+  };
+
+  const getCdromName = (vmName: string): string => `${vmName}-cdrom-iso`;
+  const getBootVolumeName = (vmName: string): string => `${vmName}-volume`;
+  const getBlankVolumeName = (vmName: string): string => `${vmName}-volume-blank`;
+
+  const createDVT = (dataVolumeName: string): V1DataVolumeTemplateSpec =>
+    ({
+      metadata: { name: dataVolumeName },
+      spec: { storage: { resources: { requests: { storage: '30Gi' } } } },
+    }) as V1DataVolumeTemplateSpec;
+
+  const createGeneratedDisks = (vmName: string, isIso: boolean): V1Disk[] =>
+    isIso
+      ? [
+          { bootOrder: 2, cdrom: { bus: 'sata' }, name: getCdromName(vmName) },
+          { bootOrder: 1, name: 'rootdisk' },
+        ]
+      : [{ bootOrder: 1, name: 'rootdisk' }];
+
+  const createGeneratedVolumes = (vmName: string, isIso: boolean): V1Volume[] =>
+    isIso
+      ? [
+          { dataVolume: { name: getBootVolumeName(vmName) }, name: getCdromName(vmName) },
+          { dataVolume: { name: getBlankVolumeName(vmName) }, name: 'rootdisk' },
+        ]
+      : [{ dataVolume: { name: getBootVolumeName(vmName) }, name: 'rootdisk' }];
+
+  // Mirrors the generated storage: DataVolume and CD-ROM names derive from the VM name.
+  const createNamedVM = (
+    vmName: string,
+    { disks = [], isIso = false, volumes = [] }: NamedVMOptions = {},
+  ): V1VirtualMachine =>
+    ({
+      apiVersion: 'kubevirt.io/v1',
+      kind: 'VirtualMachine',
+      metadata: { name: vmName, namespace: 'test-namespace' },
+      spec: {
+        dataVolumeTemplates: isIso
+          ? [createDVT(getBootVolumeName(vmName)), createDVT(getBlankVolumeName(vmName))]
+          : [createDVT(getBootVolumeName(vmName))],
+        template: {
+          spec: {
+            domain: { devices: { disks: [...createGeneratedDisks(vmName, isIso), ...disks] } },
+            volumes: [...createGeneratedVolumes(vmName, isIso), ...volumes],
+          },
+        },
+      },
+    }) as V1VirtualMachine;
+
+  const rename = (
+    previousGeneratedVM: V1VirtualMachine,
+    customizedVM: V1VirtualMachine,
+    nextGeneratedVM: V1VirtualMachine,
+  ): V1VirtualMachine =>
+    reconcileGeneratedVM(previousGeneratedVM, customizedVM, nextGeneratedVM, {
+      isNameChange: true,
+    });
+
+  it('keeps a custom disk and volume and renames the generated root disk DataVolume', () => {
+    const customOptions = { disks: [USER_DISK], volumes: [USER_VOLUME] };
+
+    const result = rename(
+      createNamedVM(OLD_NAME),
+      createNamedVM(OLD_NAME, customOptions),
+      createNamedVM(NEW_NAME),
+    );
+
+    expect(result.metadata.name).toBe(NEW_NAME);
+    expect(getDataVolumeTemplates(result)).toEqual([createDVT(getBootVolumeName(NEW_NAME))]);
+    expect(getDisks(result)).toEqual([{ bootOrder: 1, name: 'rootdisk' }, USER_DISK]);
+    expect(getVolumes(result)).toEqual([
+      { dataVolume: { name: getBootVolumeName(NEW_NAME) }, name: 'rootdisk' },
+      USER_VOLUME,
+    ]);
+  });
+
+  it('keeps user edits to a generated disk while renaming', () => {
+    const editedRootDisk: V1Disk = { bootOrder: 3, disk: { bus: 'sata' }, name: 'rootdisk' };
+    const customizedVM = createNamedVM(OLD_NAME);
+    customizedVM.spec.template.spec.domain.devices.disks = [editedRootDisk, USER_DISK];
+    customizedVM.spec.template.spec.volumes.push(USER_VOLUME);
+
+    const result = rename(createNamedVM(OLD_NAME), customizedVM, createNamedVM(NEW_NAME));
+
+    expect(getDisks(result)).toEqual([editedRootDisk, USER_DISK]);
+    expect(getVolumes(result)).toEqual([
+      { dataVolume: { name: getBootVolumeName(NEW_NAME) }, name: 'rootdisk' },
+      USER_VOLUME,
+    ]);
+  });
+
+  it('renames the generated CD-ROM disk, its volume and the blank DataVolume for ISO boot', () => {
+    const customOptions = { disks: [USER_DISK], isIso: true, volumes: [USER_VOLUME] };
+
+    const result = rename(
+      createNamedVM(OLD_NAME, { isIso: true }),
+      createNamedVM(OLD_NAME, customOptions),
+      createNamedVM(NEW_NAME, { isIso: true }),
+    );
+
+    expect(getDataVolumeTemplates(result).map((template) => template.metadata.name)).toEqual([
+      getBootVolumeName(NEW_NAME),
+      getBlankVolumeName(NEW_NAME),
+    ]);
+    expect(getDisks(result)).toEqual([
+      { bootOrder: 2, cdrom: { bus: 'sata' }, name: getCdromName(NEW_NAME) },
+      { bootOrder: 1, name: 'rootdisk' },
+      USER_DISK,
+    ]);
+    expect(getVolumes(result)).toEqual([
+      { dataVolume: { name: getBootVolumeName(NEW_NAME) }, name: getCdromName(NEW_NAME) },
+      { dataVolume: { name: getBlankVolumeName(NEW_NAME) }, name: 'rootdisk' },
+      USER_VOLUME,
+    ]);
+  });
+
+  it('keeps the previous generated name when a user volume already uses the renamed one', () => {
+    const userCdromDisk: V1Disk = { disk: { bus: 'virtio' }, name: getCdromName(NEW_NAME) };
+    const userCdromVolume: V1Volume = {
+      emptyDisk: { capacity: '1Gi' },
+      name: getCdromName(NEW_NAME),
+    };
+    const customOptions = { disks: [userCdromDisk], isIso: true, volumes: [userCdromVolume] };
+
+    const result = rename(
+      createNamedVM(OLD_NAME, { isIso: true }),
+      createNamedVM(OLD_NAME, customOptions),
+      createNamedVM(NEW_NAME, { isIso: true }),
+    );
+
+    expect(getDisks(result)).toEqual([
+      { bootOrder: 2, cdrom: { bus: 'sata' }, name: getCdromName(OLD_NAME) },
+      { bootOrder: 1, name: 'rootdisk' },
+      userCdromDisk,
+    ]);
+    expect(getVolumes(result)).toEqual([
+      { dataVolume: { name: getBootVolumeName(NEW_NAME) }, name: getCdromName(OLD_NAME) },
+      { dataVolume: { name: getBlankVolumeName(NEW_NAME) }, name: 'rootdisk' },
+      userCdromVolume,
+    ]);
+  });
+
+  it('replaces storage as a whole group unless the rename is flagged as name-only', () => {
+    const customOptions = { disks: [USER_DISK], volumes: [USER_VOLUME] };
+
+    const result = reconcileGeneratedVM(
+      createNamedVM(OLD_NAME),
+      createNamedVM(OLD_NAME, customOptions),
+      createNamedVM(NEW_NAME),
+    );
+
+    expect(getDisks(result)).toEqual([{ bootOrder: 1, name: 'rootdisk' }]);
+    expect(getVolumes(result)).toEqual([
+      { dataVolume: { name: getBootVolumeName(NEW_NAME) }, name: 'rootdisk' },
+    ]);
+  });
+
+  it('replaces storage as a whole group when the boot source was removed', () => {
+    const previousGeneratedVM = createNamedVM(OLD_NAME);
+    const customizedVM = createNamedVM(OLD_NAME, { disks: [USER_DISK], volumes: [USER_VOLUME] });
+    const nextGeneratedVM = createNamedVM(NEW_NAME);
+    nextGeneratedVM.spec.dataVolumeTemplates = [];
+    nextGeneratedVM.spec.template.spec.domain.devices.disks = [];
+    nextGeneratedVM.spec.template.spec.volumes = [];
+
+    const result = reconcileGeneratedVM(previousGeneratedVM, customizedVM, nextGeneratedVM);
+
+    expect(getDataVolumeTemplates(result)).toEqual([]);
+    expect(getDisks(result)).toEqual([]);
+    expect(getVolumes(result)).toEqual([]);
+  });
+
+  it('resets storage when the generated root disk is emptied (Guest OS reset)', () => {
+    const previousGeneratedVM = createNamedVM(OLD_NAME);
+    const customizedVM = createNamedVM(OLD_NAME, { disks: [USER_DISK], volumes: [USER_VOLUME] });
+    const nextGeneratedVM = createNamedVM(OLD_NAME);
+    nextGeneratedVM.spec.dataVolumeTemplates = [];
+    nextGeneratedVM.spec.template.spec.domain.devices.disks = [];
+    nextGeneratedVM.spec.template.spec.volumes = [];
+
+    const result = reconcileGeneratedVM(previousGeneratedVM, customizedVM, nextGeneratedVM, {
+      isNameChange: false,
+    });
+
+    expect(getDataVolumeTemplates(result)).toEqual([]);
+    expect(getDisks(result)).toEqual([]);
+    expect(getVolumes(result)).toEqual([]);
+  });
+
+  it('does not mutate any of its inputs when reconciling a rename', () => {
+    const previousGeneratedVM = createNamedVM(OLD_NAME);
+    const customizedVM = createNamedVM(OLD_NAME, { disks: [USER_DISK], volumes: [USER_VOLUME] });
+    const nextGeneratedVM = createNamedVM(NEW_NAME);
+    const inputs = [previousGeneratedVM, customizedVM, nextGeneratedVM];
+    const snapshots = inputs.map((vm) => JSON.stringify(vm));
+
+    rename(previousGeneratedVM, customizedVM, nextGeneratedVM);
 
     expect(inputs.map((vm) => JSON.stringify(vm))).toEqual(snapshots);
   });

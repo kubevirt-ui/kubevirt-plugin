@@ -1,9 +1,14 @@
 import {
+  type V1DataVolumeTemplateSpec,
   type V1Disk,
   type V1VirtualMachine,
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors';
+import {
+  getDataVolumeTemplates,
+  getDisks,
+  getVolumes,
+} from '@kubevirt-utils/resources/vm/utils/selectors';
 import {
   customizeWizardVMSignal,
   setCustomizeWizardVMSignal,
@@ -323,5 +328,133 @@ describe('publishGeneratedVM template switch (CNV-103382)', () => {
     expect(published.metadata.labels['vm.kubevirt.io/template']).toBe('template-b');
     expect(getVolumes(published)).toEqual([ROOTDISK_VOLUME_B]);
     expect(published.spec.dataVolumeTemplates).toEqual(templateBVM.spec.dataVolumeTemplates);
+  });
+});
+
+describe('publishGeneratedVM VM rename (CNV-103382)', () => {
+  const OLD_NAME = 'old-vm';
+  const NEW_NAME = 'new-vm';
+
+  type NamedVMOptions = {
+    storage?: string;
+    withBootSource?: boolean;
+  };
+
+  const getBootVolumeName = (vmName: string): string => `${vmName}-volume`;
+
+  const createBootVolume = (vmName: string): V1Volume => ({
+    dataVolume: { name: getBootVolumeName(vmName) },
+    name: 'rootdisk',
+  });
+
+  const createBootDVT = (vmName: string, storage: string): V1DataVolumeTemplateSpec =>
+    ({
+      metadata: { name: getBootVolumeName(vmName) },
+      spec: { storage: { resources: { requests: { storage } } } },
+    }) as V1DataVolumeTemplateSpec;
+
+  // Mirrors the generated storage: the boot DataVolume name derives from the VM name.
+  const createNamedVM = (
+    vmName: string,
+    { storage = '30Gi', withBootSource = true }: NamedVMOptions = {},
+  ): V1VirtualMachine =>
+    ({
+      apiVersion: 'kubevirt.io/v1',
+      kind: 'VirtualMachine',
+      metadata: { name: vmName, namespace: 'test-namespace' },
+      spec: {
+        dataVolumeTemplates: withBootSource ? [createBootDVT(vmName, storage)] : [],
+        template: {
+          spec: {
+            domain: { cpu: { cores: 2 }, devices: { disks: withBootSource ? [ROOT_DISK] : [] } },
+            volumes: withBootSource ? [createBootVolume(vmName)] : [],
+          },
+        },
+      },
+    }) as V1VirtualMachine;
+
+  const addUserDisk = (vm: V1VirtualMachine): V1VirtualMachine => ({
+    ...vm,
+    spec: {
+      ...vm.spec,
+      template: {
+        ...vm.spec.template,
+        spec: {
+          ...vm.spec.template.spec,
+          domain: {
+            ...vm.spec.template.spec.domain,
+            devices: { disks: [...getDisks(vm), USER_DISK] },
+          },
+          volumes: [...getVolumes(vm), USER_VOLUME],
+        },
+      },
+    },
+  });
+
+  beforeEach(() => {
+    setCustomizeWizardVMSignal(null);
+    resetGeneratedVMBaseline();
+  });
+
+  it('keeps a user-added disk and renames the generated DataVolume on a name-only change', () => {
+    publishGeneratedVM(createNamedVM(OLD_NAME), SCOPE);
+    setCustomizeWizardVMSignal(addUserDisk(customizeWizardVMSignal.value));
+
+    publishGeneratedVM(createNamedVM(NEW_NAME), SCOPE);
+
+    const published = customizeWizardVMSignal.value;
+    expect(published.metadata.name).toBe(NEW_NAME);
+    expect(getDisks(published)).toEqual([ROOT_DISK, USER_DISK]);
+    expect(getVolumes(published)).toEqual([createBootVolume(NEW_NAME), USER_VOLUME]);
+    expect(getDataVolumeTemplates(published)).toEqual([createBootDVT(NEW_NAME, '30Gi')]);
+  });
+
+  it('does not change the draft when the same renamed VM is published again', () => {
+    publishGeneratedVM(createNamedVM(OLD_NAME), SCOPE);
+    setCustomizeWizardVMSignal(addUserDisk(customizeWizardVMSignal.value));
+    publishGeneratedVM(createNamedVM(NEW_NAME), SCOPE);
+    const publishedDraft = customizeWizardVMSignal.value;
+
+    publishGeneratedVM(createNamedVM(NEW_NAME), SCOPE);
+
+    expect(customizeWizardVMSignal.value).toBe(publishedDraft);
+  });
+
+  it('keeps a user-added disk across consecutive renames', () => {
+    publishGeneratedVM(createNamedVM(OLD_NAME), SCOPE);
+    setCustomizeWizardVMSignal(addUserDisk(customizeWizardVMSignal.value));
+
+    publishGeneratedVM(createNamedVM(NEW_NAME), SCOPE);
+    publishGeneratedVM(createNamedVM('final-vm'), SCOPE);
+
+    const published = customizeWizardVMSignal.value;
+    expect(published.metadata.name).toBe('final-vm');
+    expect(getDisks(published)).toEqual([ROOT_DISK, USER_DISK]);
+    expect(getVolumes(published)).toEqual([createBootVolume('final-vm'), USER_VOLUME]);
+  });
+
+  it('replaces storage as a whole when the rename comes with a storage change', () => {
+    publishGeneratedVM(createNamedVM(OLD_NAME), SCOPE);
+    setCustomizeWizardVMSignal(addUserDisk(customizeWizardVMSignal.value));
+
+    publishGeneratedVM(createNamedVM(NEW_NAME, { storage: '50Gi' }), SCOPE);
+
+    const published = customizeWizardVMSignal.value;
+    expect(getDisks(published)).toEqual([ROOT_DISK]);
+    expect(getVolumes(published)).toEqual([createBootVolume(NEW_NAME)]);
+    expect(getDataVolumeTemplates(published)).toEqual([createBootDVT(NEW_NAME, '50Gi')]);
+  });
+
+  it('replaces storage as a whole when the rename comes with the boot source removed', () => {
+    publishGeneratedVM(createNamedVM(OLD_NAME), SCOPE);
+    setCustomizeWizardVMSignal(addUserDisk(customizeWizardVMSignal.value));
+
+    publishGeneratedVM(createNamedVM(NEW_NAME, { withBootSource: false }), SCOPE);
+
+    const published = customizeWizardVMSignal.value;
+    expect(published.metadata.name).toBe(NEW_NAME);
+    expect(getDisks(published)).toEqual([]);
+    expect(getVolumes(published)).toEqual([]);
+    expect(getDataVolumeTemplates(published)).toEqual([]);
   });
 });

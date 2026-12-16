@@ -17,6 +17,7 @@ import {
 } from '@kubevirt-utils/signals/customizeWizardVMSignal';
 import { signal } from '@preact/signals-react';
 import { type VMCreationMethod } from '@virtualmachines/wizard/utils/constants';
+import { isVMNameOnlyChange } from '@virtualmachines/wizard/utils/reconcileGeneratedVM/isVMNameOnlyChange';
 import { reconcileGeneratedVM } from '@virtualmachines/wizard/utils/reconcileGeneratedVM/reconcileGeneratedVM';
 
 export type GeneratedVMScope = {
@@ -40,7 +41,8 @@ export const resetGeneratedVMBaseline = (): void => {
  * Publishes a generated VM as the wizard draft without discarding user customizations.
  * - First publish (no draft, no baseline, or different scope): the generated VM becomes the draft.
  * - Generated VM unchanged since the last publish: the current draft is left untouched.
- * - Generated VM changed: the change is reconciled into the current draft.
+ * - Generated VM changed: the change is reconciled into the current draft. A name-only change keeps
+ *   user-added disks and renames the generated ones per item.
  */
 export const publishGeneratedVM = (
   generatedVM: V1VirtualMachine,
@@ -57,6 +59,10 @@ export const publishGeneratedVM = (
 
   if (isEqual(baseline.generatedVM, generatedVM)) return;
 
-  setCustomizeWizardVMSignal(reconcileGeneratedVM(baseline.generatedVM, currentDraft, generatedVM));
+  setCustomizeWizardVMSignal(
+    reconcileGeneratedVM(baseline.generatedVM, currentDraft, generatedVM, {
+      isNameChange: isVMNameOnlyChange(baseline.generatedVM, generatedVM),
+    }),
+  );
   generatedVMBaselineSignal.value = { generatedVM, scope };
 };
