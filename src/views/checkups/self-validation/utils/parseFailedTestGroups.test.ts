@@ -1,7 +1,7 @@
 import { parseFailedTestGroups } from './parseFailedTestGroups';
 
 describe('parseFailedTestGroups', () => {
-  it.each([undefined, null, {}])('should return no groups for %p', (value) => {
+  it.each([undefined, null, {}, []])('should return no groups for %p', (value) => {
     expect(parseFailedTestGroups(value)).toEqual([]);
   });
 
@@ -23,13 +23,34 @@ describe('parseFailedTestGroups', () => {
     });
   });
 
+  it('should support flat string[] failed_tests as a single uncategorized group', () => {
+    const result = parseFailedTestGroups(['test_a', '[sig-storage] should clone']);
+
+    expect(result).toHaveLength(1);
+    expect(result[0].category).toBe('');
+    expect(result[0].tests).toEqual([
+      { description: 'test_a', key: 'failed--test_a', title: '' },
+      {
+        description: 'should clone',
+        key: 'failed--[sig-storage] should clone',
+        title: '[sig-storage]',
+      },
+    ]);
+  });
+
   it.each([
     ['a string', 'test_a'],
-    ['a flat list', ['test_a', 'test_b']],
+    ['a list of nulls', [null, undefined]],
     ['a null category value', { storage: null }],
-    ['a null test name', { storage: ['test_a', null] }],
   ])('should not throw and return no groups for %s', (_label, value) => {
     expect(() => parseFailedTestGroups(value as never)).not.toThrow();
     expect(parseFailedTestGroups(value as never)).toEqual([]);
+  });
+
+  it('should skip null entries inside an otherwise valid list', () => {
+    const result = parseFailedTestGroups({ storage: ['test_a', null] as never });
+
+    expect(result).toHaveLength(1);
+    expect(result[0].tests.map(({ description }) => description)).toEqual(['test_a']);
   });
 });

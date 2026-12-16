@@ -84,8 +84,10 @@ type SelfValidationTestSuiteName =
 
 export type FailedTestsByCategory = Record<string, string[]>;
 
+export type FailedTests = FailedTestsByCategory | string[];
+
 export type SelfValidationSuiteResult = {
-  failed_tests?: FailedTestsByCategory;
+  failed_tests?: FailedTests;
   tests_duration?: string;
   tests_failures?: number;
   tests_passed?: number;

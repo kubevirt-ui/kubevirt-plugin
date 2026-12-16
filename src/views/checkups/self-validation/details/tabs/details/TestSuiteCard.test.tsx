@@ -45,7 +45,21 @@ describe('TestSuiteCard failed tests rendering', () => {
     expect(screen.getByText('test_clone_b')).toBeInTheDocument();
   });
 
-  it.each([undefined, {}])('renders no failed tests section for %p', (failedTests) => {
+  it('renders flat string[] failed tests without category headings', () => {
+    renderCard({
+      failed_tests: ['[sig-compute] test_vm_a', 'test_vm_b'],
+      tests_failures: 2,
+      tests_run: 10,
+    });
+
+    expect(screen.getByText('Failed tests (2)')).toBeInTheDocument();
+    expect(screen.queryByText(/Uncategorized/)).not.toBeInTheDocument();
+    expect(screen.getByText('[sig-compute]')).toBeInTheDocument();
+    expect(screen.getByText('test_vm_a')).toBeInTheDocument();
+    expect(screen.getByText('test_vm_b')).toBeInTheDocument();
+  });
+
+  it.each([undefined, {}, []])('renders no failed tests section for %p', (failedTests) => {
     renderCard({ failed_tests: failedTests, tests_passed: 5, tests_run: 5 });
 
     expect(screen.queryByText(/Failed tests/)).not.toBeInTheDocument();
@@ -53,7 +67,7 @@ describe('TestSuiteCard failed tests rendering', () => {
 
   it('renders without throwing for unexpected failed_tests data', () => {
     expect(() =>
-      renderCard({ failed_tests: ['test_a', null] as never, tests_failures: 1, tests_run: 5 }),
+      renderCard({ failed_tests: { storage: null } as never, tests_failures: 1, tests_run: 5 }),
     ).not.toThrow();
 
     expect(screen.queryByText(/Failed tests/)).not.toBeInTheDocument();
