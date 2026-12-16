@@ -63,22 +63,42 @@ function isTransientHcoPatchError(message: string): boolean {
   );
 }
 
-async function withHcoConflictRetry(operation: () => Promise<void>): Promise<void> {
+/**
+ * Playwright APIRequestContext keep-alive reuse against console/router often surfaces as
+ * `socket hang up` / ECONNRESET (idempotent GETs; also dropped PATCH before status).
+ */
+function isTransientNetworkError(message: string): boolean {
+  return /socket hang up|ECONNRESET|ECONNREFUSED|ETIMEDOUT|EPIPE|network\s*error|ns_error_net_reset/i.test(
+    message,
+  );
+}
+
+function isRetryableHcoSetupError(message: string): boolean {
+  return isTransientHcoPatchError(message) || isTransientNetworkError(message);
+}
+
+/** Playwright retries ECONNRESET on the wire; keep modest — outer HCO loop also retries. */
+const CONSOLE_PROXY_GET_MAX_RETRIES = 3;
+
+async function withHcoSetupRetry<T>(operation: () => Promise<T>): Promise<T> {
   let lastError: unknown;
   for (let attempt = 1; attempt <= HCO_CONFLICT_MAX_ATTEMPTS; attempt += 1) {
     try {
-      await operation();
-      return;
+      return await operation();
     } catch (error) {
       lastError = error;
       const message = error instanceof Error ? error.message : String(error);
-      if (!isTransientHcoPatchError(message) || attempt === HCO_CONFLICT_MAX_ATTEMPTS) {
+      if (!isRetryableHcoSetupError(message) || attempt === HCO_CONFLICT_MAX_ATTEMPTS) {
         throw error;
       }
       await sleep(TestTimeouts.RETRY_DELAY);
     }
   }
   throw lastError instanceof Error ? lastError : new Error(String(lastError));
+}
+
+async function withHcoConflictRetry(operation: () => Promise<void>): Promise<void> {
+  await withHcoSetupRetry(operation);
 }
 
 async function patchHyperConvergedOnCluster(
@@ -393,7 +413,7 @@ async function getHyperConvergedViaConsole(
   const origin = consoleOrigin.replace(/\/$/, '');
   const headers = getConsoleKubernetesProxyHeaders(origin, proxyOptions);
   const url = `${origin}/api/kubernetes${hyperConvergedApiPath(namespace)}`;
-  const get = await request.get(url, { headers });
+  const get = await request.get(url, { headers, maxRetries: CONSOLE_PROXY_GET_MAX_RETRIES });
   if (get.status() === 404) {
     return null;
   }
@@ -453,7 +473,9 @@ export async function enableNativeVmTemplatesPreviewViaConsoleApi(
 
   let hco: HyperConvergedResource | null;
   try {
-    hco = await getHyperConvergedViaConsole(request, consoleOrigin, namespace, options);
+    hco = await withHcoSetupRetry(() =>
+      getHyperConvergedViaConsole(request, consoleOrigin, namespace, options),
+    );
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     if (message.includes('(403)') && canRunOc()) {
