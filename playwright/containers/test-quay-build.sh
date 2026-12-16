@@ -84,7 +84,7 @@ if [ "$SMOKE_TEST" = "1" ]; then
         kubectl version --client
         allure --version
         test -f /app/playwright.config.ts
-        node -e "require(\"allure-playwright\"); require(\"@playwright/test\"); console.log(\"npm deps OK\")"
+        node -e "require(\"allure-playwright\"); require(\"@playwright/test\"); require(\"js-sha256\"); console.log(\"npm deps OK\")"
     '
     echo "✓ Smoke test OK"
     echo ""
