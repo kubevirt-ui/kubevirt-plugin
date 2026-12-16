@@ -8,6 +8,14 @@ name: PR Commands
 # Only the concurrency-group cancellation jobs for /cancel-e2e and
 # /hold-e2e need YAML-level if: conditions — everything else is
 # handled inside dispatcher.ts.
+#
+# Two GitHub App installation tokens (see dispatch env):
+#   BOT_TOKEN           — kubevirt-plugin-bot: labels, comments, reactions,
+#                         /clone PR creation, workflow dispatches.
+#   APPROVAL_BOT_TOKEN  — kubevirt-plugin-approval-bot: GitHub APPROVE
+#                         reviews only (/lgtm, /approve). Separate identity
+#                         so bot-authored /clone backports are not self-approved.
+#   GITHUB_TOKEN        — read/checkout/statuses only in this workflow.
 on:
   issue_comment:
     types: [created]
@@ -41,7 +49,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Generate bot token
+      - name: Generate automation bot token (labels, comments, clone)
         id: bot-token
         continue-on-error: true
         uses: actions/create-github-app-token@v3
@@ -53,6 +61,16 @@ jobs:
           permission-issues: write
           permission-actions: write
 
+      - name: Generate approval bot token (PR APPROVE reviews only)
+        id: approval-bot-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.APPROVAL_BOT_APP_ID }}
+          private-key: ${{ secrets.APPROVAL_BOT_PRIVATE_KEY }}
+          permission-pull-requests: write
+          permission-issues: write
+
       - name: Setup scripts
         uses: ./.github/actions/setup-gh-scripts
         with:
@@ -61,6 +79,7 @@ jobs:
       - name: Dispatch command
         id: run
         env:
+          APPROVAL_BOT_TOKEN: ${{ steps.approval-bot-token.outputs.token }}
           BOT_TOKEN: ${{ steps.bot-token.outputs.token }}
           GITHUB_TOKEN: ${{ github.token }}
           STATUS_GITHUB_TOKEN: ${{ github.token }}

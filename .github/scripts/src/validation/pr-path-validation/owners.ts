@@ -5,6 +5,9 @@ import type { Octokit } from '@octokit/rest';
 /** The primary identity commands/approve.ts uses to add reviewed/skip labels. */
 export const APPROVAL_BOT_LOGIN = 'kubevirt-plugin-bot[bot]';
 
+/** Separate App that submits GitHub APPROVE reviews after OWNERS /lgtm (not the PR author). */
+export const GITHUB_APPROVE_BOT_LOGIN = 'kubevirt-plugin-approval-bot[bot]';
+
 /**
  * Single source of truth for OWNERS trust checks. Always the repo default
  * branch -- never the PR base (release branches often lack `.github/OWNERS`)

@@ -58,6 +58,8 @@ export type ApprovalContext = {
   headSha: string;
   /** Bot token client -- used for labels/reactions/comments. */
   octokit: Octokit;
+  /** Approval App token client -- submits GitHub APPROVE reviews (distinct from kubevirt-plugin-bot). */
+  approvalReviewOctokit: Octokit;
   owner: string;
   /** PR author login -- /approve (like /lgtm) rejects self-use. */
   prAuthor: string;
@@ -138,7 +140,7 @@ export const applyApprove = async (ctx: ApprovalContext): Promise<void> => {
   }
   await requireRootOwnersApprover(ctx, '/approve');
   await grantApprove(ctx.octokit, ctx.owner, ctx.repo, ctx.prNumber);
-  const botApprove = await ensureBotApprovingReview(ctx.octokit, {
+  const botApprove = await ensureBotApprovingReview(ctx.octokit, ctx.approvalReviewOctokit, {
     author: ctx.author,
     command: '/approve',
     headSha: ctx.headSha,

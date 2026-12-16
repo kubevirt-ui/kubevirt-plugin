@@ -64,6 +64,7 @@ const fakeOctokit = ({ ownersContent = null }: FakeOptions, calls: Call[]): Octo
   }) as unknown as Octokit;
 
 const baseCtx = (octokit: Octokit, contentsOctokit: Octokit, author: string): ReviewContext => ({
+  approvalReviewOctokit: octokit,
   author,
   baseBranch: 'main',
   commentId: 123,
