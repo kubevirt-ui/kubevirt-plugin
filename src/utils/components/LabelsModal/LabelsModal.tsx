@@ -23,7 +23,7 @@ export type LabelsModalProps = {
  * Edit labels modal. Defaults to the row-based editor.
  * Pass `isLegacy` for the classic tags-input modal.
  */
-const LabelsModal: FC<LabelsModalProps> = ({
+export const LabelsModal: FC<LabelsModalProps> = ({
   allowSystemKeys,
   enableAutoAppliedLabels,
   initialLabels,
