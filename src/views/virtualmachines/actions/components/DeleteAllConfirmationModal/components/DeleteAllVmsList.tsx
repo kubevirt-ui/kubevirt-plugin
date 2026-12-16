@@ -72,7 +72,7 @@ const DeleteAllVMsList: FC<DeleteAllVMsListProps> = ({
             />
           )}
 
-          {hasMultipleNamespaces && (
+          {(hasMultipleClusters || hasMultipleNamespaces) && (
             <DeleteAllVMsListItemPart
               ariaLabel={t('Project')}
               icon={<ProjectDiagramIcon />}
