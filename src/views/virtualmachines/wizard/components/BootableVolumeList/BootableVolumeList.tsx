@@ -9,8 +9,6 @@ import BootableVolumeListContent from './components/BootableVolumeListContent/Bo
 import BootableVolumeListToolbar from './components/BootableVolumeListToolbar/BootableVolumeListToolbar';
 import useBootableVolumesTableData from './hooks/useBootableVolumesTableData';
 import usePreferencesData from './hooks/usePreferencesData';
-import useSyncPaginationToSelectedBootVolume from './hooks/useSyncPaginationToSelectedBootVolume';
-import useWindowsVirtioBootVolumeDefault from './hooks/useWindowsVirtioBootVolumeDefault';
 import { type BootableVolumeListProps } from './types';
 import { getEffectiveVolumeNamespace } from './utils/utils';
 
@@ -60,7 +58,6 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
     onSetFilters,
     pagination,
     setPagination,
-    sortedData,
     sortedPaginatedData,
     unfilteredData,
   } = useBootableVolumesTableData(
@@ -80,25 +77,7 @@ const BootableVolumeList: FC<BootableVolumeListProps> = ({
     [onSetFilters, setPagination],
   );
 
-  useSyncPaginationToSelectedBootVolume({
-    cluster,
-    selectedTableRow,
-    setPagination,
-    sortedData,
-  });
-
   const isVolumesLoaded = bootableVolumesData.loaded && loadedColumns && userPreferencesLoaded;
-  useWindowsVirtioBootVolumeDefault({
-    bootableVolumesData,
-    guestOperatingSystem,
-    isVolumesLoaded,
-    onSelectBootableVolume,
-    preferencesMap,
-    selectedTableRow,
-    tableRows: unfilteredData,
-    userPreferencesMap,
-    volumeListNamespace: effectiveNamespace,
-  });
   const displayVolumes = isVolumesLoaded && !isEmptyVolumes && !isPreferenceFilterEmpty;
   const isVolumeListEmpty = isEmptyVolumes || isPreferenceFilterEmpty;
 
