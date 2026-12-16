@@ -8,11 +8,9 @@ import {
   START_AFTER_CREATION_CHECKBOX_ID,
 } from '@kubevirt-utils/components/RunStrategyModal/utils';
 import VirtIORecommendationAlert from '@kubevirt-utils/components/VirtIORecommendationAlert/VirtIORecommendationAlert';
-import {
-  hasNonVirtioDisk,
-  hasNonVirtioInterface,
-} from '@kubevirt-utils/components/VirtIORecommendationAlert/virtioUtils';
+import { shouldShowVirtIORecommendations } from '@kubevirt-utils/components/VirtIORecommendationAlert/virtioUtils';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import usePreference from '@kubevirt-utils/resources/preference/hooks/usePreference';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 import { Checkbox, Stack, StackItem, Title, TitleSizes } from '@patternfly/react-core';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
@@ -28,10 +26,15 @@ const ReviewAndCreateStep: FC = () => {
   const { replaceDraft } = useWizardVMDraft();
   const creationMethod = useWatch({ control, name: 'creationMethod' });
   const vm = useWizardReviewVM();
+  const [preference, preferenceLoading] = usePreference(vm);
   const isCloneMethod = isCloneCreationMethod(creationMethod);
   const { goToNetwork, goToStorage } = useNavigateToCustomizationTab();
-  const showVirtIORecommendations =
-    !isCloneMethod && vm && (hasNonVirtioDisk(vm) || hasNonVirtioInterface(vm));
+  const resolvedPreference = preferenceLoading ? undefined : preference;
+  const showVirtIORecommendations = shouldShowVirtIORecommendations(
+    vm,
+    resolvedPreference,
+    isCloneMethod,
+  );
 
   const { isStartChecked, onToggle } = useRunStrategyToggle(vm ?? undefined);
   return (

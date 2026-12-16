@@ -4,6 +4,7 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import ExternalLink from '@kubevirt-utils/components/ExternalLink/ExternalLink';
 import { documentationURL } from '@kubevirt-utils/constants/documentation';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import usePreference from '@kubevirt-utils/resources/preference/hooks/usePreference';
 import { Alert, AlertActionLink } from '@patternfly/react-core';
 
 import { getVirtIORecommendations, type VirtIORecommendationKind } from './virtioUtils';
@@ -29,8 +30,12 @@ const VirtIORecommendationAlert: FC<VirtIORecommendationAlertProps> = ({
   vm,
 }) => {
   const { t } = useKubevirtTranslation();
-
-  const recommendation = getVirtIORecommendations(t, vm)[kind];
+  const [preference, preferenceLoading] = usePreference(vm);
+  const recommendation = getVirtIORecommendations(
+    t,
+    vm,
+    preferenceLoading ? undefined : preference,
+  )[kind];
 
   if (!recommendation.shouldShow) {
     return null;

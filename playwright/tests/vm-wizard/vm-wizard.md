@@ -6,7 +6,7 @@
 - **Route folder:** `tests/vm-wizard/`
 - **Feature Area:** Tier1 / Tier2 — VM creation wizard
 - **Latest version:** CNV 5.1.0
-- **Latest update:** 2026-12-03
+- **Latest update:** 2026-12-15
 - **Document Status:** Approved
 
 ## 2. Introduction
@@ -624,6 +624,31 @@ Automated E2E coverage for console routes under `tests/vm-wizard/`.
 | 5    | Click Review storage                                                                       | Customization opens on the Storage tab with the disk Switch all to VirtIO alert still visible    |
 | 6    | Continue to Review and click Review network                                                | Customization opens on the Network tab with the network Switch all to VirtIO alert still visible |
 | 7    | Switch network and disk interfaces to VirtIO, then return to Review                        | Review disk and network VirtIO alerts are not visible                                            |
+
+---
+
+### `007`: VirtIO recommendation alert appears for Windows custom configuration
+
+- **Objective:** Verify that Custom configuration with the default Windows Server 2022 preference
+  shows Storage, Network, and Review VirtIO alerts, and that switching disk and network interfaces
+  to VirtIO clears the Review alerts.
+- **Target version:** CNV 5.1.0
+- **Jira References:** CNV-96180
+- **Pre-conditions:** A `win2k22` bootable volume with the Default (non-VirtIO) preference variant is
+  available, and the user can create namespaces.
+- **Tags:** `@tier1`, `@catalog-wizard`, `@adminOnly`
+
+| Step | Action                                                                                 | Expected Result                                                                                |
+| :--- | :------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| 1    | Create an isolated namespace and open the create VM wizard from the namespaced VM list | The creation wizard is visible and Custom configuration is selected                            |
+| 2    | Generate a VM name and continue                                                        | The wizard advances to Guest OS                                                                |
+| 3    | Select Windows and continue once Next enables                                          | The wizard advances to Boot source                                                             |
+| 4    | Select the `win2k22` boot volume Default variant and continue                          | The wizard advances to Compute resources                                                       |
+| 5    | Select the U series and the largest size, then continue                                | Customization is visible                                                                       |
+| 6    | Open Storage, then Network                                                             | Disk and network VirtIO recommendation alerts are visible                                      |
+| 7    | Continue to Review and create                                                          | Review disk and network VirtIO alerts are both visible                                         |
+| 8    | Click Review storage, switch the disk to VirtIO, then switch the network interface     | `rootdisk` interface is `virtio`, the default NIC model is `virtio`, and both alerts disappear |
+| 9    | Return to Review and create                                                            | Review disk and network VirtIO alerts are not visible                                          |
 
 ---
 
