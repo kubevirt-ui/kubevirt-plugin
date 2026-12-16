@@ -52,8 +52,7 @@ test.describe(
         await vmWizardComputePage.clickSwitchAllToVirtio('disk');
         await vmWizardComputePage.waitForVirtioAlertToDisappear('disk');
 
-        const diskAlertGone =
-          await vmWizardComputePage.isVirtioRecommendationAlertVisible('disk');
+        const diskAlertGone = await vmWizardComputePage.isVirtioRecommendationAlertVisible('disk');
         expect(diskAlertGone, 'VirtIO disk alert should be gone after switching').toBe(false);
       });
 
@@ -62,19 +61,16 @@ test.describe(
 
         const networkAlertVisible =
           await vmWizardComputePage.isVirtioRecommendationAlertVisible('network');
-        expect(
-          networkAlertVisible,
-          'VirtIO network recommendation alert should be visible',
-        ).toBe(true);
+        expect(networkAlertVisible, 'VirtIO network recommendation alert should be visible').toBe(
+          true,
+        );
 
         await vmWizardComputePage.clickSwitchAllToVirtio('network');
         await vmWizardComputePage.waitForVirtioAlertToDisappear('network');
 
         const networkAlertGone =
           await vmWizardComputePage.isVirtioRecommendationAlertVisible('network');
-        expect(networkAlertGone, 'VirtIO network alert should be gone after switching').toBe(
-          false,
-        );
+        expect(networkAlertGone, 'VirtIO network alert should be gone after switching').toBe(false);
 
         const nicModel = await vmWizardComputePage.getNetworkInterfaceModelInWizard('default');
         expect(nicModel.toLowerCase(), 'Default NIC model should be virtio after switch').toBe(
@@ -138,9 +134,7 @@ test.describe(
 
         const reviewNetworkAlert =
           await vmWizardComputePage.isReviewVirtioRecommendationAlertVisible('network');
-        expect(reviewNetworkAlert, 'No Review VirtIO network alert for RHEL template').toBe(
-          false,
-        );
+        expect(reviewNetworkAlert, 'No Review VirtIO network alert for RHEL template').toBe(false);
       });
     });
 
@@ -252,16 +246,128 @@ test.describe(
 
         const reviewDiskAlert =
           await vmWizardComputePage.isReviewVirtioRecommendationAlertVisible('disk');
-        expect(reviewDiskAlert, 'Review disk VirtIO alert should be gone after switch').toBe(
-          false,
-        );
+        expect(reviewDiskAlert, 'Review disk VirtIO alert should be gone after switch').toBe(false);
 
         const reviewNetworkAlert =
           await vmWizardComputePage.isReviewVirtioRecommendationAlertVisible('network');
+        expect(reviewNetworkAlert, 'Review network VirtIO alert should be gone after switch').toBe(
+          false,
+        );
+      });
+    });
+
+    test('VirtIO recommendation alert appears for Windows custom configuration', async ({
+      vmListPage,
+      vmWizardNavigationPage,
+      vmWizardBootSourcePage,
+      vmWizardComputePage,
+      apiClient,
+      utils,
+    }) => {
+      test.setTimeout(utils.TestTimeouts.TEST_VM_CREATION);
+      await utils.withAllure({ suite: SUITE, feature: T1, tags: [T1_TAG] });
+
+      const wizardNs = await setupTestNamespace(apiClient, 'wizard-custom-virtio');
+
+      await vmListPage.switchToVirtualizationPerspective();
+      await vmListPage.navigateToProjectVmListViaUI(wizardNs);
+      await vmWizardNavigationPage.openWizardFromCreateDropdown();
+
+      await test.step('Step 1: Deployment details — Custom configuration', async () => {
+        const isCustomSelected =
+          await vmWizardNavigationPage.verifyCreationMethodCardSelected('newVm');
+        expect(isCustomSelected, 'Custom configuration should be selected by default').toBe(true);
+
+        await vmWizardNavigationPage.generateVmName();
+        await vmWizardNavigationPage.clickNext();
+      });
+
+      await test.step('Step 2: Guest OS — select Windows', async () => {
+        await vmWizardNavigationPage.selectOperatingSystem('windows');
+        await expect
+          .poll(() => vmWizardNavigationPage.isNextButtonDisabled(), {
+            message: 'Next should enable once the Windows guest OS type list finishes loading',
+            timeout: utils.TestTimeouts.UI_ACTION_COMPLETE,
+          })
+          .toBe(false);
+        await vmWizardNavigationPage.clickNext();
+      });
+
+      await test.step('Step 3: Boot source — Windows volume with the default non-VirtIO preference', async () => {
+        await vmWizardBootSourcePage.selectBootVolumeByNameAndVariant('win2k22', 'Default');
+        await vmWizardNavigationPage.clickNext();
+      });
+
+      await test.step('Step 4: Compute resources — select a size that meets Windows preference memory', async () => {
+        await vmWizardComputePage.selectInstanceTypeSeries('u');
+        await vmWizardComputePage.selectLargestComputeSize();
+        await vmWizardNavigationPage.clickNext();
+      });
+
+      await test.step('Step 5: Customization — Storage and Network VirtIO alerts', async () => {
+        const custVisible = await vmWizardComputePage.verifyCustomizationStepVisible();
+        expect(custVisible, 'Customization step should be visible').toBe(true);
+
+        await vmWizardComputePage.selectCustomizationTab('Storage');
+        const diskAlertVisible =
+          await vmWizardComputePage.isVirtioRecommendationAlertVisible('disk');
+        expect(diskAlertVisible, 'VirtIO disk recommendation alert should be visible').toBe(true);
+
+        await vmWizardComputePage.selectCustomizationTab('Network');
+        const networkAlertVisible =
+          await vmWizardComputePage.isVirtioRecommendationAlertVisible('network');
+        expect(networkAlertVisible, 'VirtIO network recommendation alert should be visible').toBe(
+          true,
+        );
+
+        await vmWizardNavigationPage.clickNext();
+      });
+
+      await test.step('Step 6: Review — both VirtIO alerts visible, then switching clears them', async () => {
+        const reviewVisible = await vmWizardComputePage.verifyReviewStepVisible();
+        expect(reviewVisible, 'Review step should be visible').toBe(true);
+
+        const reviewDiskAlert =
+          await vmWizardComputePage.isReviewVirtioRecommendationAlertVisible('disk');
+        expect(reviewDiskAlert, 'Review disk VirtIO alert should be visible').toBe(true);
+
+        const reviewNetworkAlert =
+          await vmWizardComputePage.isReviewVirtioRecommendationAlertVisible('network');
+        expect(reviewNetworkAlert, 'Review network VirtIO alert should be visible').toBe(true);
+
+        await vmWizardComputePage.clickReviewVirtioAlertLink('disk');
+        await vmWizardComputePage.clickSwitchAllToVirtio('disk');
+        await vmWizardComputePage.waitForVirtioAlertToDisappear('disk');
+
+        const diskInterface = await vmWizardComputePage.getDiskInterfaceValueInWizard('rootdisk');
         expect(
-          reviewNetworkAlert,
-          'Review network VirtIO alert should be gone after switch',
-        ).toBe(false);
+          diskInterface.toLowerCase(),
+          'Root disk interface should be virtio after switch',
+        ).toBe('virtio');
+
+        await vmWizardComputePage.selectCustomizationTab('Network');
+        await vmWizardComputePage.clickSwitchAllToVirtio('network');
+        await vmWizardComputePage.waitForVirtioAlertToDisappear('network');
+
+        const nicModel = await vmWizardComputePage.getNetworkInterfaceModelInWizard('default');
+        expect(nicModel.toLowerCase(), 'Default NIC model should be virtio after switch').toBe(
+          'virtio',
+        );
+
+        await vmWizardNavigationPage.clickNext();
+
+        const reviewAfterSwitch = await vmWizardComputePage.verifyReviewStepVisible();
+        expect(reviewAfterSwitch, 'Review step should be visible after switching').toBe(true);
+
+        const reviewDiskGone =
+          await vmWizardComputePage.isReviewVirtioRecommendationAlertVisible('disk');
+        expect(reviewDiskGone, 'Review disk VirtIO alert should be gone after switch').toBe(false);
+
+        const reviewNetworkGone =
+          await vmWizardComputePage.isReviewVirtioRecommendationAlertVisible('network');
+        expect(reviewNetworkGone, 'Review network VirtIO alert should be gone after switch').toBe(
+          false,
+        );
       });
     });
 
@@ -295,7 +401,10 @@ test.describe(
         );
 
         const initialBootSource = await vmWizardNavigationPage.getTemplateDrawerBootSourceText();
-        expect(initialBootSource.length, 'Initial boot source text should not be empty').toBeGreaterThan(0);
+        expect(
+          initialBootSource.length,
+          'Initial boot source text should not be empty',
+        ).toBeGreaterThan(0);
 
         await vmWizardNavigationPage.clickEditBootSource();
 
@@ -341,10 +450,9 @@ test.describe(
 
         const afterCancelBootSource =
           await vmWizardNavigationPage.getTemplateDrawerBootSourceText();
-        expect(
-          afterCancelBootSource,
-          'Boot source should be unchanged after cancel',
-        ).toBe(initialBootSource);
+        expect(afterCancelBootSource, 'Boot source should be unchanged after cancel').toBe(
+          initialBootSource,
+        );
       });
     });
 
@@ -393,10 +501,9 @@ test.describe(
 
         const updatedInterface =
           await vmWizardComputePage.getDiskInterfaceValueInWizard('rootdisk');
-        expect(
-          updatedInterface.toLowerCase(),
-          'Disk interface should be virtio after switch',
-        ).toBe('virtio');
+        expect(updatedInterface.toLowerCase(), 'Disk interface should be virtio after switch').toBe(
+          'virtio',
+        );
 
         await vmWizardNavigationPage.clickNext();
       });
