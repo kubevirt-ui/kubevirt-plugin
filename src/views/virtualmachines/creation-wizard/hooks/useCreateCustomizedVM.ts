@@ -8,6 +8,12 @@ import {
   CUSTOMIZE_VM_FAILED,
   CUSTOMIZE_VM_SUCCEEDED,
 } from '@kubevirt-utils/extensions/telemetry/utils/constants';
+import {
+  getTemplateTypeTelemetry,
+  logVMCreated,
+  logVMCreationFailed,
+  mapCreationMethodToTelemetry,
+} from '@kubevirt-utils/extensions/telemetry/vm-creation';
 import useIsIPv6SingleStackCluster from '@kubevirt-utils/hooks/useIPStackType/useIsIPv6SingleStackCluster';
 import { t } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared';
@@ -39,6 +45,7 @@ const useCreateCustomizedVM: UseCreateCustomizedVM = () => {
   const {
     creationMethod,
     project: vmNamespaceTarget,
+    selectedTemplate,
     templateAdditionalObjects,
     vmName,
   } = useVMWizardStore();
@@ -60,6 +67,11 @@ const useCreateCustomizedVM: UseCreateCustomizedVM = () => {
       return;
     }
 
+    const telemetryOptions =
+      isTemplateCreationMethod(creationMethod) && selectedTemplate
+        ? { templateType: getTemplateTypeTelemetry(selectedTemplate) }
+        : undefined;
+
     try {
       const vmToCreate = produce(storeVM, (draft) => {
         if (vmName && vmName !== getName(draft)) draft.metadata.name = vmName;
@@ -73,6 +85,7 @@ const useCreateCustomizedVM: UseCreateCustomizedVM = () => {
       });
 
       logITFlowEvent(CUSTOMIZE_VM_SUCCEEDED, createdVM);
+      logVMCreated(mapCreationMethodToTelemetry(creationMethod), telemetryOptions);
       clearCustomizeInstanceType();
 
       if (isTemplateCreationMethod(creationMethod) && templateAdditionalObjects.length > 0) {
@@ -92,6 +105,7 @@ const useCreateCustomizedVM: UseCreateCustomizedVM = () => {
       setError(err);
       kubevirtConsole.error('Error: ', getErrorMessage(err));
       logITFlowEvent(CUSTOMIZE_VM_FAILED, storeVM);
+      logVMCreationFailed(mapCreationMethodToTelemetry(creationMethod), err, telemetryOptions);
     } finally {
       setIsSubmitting(false);
     }
