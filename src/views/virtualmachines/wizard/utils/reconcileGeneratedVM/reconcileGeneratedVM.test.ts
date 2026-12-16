@@ -630,9 +630,7 @@ describe('reconcileGeneratedVM name-only change (CNV-103382)', () => {
     const reselectedVM = createNamedVM(NEW_NAME);
     const afterReselect = reconcileAsPublished(resetVM, afterReset, reselectedVM);
 
-    expect(getDataVolumeTemplates(afterReselect)).toEqual([
-      createDVT(getBootVolumeName(NEW_NAME)),
-    ]);
+    expect(getDataVolumeTemplates(afterReselect)).toEqual([createDVT(getBootVolumeName(NEW_NAME))]);
     expect(getDisks(afterReselect)).toEqual([{ bootOrder: 1, name: 'rootdisk' }]);
     expect(getVolumes(afterReselect)).toEqual([
       { dataVolume: { name: getBootVolumeName(NEW_NAME) }, name: 'rootdisk' },
