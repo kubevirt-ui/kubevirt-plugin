@@ -100,6 +100,43 @@ should succeed pinging between two VMI/s in the same namespace
       });
     });
 
+    it('should parse YAML file with legacy flat string[] failed_tests', () => {
+      const yamlContent = `summary:
+  total_tests_run: 30
+  total_tests_passed: 28
+  total_tests_failed: 2
+  total_tests_skipped: 0
+compute:
+  tests_run: 30
+  tests_passed: 28
+  tests_failures: 2
+  tests_skipped: 0
+  tests_duration: "45m30s"
+  failed_tests:
+    - "[sig-compute]VMIlifecycle Creating a VirtualMachineInstance should start in paused state"
+    - "[sig-compute]SecurityFeatures Check virt-launcher capabilities has precisely the documented extra capabilities"`;
+
+      const configMap: IoK8sApiCoreV1ConfigMap = {
+        data: {
+          [SELF_VALIDATION_RESULTS_KEY]: yamlContent,
+        },
+      };
+
+      const result = parseResults(configMap);
+
+      expect(result?.compute).toEqual({
+        failed_tests: [
+          '[sig-compute]VMIlifecycle Creating a VirtualMachineInstance should start in paused state',
+          '[sig-compute]SecurityFeatures Check virt-launcher capabilities has precisely the documented extra capabilities',
+        ],
+        tests_duration: '45m30s',
+        tests_failures: 2,
+        tests_passed: 28,
+        tests_run: 30,
+        tests_skipped: 0,
+      });
+    });
+
     it('should parse YAML file with minimal summary only', () => {
       const yamlContent = `summary:
   total_tests_run: 50
