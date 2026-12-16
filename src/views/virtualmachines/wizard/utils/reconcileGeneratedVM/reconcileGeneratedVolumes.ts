@@ -20,8 +20,11 @@ export const reconcileGeneratedVolumes = (
   // A renamed generated volume must not take the name of a user volume (volume names are unique).
   const collisionSafeNextGenerated = nextGenerated.map((nextVolume, generatedIndex) => {
     const previousVolume = previousGenerated[generatedIndex];
+    const previousKey = getVolumeReconciliationKey(previousVolume);
+    if (!previousKey) return nextVolume;
+
     const customizedIndex = customized.findIndex(
-      (volume) => getVolumeReconciliationKey(volume) === getVolumeReconciliationKey(previousVolume),
+      (volume) => getVolumeReconciliationKey(volume) === previousKey,
     );
 
     if (customizedIndex < 0) return nextVolume;

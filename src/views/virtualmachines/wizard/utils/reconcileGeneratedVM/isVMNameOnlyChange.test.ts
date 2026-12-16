@@ -1,19 +1,22 @@
 import {
   type V1DataVolumeTemplateSpec,
-  type V1Disk,
   type V1VirtualMachine,
-  type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import {
   getBootDataVolumeName,
   getIsoBlankDataVolumeName,
-  getIsoCdromDiskName,
 } from '@virtualmachines/wizard/steps/InstanceTypesSteps/hooks/useGenerateVM/utils/bootVolumeNames';
+import {
+  getDomainDisks,
+  getTemplateVolumes,
+} from '@virtualmachines/wizard/steps/InstanceTypesSteps/hooks/useGenerateVM/utils/templateVolumeAndDisk';
 
 import { isVMNameOnlyChange } from './isVMNameOnlyChange';
 
 type VMOptions = {
   cores?: number;
+  description?: string;
+  instanceType?: string;
   isIso?: boolean;
   storage?: string;
 };
@@ -24,38 +27,32 @@ const createDVT = (dataVolumeName: string, storage: string): V1DataVolumeTemplat
     spec: { storage: { resources: { requests: { storage } } } },
   }) as V1DataVolumeTemplateSpec;
 
-// Mirrors the storage the wizard generates: DataVolume and CD-ROM names derive from the VM name.
+// Disks and volumes come from the real generator helpers, so the derived names cannot drift.
 const createVM = (
   vmName: string,
-  { cores = 2, isIso = false, storage = '30Gi' }: VMOptions = {},
+  { cores = 2, description, instanceType, isIso = false, storage = '30Gi' }: VMOptions = {},
 ): V1VirtualMachine => {
   const bootVolumeName = getBootDataVolumeName(vmName);
   const blankVolumeName = getIsoBlankDataVolumeName(vmName);
-  const cdromName = getIsoCdromDiskName(vmName);
-
-  const disks: V1Disk[] = isIso
-    ? [
-        { bootOrder: 2, cdrom: { bus: 'sata' }, name: cdromName },
-        { bootOrder: 1, name: 'rootdisk' },
-      ]
-    : [{ bootOrder: 1, name: 'rootdisk' }];
-  const volumes: V1Volume[] = isIso
-    ? [
-        { dataVolume: { name: bootVolumeName }, name: cdromName },
-        { dataVolume: { name: blankVolumeName }, name: 'rootdisk' },
-      ]
-    : [{ dataVolume: { name: bootVolumeName }, name: 'rootdisk' }];
 
   return {
     apiVersion: 'kubevirt.io/v1',
     kind: 'VirtualMachine',
-    metadata: { name: vmName, namespace: 'test-namespace' },
+    metadata: {
+      ...(description && { annotations: { description } }),
+      name: vmName,
+      namespace: 'test-namespace',
+    },
     spec: {
       dataVolumeTemplates: isIso
         ? [createDVT(bootVolumeName, storage), createDVT(blankVolumeName, storage)]
         : [createDVT(bootVolumeName, storage)],
+      ...(instanceType && { instancetype: { name: instanceType } }),
       template: {
-        spec: { domain: { cpu: { cores }, devices: { disks } }, volumes },
+        spec: {
+          domain: { cpu: { cores }, devices: { disks: getDomainDisks(isIso, vmName) } },
+          volumes: getTemplateVolumes(bootVolumeName, isIso, vmName, true, ''),
+        },
       },
     },
   } as V1VirtualMachine;
@@ -96,8 +93,21 @@ describe('isVMNameOnlyChange', () => {
     expect(isVMNameOnlyChange(createVM('same-vm'), createVM('same-vm'))).toBe(false);
   });
 
-  it('returns false when the name changed together with the compute configuration', () => {
-    expect(isVMNameOnlyChange(createVM('old-vm'), createVM('new-vm', { cores: 4 }))).toBe(false);
+  it('returns true when the name changed together with the compute configuration', () => {
+    expect(isVMNameOnlyChange(createVM('old-vm'), createVM('new-vm', { cores: 4 }))).toBe(true);
+  });
+
+  it('returns true when the name changed together with the description', () => {
+    const nextVM = createVM('new-vm', { description: 'user description' });
+
+    expect(isVMNameOnlyChange(createVM('old-vm'), nextVM)).toBe(true);
+  });
+
+  it('returns true when the name changed together with the instance type', () => {
+    const previousVM = createVM('old-vm', { instanceType: 'u1.medium' });
+    const nextVM = createVM('new-vm', { instanceType: 'u1.large' });
+
+    expect(isVMNameOnlyChange(previousVM, nextVM)).toBe(true);
   });
 
   it('returns false when the name changed together with the storage configuration', () => {

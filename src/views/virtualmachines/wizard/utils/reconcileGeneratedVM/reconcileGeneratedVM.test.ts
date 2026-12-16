@@ -14,6 +14,7 @@ import {
   getVolumes,
 } from '@kubevirt-utils/resources/vm/utils/selectors';
 
+import { isVMNameOnlyChange } from './isVMNameOnlyChange';
 import { reconcileGeneratedVM } from './reconcileGeneratedVM';
 
 type VMFixtureOptions = {
@@ -320,8 +321,12 @@ describe('reconcileGeneratedVM name-only change (CNV-103382)', () => {
   const NEW_NAME = 'new-vm';
 
   type NamedVMOptions = {
+    cores?: number;
+    description?: string;
     disks?: V1Disk[];
+    hasBootSource?: boolean;
     isIso?: boolean;
+    storage?: string;
     volumes?: V1Volume[];
   };
 
@@ -329,10 +334,10 @@ describe('reconcileGeneratedVM name-only change (CNV-103382)', () => {
   const getBootVolumeName = (vmName: string): string => `${vmName}-volume`;
   const getBlankVolumeName = (vmName: string): string => `${vmName}-volume-blank`;
 
-  const createDVT = (dataVolumeName: string): V1DataVolumeTemplateSpec =>
+  const createDVT = (dataVolumeName: string, storage = '30Gi'): V1DataVolumeTemplateSpec =>
     ({
       metadata: { name: dataVolumeName },
-      spec: { storage: { resources: { requests: { storage: '30Gi' } } } },
+      spec: { storage: { resources: { requests: { storage } } } },
     }) as V1DataVolumeTemplateSpec;
 
   const createGeneratedDisks = (vmName: string, isIso: boolean): V1Disk[] =>
@@ -352,26 +357,48 @@ describe('reconcileGeneratedVM name-only change (CNV-103382)', () => {
       : [{ dataVolume: { name: getBootVolumeName(vmName) }, name: 'rootdisk' }];
 
   // Mirrors the generated storage: DataVolume and CD-ROM names derive from the VM name.
+  // Without a boot source (e.g. after a Guest OS reset) the generator emits no storage at all.
   const createNamedVM = (
     vmName: string,
-    { disks = [], isIso = false, volumes = [] }: NamedVMOptions = {},
-  ): V1VirtualMachine =>
-    ({
+    {
+      cores = 2,
+      description,
+      disks = [],
+      hasBootSource = true,
+      isIso = false,
+      storage = '30Gi',
+      volumes = [],
+    }: NamedVMOptions = {},
+  ): V1VirtualMachine => {
+    const generatedDisks = hasBootSource ? createGeneratedDisks(vmName, isIso) : [];
+    const generatedVolumes = hasBootSource ? createGeneratedVolumes(vmName, isIso) : [];
+    const generatedTemplates = [
+      ...(hasBootSource ? [createDVT(getBootVolumeName(vmName), storage)] : []),
+      ...(hasBootSource && isIso ? [createDVT(getBlankVolumeName(vmName), storage)] : []),
+    ];
+
+    return {
       apiVersion: 'kubevirt.io/v1',
       kind: 'VirtualMachine',
-      metadata: { name: vmName, namespace: 'test-namespace' },
+      metadata: {
+        ...(description && { annotations: { description } }),
+        name: vmName,
+        namespace: 'test-namespace',
+      },
       spec: {
-        dataVolumeTemplates: isIso
-          ? [createDVT(getBootVolumeName(vmName)), createDVT(getBlankVolumeName(vmName))]
-          : [createDVT(getBootVolumeName(vmName))],
+        dataVolumeTemplates: generatedTemplates,
         template: {
           spec: {
-            domain: { devices: { disks: [...createGeneratedDisks(vmName, isIso), ...disks] } },
-            volumes: [...createGeneratedVolumes(vmName, isIso), ...volumes],
+            domain: {
+              cpu: { cores },
+              devices: { disks: [...generatedDisks, ...disks] },
+            },
+            volumes: [...generatedVolumes, ...volumes],
           },
         },
       },
-    }) as V1VirtualMachine;
+    } as V1VirtualMachine;
+  };
 
   const rename = (
     previousGeneratedVM: V1VirtualMachine,
@@ -380,6 +407,16 @@ describe('reconcileGeneratedVM name-only change (CNV-103382)', () => {
   ): V1VirtualMachine =>
     reconcileGeneratedVM(previousGeneratedVM, customizedVM, nextGeneratedVM, {
       isNameChange: true,
+    });
+
+  // Reconciles the way publishGeneratedVM does: the name-only gate decides the reconciliation mode.
+  const reconcileAsPublished = (
+    previousGeneratedVM: V1VirtualMachine,
+    customizedVM: V1VirtualMachine,
+    nextGeneratedVM: V1VirtualMachine,
+  ): V1VirtualMachine =>
+    reconcileGeneratedVM(previousGeneratedVM, customizedVM, nextGeneratedVM, {
+      isNameChange: isVMNameOnlyChange(previousGeneratedVM, nextGeneratedVM),
     });
 
   it('keeps a custom disk and volume and renames the generated root disk DataVolume', () => {
@@ -511,6 +548,95 @@ describe('reconcileGeneratedVM name-only change (CNV-103382)', () => {
     expect(getDataVolumeTemplates(result)).toEqual([]);
     expect(getDisks(result)).toEqual([]);
     expect(getVolumes(result)).toEqual([]);
+  });
+
+  it('keeps a custom disk when the rename comes with a description change', () => {
+    const customOptions = {
+      description: 'user description',
+      disks: [USER_DISK],
+      volumes: [USER_VOLUME],
+    };
+
+    const result = reconcileAsPublished(
+      createNamedVM(OLD_NAME),
+      createNamedVM(OLD_NAME, customOptions),
+      createNamedVM(NEW_NAME, { description: 'user description' }),
+    );
+
+    expect(result.metadata.name).toBe(NEW_NAME);
+    expect(result.metadata.annotations.description).toBe('user description');
+    expect(getDisks(result)).toEqual([{ bootOrder: 1, name: 'rootdisk' }, USER_DISK]);
+    expect(getVolumes(result)).toEqual([
+      { dataVolume: { name: getBootVolumeName(NEW_NAME) }, name: 'rootdisk' },
+      USER_VOLUME,
+    ]);
+  });
+
+  it('keeps a custom disk when the rename comes with a compute change', () => {
+    const customOptions = { disks: [USER_DISK], volumes: [USER_VOLUME] };
+
+    const result = reconcileAsPublished(
+      createNamedVM(OLD_NAME),
+      createNamedVM(OLD_NAME, customOptions),
+      createNamedVM(NEW_NAME, { cores: 4 }),
+    );
+
+    expect(getCores(result)).toBe(4);
+    expect(getDataVolumeTemplates(result)).toEqual([createDVT(getBootVolumeName(NEW_NAME))]);
+    expect(getDisks(result)).toEqual([{ bootOrder: 1, name: 'rootdisk' }, USER_DISK]);
+    expect(getVolumes(result)).toEqual([
+      { dataVolume: { name: getBootVolumeName(NEW_NAME) }, name: 'rootdisk' },
+      USER_VOLUME,
+    ]);
+  });
+
+  it('keeps a user-edited DataVolumeTemplate size while renaming the DataVolume', () => {
+    const customizedVM = createNamedVM(OLD_NAME, {
+      disks: [USER_DISK],
+      storage: '50Gi',
+      volumes: [USER_VOLUME],
+    });
+
+    const result = reconcileAsPublished(
+      createNamedVM(OLD_NAME),
+      customizedVM,
+      createNamedVM(NEW_NAME),
+    );
+
+    expect(getDataVolumeTemplates(result)).toEqual([
+      createDVT(getBootVolumeName(NEW_NAME), '50Gi'),
+    ]);
+    expect(getDisks(result)).toEqual([{ bootOrder: 1, name: 'rootdisk' }, USER_DISK]);
+    expect(getVolumes(result)).toEqual([
+      { dataVolume: { name: getBootVolumeName(NEW_NAME) }, name: 'rootdisk' },
+      USER_VOLUME,
+    ]);
+  });
+
+  it('replaces storage as a whole on a Guest OS reset and a later boot source reselect', () => {
+    const baselineVM = createNamedVM(OLD_NAME);
+    const customizedVM = createNamedVM(OLD_NAME, { disks: [USER_DISK], volumes: [USER_VOLUME] });
+    const resetVM = createNamedVM(NEW_NAME, { hasBootSource: false });
+
+    // #5358: changing the Guest OS clears the selected boot volume, so no storage is generated.
+    const afterReset = reconcileAsPublished(baselineVM, customizedVM, resetVM);
+
+    expect(isVMNameOnlyChange(baselineVM, resetVM)).toBe(false);
+    expect(afterReset.metadata.name).toBe(NEW_NAME);
+    expect(getDataVolumeTemplates(afterReset)).toEqual([]);
+    expect(getDisks(afterReset)).toEqual([]);
+    expect(getVolumes(afterReset)).toEqual([]);
+
+    const reselectedVM = createNamedVM(NEW_NAME);
+    const afterReselect = reconcileAsPublished(resetVM, afterReset, reselectedVM);
+
+    expect(getDataVolumeTemplates(afterReselect)).toEqual([
+      createDVT(getBootVolumeName(NEW_NAME)),
+    ]);
+    expect(getDisks(afterReselect)).toEqual([{ bootOrder: 1, name: 'rootdisk' }]);
+    expect(getVolumes(afterReselect)).toEqual([
+      { dataVolume: { name: getBootVolumeName(NEW_NAME) }, name: 'rootdisk' },
+    ]);
   });
 
   it('does not mutate any of its inputs when reconciling a rename', () => {

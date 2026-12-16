@@ -22,6 +22,7 @@ import {
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 import { reconcileVMDraftUpdate } from '@virtualmachines/wizard/utils/reconcileVMDraftUpdate';
 
+import { getGeneratedStorage } from './getGeneratedStorage';
 import { getResourceName } from './getResourceName';
 import { reconcileGeneratedVolumes } from './reconcileGeneratedVolumes';
 import { reconcileVMCollection } from './reconcileVMCollection';
@@ -29,12 +30,6 @@ import { reconcileVMCollection } from './reconcileVMCollection';
 type ReconcileGeneratedVMOptions = {
   isNameChange?: boolean;
 };
-
-const getGeneratedStorage = (vm: V1VirtualMachine): Record<string, unknown> => ({
-  dataVolumeTemplates: getDataVolumeTemplates(vm),
-  disks: getDisks(vm),
-  volumes: getVolumes(vm),
-});
 
 const getGeneratedNetworking = (vm: V1VirtualMachine): Record<string, unknown> => ({
   interfaces: getInterfaces(vm),

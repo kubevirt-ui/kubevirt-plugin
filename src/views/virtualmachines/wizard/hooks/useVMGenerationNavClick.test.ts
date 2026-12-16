@@ -1,9 +1,13 @@
+import { setCustomizeWizardVMSignal } from '@kubevirt-utils/signals/customizeWizardVMSignal';
 import { type WizardStepType } from '@patternfly/react-core';
 import { act, renderHook } from '@testing-library/react';
 import { useVMWizard } from '@virtualmachines/wizard/state/vm-wizard-context/VMWizardContext';
 import useCreateVMFromTemplate from '@virtualmachines/wizard/steps/TemplateStep/hooks/useCreateVMFromTemplate';
 import { VMCreationMethod, VMWizardStep } from '@virtualmachines/wizard/utils/constants';
-import { publishGeneratedVM } from '@virtualmachines/wizard/utils/publishGeneratedVM';
+import {
+  publishGeneratedVM,
+  resetGeneratedVMBaseline,
+} from '@virtualmachines/wizard/utils/publishGeneratedVM';
 
 import useGenerateVM from '../steps/InstanceTypesSteps/hooks/useGenerateVM/useGenerateVM';
 import useVMGenerationNavClick from './useVMGenerationNavClick';
@@ -17,12 +21,19 @@ jest.mock('@virtualmachines/wizard/steps/TemplateStep/hooks/useCreateVMFromTempl
 );
 jest.mock('@virtualmachines/wizard/utils/publishGeneratedVM', () => ({
   publishGeneratedVM: jest.fn(),
+  resetGeneratedVMBaseline: jest.fn(),
+}));
+jest.mock('@kubevirt-utils/signals/customizeWizardVMSignal', () => ({
+  ...jest.requireActual('@kubevirt-utils/signals/customizeWizardVMSignal'),
+  setCustomizeWizardVMSignal: jest.fn(),
 }));
 
 const mockUseVMWizard = jest.mocked(useVMWizard);
 const mockUseGenerateVM = jest.mocked(useGenerateVM);
 const mockUseCreateVMFromTemplate = jest.mocked(useCreateVMFromTemplate);
 const mockPublishGeneratedVM = jest.mocked(publishGeneratedVM);
+const mockResetGeneratedVMBaseline = jest.mocked(resetGeneratedVMBaseline);
+const mockSetCustomizeWizardVMSignal = jest.mocked(setCustomizeWizardVMSignal);
 
 const GENERATED_VM = { metadata: { name: 'generated-vm' } };
 const CLUSTER = 'local-cluster';
@@ -95,6 +106,52 @@ describe('useVMGenerationNavClick (CNV-103382)', () => {
 
       expect(mockPublishGeneratedVM).not.toHaveBeenCalled();
       expect(goToStepByIndex).toHaveBeenCalledWith(targetStep.index);
+    });
+  });
+
+  describe('InstanceType publish failure', () => {
+    beforeEach(() => {
+      mockPublishGeneratedVM.mockImplementation(() => {
+        throw new Error('malformed draft');
+      });
+    });
+
+    afterEach(() => {
+      mockPublishGeneratedVM.mockReset();
+    });
+
+    it('falls back to the generated VM and still navigates when publishing throws', async () => {
+      const { result } = renderHook(() => useVMGenerationNavClick(VMCreationMethod.INSTANCE_TYPE));
+
+      await act(async () => {
+        await result.current.handleNavItemClick(
+          CUSTOMIZATION_STEP,
+          createStep(VMWizardStep.COMPUTE_RESOURCES, 0),
+          goToStepByIndex,
+        );
+      });
+
+      expect(mockResetGeneratedVMBaseline).toHaveBeenCalledTimes(1);
+      expect(mockSetCustomizeWizardVMSignal).toHaveBeenCalledWith(GENERATED_VM);
+      expect(goToStepByIndex).toHaveBeenCalledWith(CUSTOMIZATION_STEP.index);
+    });
+
+    it('does not throw from publishInstanceTypeDraft when publishing throws', () => {
+      const { result } = renderHook(() => useVMGenerationNavClick(VMCreationMethod.INSTANCE_TYPE));
+
+      expect(() => result.current.publishInstanceTypeDraft()).not.toThrow();
+      expect(mockResetGeneratedVMBaseline).toHaveBeenCalledTimes(1);
+      expect(mockSetCustomizeWizardVMSignal).toHaveBeenCalledWith(GENERATED_VM);
+    });
+
+    it('leaves the draft and baseline alone when publishing succeeds', () => {
+      mockPublishGeneratedVM.mockImplementation(() => undefined);
+      const { result } = renderHook(() => useVMGenerationNavClick(VMCreationMethod.INSTANCE_TYPE));
+
+      result.current.publishInstanceTypeDraft();
+
+      expect(mockResetGeneratedVMBaseline).not.toHaveBeenCalled();
+      expect(mockSetCustomizeWizardVMSignal).not.toHaveBeenCalled();
     });
   });
 

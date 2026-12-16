@@ -8,8 +8,11 @@
 //    on the Compute Resources step, because a sidebar jump from any generation-input step must
 //    publish the regenerated VM. Customization <-> Review must not publish: the draft is
 //    user-owned there.
+// 4. [Constraint]: publishInstanceTypeDraft never throws. If reconciling the draft fails it resets
+//    the baseline and writes the generated VM, so Next and sidebar navigation are never blocked.
 import { useState } from 'react';
 
+import { setCustomizeWizardVMSignal } from '@kubevirt-utils/signals/customizeWizardVMSignal';
 import { type WizardStepType } from '@patternfly/react-core';
 import { useVMWizard } from '@virtualmachines/wizard/state/vm-wizard-context/VMWizardContext';
 import { CREATE_VM_FORM_FIELDS_VM_DATA } from '@virtualmachines/wizard/state/vm-wizard-form/consts';
@@ -19,7 +22,10 @@ import {
   VM_GENERATION_STEPS,
   type VMCreationMethod,
 } from '@virtualmachines/wizard/utils/constants';
-import { publishGeneratedVM } from '@virtualmachines/wizard/utils/publishGeneratedVM';
+import {
+  publishGeneratedVM,
+  resetGeneratedVMBaseline,
+} from '@virtualmachines/wizard/utils/publishGeneratedVM';
 import {
   isInstanceTypeCreationMethod,
   isTemplateCreationMethod,
@@ -37,7 +43,13 @@ const useVMGenerationNavClick = (creationMethod: VMCreationMethod): WizardStepNa
   const publishInstanceTypeDraft = (): void => {
     const { cluster, project } = getValues(CREATE_VM_FORM_FIELDS_VM_DATA.ROOT);
 
-    publishGeneratedVM(generatedVM, { cluster, creationMethod, project });
+    try {
+      publishGeneratedVM(generatedVM, { cluster, creationMethod, project });
+    } catch {
+      // A malformed draft must not block navigation: fall back to the freshly generated VM.
+      resetGeneratedVMBaseline();
+      setCustomizeWizardVMSignal(generatedVM);
+    }
   };
 
   const handleNavItemClick = async (
