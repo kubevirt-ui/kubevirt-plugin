@@ -25,7 +25,9 @@ const parseGroupTests = (category: string, tests: unknown[]): ParsedFailedTest[]
  *
  * This never throws: if the runtime data turns out to be invalid, no groups are returned.
  */
-export const parseFailedTestGroups = (failedTests?: FailedTests | null): ParsedFailedTestGroup[] => {
+export const parseFailedTestGroups = (
+  failedTests?: FailedTests | null,
+): ParsedFailedTestGroup[] => {
   if (isEmpty(failedTests) || typeof failedTests !== 'object') return [];
 
   if (Array.isArray(failedTests)) {
