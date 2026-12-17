@@ -82,8 +82,12 @@ type SelfValidationTestSuiteName =
   | typeof TEST_SUITE_STORAGE
   | typeof TEST_SUITE_TIER2;
 
-type SelfValidationSuiteResult = {
-  failed_tests?: string[];
+export type FailedTestsByCategory = Record<string, string[]>;
+
+export type FailedTests = FailedTestsByCategory | string[];
+
+export type SelfValidationSuiteResult = {
+  failed_tests?: FailedTests;
   tests_duration?: string;
   tests_failures?: number;
   tests_passed?: number;
