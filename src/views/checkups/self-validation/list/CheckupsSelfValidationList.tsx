@@ -39,11 +39,11 @@ const CheckupsSelfValidationList: FC = () => {
     clusterRoleBinding,
     isPermitted,
     isPermittedToInstall,
-    loadError: permissionsError,
+    loadError: permissionsLoadError,
     loading: loadingPermissions,
   } = useCheckupsSelfValidationPermissions();
   const { configMaps, error: dataError, jobs, loaded } = useCheckupsSelfValidationData();
-  const error = dataError ?? permissionsError;
+  const error = dataError ?? permissionsLoadError;
 
   const filterDefinitions = useMemo(() => getCheckupsSelfValidationListFilters(t), [t]);
   const { clearAllFilters, filteredData, filters, onSetFilters } = useKubevirtDataViewFilters({

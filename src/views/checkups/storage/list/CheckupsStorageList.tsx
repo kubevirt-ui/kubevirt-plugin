@@ -1,6 +1,5 @@
 import { type JSX, useMemo } from 'react';
 
-import { type IoK8sApiBatchV1Job } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import KubevirtFilterToolbar from '@kubevirt-utils/components/KubevirtFilterToolbar/KubevirtFilterToolbar';
 import KubevirtTable from '@kubevirt-utils/components/KubevirtTable/KubevirtTable';
 import { buildColumnLayout, getK8sRowId } from '@kubevirt-utils/components/KubevirtTable/utils';
@@ -42,9 +41,11 @@ const CheckupsStorageList = (): JSX.Element => {
     clusterRoleBinding,
     isPermitted,
     isPermittedToInstall,
+    loadError: permissionsLoadError,
     loading: loadingPermissions,
   } = useCheckupsStoragePermissions();
-  const { configMaps, error, jobs, loaded } = useCheckupsStorageData();
+  const { configMaps, error: dataError, jobs, loaded } = useCheckupsStorageData();
+  const error = dataError ?? permissionsLoadError;
 
   const filterDefinitions = useMemo(() => getFilters(t, jobs ?? []), [t, jobs]);
   const { clearAllFilters, filteredData, filters, onSetFilters } = useKubevirtDataViewFilters({
@@ -71,8 +72,7 @@ const CheckupsStorageList = (): JSX.Element => {
 
   const callbacks: CheckupsStorageCallbacks = useMemo(
     () => ({
-      getJobByName: (configMapName: string): IoK8sApiBatchV1Job[] =>
-        getJobByName(jobs, configMapName),
+      getJobByName: (configMapName: string) => getJobByName(jobs, configMapName),
     }),
     [jobs],
   );
