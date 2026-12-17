@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useWatch } from 'react-hook-form';
 
 import { type V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
@@ -23,6 +23,7 @@ import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvid
 import useTemplatesWithAvailableSource from '@virtualmachines/wizard/steps/TemplateStep/components/TemplatesCatalog/hooks/useTemplatesWithAvailableSource/useTemplatesWithAvailableSource';
 
 import { buildOSDisplayNameMap } from '../../../utils/buildOSDisplayNameMap';
+import { clearCatalogSearchParams } from '../utils/utils';
 import { isWizardCatalogTemplateVisibleForDestination } from './isWizardCatalogTemplateVisibleForDestination';
 import useCatalogUIState from './useCatalogUIState';
 
@@ -80,17 +81,22 @@ const useTemplatesCatalog = (): UseTemplatesCatalogReturn => {
 
   const filterDefinitions = useVirtualMachineTemplatesFilters(destinationCompatibleTemplates);
 
-  const { clearAllFilters, filteredData, filters, onSetFilters } =
+  const { clearAllFilters, filteredData, filters, onSetFilters, setSearchParams } =
     useKubevirtDataViewFilters<Template>({
       data: destinationCompatibleTemplates,
       filterDefinitions,
     });
 
+  const clearAll = useCallback(() => {
+    clearAllFilters();
+    setSearchParams((prev) => clearCatalogSearchParams(prev, filters), { replace: true });
+  }, [clearAllFilters, filters, setSearchParams]);
+
   return {
     availableDataSources,
     availableTemplatesUID,
     bootSourcesLoaded,
-    clearAll: clearAllFilters,
+    clearAll,
     clusterPreferencesByName,
     filterDefinitions,
     filteredTemplates: filteredData,
