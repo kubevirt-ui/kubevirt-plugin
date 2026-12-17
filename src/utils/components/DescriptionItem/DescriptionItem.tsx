@@ -22,6 +22,7 @@ import './DescriptionItem.scss';
 
 type DescriptionItemProps = {
   additionalContent?: ReactNode;
+  alwaysShowAdditionalContent?: boolean;
   bodyContent?: ReactNode;
   breadcrumb?: string;
   className?: string;
@@ -45,6 +46,7 @@ type DescriptionItemProps = {
 
 const DescriptionItem: FC<DescriptionItemProps> = ({
   additionalContent,
+  alwaysShowAdditionalContent,
   bodyContent,
   breadcrumb,
   className,
@@ -70,20 +72,19 @@ const DescriptionItem: FC<DescriptionItemProps> = ({
 
   const description =
     isEdit && !showEditOnTitle ? (
-      <>
-        <EditButtonWithTooltip
-          isEditable={!isDisabled}
-          onEditClick={onEditClick}
-          testId={testId}
-          tooltipContent={messageOnDisabled}
-        >
-          {descriptionData ?? <MutedTextSpan text={notAvailableText} />}
-        </EditButtonWithTooltip>
-        {additionalContent}
-      </>
+      <EditButtonWithTooltip
+        isEditable={!isDisabled}
+        onEditClick={onEditClick}
+        testId={testId}
+        tooltipContent={messageOnDisabled}
+      >
+        {descriptionData ?? <MutedTextSpan text={notAvailableText} />}
+      </EditButtonWithTooltip>
     ) : (
       descriptionData
     );
+
+  const showAdditionalContent = alwaysShowAdditionalContent || (isEdit && !showEditOnTitle);
 
   return (
     <DescriptionListGroup className={className}>
@@ -139,6 +140,7 @@ const DescriptionItem: FC<DescriptionItemProps> = ({
       >
         {subTitle && <div className="pf-v6-c-description-list__text pf-v6-u-my-sm">{subTitle}</div>}
         {description}
+        {showAdditionalContent && additionalContent}
       </DescriptionListDescription>
     </DescriptionListGroup>
   );

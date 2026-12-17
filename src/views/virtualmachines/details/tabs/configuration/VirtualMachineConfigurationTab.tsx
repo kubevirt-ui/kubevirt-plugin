@@ -2,6 +2,8 @@ import { createElement, type FC, useCallback, useEffect, useMemo, useState } fro
 import { useNavigate } from 'react-router';
 import { useLocation } from 'react-router';
 
+import { useCloudIdentityProvider } from '@kubevirt-utils/components/CloudIdentity';
+import ConfigurationSearch from '@kubevirt-utils/components/ConfigurationSearch/ConfigurationSearch';
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
 import useInstanceTypesAndPreferences from '@kubevirt-utils/hooks/useInstanceTypesAndPreferences';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
@@ -12,7 +14,6 @@ import { getCluster } from '@multicluster/helpers/selectors';
 import { PageSection, Tab, Tabs, TabTitleText } from '@patternfly/react-core';
 import { type NavPageComponentProps } from '@virtualmachines/details/utils/types';
 
-import ConfigurationSearch from '../../../../../utils/components/ConfigurationSearch/ConfigurationSearch';
 import { createConfigurationSearchURL } from './search/utils/utils';
 import { getSearchItems } from './utils/search';
 import { getInnerTabFromPath, getTabs, includesConfigurationPath } from './utils/utils';
@@ -29,6 +30,7 @@ const VirtualMachineConfigurationTab: FC<NavPageComponentProps> = ({
   const tabs = useMemo(() => getTabs(t), [t]);
 
   const { vmi } = useVMI(getName(vm), getNamespace(vm), getCluster(vm), isVMNotStopped(vm));
+  const cloudIdentityProvider = useCloudIdentityProvider(getCluster(vm));
   const { allInstanceTypes } = useInstanceTypesAndPreferences(getNamespace(vm), getCluster(vm));
   const [activeTabKey, setActiveTabKey] = useState<number | string>(
     VirtualMachineDetailsTab.Details,
@@ -51,7 +53,10 @@ const VirtualMachineConfigurationTab: FC<NavPageComponentProps> = ({
     innerTab && setActiveTabKey(innerTab);
   }, [location.pathname, t]);
 
-  const searchItems = useMemo(() => getSearchItems(vm), [vm]);
+  const searchItems = useMemo(
+    () => getSearchItems(vm, cloudIdentityProvider),
+    [cloudIdentityProvider, vm],
+  );
 
   return (
     <PageSection className="VirtualMachineConfigurationTab" hasBodyWrapper={false}>

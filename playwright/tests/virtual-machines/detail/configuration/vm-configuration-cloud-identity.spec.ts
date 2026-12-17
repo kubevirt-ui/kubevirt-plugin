@@ -4,10 +4,23 @@ import { ROUTE_VIRTUAL_MACHINES_DETAIL_CONFIGURATION_TAG } from '@/data-models/r
 import { expect, test } from '@/fixtures/vm-tabs-fixture';
 
 const AWS_ROLE_ARN_ANNOTATION = 'eks.amazonaws.com/role-arn';
+const CLOUD_IDENTITY_INJECT_LABEL = 'cloud-identity.kubevirt.io/inject';
 
-const getVMServiceAccountName = (vm: KubernetesResource | null): string | undefined =>
-  (vm?.spec?.template as { spec?: { serviceAccountName?: string } } | undefined)?.spec
-    ?.serviceAccountName;
+const getVMCloudIdentityConfig = (
+  vm: KubernetesResource | null,
+): { injectLabel?: string; serviceAccountName?: string } => {
+  const template = vm?.spec?.template as
+    | {
+        metadata?: { labels?: Record<string, string> };
+        spec?: { serviceAccountName?: string };
+      }
+    | undefined;
+
+  return {
+    injectLabel: template?.metadata?.labels?.[CLOUD_IDENTITY_INJECT_LABEL],
+    serviceAccountName: template?.spec?.serviceAccountName,
+  };
+};
 
 test.describe(
   'VM Configuration — cloud identity',
@@ -75,15 +88,21 @@ test.describe(
 
     test('Attach and detach a cloud identity', async ({
       apiClient,
-      page,
+      utils,
       vmDetailPage,
       vmListPage,
     }) => {
-      await vmListPage.navigateToVmViaTreeView(namespace, vmName);
-      const branding = await page.evaluate(
-        () => (window as unknown as { SERVER_FLAGS: { branding: string } }).SERVER_FLAGS.branding,
+      const featuresConfigMap = await apiClient.getConfigMap(
+        'kubevirt-ui-features',
+        utils.EnvVariables.cnvNamespace,
       );
-      test.skip(branding !== 'rosa', 'Requires ROSA branding');
+      const featuresData = featuresConfigMap?.data as Record<string, string> | undefined;
+      test.skip(
+        featuresData?.cloudIdentityProvider !== 'aws',
+        'Requires AWS Cloud Identity support',
+      );
+
+      await vmListPage.navigateToVmViaTreeView(namespace, vmName);
 
       await test.step('Attach an existing ServiceAccount', async () => {
         await vmDetailPage.openCloudIdentityModal();
@@ -93,10 +112,10 @@ test.describe(
         await expect
           .poll(
             async () =>
-              getVMServiceAccountName(await apiClient.getVirtualMachine(namespace, vmName)),
-            { message: 'VM should use the selected ServiceAccount' },
+              getVMCloudIdentityConfig(await apiClient.getVirtualMachine(namespace, vmName)),
+            { message: 'VM should opt in and use the selected ServiceAccount' },
           )
-          .toBe(serviceAccountName);
+          .toEqual({ injectLabel: 'true', serviceAccountName });
 
         await expect
           .poll(() => vmDetailPage.getCloudIdentityDetailsText())
@@ -111,10 +130,10 @@ test.describe(
         await expect
           .poll(
             async () =>
-              getVMServiceAccountName(await apiClient.getVirtualMachine(namespace, vmName)),
+              getVMCloudIdentityConfig(await apiClient.getVirtualMachine(namespace, vmName)),
             { message: 'VM cloud identity should be detached' },
           )
-          .toBeUndefined();
+          .toEqual({ injectLabel: undefined, serviceAccountName: undefined });
 
         const serviceAccount = await apiClient.getResourceByKind(
           'ServiceAccount',

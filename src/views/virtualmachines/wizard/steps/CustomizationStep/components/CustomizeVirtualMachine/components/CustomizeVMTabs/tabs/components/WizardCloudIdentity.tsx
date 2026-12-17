@@ -5,9 +5,9 @@ import {
   CloudIdentityDescription,
   type CloudIdentityFormValues,
   CloudIdentityModal,
-  getCloudIdentityProvider,
   getCloudIdentityServiceAccountName,
   updateCloudIdentityVM,
+  useCloudIdentityProvider,
 } from '@kubevirt-utils/components/CloudIdentity';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
@@ -30,7 +30,7 @@ const WizardCloudIdentity: FC = () => {
     name: ['deployment.cluster', 'deployment.project', 'customization.pendingCloudIdentity'],
   });
 
-  const provider = getCloudIdentityProvider();
+  const provider = useCloudIdentityProvider(cluster);
 
   if (!provider) return null;
 

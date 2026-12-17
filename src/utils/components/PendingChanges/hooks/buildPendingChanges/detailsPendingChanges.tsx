@@ -1,8 +1,5 @@
 import BootOrderModal from '@kubevirt-utils/components/BootOrderModal/BootOrderModal';
-import {
-  CloudIdentityModal,
-  getCloudIdentityProvider,
-} from '@kubevirt-utils/components/CloudIdentity';
+import { CloudIdentityModal } from '@kubevirt-utils/components/CloudIdentity';
 import CPUMemoryModal from '@kubevirt-utils/components/CPUMemoryModal/CPUMemoryModal';
 import FirmwareBootloaderModal from '@kubevirt-utils/components/FirmwareBootloaderModal/FirmwareBootloaderModal';
 import HostnameModal from '@kubevirt-utils/components/HostnameModal/HostnameModal';
@@ -24,6 +21,7 @@ export const getDetailsPendingChanges = ({
     bootModeChanged,
     bootOrderChanged,
     cloudIdentityChanged,
+    cloudIdentityProvider,
     cpuMemoryChanged,
     hostnameChanged,
     instanceTypeChanged,
@@ -36,8 +34,6 @@ export const getDetailsPendingChanges = ({
     vmi,
   },
 }: PendingChangeContext): PendingChange[] => {
-  const provider = getCloudIdentityProvider();
-
   return [
     {
       ...createProps(VirtualMachineDetailsTab.Details, () =>
@@ -87,7 +83,7 @@ export const getDetailsPendingChanges = ({
       hasPendingChange: hostnameChanged,
       label: t('Hostname'),
     },
-    ...(provider
+    ...(cloudIdentityProvider
       ? [
           {
             ...createProps(VirtualMachineDetailsTab.Details, () =>
@@ -95,7 +91,7 @@ export const getDetailsPendingChanges = ({
                 <CloudIdentityModal
                   isOpen={isOpen}
                   onClose={onClose}
-                  provider={provider}
+                  provider={cloudIdentityProvider}
                   vm={vm}
                   vmi={vmi}
                 />

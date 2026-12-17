@@ -1,3 +1,4 @@
+import { CLOUD_IDENTITY_INJECT_LABEL } from '../constants/constants';
 import { type CloudIdentityProvider } from '../types/types';
 
 type VMProviderConfig = {
@@ -6,6 +7,8 @@ type VMProviderConfig = {
 
 export const vmProviderMap: Record<CloudIdentityProvider, VMProviderConfig> = {
   aws: {
-    templateLabels: {},
+    templateLabels: {
+      [CLOUD_IDENTITY_INJECT_LABEL]: 'true',
+    },
   },
 };
