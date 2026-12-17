@@ -1,19 +1,33 @@
 import type { FC } from 'react';
 import { memo } from 'react';
 
-import useHCOEvictionStrategy from './useHCOEvictionStrategy';
+import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
+import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { Skeleton } from '@patternfly/react-core';
+
+import useClusterEvictionStrategy from './useClusterEvictionStrategy';
+import { getEffectiveEvictionStrategyState } from './utils';
 
 type ShowEvictionStrategyProps = {
   cluster?: string;
-  evictionStrategy: string | undefined;
+  vmEvictionStrategy: string | undefined;
 };
 
-const ShowEvictionStrategy: FC<ShowEvictionStrategyProps> = ({ cluster, evictionStrategy }) => {
-  const HCOEvictionStrategy = useHCOEvictionStrategy(cluster);
+const ShowEvictionStrategy: FC<ShowEvictionStrategyProps> = ({ cluster, vmEvictionStrategy }) => {
+  const { t } = useKubevirtTranslation();
+  const clusterEvictionStrategyState = useClusterEvictionStrategy(cluster);
+  const {
+    error,
+    evictionStrategy: effectiveEvictionStrategy,
+    isResolved,
+  } = getEffectiveEvictionStrategyState(vmEvictionStrategy, clusterEvictionStrategyState);
 
-  if (evictionStrategy) return <>{evictionStrategy}</>;
+  if (error) return <MutedTextSpan text={t('Not available')} />;
 
-  return <>{HCOEvictionStrategy}</>;
+  if (!isResolved)
+    return <Skeleton screenreaderText={t('Loading eviction strategy')} width="100px" />;
+
+  return <>{effectiveEvictionStrategy}</>;
 };
 
 export default memo(ShowEvictionStrategy);

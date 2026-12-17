@@ -8,15 +8,14 @@ import {
   getChangedCloudIdentity,
   useCloudIdentityProvider,
 } from '@kubevirt-utils/components/CloudIdentity';
-import { EVICTION_STRATEGY_DEFAULT } from '@kubevirt-utils/components/EvictionStrategy/constants';
+import useClusterEvictionStrategy from '@kubevirt-utils/components/EvictionStrategy/useClusterEvictionStrategy';
+import { getEffectiveEvictionStrategyState } from '@kubevirt-utils/components/EvictionStrategy/utils';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import useHideYamlTab from '@kubevirt-utils/hooks/useHideYamlTab';
-import useHyperConvergeConfiguration from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useKubevirtUserSettings from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettings';
 import { USER_SETTINGS_KEYS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
-import { getEvictionStrategy as getHCOEvictionStrategy } from '@kubevirt-utils/resources/hyperconverged/selectors';
-import { getCPU } from '@kubevirt-utils/resources/vm';
+import { getCPU, getEvictionStrategy } from '@kubevirt-utils/resources/vm';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { isRunning } from '@virtualmachines/utils';
 
@@ -63,8 +62,10 @@ export const usePendingChanges = (
   );
   const { hideYamlTab } = useHideYamlTab();
   const cloudIdentityProvider = useCloudIdentityProvider(cluster);
-
-  const [hyperConverge, hyperLoaded, hyperLoadingError] = useHyperConvergeConfiguration(cluster);
+  const vmEvictionStrategy = getEvictionStrategy(vm);
+  const clusterEvictionStrategyState = useClusterEvictionStrategy(cluster);
+  const { evictionStrategy: effectiveEvictionStrategy, isResolved: isEvictionStrategyResolved } =
+    getEffectiveEvictionStrategyState(vmEvictionStrategy, clusterEvictionStrategyState);
 
   if (!vmi || !isRunning(vm)) {
     return [];
@@ -86,14 +87,9 @@ export const usePendingChanges = (
       vmi,
       getCPU(vm)?.dedicatedCpuPlacement ?? false,
     ),
+    effectiveEvictionStrategy,
     evictionStrategyChanged:
-      hyperLoaded &&
-      !hyperLoadingError &&
-      getChangedEvictionStrategy(
-        vm,
-        vmi,
-        getHCOEvictionStrategy(hyperConverge) ?? EVICTION_STRATEGY_DEFAULT,
-      ),
+      isEvictionStrategyResolved && getChangedEvictionStrategy(vm, vmi, effectiveEvictionStrategy),
     hideYamlTab,
     hostnameChanged: getChangedHostname(vm, vmi),
     instanceTypeChanged: checkInstanceTypeChanged(vm, vmi),
