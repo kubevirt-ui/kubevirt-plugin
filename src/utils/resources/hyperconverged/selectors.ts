@@ -11,7 +11,6 @@ import {
   HCO_FEATURE_GATE_STATE,
   type HCOFeatureGateEntry,
   type HCOFeatureGatesV1Beta1,
-  type HCOKsmConfiguration,
   type HyperConverged,
   type HyperConvergedSpecV1,
   type HyperConvergedSpecV1Beta1,
@@ -81,10 +80,6 @@ export const getDisableSerialConsoleLog = (
   hyperConverge: HyperConverged | undefined,
 ): string | undefined =>
   getVirtualizationSpec(hyperConverge)?.virtualMachineOptions?.disableSerialConsoleLog;
-
-export const getKsmConfiguration = (
-  hyperConverge: HyperConverged | undefined,
-): HCOKsmConfiguration | undefined => getVirtualizationSpec(hyperConverge)?.ksmConfiguration;
 
 export const getCommonTemplatesNamespace = (
   hyperConverged: HyperConverged | undefined,

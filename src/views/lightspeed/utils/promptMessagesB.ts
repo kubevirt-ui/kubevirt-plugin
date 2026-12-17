@@ -13,8 +13,6 @@ export const STATIC_PROMPT_MESSAGES_B: Partial<Record<OLSPromptType, string>> = 
     'Provide a detailed explanation of high availability in the context of OpenShift Virtualization.',
   [OLSPromptType.HUGEPAGES]:
     'Provide a detailed explanation of Hugepages in OpenShift Virtualization.',
-  [OLSPromptType.KERNEL_SAMEPAGE_MERGING]:
-    'Provide a detailed explanation of kernel samepage merging (KSM) in OpenShift Virtualization.',
   [OLSPromptType.KUBE_DESCHEDULER_OPERATOR_ALTERNATIVES]:
     'Explain options for alternative operators for the Kube Descheduler operator.',
   [OLSPromptType.LABELS]:

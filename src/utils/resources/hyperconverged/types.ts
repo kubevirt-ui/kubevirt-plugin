@@ -30,13 +30,10 @@ export type HCOFeatureGatesV1Beta1 = {
   withHostPassthroughCPU?: boolean;
 };
 
-export type HCOKsmConfiguration = { nodeLabelSelector?: Record<string, never> };
-
 type HCOVirtualizationSpec = {
   autoCPULimitNamespaceLabelSelector?: V1LabelSelector;
   evictionStrategy?: string;
   higherWorkloadDensity?: { memoryOvercommitPercentage: number };
-  ksmConfiguration?: HCOKsmConfiguration;
   liveMigrationConfig?: V1MigrationConfiguration;
   roleAggregationStrategy?: string;
   virtualMachineOptions?: { disableSerialConsoleLog?: string };
@@ -72,7 +69,6 @@ export type HyperConvergedSpecV1Beta1 = {
   evictionStrategy?: string;
   featureGates?: HCOFeatureGatesV1Beta1;
   higherWorkloadDensity?: { memoryOvercommitPercentage: number };
-  ksmConfiguration?: HCOKsmConfiguration;
   liveMigrationConfig?: V1MigrationConfiguration;
   resourceRequirements?: {
     autoCPULimitNamespaceLabelSelector?: V1LabelSelector;
