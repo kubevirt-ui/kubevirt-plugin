@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { type SetURLSearchParams } from 'react-router';
 
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { useDataViewFilters } from '@patternfly/react-data-view';
@@ -27,6 +28,7 @@ type UseKubevirtDataViewFiltersResult<T extends FilterableObject> = {
   filteredData: T[];
   filters: KubevirtFilterState;
   onSetFilters: OnSetFilters;
+  setSearchParams: SetURLSearchParams;
 };
 
 const useKubevirtDataViewFilters = <T extends FilterableObject>({
@@ -89,6 +91,7 @@ const useKubevirtDataViewFilters = <T extends FilterableObject>({
     filteredData,
     filters: syncedFilters,
     onSetFilters: syncedOnSetFilters,
+    setSearchParams,
   };
 };
 
