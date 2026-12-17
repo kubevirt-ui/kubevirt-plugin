@@ -47,6 +47,7 @@ export {
 export type { PermissionOperationResult } from './selfValidationPermissions';
 // Results parsing and status
 export { getCheckupsSelfValidationListFilters } from './filters';
+export { parseFailedTestGroups } from './parseFailedTestGroups';
 export {
   formatGoDuration,
   formatStatusTimestamp,
@@ -55,7 +56,6 @@ export {
   getOverallProgressFromJob,
   getResultsConfigMapName,
   groupJobsByConfigMapName,
-  parseFailedTest,
   parseResults,
 } from './selfValidationResults';
 export {
