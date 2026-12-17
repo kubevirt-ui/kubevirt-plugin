@@ -1,6 +1,7 @@
 import { type FC, useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 
+import ComponentReady from '@kubevirt-utils/components/Charts/ComponentReady/ComponentReady';
 import {
   getMCOCheckErrorTooltip,
   getMCONotInstalledTooltip,
@@ -9,10 +10,18 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { usePrometheusAvailability } from '@kubevirt-utils/hooks/usePrometheusAvailability';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import useVMI from '@kubevirt-utils/resources/vm/hooks/useVMI';
+import { isVMNotStopped } from '@kubevirt-utils/resources/vm/utils/selectors';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Overview } from '@openshift-console/dynamic-plugin-sdk';
-import { Alert, AlertVariant, ExpandableSection, Title } from '@patternfly/react-core';
+import {
+  Alert,
+  AlertVariant,
+  EmptyState,
+  EmptyStateBody,
+  ExpandableSection,
+  Title,
+} from '@patternfly/react-core';
 import { type NavPageComponentProps } from '@virtualmachines/details/utils/types';
 
 import MigrationCharts from './MigrationCharts/MigrationCharts';
@@ -27,8 +36,17 @@ import './virtual-machine-metrics-tab.scss';
 const VirtualMachineMetricsTab: FC<NavPageComponentProps> = ({ obj: vm }) => {
   const { t } = useKubevirtTranslation();
   const location = useLocation();
-  const { vmi, vmiLoaded } = useVMI(getName(vm), getNamespace(vm), getCluster(vm));
+  const vmIsNotStopped = isVMNotStopped(vm);
+
+  const { vmi, vmiLoaded, vmiLoadError } = useVMI(
+    getName(vm),
+    getNamespace(vm),
+    getCluster(vm),
+    vmIsNotStopped,
+  );
+
   const { mcoError, prometheusUnavailable } = usePrometheusAvailability(vm);
+  const isVmiLoading = vmIsNotStopped && !vmiLoaded;
 
   const [expended, setExpended] = useState<{ [key in MetricsTabExpendedSections]: boolean }>({
     [MetricsTabExpendedSections.Migration]: true,
@@ -72,42 +90,56 @@ const VirtualMachineMetricsTab: FC<NavPageComponentProps> = ({ obj: vm }) => {
           variant={AlertVariant.warning}
         />
       )}
-      {!prometheusUnavailable && <TimeRange />}
-      <Overview className="virtual-machine-metrics-tab__charts">
-        <ExpandableSection
-          id={MetricsTabExpendedSections.Utilization}
-          isExpanded={expended?.[MetricsTabExpendedSections.Utilization]}
-          onToggle={onToggle(MetricsTabExpendedSections.Utilization)}
-          toggleText={t('Utilization')}
-        >
-          <UtilizationCharts prometheusUnavailable={prometheusUnavailable} vmi={vmi} />
-        </ExpandableSection>
+      <ComponentReady
+        error={vmIsNotStopped ? vmiLoadError : undefined}
+        isLoading={isVmiLoading}
+        isReady={!vmIsNotStopped || Boolean(vmi)}
+      >
+        {!vmIsNotStopped ? (
+          <EmptyState>
+            <EmptyStateBody>{t('VirtualMachine is not running')}</EmptyStateBody>
+          </EmptyState>
+        ) : (
+          <>
+            {!prometheusUnavailable && <TimeRange />}
+            <Overview className="virtual-machine-metrics-tab__charts">
+              <ExpandableSection
+                id={MetricsTabExpendedSections.Utilization}
+                isExpanded={expended?.[MetricsTabExpendedSections.Utilization]}
+                onToggle={onToggle(MetricsTabExpendedSections.Utilization)}
+                toggleText={t('Utilization')}
+              >
+                <UtilizationCharts prometheusUnavailable={prometheusUnavailable} vmi={vmi} />
+              </ExpandableSection>
 
-        <ExpandableSection
-          id={MetricsTabExpendedSections.Storage}
-          isExpanded={expended?.[MetricsTabExpendedSections.Storage]}
-          onToggle={onToggle(MetricsTabExpendedSections.Storage)}
-          toggleText={t('Storage')}
-        >
-          <StorageCharts prometheusUnavailable={prometheusUnavailable} vmi={vmi} />
-        </ExpandableSection>
-        <ExpandableSection
-          id={MetricsTabExpendedSections.Network}
-          isExpanded={expended?.[MetricsTabExpendedSections.Network]}
-          onToggle={onToggle(MetricsTabExpendedSections.Network)}
-          toggleText={t('Network')}
-        >
-          <NetworkCharts prometheusUnavailable={prometheusUnavailable} vmi={vmi} />
-        </ExpandableSection>
-        <ExpandableSection
-          id={MetricsTabExpendedSections.Migration}
-          isExpanded={expended?.[MetricsTabExpendedSections.Migration]}
-          onToggle={onToggle(MetricsTabExpendedSections.Migration)}
-          toggleText={t('Migration')}
-        >
-          <MigrationCharts prometheusUnavailable={prometheusUnavailable} vmi={vmi} />
-        </ExpandableSection>
-      </Overview>
+              <ExpandableSection
+                id={MetricsTabExpendedSections.Storage}
+                isExpanded={expended?.[MetricsTabExpendedSections.Storage]}
+                onToggle={onToggle(MetricsTabExpendedSections.Storage)}
+                toggleText={t('Storage')}
+              >
+                <StorageCharts prometheusUnavailable={prometheusUnavailable} vmi={vmi} />
+              </ExpandableSection>
+              <ExpandableSection
+                id={MetricsTabExpendedSections.Network}
+                isExpanded={expended?.[MetricsTabExpendedSections.Network]}
+                onToggle={onToggle(MetricsTabExpendedSections.Network)}
+                toggleText={t('Network')}
+              >
+                <NetworkCharts prometheusUnavailable={prometheusUnavailable} vmi={vmi} />
+              </ExpandableSection>
+              <ExpandableSection
+                id={MetricsTabExpendedSections.Migration}
+                isExpanded={expended?.[MetricsTabExpendedSections.Migration]}
+                onToggle={onToggle(MetricsTabExpendedSections.Migration)}
+                toggleText={t('Migration')}
+              >
+                <MigrationCharts prometheusUnavailable={prometheusUnavailable} vmi={vmi} />
+              </ExpandableSection>
+            </Overview>
+          </>
+        )}
+      </ComponentReady>
     </div>
   );
 };

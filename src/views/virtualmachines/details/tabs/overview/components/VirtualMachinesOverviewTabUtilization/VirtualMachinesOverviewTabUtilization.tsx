@@ -80,7 +80,7 @@ const VirtualMachinesOverviewTabUtilization: FC<VirtualMachinesOverviewTabUtiliz
               position={PopoverPosition.right}
             />
           </div>
-          {!prometheusUnavailable && <TimeDropdown />}
+          {!prometheusUnavailable && vmIsRunning && vmi && <TimeDropdown />}
         </Flex>
       </CardTitle>
       <Divider />
