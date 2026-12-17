@@ -22,11 +22,6 @@ export const getMemoryOvercommitPatchPath = (hyperConverged: HyperConverged): st
     ? '/spec/virtualization/higherWorkloadDensity/memoryOvercommitPercentage'
     : '/spec/higherWorkloadDensity/memoryOvercommitPercentage';
 
-export const getKsmConfigurationPatchPath = (hyperConverged: HyperConverged): string =>
-  isHyperConvergedV1(hyperConverged)
-    ? '/spec/virtualization/ksmConfiguration'
-    : '/spec/ksmConfiguration';
-
 export const getVirtualMachineOptionsPatchPath = (
   hyperConverged: HyperConverged,
   fieldName: string,
