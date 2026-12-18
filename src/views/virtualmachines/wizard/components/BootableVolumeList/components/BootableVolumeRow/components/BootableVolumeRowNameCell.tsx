@@ -8,6 +8,7 @@ import type {
 } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import DeprecatedBadge from '@kubevirt-utils/components/badges/DeprecatedBadge/DeprecatedBadge';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { getStatusLabelText } from '@kubevirt-utils/resources/bootableresources/getStatusLabelText';
 import { isDeprecated } from '@kubevirt-utils/resources/bootableresources/helpers';
 import type { BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import { isDataImportCronProgressing } from '@kubevirt-utils/resources/shared/vmAndDataSources';
@@ -15,8 +16,6 @@ import { isDataSourceCloning } from '@kubevirt-utils/resources/template/hooks/us
 import { Content, ContentVariants, Flex, FlexItem, Label } from '@patternfly/react-core';
 
 import TableData from '../TableData';
-
-import { BOOTABLE_VOLUME_UPLOAD_STATUS, getBootableVolumeUploadStatus } from './utils';
 
 import '../../../BootableVolumeList.scss';
 
@@ -45,10 +44,12 @@ const BootableVolumeRowNameCell: FC<BootableVolumeRowNameCellProps> = ({
       isDataSourceCloning(bootableVolume as V1beta1DataSource),
     [dataImportCron, bootableVolume],
   );
-  const uploadStatus = getBootableVolumeUploadStatus(
-    bootableVolume as V1beta1DataSource,
+  const statusLabelText = getStatusLabelText({
+    dataSource: bootableVolume as V1beta1DataSource,
     dataVolume,
-  );
+    isCloning,
+    t,
+  });
 
   return (
     <TableData activeColumnIDs={activeColumnIDs} dataLabel={t('Name')} id="name" width={15}>
@@ -58,13 +59,7 @@ const BootableVolumeRowNameCell: FC<BootableVolumeRowNameCellProps> = ({
           <Content component={ContentVariants.small}>{bootVolumeName}</Content>
         </FlexItem>
         {isDeprecated(bootVolumeName) && <DeprecatedBadge />}
-        {isCloning && !uploadStatus && <Label isCompact>{t('Clone in progress')}</Label>}
-        {uploadStatus === BOOTABLE_VOLUME_UPLOAD_STATUS.PROVISIONING && (
-          <Label isCompact>{t('Provisioning')}</Label>
-        )}
-        {uploadStatus === BOOTABLE_VOLUME_UPLOAD_STATUS.UPLOADING && (
-          <Label isCompact>{t('Upload in progress')}</Label>
-        )}
+        {statusLabelText && <Label isCompact>{statusLabelText}</Label>}
       </Flex>
     </TableData>
   );
