@@ -38,6 +38,7 @@ type UseCaExchange = {
 };
 
 type RequestedClusterPair = {
+  requestId: number;
   sourceCluster: string;
   targetCluster: string;
 };
@@ -61,7 +62,10 @@ const useCaExchange = (
   const [requestKey, setRequestKey] = useState(0);
   const [routeError, setRouteError] = useState<Error | null>(null);
   const [clearKubevirtCA, setClearKubevirtCA] = useState(false);
+  const [committedResponse, setCommittedResponse] = useState<CclmCaExchangeResponse | null>(null);
+  const [committedFetchError, setCommittedFetchError] = useState<Error | null>(null);
   const exchangeBodyRef = useRef('');
+  const exchangeRequestIdRef = useRef(0);
 
   const url = advisorBaseURL ? `${advisorBaseURL}${CA_EXCHANGE_PATH}` : null;
   const isCurrentRequestedPair =
@@ -90,11 +94,41 @@ const useCaExchange = (
   );
 
   useEffect(() => {
+    exchangeRequestIdRef.current += 1;
     setRequestedPair(null);
     setRequestKey((currentRequestKey) => currentRequestKey + 1);
     setRouteError(null);
     setClearKubevirtCA(false);
+    setCommittedResponse(null);
+    setCommittedFetchError(null);
+    exchangeBodyRef.current = '';
   }, [sourceCluster, targetCluster]);
+
+  useEffect(() => {
+    if (!advisorBaseURL) {
+      setRequestedPair(null);
+    }
+  }, [advisorBaseURL]);
+
+  useEffect(() => {
+    if (!requestedPair || loading || !loaded) {
+      return;
+    }
+    if (requestedPair.requestId !== exchangeRequestIdRef.current) {
+      return;
+    }
+
+    if (error) {
+      setCommittedFetchError(error);
+      setCommittedResponse(null);
+    } else if (data !== undefined) {
+      setCommittedResponse(data);
+      setCommittedFetchError(null);
+    }
+
+    setRequestedPair(null);
+    exchangeBodyRef.current = '';
+  }, [data, error, loaded, loading, requestedPair]);
 
   const exchange = useCallback((): void => {
     if (!sourceCluster || !targetCluster) return;
@@ -105,21 +139,27 @@ const useCaExchange = (
       return;
     }
 
+    const requestId = exchangeRequestIdRef.current + 1;
+    exchangeRequestIdRef.current = requestId;
+
     setRouteError(null);
+    setCommittedFetchError(null);
     exchangeBodyRef.current = JSON.stringify({
       clusterA: sourceCluster,
       clusterB: targetCluster,
       ...(clearKubevirtCA ? { clearKubevirtCA: true } : {}),
     });
-    setRequestedPair({ sourceCluster, targetCluster });
+    setRequestedPair({ requestId, sourceCluster, targetCluster });
     setRequestKey((currentRequestKey) => currentRequestKey + 1);
   }, [advisorBaseURL, clearKubevirtCA, isAdvisorRouteLoaded, sourceCluster, targetCluster]);
 
-  const requestError = routeError ?? error ?? null;
+  const response = data ?? committedResponse;
+  const requestError = routeError ?? error ?? committedFetchError ?? null;
   const getState = (): CclmCaExchangeState => {
     if (routeError) return 'failure';
     if (loading) return 'loading';
-    if (loaded) return getExchangeState(data);
+    if (response) return getExchangeState(response);
+    if (requestError) return 'failure';
     return 'idle';
   };
 
@@ -130,8 +170,8 @@ const useCaExchange = (
     error: requestError,
     exchange,
     isExchanging: loading,
-    isReady: data?.status === 'success',
-    response: data ?? null,
+    isReady: response?.status === 'success',
+    response,
     setClearKubevirtCA,
     state,
   };
