@@ -5,6 +5,30 @@ import { ensurePath } from '@kubevirt-utils/utils/utils';
 
 import { EVICTION_STRATEGIES } from './constants';
 
+export type EvictionStrategyState =
+  | {
+      error: Error | undefined;
+      evictionStrategy: undefined;
+      isResolved: false;
+    }
+  | {
+      error: undefined;
+      evictionStrategy: string;
+      isResolved: true;
+    };
+
+export const getEffectiveEvictionStrategyState = (
+  vmEvictionStrategy: string | undefined,
+  clusterEvictionStrategyState: EvictionStrategyState,
+): EvictionStrategyState =>
+  vmEvictionStrategy === undefined
+    ? clusterEvictionStrategyState
+    : {
+        error: undefined,
+        evictionStrategy: vmEvictionStrategy,
+        isResolved: true,
+      };
+
 export const produceVMWithEvictionStrategy = (
   vm: V1VirtualMachine,
   isChecked: boolean,

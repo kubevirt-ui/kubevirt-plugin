@@ -8,6 +8,8 @@ import DedicatedResourcesModal from '@kubevirt-utils/components/DedicatedResourc
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import EvictionStrategyModal from '@kubevirt-utils/components/EvictionStrategy/EvictionStrategyModal';
 import ShowEvictionStrategy from '@kubevirt-utils/components/EvictionStrategy/ShowEvictionStrategy';
+import useClusterEvictionStrategy from '@kubevirt-utils/components/EvictionStrategy/useClusterEvictionStrategy';
+import { getEffectiveEvictionStrategyState } from '@kubevirt-utils/components/EvictionStrategy/utils';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import RunStrategyModal from '@kubevirt-utils/components/RunStrategyModal/RunStrategyModal';
@@ -46,12 +48,23 @@ const SchedulingSectionRightGrid: FC<SchedulingSectionRightGridProps> = ({
 }) => {
   const { t } = useKubevirtTranslation();
   const { createModal } = useModal();
+  const cluster = getCluster(vm);
+  const vmEvictionStrategy = getEvictionStrategy(vm);
+  const clusterEvictionStrategyState = useClusterEvictionStrategy(cluster);
+  const {
+    error,
+    evictionStrategy: effectiveEvictionStrategy,
+    isResolved,
+  } = getEffectiveEvictionStrategyState(vmEvictionStrategy, clusterEvictionStrategyState);
 
   const { onSubmit, onSubmitRunStrategy } = useSchedulingSectionCallbacks({ onUpdateVM, vm });
 
   const onEditEvictionStrategy = useCallback(() => {
+    if (!isResolved) return;
+
     createModal?.(({ isOpen, onClose }) => (
       <EvictionStrategyModal
+        initialEvictionStrategy={effectiveEvictionStrategy}
         isOpen={isOpen}
         onClose={onClose}
         onSubmit={onSubmit}
@@ -59,7 +72,7 @@ const SchedulingSectionRightGrid: FC<SchedulingSectionRightGridProps> = ({
         vm={vm}
       />
     ));
-  }, [createModal, onSubmit, vm, vmi]);
+  }, [createModal, effectiveEvictionStrategy, isResolved, onSubmit, vm, vmi]);
 
   return (
     <GridItem span={5}>
@@ -90,15 +103,18 @@ const SchedulingSectionRightGrid: FC<SchedulingSectionRightGridProps> = ({
         <DescriptionItem
           data-test="eviction-strategy"
           descriptionData={
-            <ShowEvictionStrategy
-              cluster={getCluster(vm)}
-              evictionStrategy={getEvictionStrategy(vm)}
-            />
+            <ShowEvictionStrategy cluster={cluster} vmEvictionStrategy={vmEvictionStrategy} />
           }
           descriptionHeader={
             <SearchItem id="eviction-strategy">{t('Eviction strategy')}</SearchItem>
           }
+          isDisabled={!isResolved}
           isEdit={canUpdateVM}
+          messageOnDisabled={
+            error
+              ? t('The eviction strategy could not be loaded')
+              : t('The eviction strategy is loading')
+          }
           onEditClick={onEditEvictionStrategy}
         />
         <DescriptionItem

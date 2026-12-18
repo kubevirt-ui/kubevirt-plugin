@@ -18,6 +18,7 @@ export const getHardwarePendingChanges = (context: PendingChangeContext): Pendin
     onSubmit,
     params: {
       dedicatedResourcesChanged,
+      effectiveEvictionStrategy,
       evictionStrategyChanged,
       modifiedGPUDevices,
       modifiedHeadlessMode,
@@ -27,6 +28,21 @@ export const getHardwarePendingChanges = (context: PendingChangeContext): Pendin
       vmi,
     },
   } = context;
+
+  const openEvictionStrategyModal: (() => void) | undefined = effectiveEvictionStrategy
+    ? (): void => {
+        createModal(({ isOpen, onClose }) => (
+          <EvictionStrategyModal
+            initialEvictionStrategy={effectiveEvictionStrategy}
+            isOpen={isOpen}
+            onClose={onClose}
+            onSubmit={onSubmit}
+            showPendingChangesAlert={!!vmi}
+            vm={vm}
+          />
+        ));
+      }
+    : undefined;
 
   return [
     {
@@ -89,17 +105,7 @@ export const getHardwarePendingChanges = (context: PendingChangeContext): Pendin
       label: t('Dedicated resources'),
     },
     {
-      ...createProps(VirtualMachineDetailsTab.Scheduling, () =>
-        createModal(({ isOpen, onClose }) => (
-          <EvictionStrategyModal
-            isOpen={isOpen}
-            onClose={onClose}
-            onSubmit={onSubmit}
-            showPendingChangesAlert={!!vmi}
-            vm={vm}
-          />
-        )),
-      ),
+      ...createProps(VirtualMachineDetailsTab.Scheduling, openEvictionStrategyModal),
       hasPendingChange: evictionStrategyChanged,
       label: t('Eviction strategy'),
     },

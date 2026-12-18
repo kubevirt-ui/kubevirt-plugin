@@ -28,6 +28,7 @@ export type BuildPendingChangesParams = {
   cpuMemoryChanged: boolean;
   createModal: (render: (props: { isOpen: boolean; onClose: () => void }) => ReactNode) => void;
   dedicatedResourcesChanged: boolean;
+  effectiveEvictionStrategy?: string;
   evictionStrategyChanged: boolean;
   hideYamlTab: boolean;
   hostnameChanged: boolean;
