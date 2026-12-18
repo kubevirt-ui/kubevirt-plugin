@@ -14,10 +14,8 @@ import {
   resolveVMFromTemplate,
 } from '@virtualmachines/wizard/steps/TemplateStep/hooks/utils';
 
-import {
-  type TemplateGeneratedDraftSource,
-  type TemplateGenerationSource,
-} from './getTemplateGenerationSource';
+import { type TemplateGeneratedDraftSource } from './getTemplateGeneratedDraftSource';
+import { type TemplateGenerationSource } from './getTemplateGenerationSource';
 
 type RunTemplateGenerationArgs = {
   bootSourceOverride?: VMWizardFormValues['template']['bootSourceOverride'];
@@ -25,7 +23,10 @@ type RunTemplateGenerationArgs = {
   generatedDraftKey: TemplateGeneratedDraftSource;
   isRequestCurrent: () => boolean;
   namespace: string;
-  publishGeneratedVM: (vm: V1VirtualMachine, generatedDraftKey: unknown) => void;
+  publishGeneratedVM: (
+    vm: V1VirtualMachine,
+    generatedDraftKey: TemplateGeneratedDraftSource,
+  ) => void;
   requestSnapshot: TemplateGenerationSource;
   setValue: UseFormSetValue<VMWizardFormValues>;
 };
