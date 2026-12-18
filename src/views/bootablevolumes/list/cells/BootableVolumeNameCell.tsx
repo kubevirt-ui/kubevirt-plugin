@@ -7,6 +7,8 @@ import { DataSourceModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import type { V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import DeprecatedBadge from '@kubevirt-utils/components/badges/DeprecatedBadge/DeprecatedBadge';
 import ISOBadge from '@kubevirt-utils/components/ISOBadge/ISOBadge';
+import { getDataVolumeForDataSource } from '@kubevirt-utils/resources/bootableresources/getDataVolumeForDataSource';
+import { getStatusLabelText } from '@kubevirt-utils/resources/bootableresources/getStatusLabelText';
 import {
   getBootableVolumeGroupVersionKind,
   getDataImportCronFromDataSource,
@@ -17,10 +19,7 @@ import { getResourceFromClusterMap } from '@kubevirt-utils/resources/shared/maps
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
 import { isDataImportCronProgressing } from '@kubevirt-utils/resources/shared/vmAndDataSources';
-import {
-  isDataSourceCloning,
-  isDataSourceReady,
-} from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
+import { isDataSourceCloning } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';
 import { ResourceIcon } from '@openshift-console/dynamic-plugin-sdk';
 import { Flex, Label } from '@patternfly/react-core';
@@ -47,28 +46,32 @@ const BootableVolumeNameCell: FC<BootableVolumeNameCellProps> = ({ callbacks, ro
 
   const isISO = isBootableVolumeISO(row);
 
-  const isCloning = useMemo(() => {
-    if (!isDataSource) return false;
-
-    const dataImportCron = getDataImportCronFromDataSource(
-      callbacks.dataImportCrons,
-      row as V1beta1DataSource,
-    );
-    const isProvisioning =
-      !isDataSourceReady(row as V1beta1DataSource) &&
-      !!getResourceFromClusterMap(
+  const dataVolume = isDataSource
+    ? (getDataVolumeForDataSource(row as V1beta1DataSource, callbacks.dvSources) ??
+      getResourceFromClusterMap(
         callbacks.dvSources,
         cluster,
         bootableVolumeNamespace,
         bootableVolumeName,
-      );
+      ))
+    : undefined;
 
-    return (
-      isDataSourceCloning(row as V1beta1DataSource) ||
-      isDataImportCronProgressing(dataImportCron) ||
-      isProvisioning
-    );
-  }, [isDataSource, callbacks, row, cluster, bootableVolumeNamespace, bootableVolumeName]);
+  const dataImportCron = isDataSource
+    ? getDataImportCronFromDataSource(callbacks.dataImportCrons, row as V1beta1DataSource)
+    : undefined;
+
+  const isCloning =
+    isDataSource &&
+    (isDataSourceCloning(row as V1beta1DataSource) || isDataImportCronProgressing(dataImportCron));
+
+  const statusLabelText = isDataSource
+    ? getStatusLabelText({
+        dataSource: row as V1beta1DataSource,
+        dataVolume,
+        isCloning,
+        t,
+      })
+    : undefined;
 
   const resourceLink = useMemo(() => {
     if (isDataSource && !cluster) {
@@ -103,7 +106,7 @@ const BootableVolumeNameCell: FC<BootableVolumeNameCellProps> = ({ callbacks, ro
         {isISO && <ISOBadge name={bootableVolumeName ?? ''} />}
       </Flex>
       {isDeprecated(bootableVolumeName) && <DeprecatedBadge />}
-      {isDataSource && isCloning && <Label>{t('Clone in progress')}</Label>}
+      {statusLabelText && <Label>{statusLabelText}</Label>}
     </span>
   );
 };
