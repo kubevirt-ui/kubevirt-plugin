@@ -95,9 +95,27 @@ test.describe('User default VM labels settings', { tag: [ROUTE_VIRTUALIZATION_SE
     await navigateToUserLabelsSection(settingsPage);
     await autoLabelsComponent.editLabelValue('env', 'production', 'user');
 
-    await expect(async () => {
-      const value = await getUserSettingsLabelValue(apiClient, utils, 'env');
-      expect(value).toBe('production');
-    }).toPass({ intervals: [2000], timeout: 15000 });
+    const userSettingsLocation = await settingsPage.page.evaluate(
+      () =>
+        (window as { SERVER_FLAGS?: { userSettingsLocation?: string } }).SERVER_FLAGS
+          ?.userSettingsLocation,
+    );
+
+    if (userSettingsLocation === 'localstorage') {
+      await expect(async () => {
+        const stored = await settingsPage.page.evaluate(() => {
+          const raw = localStorage.getItem('console-user-settings');
+          if (!raw) return undefined;
+          const parsed = JSON.parse(raw) as Record<string, Record<string, string> | undefined>;
+          return parsed['kubevirt.defaultVMLabels']?.env;
+        });
+        expect(stored).toBe('production');
+      }).toPass({ intervals: [1000], timeout: 15000 });
+    } else {
+      await expect(async () => {
+        const value = await getUserSettingsLabelValue(apiClient, utils, 'env');
+        expect(value).toBe('production');
+      }).toPass({ intervals: [2000], timeout: 15000 });
+    }
   });
 });
