@@ -1,3 +1,3 @@
 export * from './constants';
-export * from './utils';
 export * from './virtualMachineStatuses';
+export * from './vmUtils';

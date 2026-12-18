@@ -1,11 +1,7 @@
-import { type FC, useMemo } from 'react';
+import { type FC } from 'react';
 import { useController, useWatch } from 'react-hook-form';
 
-import { useCanListNamespaces } from '@kubevirt-utils/hooks/useCanListNamespaces';
-import useInstanceTypesAndPreferences from '@kubevirt-utils/hooks/useInstanceTypesAndPreferences';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import useBootableVolumes from '@kubevirt-utils/resources/bootableresources/hooks/useBootableVolumes';
-import { getValidNamespace } from '@kubevirt-utils/utils/utils';
 import {
   Radio,
   Split,
@@ -16,41 +12,17 @@ import {
   TitleSizes,
 } from '@patternfly/react-core';
 import BootableVolumeList from '@virtualmachines/wizard/components/BootableVolumeList/BootableVolumeList';
-import {
-  createTableRowFromSelection,
-  getEffectiveVolumeNamespace,
-} from '@virtualmachines/wizard/components/BootableVolumeList/utils/utils';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 
 import AddBootableVolumeButton from './components/AddBootableVolumeButton';
 import BootSourceIsoOptions from './components/BootSourceIsoOptions';
-import useAddBootableVolume from './hooks/useAddBootableVolume';
+import useBootSourceBootVolumeStep from './hooks/useBootSourceBootVolumeStep';
 
 const BootSourceStep: FC = () => {
   const { t } = useKubevirtTranslation();
-  const canListAllNamespaces = useCanListNamespaces();
   const { control, setValue } = useVMWizardForm();
 
-  const [
-    cluster,
-    project,
-    volumeListNamespace,
-    selectedBootableVolume,
-    guestOperatingSystem,
-    selectedPreference,
-    useBootSource,
-  ] = useWatch({
-    control,
-    name: [
-      'deployment.cluster',
-      'deployment.project',
-      'instanceType.volumeNamespace',
-      'instanceType.bootVolume.volume',
-      'instanceType.guestOperatingSystem',
-      'instanceType.preference',
-      'instanceType.useBootSource',
-    ],
-  });
+  const useBootSource = useWatch({ control, name: 'instanceType.useBootSource' });
 
   const {
     field: { onChange, value },
@@ -60,27 +32,24 @@ const BootSourceStep: FC = () => {
     rules: { deps: 'instanceType.bootVolume' },
   });
 
-  const instanceTypesAndPreferencesData = useInstanceTypesAndPreferences(
-    getValidNamespace(project),
-    cluster,
-  );
   const {
-    canCreate,
-    cluster: addVolumeCluster,
-    lockedPreference,
-    namespace: addVolumeNamespace,
-    onCreateVolume,
-    onDeleteVolume,
-    onSelectBootableVolume,
-    onUploadStart,
-  } = useAddBootableVolume();
-
-  const effectiveNamespace = getEffectiveVolumeNamespace(volumeListNamespace, canListAllNamespaces);
-  const bootableVolumesData = useBootableVolumes(effectiveNamespace, cluster);
-  const selectedTableRow = useMemo(
-    () => createTableRowFromSelection(selectedBootableVolume, selectedPreference),
-    [selectedBootableVolume, selectedPreference],
-  );
+    addBootableVolume: {
+      canCreate,
+      cluster: addVolumeCluster,
+      lockedPreference,
+      namespace: addVolumeNamespace,
+      onCreateVolume,
+      onDeleteVolume,
+      onSelectBootableVolume,
+      onUploadStart,
+    },
+    bootableVolumesData,
+    cluster,
+    guestOperatingSystem,
+    instanceTypesAndPreferencesData,
+    selectedTableRow,
+    volumeListNamespace,
+  } = useBootSourceBootVolumeStep({ useBootSource: value });
 
   return (
     <Stack hasGutter>

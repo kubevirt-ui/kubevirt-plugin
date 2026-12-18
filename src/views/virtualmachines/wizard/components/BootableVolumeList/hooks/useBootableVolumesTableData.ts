@@ -21,16 +21,13 @@ import type { ColumnLayout } from '@openshift-console/dynamic-plugin-sdk';
 import type { ThSortType } from '@patternfly/react-table/dist/esm/components/Table/base/types';
 import useBootVolumeColumns from '@virtualmachines/wizard/components/BootableVolumeList/hooks/useBootVolumeColumns';
 import useBootVolumeSortColumns from '@virtualmachines/wizard/components/BootableVolumeList/hooks/useBootVolumeSortColumns';
+import { getBootVolumeTableRowsForGuestOs } from '@virtualmachines/wizard/components/BootableVolumeList/utils/bootVolumeTableRowsForGuestOs';
 import {
   paginationInitialStateForm,
   VARIANT_FILTER_TYPE,
 } from '@virtualmachines/wizard/components/BootableVolumeList/utils/constants';
 import { getBootVolumeTableFilters } from '@virtualmachines/wizard/components/BootableVolumeList/utils/getBootVolumeFilters';
-import {
-  expandVolumesToTableRows,
-  filterBootableVolumesByPreferences,
-  getPreferenceOptionKey,
-} from '@virtualmachines/wizard/components/BootableVolumeList/utils/utils';
+import { getPreferenceOptionKey } from '@virtualmachines/wizard/components/BootableVolumeList/utils/utils';
 import {
   type BootVolumeTableRow,
   type UseBootableVolumesValues,
@@ -83,15 +80,10 @@ const useBootableVolumesTableData: UseBootableVolumesTableData = (
 
   const { activeColumns, columnLayout, loadedColumns } = useBootVolumeColumns(volumeListNamespace);
 
-  // Filter by preference first (keeps unlabeled/generic volumes), then expand to variant rows
-  const tableRows = useMemo(() => {
-    const preferenceNames =
-      guestOperatingSystem?.availablePreferences?.map((preference) => preference.name) ??
-      (guestOperatingSystem?.name ? [guestOperatingSystem.name] : []);
-    const filteredVolumes = filterBootableVolumesByPreferences(bootableVolumes, preferenceNames);
-
-    return expandVolumesToTableRows(filteredVolumes, guestOperatingSystem);
-  }, [bootableVolumes, guestOperatingSystem]);
+  const tableRows = useMemo(
+    () => getBootVolumeTableRowsForGuestOs(bootableVolumes, guestOperatingSystem),
+    [bootableVolumes, guestOperatingSystem],
+  );
 
   const filterDefinitions = useMemo(
     () => getBootVolumeTableFilters(tableRows, guestOperatingSystem, t),
