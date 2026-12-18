@@ -1,6 +1,6 @@
 import { getDisplayName, getName } from '@kubevirt-utils/resources/shared/metadata';
-import { type Template } from '@kubevirt-utils/resources/template';
-import { getRandomChars } from '@kubevirt-utils/utils/utils';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
+import { getRandomChars } from '@kubevirt-utils/utils/nameGenerators';
 
 import { getTemplateBootSourcePVC } from '../utils';
 

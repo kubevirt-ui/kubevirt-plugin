@@ -1,6 +1,6 @@
 import { JOB_ENV_ACCEPT_WINDOWS_EULA, JOB_ENV_WIN_IMAGE_DOWNLOAD_URL } from '../constants';
 
-import { selfValidationJob } from './resourceTemplates';
+import { selfValidationJob } from './jobTemplate';
 
 describe('selfValidationJob Windows env', () => {
   const baseOptions = {

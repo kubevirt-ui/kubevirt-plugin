@@ -1,6 +1,6 @@
 import { type IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 
-import { SELF_VALIDATION_LABEL_VALUE, TEST_SUITE_TIER2 } from '../constants';
+import { SELF_VALIDATION_LABEL_VALUE, TEST_SUITE_TIER2 } from '../checkupConfigConstants';
 
 import { KUBEVIRT_VM_LATENCY_LABEL } from '../../../utils/utils';
 import {

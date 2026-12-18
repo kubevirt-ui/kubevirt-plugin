@@ -37,7 +37,7 @@ jest.mock('@kubevirt-utils/resources/shared/metadata', () => ({
   getNamespace: (obj: { metadata?: { namespace?: string } }) => obj?.metadata?.namespace,
 }));
 
-jest.mock('@kubevirt-utils/resources/vm', () => ({
+jest.mock('@kubevirt-utils/resources/vm/utils/utils', () => ({
   getVCPUCount: (cpu: V1CPU) => {
     if (!cpu) return 0;
     return (cpu.sockets ?? 1) * (cpu.cores ?? 1) * (cpu.threads ?? 1);

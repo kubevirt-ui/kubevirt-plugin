@@ -24,14 +24,14 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { useToggle } from '@kubevirt-utils/hooks/useToggle';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { ensurePath, kubevirtConsole } from '@kubevirt-utils/utils/utils';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { ExpandableSection, Switch } from '@patternfly/react-core';
-import { printableVMStatus } from '@virtualmachines/utils';
+import { printableVMStatus } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import { getSearchItemsIds } from '../../search/utils/utils';
 import { expandURLHash, getDetailsTabBootIds } from '../../utils/search';
-import { updateBootLoader, updateStartStrategy } from '../utils/utils';
+import { updateBootLoader, updateStartStrategy } from '../utils/vmPatchUtils';
 import DetailsSectionBootOrder from './DetailsSectionBootOrder';
 
 type DetailsSectionBootProps = {

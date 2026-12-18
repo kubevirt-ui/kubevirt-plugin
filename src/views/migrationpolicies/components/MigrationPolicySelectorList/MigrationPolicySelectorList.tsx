@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { memo } from 'react';
 
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { LabelGroup } from '@patternfly/react-core';
 
 import { MigrationPolicySelector } from './MigrationPolicySelector';

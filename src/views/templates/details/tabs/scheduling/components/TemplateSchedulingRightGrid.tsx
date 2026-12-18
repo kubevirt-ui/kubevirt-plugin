@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import DedicatedResources from 'src/views/templates/details/tabs/scheduling/components//DedicatedResources';
 import EvictionStrategy from 'src/views/templates/details/tabs/scheduling/components//EvictionStrategy';
 
-import { updateTemplate } from '@kubevirt-utils/resources/template';
+import { updateTemplate } from '@kubevirt-utils/resources/template/utils/helpers';
 import { DescriptionList } from '@patternfly/react-core';
 
 import type { TemplateSchedulingGridProps } from '../types';

@@ -6,7 +6,7 @@ import {
   getDefaultRunningStrategy,
   RUNSTRATEGY_MANUAL,
 } from '@kubevirt-utils/resources/vm/utils/constants';
-import { getEffectiveRunStrategy } from '@kubevirt-utils/resources/vm/utils/selectors';
+import { getEffectiveRunStrategy } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 
 import { getToggledRunStrategy, isRunStrategyManual, isRunStrategyNotHalted } from './utils';
 

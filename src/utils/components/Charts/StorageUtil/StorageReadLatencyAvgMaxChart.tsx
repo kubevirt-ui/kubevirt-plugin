@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { type V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { tickLabels } from '@kubevirt-utils/components/Charts/ChartLabels/styleOverrides';
 import useVMQuery from '@kubevirt-utils/hooks/useVMQuery';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   Chart,
   ChartAxis,

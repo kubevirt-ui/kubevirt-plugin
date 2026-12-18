@@ -1,4 +1,4 @@
-import type { HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
 
 import {
   apiValueToDisplay,

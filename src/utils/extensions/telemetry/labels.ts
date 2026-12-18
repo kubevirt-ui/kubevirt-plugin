@@ -3,7 +3,7 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getLabels, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
-import { eventMonitor } from './telemetry';
+import { eventMonitor } from './eventMonitor';
 import { VM_LABELS_COLLECTED } from './utils/constants';
 
 export const logVMLabelsCollected = (vm: V1VirtualMachine): void => {

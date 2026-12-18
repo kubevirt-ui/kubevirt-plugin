@@ -17,7 +17,7 @@ import {
   Stack,
   StackItem,
 } from '@patternfly/react-core';
-import { cancelMigration } from '@virtualmachines/actions/actions';
+import { cancelMigration } from '@virtualmachines/actions/computeMigrationActions';
 
 import ComputeMigrationModal from '../../ComputeMigrationModal';
 

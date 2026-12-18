@@ -4,7 +4,7 @@ import { type KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFi
 import { EXCLUSION_PREFIX, NUMERIC_FILTER_KEYS } from '@search/searchLanguage/constants';
 import { getSanitizedInput } from '@search/searchLanguage/utils';
 import { isFromValue, isToValue } from '@search/utils/dateCreatedValues';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import useSearchKeyBadges from '../useSearchKeyBadges';
 

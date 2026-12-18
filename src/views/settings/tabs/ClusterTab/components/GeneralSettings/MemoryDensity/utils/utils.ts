@@ -1,12 +1,12 @@
 import type { TFunction } from 'i18next';
 
-import type { HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { getHyperConvergedModelFromResource } from '@kubevirt-utils/resources/hyperconverged/model';
 import {
   buildHyperConvergedPatch,
   getMemoryOvercommitPatchPath,
 } from '@kubevirt-utils/resources/hyperconverged/patchUtils';
 import { getMemoryOvercommitPercentage } from '@kubevirt-utils/resources/hyperconverged/selectors';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 
 import {

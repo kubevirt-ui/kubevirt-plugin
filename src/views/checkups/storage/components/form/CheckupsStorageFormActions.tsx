@@ -10,7 +10,7 @@ import { ActionGroup, Alert, AlertVariant, Button, ButtonVariant } from '@patter
 
 import { CHECKUP_URLS } from '../../../utils/constants';
 import { createStorageCheckup, isNumOfVMsInvalid } from '../../utils/utils';
-import type { StorageCheckupAdvancedSettings } from './AdvancedSettings';
+import type { StorageCheckupAdvancedSettings } from './types';
 
 type CheckupsStorageFormActionsProps = {
   advancedSettings: StorageCheckupAdvancedSettings;

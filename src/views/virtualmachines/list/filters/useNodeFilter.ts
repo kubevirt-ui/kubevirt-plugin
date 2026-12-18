@@ -6,8 +6,8 @@ import {
   KubevirtFilterLayout,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getVMINodeName } from '@kubevirt-utils/resources/vmi';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { getVMINodeName } from '@kubevirt-utils/resources/vmi/utils/selectors';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 import { getVMIFromMapper, type VMIMapper } from '@virtualmachines/utils/mappers';
 
 import { getNodes } from './utils';

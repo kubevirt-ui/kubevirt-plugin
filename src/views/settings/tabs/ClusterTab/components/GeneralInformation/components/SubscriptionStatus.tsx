@@ -1,6 +1,6 @@
 import { type FC } from 'react';
 
-import { type SubscriptionKind, SubscriptionState } from '@kubevirt-utils/types/olm';
+import { type SubscriptionKind, SubscriptionState } from '@kubevirt-utils/types/olmCatalog';
 
 import SubscriptionStateAtLatest from './SubscriptionStates/SubscriptionStateAtLatest';
 import SubscriptionStateDefault from './SubscriptionStates/SubscriptionStateDefault';

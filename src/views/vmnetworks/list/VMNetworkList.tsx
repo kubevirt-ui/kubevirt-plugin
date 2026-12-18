@@ -5,7 +5,7 @@ import KubevirtTable from '@kubevirt-utils/components/KubevirtTable/KubevirtTabl
 import StateHandler from '@kubevirt-utils/components/StateHandler/StateHandler';
 import useKubevirtDataViewFilters from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/useKubevirtDataViewFilters';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { ListPageBody } from '@openshift-console/dynamic-plugin-sdk';
 
 import useVMNetworks from '../hooks/useVMNetworks';

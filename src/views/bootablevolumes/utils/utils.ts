@@ -7,7 +7,8 @@ import {
 } from '@kubevirt-utils/constants/instancetypes-and-preferences';
 import { isBootableVolumePVCKind } from '@kubevirt-utils/resources/bootableresources/helpers';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
-import { ANNOTATIONS, OS_NAME_TYPES } from '@kubevirt-utils/resources/template';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
+import { OS_NAME_TYPES } from '@kubevirt-utils/resources/template/utils/constants';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { k8sPatch } from '@openshift-console/dynamic-plugin-sdk';

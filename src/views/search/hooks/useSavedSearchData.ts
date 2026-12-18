@@ -3,7 +3,7 @@ import { useLocation } from 'react-router';
 
 import useKubevirtUserSettings from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettings';
 import { USER_SETTINGS_KEYS } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/const';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getUrlSearchQuery } from '@search/utils/query';
 
 import { type SavedSearchData, type SavedSearchEntry } from '../savedSearches/types';

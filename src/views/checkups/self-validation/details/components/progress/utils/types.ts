@@ -1,4 +1,4 @@
-import type { TestStatus } from '../../../../utils';
+import type { TestStatus } from '../../../../utils/constants';
 
 export type TestSuiteProgress = {
   duration?: string;

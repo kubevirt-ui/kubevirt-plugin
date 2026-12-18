@@ -7,7 +7,8 @@ import { getCPULimitsFromTemplate } from '@kubevirt-utils/components/CPUMemoryMo
 import MemoryInput from '@kubevirt-utils/components/CPUMemoryModal/components/MemoryInput/MemoryInput';
 import { applyCPUMemoryToVMDraft } from '@kubevirt-utils/components/CPUMemoryModal/utils/CpuMemoryUtils';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getTemplateVirtualMachineObject, type Template } from '@kubevirt-utils/resources/template';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { type QuantityUnit } from '@kubevirt-utils/utils/unitConstants';
 import {
   Alert,

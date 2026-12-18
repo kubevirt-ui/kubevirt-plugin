@@ -2,10 +2,8 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineInstanceMigration,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import {
-  logVMBulkActionPerformed,
-  TELEMETRY_VM_ACTION,
-} from '@kubevirt-utils/extensions/telemetry';
+import { TELEMETRY_VM_ACTION } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
+import { logVMBulkActionPerformed } from '@kubevirt-utils/extensions/telemetry/vm-actions';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getVMNamesByNamespace } from '@virtualmachines/actions/components/ConfirmMultipleVMActionsModal/utils/utils';
 

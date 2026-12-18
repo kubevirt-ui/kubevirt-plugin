@@ -15,15 +15,12 @@ import {
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { createSSHSecret, getInitialSSHDetails } from '@kubevirt-utils/resources/secret/utils';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import {
-  getTemplateModel,
-  getTemplateVirtualMachineObject,
-  isOpenShiftTemplate,
-  type Template,
-} from '@kubevirt-utils/resources/template';
-import { getVMSSHSecretName } from '@kubevirt-utils/resources/vm';
+import { getTemplateModel } from '@kubevirt-utils/resources/template/utils/helpers';
+import { getTemplateVirtualMachineObject } from '@kubevirt-utils/resources/template/utils/selectors';
+import { isOpenShiftTemplate, type Template } from '@kubevirt-utils/resources/template/utils/types';
+import { getVMSSHSecretName } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sUpdate } from '@multicluster/k8sRequests';
 import {

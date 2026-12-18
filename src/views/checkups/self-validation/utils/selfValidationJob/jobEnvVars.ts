@@ -1,5 +1,5 @@
 import { type IoK8sApiCoreV1EnvVar } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import {
   JOB_ENV_ACCEPT_WINDOWS_EULA,

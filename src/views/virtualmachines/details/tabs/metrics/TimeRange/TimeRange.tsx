@@ -8,7 +8,7 @@ import { logExternalMonitoringNavigation } from '@kubevirt-utils/extensions/tele
 import {
   TELEMETRY_EXTERNAL_MONITORING_TOOL,
   TELEMETRY_VM_DETAIL_TAB,
-} from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
+} from '@kubevirt-utils/extensions/telemetry/utils/telemetry-event-constants';
 import { useCanListNamespaces } from '@kubevirt-utils/hooks/useCanListNamespaces';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { useVirtualizationObservabilityLink } from '@kubevirt-utils/hooks/useVirtualizationObservabilityLink/useVirtualizationObservabilityLink';

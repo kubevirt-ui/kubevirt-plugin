@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import BlueSyncIcon from '@kubevirt-utils/icons/BlueSyncIcon';
-import { generatePrettyName } from '@kubevirt-utils/utils/utils';
+import { generatePrettyName } from '@kubevirt-utils/utils/nameGenerators';
 import { Button, Tooltip } from '@patternfly/react-core';
 
 type GenerateVMNameButtonProps = {

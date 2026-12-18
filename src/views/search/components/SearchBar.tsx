@@ -9,7 +9,7 @@ import {
 import { InputGroup, InputGroupItem, Stack, StackItem } from '@patternfly/react-core';
 import useShowAdvancedSearchModal from '@search/hooks/useShowAdvancedSearchModal';
 import { useSearchLanguageInput } from '@search/searchLanguage/hooks/useSearchLanguageInput/useSearchLanguageInput';
-import { convertFilterStateToModalInputs } from '@search/utils/query';
+import { convertFilterStateToModalInputs } from '@search/utils/queryParsers';
 
 import SavedSearchesDropdown from './SavedSearchesDropdown/SavedSearchesDropdown';
 import useRecentSearches from './SearchDropdown/hooks/useRecentSearches';

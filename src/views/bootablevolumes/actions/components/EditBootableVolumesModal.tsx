@@ -9,14 +9,14 @@ import {
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { convertResourceArrayToMap } from '@kubevirt-utils/resources/shared/maps';
 import { getDescription, getLabel } from '@kubevirt-utils/resources/shared/metadata';
-import { ANNOTATIONS } from '@kubevirt-utils/resources/template';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
+import { categoryDetailsMap } from '@virtualmachines/wizard/steps/InstanceTypesSteps/ComputeResourcesStep/components/SelectInstanceTypeSection/utils/categoryDetails';
 import {
   type CategoryDetails,
   type InstanceTypeCategory,
 } from '@virtualmachines/wizard/steps/InstanceTypesSteps/ComputeResourcesStep/components/SelectInstanceTypeSection/utils/types';
-import { categoryDetailsMap } from '@virtualmachines/wizard/steps/InstanceTypesSteps/ComputeResourcesStep/components/SelectInstanceTypeSection/utils/utils';
 
 import { type BootableResource, type BootableVolumeMetadata } from '../../utils/types';
 import { changeBootableVolumeMetadata } from '../../utils/utils';

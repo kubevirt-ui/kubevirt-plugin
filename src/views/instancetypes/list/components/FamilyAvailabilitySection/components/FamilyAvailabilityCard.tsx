@@ -5,7 +5,7 @@ import { seriesNameIconMapper } from '@kubevirt-utils/components/AddBootableVolu
 import { type RedHatInstanceTypeSeries } from '@kubevirt-utils/components/AddBootableVolumeModal/components/VolumeMetadata/components/InstanceTypeDrilldownSelect/utils/types';
 import { getSeriesLabel } from '@kubevirt-utils/components/AddBootableVolumeModal/components/VolumeMetadata/components/InstanceTypeDrilldownSelect/utils/utils';
 import { getFamilySelectorVisibilityStatus } from '@kubevirt-utils/hooks/useInstanceTypeFamilyAvailability/familyAvailabilityStatus';
-import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
+import { default as useKubevirtToast } from '@kubevirt-utils/hooks/useKubevirtToast/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type InstanceTypeSeriesName } from '@kubevirt-utils/resources/instancetype/types';
 import { Card, Flex, Switch, Tooltip } from '@patternfly/react-core';

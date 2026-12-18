@@ -6,7 +6,7 @@ import { ProjectRequestModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import HelpTextIcon from '@kubevirt-utils/components/HelpTextIcon/HelpTextIcon';
 import { documentationURL } from '@kubevirt-utils/constants/documentation';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { kubevirtK8sCreate } from '@multicluster/k8sRequests';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';

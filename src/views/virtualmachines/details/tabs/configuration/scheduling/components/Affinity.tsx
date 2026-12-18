@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getAffinityRules } from '@kubevirt-utils/resources/vmi';
+import { getAffinityRules } from '@kubevirt-utils/resources/vmi/utils/affinity';
 
 type AffinityProps = {
   vm: V1VirtualMachine;

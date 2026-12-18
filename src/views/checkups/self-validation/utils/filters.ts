@@ -3,7 +3,7 @@ import { type TFunction } from 'i18next';
 import { type IoK8sApiCoreV1ConfigMap } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { type KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 
-import { SELF_VALIDATION_RESULTS_KEY } from './constants';
+import { SELF_VALIDATION_RESULTS_KEY } from './checkupConfigConstants';
 
 const SELF_VALIDATION_STATUS_FILTER_ID = 'self-validation-status';
 

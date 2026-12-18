@@ -1,9 +1,9 @@
 import type { FC } from 'react';
 
 import TemplateCPUMemoryDisplay from '@kubevirt-utils/components/TemplateCPUMemoryDisplay/TemplateCPUMemoryDisplay';
-import type { TemplateOrRequest } from '@kubevirt-utils/resources/template';
-import { isVirtualMachineTemplateRequest } from '@kubevirt-utils/resources/template';
-import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm';
+import type { TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
+import { isVirtualMachineTemplateRequest } from '@kubevirt-utils/resources/template/utils/types';
+import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 
 type TemplateCPUMemoryCellProps = {
   row: TemplateOrRequest;

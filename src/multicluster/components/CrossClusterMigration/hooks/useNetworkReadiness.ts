@@ -7,11 +7,11 @@ import {
 } from '@forklift-ui/types';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type NetworkAttachmentDefinitionKind } from '@kubevirt-utils/resources/nad/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { POD_NETWORK_TYPE } from '../constants';
 import { getNetworkMapRowId } from '../mappingDisplayUtils';
-import { getInitialNetworkMap } from '../utils';
+import { getInitialNetworkMap } from '../networkMapUtils';
 
 import useProviderNADs from './useProviderNADs';
 

@@ -9,12 +9,15 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getInstanceTypeMatcher, getVMSSHSecretName } from '@kubevirt-utils/resources/vm';
 import {
   getOperatingSystem,
   getOperatingSystemName,
 } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
-import { useGuestOS } from '@kubevirt-utils/resources/vmi';
+import {
+  getInstanceTypeMatcher,
+  getVMSSHSecretName,
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { useGuestOS } from '@kubevirt-utils/resources/vmi/hooks/useGuestOS';
 import { DescriptionList, ExpandableSection } from '@patternfly/react-core';
 
 import InstanceTypeConfiguration from './InstanceTypeConfiguration';

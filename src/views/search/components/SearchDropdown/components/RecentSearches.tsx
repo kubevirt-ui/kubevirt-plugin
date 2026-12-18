@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Content, ContentVariants, MenuList } from '@patternfly/react-core';
 
 import SearchMenuItem from './SearchMenuItem';

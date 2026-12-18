@@ -1,4 +1,4 @@
-import { type SubscriptionKind, SubscriptionState } from '@kubevirt-utils/types/olm';
+import { type SubscriptionKind, SubscriptionState } from '@kubevirt-utils/types/olmCatalog';
 
 const REQUIRES_APPROVAL = 'RequiresApproval';
 

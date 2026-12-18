@@ -4,8 +4,8 @@ import { Controller, useFormContext } from 'react-hook-form';
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import HelpTextIcon from '@kubevirt-utils/components/HelpTextIcon/HelpTextIcon';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getDisks } from '@kubevirt-utils/resources/vm';
 import { getDiskInterface } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
+import { getDisks } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import {
   Button,
   FormGroup,
@@ -18,7 +18,7 @@ import {
   Tooltip,
 } from '@patternfly/react-core';
 import { SyncAltIcon } from '@patternfly/react-icons';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import type { V1DiskFormState } from '../../utils/types';
 import { DISK_SERIAL_FIELD } from '../utils/constants';

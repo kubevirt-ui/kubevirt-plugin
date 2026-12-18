@@ -5,9 +5,9 @@ import xbytes from 'xbytes';
 import { type V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import useVMQuery from '@kubevirt-utils/hooks/useVMQuery';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getMemory } from '@kubevirt-utils/resources/vm';
+import { getMemory } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { convertToBaseValue } from '@kubevirt-utils/utils/humanize.js';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { PrometheusEndpoint } from '@openshift-console/dynamic-plugin-sdk';
 import {

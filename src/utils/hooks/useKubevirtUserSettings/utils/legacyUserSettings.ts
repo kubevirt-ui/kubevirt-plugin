@@ -1,6 +1,6 @@
 import { ConfigMapModel, UserModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type IoK8sApiCoreV1ConfigMap } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { k8sGet, type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 import { KUBEVIRT_USER_SETTINGS_CONFIG_MAP_NAME } from './const';

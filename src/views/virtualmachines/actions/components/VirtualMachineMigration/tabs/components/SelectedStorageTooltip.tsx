@@ -4,7 +4,7 @@ import { useState } from 'react';
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getVolumes } from '@kubevirt-utils/resources/vm';
+import { getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { Button, ButtonVariant, Popover } from '@patternfly/react-core';
 import { Table, TableVariant, Td, Th, Thead, Tr } from '@patternfly/react-table';
 

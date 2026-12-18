@@ -18,7 +18,7 @@ import {
 import { logVMActionPerformed } from '@kubevirt-utils/extensions/telemetry/vm-actions';
 import { logVMSnapshotCreated } from '@kubevirt-utils/extensions/telemetry/vm-storage';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getVolumeSnapshotStatuses } from '@kubevirt-utils/resources/vm';
+import { getVolumeSnapshotStatuses } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import {
   getDNS1123SubdomainError,
   isDNS1123Subdomain,
@@ -35,7 +35,7 @@ import {
 } from '@patternfly/react-core';
 import { TimeoutUnits } from '@virtualmachines/details/tabs/snapshots/utils/consts';
 import { getVolumeSnapshotStatusesPartition } from '@virtualmachines/details/tabs/snapshots/utils/helpers';
-import { printableVMStatus } from '@virtualmachines/utils';
+import { printableVMStatus } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import FormGroupHelperText from '../FormGroupHelperText/FormGroupHelperText';
 import SupportedVolumesAlert from './alerts/SupportedVolumesAlert';

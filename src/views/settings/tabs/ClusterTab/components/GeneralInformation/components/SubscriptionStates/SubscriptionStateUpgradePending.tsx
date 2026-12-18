@@ -2,7 +2,7 @@ import { type FC } from 'react';
 
 import BlueArrowCircleUpIcon from '@kubevirt-utils/components/HealthState/BlueArrowCircleUpIcon';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { type SubscriptionKind } from '@kubevirt-utils/types/olm';
+import type { SubscriptionKind } from '@kubevirt-utils/types/olmCatalog';
 import { InProgressIcon } from '@patternfly/react-icons';
 import SettingsLink from '@settings/context/SettingsLink';
 

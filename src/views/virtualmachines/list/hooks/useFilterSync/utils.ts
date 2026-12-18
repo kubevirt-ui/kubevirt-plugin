@@ -3,8 +3,8 @@ import {
   CLUSTER_LIST_FILTER_TYPE,
   PROJECT_LIST_FILTER_TYPE,
 } from '@kubevirt-utils/utils/constants';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { getACMVMListURL, getVMListURL } from '@multicluster/urls';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { getACMVMListURL, getVMListURL } from '@multicluster/urls/vmUrls';
 
 import {
   type GetFleetPathToolbarFiltersArgs,

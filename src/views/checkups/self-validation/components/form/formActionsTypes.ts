@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { type CreateSelfValidationCheckupOptions } from '../../utils/selfValidationJob';
+import type { CreateSelfValidationCheckupOptions } from '../../utils/selfValidationJob/createJob';
 import { type ActionState } from '../actions/CheckupsSelfValidationActionsUtils';
 
 export type UseCheckupsSelfValidationFormSubmitReturn = {

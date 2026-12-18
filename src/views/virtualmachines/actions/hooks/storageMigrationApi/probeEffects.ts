@@ -2,7 +2,7 @@ import {
   MigPlanModel,
   MultiNamespaceVirtualMachineStorageMigrationPlanModel,
   VirtualMachineStorageMigrationPlanModel,
-} from '@kubevirt-utils/models';
+} from '@kubevirt-utils/models/migrationModels';
 import {
   MTC_MIGRATION_NAMESPACE,
   STORAGE_MIGRATION_API,

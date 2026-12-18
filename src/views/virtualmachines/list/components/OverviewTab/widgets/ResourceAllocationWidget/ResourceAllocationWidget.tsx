@@ -14,7 +14,7 @@ import {
   UNIT_GIB,
   UNIT_VCPU,
 } from './hooks/useProjectResourceQuota';
-import { type TopClustersMetricData } from './hooks/useTopClustersChartData';
+import type { TopClustersMetricData } from './utils/topClustersChartUtils';
 import { EMPTY_METRIC_DATA, formatBinaryValue, toMetricChartData } from './utils/utils';
 
 import './ResourceAllocationWidget.scss';

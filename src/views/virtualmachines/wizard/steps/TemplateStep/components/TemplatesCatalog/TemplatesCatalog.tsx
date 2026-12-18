@@ -3,9 +3,10 @@ import { useWatch } from 'react-hook-form';
 
 import TemplatesFilter from '@kubevirt-utils/components/TemplatesFilter/TemplatesFilter';
 import { TemplatesFilterVariant } from '@kubevirt-utils/components/TemplatesFilter/types';
-import { logTemplateFlowEvent, TEMPLATE_SELECTED } from '@kubevirt-utils/extensions/telemetry';
-import { type Template } from '@kubevirt-utils/resources/template';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { logTemplateFlowEvent } from '@kubevirt-utils/extensions/telemetry/telemetry';
+import { TEMPLATE_SELECTED } from '@kubevirt-utils/extensions/telemetry/utils/constants';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Card, Split, SplitItem } from '@patternfly/react-core';
 import { useVMWizardForm } from '@virtualmachines/wizard/form/VMWizardFormProvider';
 import { useVMWizardState } from '@virtualmachines/wizard/state/useVMWizardState';

@@ -1,18 +1,20 @@
 import { type V1Interface, type V1Network } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import {
-  createInterface,
-  createNetwork,
   getNadFullName,
   getNadType,
   getNameAndNs,
-} from '@kubevirt-utils/components/NetworkInterfaceModal/utils/helpers';
+} from '@kubevirt-utils/components/NetworkInterfaceModal/utils/nadHelpers';
+import {
+  createInterface,
+  createNetwork,
+} from '@kubevirt-utils/components/NetworkInterfaceModal/utils/networkInterfaceHelpers';
 import { type NetworkAttachmentDefinitionKind } from '@kubevirt-utils/resources/nad/types';
 import {
   DEFAULT_NETWORK,
   DEFAULT_NETWORK_INTERFACE,
   POD_NETWORK,
   UDN_BINDING_NAME,
-} from '@kubevirt-utils/resources/vm';
+} from '@kubevirt-utils/resources/vm/utils/constants';
 
 type NetworkSelectOption = {
   value: string;

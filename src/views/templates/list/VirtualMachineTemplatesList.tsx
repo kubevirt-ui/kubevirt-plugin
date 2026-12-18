@@ -11,10 +11,11 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
 import useSelectedRowFilterClusters from '@kubevirt-utils/hooks/useSelectedRowFilterClusters';
 import useSelectedRowFilterProjects from '@kubevirt-utils/hooks/useSelectedRowFilterProjects';
-import { EXPORT_TABLE_KEYS, KubevirtTableExport } from '@kubevirt-utils/hooks/useTableExport';
-import { type TemplateOrRequest } from '@kubevirt-utils/resources/template/utils';
+import { EXPORT_TABLE_KEYS } from '@kubevirt-utils/hooks/useTableExport/constants';
+import { default as KubevirtTableExport } from '@kubevirt-utils/hooks/useTableExport/KubevirtTableExport';
+import type { TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type ListPageProps } from '@kubevirt-utils/utils/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import useIsAllClustersPage from '@multicluster/hooks/useIsAllClustersPage';
 import { DocumentTitle, ListPageBody, ListPageHeader } from '@openshift-console/dynamic-plugin-sdk';
 import { ToolbarItem } from '@patternfly/react-core';

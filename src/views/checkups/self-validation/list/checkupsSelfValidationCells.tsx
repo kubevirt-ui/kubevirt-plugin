@@ -11,16 +11,12 @@ import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { useHubClusterName } from '@stolostron/multicluster-sdk';
 
-import {
-  getCompletedSummaryText,
-  getInProgressSummaryText,
-  getResultsConfigMapName,
-} from '../utils';
-
 import CheckupsStatusIcon from '../../CheckupsStatusIcon';
 import { ClusterCell, NamespaceCell } from '../../components/cells/CheckupsSharedCells';
-import { getIsJobCompleted } from '../../utils/utils';
+import { getIsJobCompleted } from '../../utils/jobStatus';
 import CheckupsSelfValidationActions from '../components/actions/CheckupsSelfValidationActions';
+import { getResultsConfigMapName } from '../utils/selfValidationDuration';
+import { getCompletedSummaryText, getInProgressSummaryText } from '../utils/selfValidationResults';
 import { type CheckupsSelfValidationCallbacks } from './checkupsSelfValidationListDefinition';
 
 export { ClusterCell, NamespaceCell };

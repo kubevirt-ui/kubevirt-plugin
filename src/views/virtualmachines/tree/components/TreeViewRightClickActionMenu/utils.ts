@@ -8,7 +8,7 @@ import { SINGLE_CLUSTER_KEY } from '@kubevirt-utils/resources/constants';
 import { getLabel, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { isAllNamespaces } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { navigateToVMWizard } from '@multicluster/urls';
+import { navigateToVMWizard } from '@multicluster/urls/vmUrls';
 import {
   getCanCreateVMFleetAccessReview,
   getDisabledCreateVMTooltip,

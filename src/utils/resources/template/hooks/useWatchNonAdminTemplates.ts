@@ -4,14 +4,13 @@ import { OPENSHIFT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { useCanListNamespaces } from '@kubevirt-utils/hooks/useCanListNamespaces';
 import { modelToGroupVersionKind, ProjectModel } from '@kubevirt-utils/models';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import { Operator, useK8sWatchResources } from '@openshift-console/dynamic-plugin-sdk';
 import { useHubClusterName } from '@stolostron/multicluster-sdk';
 
-import { TEMPLATE_TYPE_BASE, TEMPLATE_TYPE_LABEL, TEMPLATE_TYPE_VM } from '../utils';
-
+import { TEMPLATE_TYPE_BASE, TEMPLATE_TYPE_LABEL, TEMPLATE_TYPE_VM } from '../utils/constants';
 import { TemplateModelGroupVersionKind } from './constants';
 import useWatchNonAdminExternalTemplates from './useWatchNonAdminExternalClusterTemplates';
 

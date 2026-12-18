@@ -5,7 +5,7 @@ import {
   type Selector,
 } from '@openshift-console/dynamic-plugin-sdk';
 
-import { isEmpty } from './utils';
+import { isEmpty } from './isEmpty';
 
 export const createEquals = (key: string, value: string): MatchExpression => ({
   key,

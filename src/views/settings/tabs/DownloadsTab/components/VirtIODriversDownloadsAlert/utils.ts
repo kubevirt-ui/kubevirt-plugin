@@ -1,6 +1,6 @@
-import { getVMListURL } from '@multicluster/urls';
+import { getVMListURL } from '@multicluster/urls/vmUrls';
 import { VM_LIST_TAB_PARAM, VM_LIST_TAB_VMS } from '@virtualmachines/navigator/constants';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 export const buildOutdatedVirtioDriversPath = (cluster?: string): string => {
   const params = new URLSearchParams();

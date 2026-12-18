@@ -1,6 +1,6 @@
 import type { V1Disk, V1Volume } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm';
-import { isRunning } from '@virtualmachines/utils';
+import { getDisks, getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import {
   getCDROMSourceName,
@@ -15,11 +15,11 @@ import {
 
 import { createDisk, createVM, createVMI, createVolume } from './mocks';
 
-jest.mock('@virtualmachines/utils', () => ({
+jest.mock('@virtualmachines/utils/utils', () => ({
   isRunning: jest.fn(),
 }));
 
-jest.mock('@kubevirt-utils/resources/vm', () => ({
+jest.mock('@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors', () => ({
   getDisks: jest.fn(),
   getVolumes: jest.fn(),
 }));

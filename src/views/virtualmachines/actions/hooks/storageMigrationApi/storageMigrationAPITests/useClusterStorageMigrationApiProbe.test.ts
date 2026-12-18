@@ -1,7 +1,7 @@
 import {
   MigPlanModel,
   MultiNamespaceVirtualMachineStorageMigrationPlanModel,
-} from '@kubevirt-utils/models';
+} from '@kubevirt-utils/models/migrationModels';
 import { STORAGE_MIGRATION_API } from '@kubevirt-utils/resources/migrations/constants';
 import { kubevirtK8sListItems } from '@multicluster/k8sRequests';
 import useIsACMPage from '@multicluster/useIsACMPage';

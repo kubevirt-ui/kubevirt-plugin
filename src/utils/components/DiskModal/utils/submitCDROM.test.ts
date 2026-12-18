@@ -1,25 +1,27 @@
 import type { TFunction } from 'i18next';
 
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { isRunning } from '@virtualmachines/utils';
+import { isRunning } from '@virtualmachines/utils/utils';
 
-import { createDetachDiskCancelCleanup, createEjectMountedDiskCancelCleanup } from './helpers';
-import { addDisk } from './submit';
+import {
+  createDetachDiskCancelCleanup,
+  createEjectMountedDiskCancelCleanup,
+} from './diskOperations';
 import { submitCDROM } from './submitCDROM';
+import { addDisk } from './submitDiskMutations';
 import type { V1DiskFormState } from './types';
 import { runVmCdromBackgroundUpload } from './vmCdromBackgroundUpload';
 
-jest.mock('@virtualmachines/utils', () => ({
+jest.mock('@virtualmachines/utils/utils', () => ({
   isRunning: jest.fn(),
 }));
 
-jest.mock('./helpers', () => ({
+jest.mock('./diskOperations', () => ({
   createDetachDiskCancelCleanup: jest.fn(() => 'detach-cleanup'),
   createEjectMountedDiskCancelCleanup: jest.fn(() => 'eject-cleanup'),
-  createMutableUploadData: jest.fn((data) => data),
 }));
 
-jest.mock('./submit', () => ({
+jest.mock('./submitDiskMutations', () => ({
   addDisk: jest.fn((_data, vm) => vm),
 }));
 

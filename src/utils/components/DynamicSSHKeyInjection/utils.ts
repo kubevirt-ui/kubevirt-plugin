@@ -4,7 +4,7 @@ import {
   convertYAMLUserDataObject,
   getCloudInitVolume,
 } from '../CloudinitModal/utils/cloudinit-utils';
-import { cmdIsSSHInjection } from '../SSHSecretModal/utils/utils';
+import { cmdIsSSHInjection } from '../SSHSecretModal/utils/sshSecretHelpers';
 
 export const hasDynamicSSHInjectionCommand = (vm: V1VirtualMachine): boolean => {
   const cloudInitVolume = getCloudInitVolume(vm);

@@ -28,8 +28,8 @@ import {
   TEST_STATUS_FAILED,
   TEST_STATUS_PENDING,
   TEST_STATUS_RUNNING,
-} from '../../../utils';
-import { getTestSuiteLabel } from './utils/progressTracker';
+} from '../../../utils/constants';
+import { getTestSuiteLabel } from './utils/progressHelpers';
 import type { TestSuiteProgress } from './utils/types';
 
 import './progress-components.scss';

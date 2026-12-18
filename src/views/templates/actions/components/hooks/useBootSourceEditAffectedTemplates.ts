@@ -6,10 +6,10 @@ import {
   type V1Template,
 } from '@kubevirt-ui-ext/kubevirt-api/console';
 import {
-  getTemplateParameterValue,
   TEMPLATE_DATA_SOURCE_NAME_PARAMETER,
   TEMPLATE_DATA_SOURCE_NAMESPACE_PARAMETER,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/constants';
+import { getTemplateParameterValue } from '@kubevirt-utils/resources/template/utils/selectors';
 import { useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
 
 const useBootSourceEditAffectedTemplates = (obj: V1Template): V1Template[] => {

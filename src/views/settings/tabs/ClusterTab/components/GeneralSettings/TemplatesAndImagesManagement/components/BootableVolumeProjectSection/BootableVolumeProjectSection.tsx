@@ -5,7 +5,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { CLUSTER_TAB_IDS } from '@settings/search/constants';
 
-import { type HyperConvergeConfigurationWatch } from '../../../consts/consts';
+import type { HyperConvergeConfigurationWatch } from '../../../consts/types';
 import GeneralSettingsProject from '../../../shared/GeneralSettingsProject';
 import {
   getCurrentBootableVolumesNamespaceFromHCO,

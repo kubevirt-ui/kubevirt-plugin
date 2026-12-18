@@ -2,10 +2,10 @@ import { type FC } from 'react';
 
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { type Template } from '@kubevirt-utils/resources/template';
 import useTemplateCPUMemoryDisplayValue, {
   type UseTemplateCPUMemoryDisplayOptions,
 } from '@kubevirt-utils/resources/template/hooks/useTemplateCPUMemoryDisplayValue';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { Skeleton } from '@patternfly/react-core';
 
 type TemplateCPUMemoryDisplayProps = {

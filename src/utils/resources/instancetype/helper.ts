@@ -5,8 +5,8 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { isVM } from '@kubevirt-utils/utils/typeGuards';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { type K8sModel } from '@openshift-console/dynamic-plugin-sdk';
 
 import { getAnnotation } from '../shared/metadata';

@@ -1,4 +1,4 @@
-import { eventMonitor } from './telemetry';
+import { eventMonitor } from './eventMonitor';
 import { ALERT_FIRED, ALERT_INTERACTED, ALERT_RESOLVED, ALERT_SILENCED } from './utils/constants';
 import { type AlertActionTelemetry } from './utils/types';
 

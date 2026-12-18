@@ -19,13 +19,17 @@ import {
   type V1DataVolumeTemplateSpec,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { DATA_VOLUME_PHASE } from '@kubevirt-utils/resources/cdi/constants';
-import { getBootDisk, getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors';
+import {
+  getBootDisk,
+  getVolumes,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { getVMBootSourceType } from '@kubevirt-utils/resources/vm/utils/source';
 import { kubevirtK8sGet } from '@multicluster/k8sRequests';
 
-import { isOpenShiftTemplate, poorManProcess, type Template } from '../../utils';
 import { type BOOT_SOURCE } from '../../utils/constants';
+import { poorManProcess } from '../../utils/helpers';
 import { getTemplateVirtualMachineObject } from '../../utils/selectors';
+import { isOpenShiftTemplate, type Template } from '../../utils/types';
 
 export type TemplateBootSource = {
   source: {

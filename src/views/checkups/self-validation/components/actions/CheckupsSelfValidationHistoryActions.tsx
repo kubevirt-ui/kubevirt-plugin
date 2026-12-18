@@ -5,7 +5,7 @@ import ActionsDropdown from '@kubevirt-utils/components/ActionsDropdown/ActionsD
 import { type ActionDropdownItemType } from '@kubevirt-utils/components/ActionsDropdown/constants';
 import DeleteModal from '@kubevirt-utils/components/DeleteModal/DeleteModal';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
-import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
+import { default as useKubevirtToast } from '@kubevirt-utils/hooks/useKubevirtToast/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
@@ -13,8 +13,8 @@ import { Spinner } from '@patternfly/react-core';
 
 import DownloadResultsErrorModal from '../DownloadResultsErrorModal';
 
-import { deleteSelfValidationJob } from '../../utils';
-import { getDefaultErrorMessage } from '../../utils/downloadResults';
+import { getDefaultErrorMessage } from '../../utils/downloadResultsParse';
+import { deleteSelfValidationJob } from '../../utils/selfValidationJob/deleteJob';
 import { useDownloadResults } from '../hooks/useDownloadResults';
 
 type CheckupsSelfValidationHistoryActionsProps = {

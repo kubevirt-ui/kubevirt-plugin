@@ -5,7 +5,7 @@ import { type IoK8sApiCoreV1Pod } from '@kubevirt-ui-ext/kubevirt-api/kubernetes
 import { PodModel } from '@kubevirt-utils/models';
 import { getStatusPhase } from '@kubevirt-utils/resources/shared/conditions';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sDelete } from '@multicluster/k8sRequests';
 

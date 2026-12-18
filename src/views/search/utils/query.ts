@@ -1,9 +1,9 @@
 import { type CAPACITY_UNITS } from '@kubevirt-utils/components/CapacityInput/utils';
 import { type KubevirtFilterState } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { type NumberOperator, ROW_FILTERS_PREFIX } from '@kubevirt-utils/utils/constants';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { filtersToSearchText } from '@search/searchLanguage/filtersToSearchText';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { skipRowFilterPrefix, validSearchQueryParams } from './constants';
 import { type AdvancedSearchQueryInputs } from './types';

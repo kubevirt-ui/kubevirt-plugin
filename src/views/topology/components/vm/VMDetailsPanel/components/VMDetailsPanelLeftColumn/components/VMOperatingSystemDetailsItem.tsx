@@ -10,7 +10,8 @@ import {
   getOperatingSystem,
   getOperatingSystemName,
 } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
-import { getOSNameFromGuestAgent, useGuestOS } from '@kubevirt-utils/resources/vmi';
+import { useGuestOS } from '@kubevirt-utils/resources/vmi/hooks/useGuestOS';
+import { getOSNameFromGuestAgent } from '@kubevirt-utils/resources/vmi/utils/guest-agent';
 
 type VMOperatingSystemDetailsItemProps = {
   vm: V1VirtualMachine;

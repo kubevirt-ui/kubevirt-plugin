@@ -11,10 +11,10 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { CLOUDINITDISK } from '@kubevirt-utils/constants/constants';
 import {
-  getStatusConditions,
   getVolumes,
   getVolumeSnapshotStatuses,
-} from '@kubevirt-utils/resources/vm';
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { getStatusConditions } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useKubevirtWatchResources from '@multicluster/hooks/useKubevirtWatchResources';
 import { type FleetWatchK8sResults } from '@stolostron/multicluster-sdk';

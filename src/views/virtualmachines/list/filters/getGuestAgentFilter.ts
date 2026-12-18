@@ -9,7 +9,7 @@ import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
 import { VM_STATUS } from '@kubevirt-utils/resources/vm/utils/vmStatus';
 import { isVMGuestAgentConnected } from '@kubevirt-utils/resources/vmi/utils/guest-agent';
 import { GuestAgentStatus } from '@search/utils/constants';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 const matchesGuestAgentStatus = (vm: V1VirtualMachine, status: string): boolean => {
   const isRunning = getVMStatus(vm) === VM_STATUS.Running;

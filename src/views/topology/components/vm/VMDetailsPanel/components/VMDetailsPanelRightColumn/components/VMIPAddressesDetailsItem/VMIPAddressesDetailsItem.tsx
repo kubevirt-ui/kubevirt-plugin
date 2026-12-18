@@ -4,7 +4,7 @@ import type { IoK8sApiCoreV1Pod } from '@kubevirt-ui-ext/kubevirt-api/kubernetes
 import type { V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getVMIIPAddresses } from '@kubevirt-utils/resources/vmi';
+import { getVMIIPAddresses } from '@kubevirt-utils/resources/vmi/utils/ips';
 
 import VMIPAddresses from './VMIPAddresses';
 

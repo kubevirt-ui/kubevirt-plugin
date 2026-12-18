@@ -6,8 +6,8 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
-import { LABEL_USED_TEMPLATE_NAMESPACE } from '@kubevirt-utils/resources/template';
-import { VM_TEMPLATE_ANNOTATION } from '@kubevirt-utils/resources/vm';
+import { LABEL_USED_TEMPLATE_NAMESPACE } from '@kubevirt-utils/resources/template/utils/constants';
+import { VM_TEMPLATE_ANNOTATION } from '@kubevirt-utils/resources/vm/utils/annotations';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';
 import { getCluster } from '@multicluster/helpers/selectors';
 

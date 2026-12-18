@@ -1,7 +1,10 @@
 import { Operator } from '@openshift-console/dynamic-plugin-sdk';
 
 import useCheckupsData from '../../../utils/hooks/useCheckupsData';
-import { SELF_VALIDATION_LABEL_VALUE, SELF_VALIDATION_RESULTS_ONLY_LABEL } from '../../utils';
+import {
+  SELF_VALIDATION_LABEL_VALUE,
+  SELF_VALIDATION_RESULTS_ONLY_LABEL,
+} from '../../utils/checkupConfigConstants';
 
 type UseCheckupsSelfValidationDataResult = ReturnType<typeof useCheckupsData>;
 

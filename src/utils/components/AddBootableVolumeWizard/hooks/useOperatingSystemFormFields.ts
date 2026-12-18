@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react';
 import { useWatch } from 'react-hook-form';
 
 import useHcoWorkloadArchitectures from '@kubevirt-utils/hooks/useHcoWorkloadArchitectures';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { useBootableVolumeWizardForm } from '../form/BootableVolumeWizardFormProvider';
 import {

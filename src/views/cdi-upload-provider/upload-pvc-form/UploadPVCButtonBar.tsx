@@ -3,7 +3,7 @@ import type { FC, ReactNode } from 'react';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
 import { Alert, AlertGroup, AlertVariant } from '@patternfly/react-core';
 
-import { injectDisabled } from '../utils/utils';
+import { injectDisabled } from '../utils/dataVolumeUtils';
 import UploadErrorMessage from './UploadPVCErrorMessage';
 
 type UploadPVCButtonBarProps = {

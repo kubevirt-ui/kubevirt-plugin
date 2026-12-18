@@ -6,7 +6,7 @@ import type {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type PreferenceOption } from '@kubevirt-utils/components/AddBootableVolumeModal/types';
 import type { NamespacedResourceMap, ResourceMap } from '@kubevirt-utils/resources/shared/maps';
-import { OS_NAME_TYPES } from '@kubevirt-utils/resources/template';
+import { OS_NAME_TYPES } from '@kubevirt-utils/resources/template/utils/constants';
 import {
   type BootVolumeTableRow,
   type OnSelectBootableVolume,

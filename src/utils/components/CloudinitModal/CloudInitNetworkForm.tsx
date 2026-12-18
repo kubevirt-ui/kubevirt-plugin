@@ -5,12 +5,12 @@ import * as ipaddr from 'ipaddr.js';
 import HelpTextIcon from '@kubevirt-utils/components/HelpTextIcon/HelpTextIcon';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import PopoverContentWithLightspeedButton from '@lightspeed/components/PopoverContentWithLightspeedButton/PopoverContentWithLightspeedButton';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { Checkbox, Divider, FormGroup, TextInput } from '@patternfly/react-core';
 import { isValidIPv4Substring, isValidIPv6Substring } from '@search/utils/validation';
 
 import GatewayFormGroup from './components/GatewayFormGroup';
-import { type CloudInitNetworkData } from './utils/cloudinit-utils';
+import type { CloudInitNetworkData } from './utils/types';
 
 type CloudinitNetworkFormProps = {
   enableNetworkData: boolean;

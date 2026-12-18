@@ -17,8 +17,8 @@ import { diskModalTitle, getOS } from '@kubevirt-utils/components/DiskModal/util
 import { submit } from '@kubevirt-utils/components/DiskModal/utils/submit';
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { isRunning } from '@virtualmachines/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import { getDefaultCreateValues, getDefaultEditValues } from './utils/form';
 import { SourceTypes, type V1DiskFormState, type V1SubDiskModalProps } from './utils/types';

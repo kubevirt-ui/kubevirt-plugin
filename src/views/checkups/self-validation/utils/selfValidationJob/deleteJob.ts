@@ -12,7 +12,7 @@ import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { kubevirtK8sDelete } from '@multicluster/k8sRequests';
 
-import { getResultsConfigMapName } from '../selfValidationResults';
+import { getResultsConfigMapName } from '../selfValidationDuration';
 
 export const deleteSelfValidationJob = async (job: IoK8sApiBatchV1Job): Promise<void> => {
   const jobName = job.metadata.name;

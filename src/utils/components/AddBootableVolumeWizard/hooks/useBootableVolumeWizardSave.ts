@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 import { handleAddBootableVolumeSuccess } from '@kubevirt-utils/components/AddBootableVolumeModal/components/BootableVolumeModalToasts';
 import { isUploadVolumeSource } from '@kubevirt-utils/components/AddBootableVolumeModal/consts';
 import { useCDIUpload } from '@kubevirt-utils/hooks/useCDIUpload/useCDIUpload';
-import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
+import { default as useKubevirtToast } from '@kubevirt-utils/hooks/useKubevirtToast/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 
 import { useBootableVolumeWizardForm } from '../form/BootableVolumeWizardFormProvider';

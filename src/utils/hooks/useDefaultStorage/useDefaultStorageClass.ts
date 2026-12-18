@@ -4,7 +4,7 @@ import { type IoK8sApiStorageV1StorageClass } from '@kubevirt-ui-ext/kubevirt-ap
 import useStorageClasses from '@kubevirt-utils/hooks/useStorageClasses/useStorageClasses';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 
-import { isEmpty } from '../../utils/utils';
+import { isEmpty } from '../../utils/isEmpty';
 import { isDefaultStorageClass, isVirtDefaultStorageClass } from './utils';
 
 type UseDefaultStorageClass = (cluster?: string) => [

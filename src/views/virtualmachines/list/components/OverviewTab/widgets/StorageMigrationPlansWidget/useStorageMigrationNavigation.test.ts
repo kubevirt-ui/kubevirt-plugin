@@ -13,7 +13,7 @@ jest.mock('@stolostron/multicluster-sdk', () => ({
   useHubClusterName: jest.fn(() => ['hub-cluster', true, undefined]),
 }));
 
-jest.mock('@multicluster/urls', () => ({
+jest.mock('@multicluster/urls/vmUrls', () => ({
   buildSpokeConsoleUrl: jest.fn((base: string, path: string) => `${base}${path}`),
 }));
 

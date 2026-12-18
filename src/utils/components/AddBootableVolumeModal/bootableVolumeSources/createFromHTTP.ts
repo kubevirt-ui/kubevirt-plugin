@@ -7,10 +7,8 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import { type V1beta1DataVolumeSource } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import {
-  getOrCreateTLSCertConfigMapName,
-  type TLSCertSourceType,
-} from '@kubevirt-utils/components/TLSCertificateSection';
+import type { TLSCertSourceType } from '@kubevirt-utils/components/TLSCertificateSection/constants';
+import { getOrCreateTLSCertConfigMapName } from '@kubevirt-utils/components/TLSCertificateSection/utils';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtK8sCreate, kubevirtK8sDelete } from '@multicluster/k8sRequests';
 

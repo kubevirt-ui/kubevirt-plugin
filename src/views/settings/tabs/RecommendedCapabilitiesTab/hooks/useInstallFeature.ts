@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 
-import useKubevirtToast from '@kubevirt-utils/hooks/useKubevirtToast';
+import { default as useKubevirtToast } from '@kubevirt-utils/hooks/useKubevirtToast/useKubevirtToast';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty, kubevirtConsole } from '@kubevirt-utils/utils/utils';

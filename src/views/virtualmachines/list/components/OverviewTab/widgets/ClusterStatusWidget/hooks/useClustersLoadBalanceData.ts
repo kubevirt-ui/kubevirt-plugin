@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 
-import { type StatusScoreItem } from '../../shared/StatusScoreList/StatusScoreList';
+import type { StatusScoreItem } from '../../shared/StatusScoreList/types';
 import { getSeverityLabel, type SeverityCount, TOP_N } from './clusterMetricConstants';
 import {
   buildNestedLabelMap,

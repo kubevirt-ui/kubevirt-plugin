@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next';
 
 import TemplateValue from '@kubevirt-utils/components/TemplateValue/TemplateValue';
 import type { ColumnConfig } from '@kubevirt-utils/hooks/useDataViewTableSort/types';
-import type { Template } from '@kubevirt-utils/resources/template';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import type { NetworkPresentation } from '@kubevirt-utils/resources/vm/utils/network/constants';
 import { POD_NETWORK_SORT_KEY } from '@kubevirt-utils/resources/vm/utils/network/constants';

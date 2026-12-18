@@ -5,8 +5,11 @@ import {
   type V1Network,
   type V1VirtualMachine,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { prepareNICBootOrder } from '@kubevirt-utils/components/NetworkInterfaceModal/utils/helpers';
-import { getInterfaces, getNetworks } from '@kubevirt-utils/resources/vm';
+import { prepareNICBootOrder } from '@kubevirt-utils/components/NetworkInterfaceModal/utils/networkInterfaceHelpers';
+import {
+  getInterfaces,
+  getNetworks,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 
 const BINDING_KEYS: (keyof V1Interface)[] = [
   'bridge',

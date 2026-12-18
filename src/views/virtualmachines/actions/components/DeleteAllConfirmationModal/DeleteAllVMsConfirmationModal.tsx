@@ -1,7 +1,7 @@
 import { type FC, useState } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { TELEMETRY_VM_ACTION } from '@kubevirt-utils/extensions/telemetry';
+import { TELEMETRY_VM_ACTION } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import useIsACMPage from '@multicluster/useIsACMPage';

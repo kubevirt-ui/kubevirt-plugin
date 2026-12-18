@@ -1,7 +1,7 @@
 import { DEFAULT_PREFERENCE_LABEL } from '@kubevirt-utils/constants/instancetypes-and-preferences';
 import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
-import { OS_NAME_TYPES } from '@kubevirt-utils/resources/template';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { OS_NAME_TYPES } from '@kubevirt-utils/resources/template/utils/constants';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 const isLinuxGenericPreference = (preference: string): boolean => {

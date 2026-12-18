@@ -3,7 +3,7 @@ import { type TFunction } from 'i18next';
 import { type V1beta1VirtualMachineClusterPreference } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { DEFAULT_PREFERENCE_LABEL } from '@kubevirt-utils/constants/instancetypes-and-preferences';
 import { buildCSVContent } from '@kubevirt-utils/hooks/useTableExport/exportToCSV';
-import { ANNOTATIONS } from '@kubevirt-utils/resources/template';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 
 import {

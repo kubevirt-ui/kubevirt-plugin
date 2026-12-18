@@ -1,5 +1,5 @@
 import { getStatusNamespaces } from '@kubevirt-utils/resources/shared/vmAndDataSources';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import type { MultiNamespaceVirtualMachineStorageMigrationPlan } from './constants';
 import { STORAGE_MIGRATION_PHASE } from './constants';

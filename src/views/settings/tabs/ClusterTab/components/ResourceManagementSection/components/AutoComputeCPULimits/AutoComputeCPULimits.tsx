@@ -1,9 +1,9 @@
 import { type FC, useEffect, useState } from 'react';
 
 import SectionWithSwitch from '@kubevirt-utils/components/SectionWithSwitch/SectionWithSwitch';
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { isFeatureGateEnabled } from '@kubevirt-utils/resources/hyperconverged/selectors';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
 import { Alert, AlertVariant } from '@patternfly/react-core';
 import { useSettingsCluster } from '@settings/context/SettingsClusterContext';
 

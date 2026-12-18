@@ -5,7 +5,11 @@ import type { ModalComponent } from '@kubevirt-utils/components/ModalProvider/Mo
 import { EjectIcon, PauseIcon, PlayIcon, RedoIcon, SquareIcon } from '@patternfly/react-icons';
 import type { VMActionIconDetails } from '@virtualmachines/actions/components/VMActionsIconBar/utils/types';
 import { createVirtualMachineActionFactory } from '@virtualmachines/actions/VirtualMachineActionFactory';
-import { isPaused, isRestoring, isSnapshotting } from '@virtualmachines/utils';
+import {
+  isPaused,
+  isRestoring,
+  isSnapshotting,
+} from '@virtualmachines/utils/virtualMachineStatuses';
 
 export const getVMActionIconsDetails = (
   vm: V1VirtualMachine,

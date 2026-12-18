@@ -1,13 +1,13 @@
 import { type FC, useState } from 'react';
 
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getHyperConvergedModelFromResource } from '@kubevirt-utils/resources/hyperconverged/model';
 import {
   buildHyperConvergedPatch,
   getAAQCalculationMethodPatchPath,
 } from '@kubevirt-utils/resources/hyperconverged/patchUtils';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
 import { type CalculationMethod } from '@kubevirt-utils/resources/quotas/types';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 import { FormGroup, Radio } from '@patternfly/react-core';

@@ -4,7 +4,7 @@ import { type V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kub
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
-import { useGuestOS } from '@kubevirt-utils/resources/vmi';
+import { useGuestOS } from '@kubevirt-utils/resources/vmi/hooks/useGuestOS';
 
 import '../../../TopologyVMDetailsPanel.scss';
 

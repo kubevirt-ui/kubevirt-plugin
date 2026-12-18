@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 import { tourContextMenuTriggerSignal } from '@kubevirt-utils/components/GuidedTour/utils/guidedTourSignals';
 import { useQueryParamsMethods } from '@kubevirt-utils/hooks/useQueryParamsMethods';
 import { type TreeViewDataItem, type TreeViewProps } from '@patternfly/react-core';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { CLUSTER_SELECTOR_PREFIX } from '../utils/constants';
 import {

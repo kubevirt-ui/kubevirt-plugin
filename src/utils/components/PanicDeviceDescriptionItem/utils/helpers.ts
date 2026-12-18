@@ -1,7 +1,7 @@
 import type { TFunction } from 'i18next';
 
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { OS_NAME_LABELS } from '@kubevirt-utils/resources/template';
+import { OS_NAME_LABELS } from '@kubevirt-utils/resources/template/utils/constants';
 import { getOSLabel } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
 
 import { DEFAULT_PANIC_DEVICE_MODEL, WINDOWS_PANIC_DEVICE_MODEL } from './constants';

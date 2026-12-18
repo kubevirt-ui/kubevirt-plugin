@@ -18,11 +18,11 @@ import {
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { isExpandableSpecVM } from '@kubevirt-utils/resources/instancetype/helper';
-import { getEvictionStrategy } from '@kubevirt-utils/resources/vm';
+import { getEvictionStrategy } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import {
   getEffectiveRunStrategy,
   isVMNotStopped,
-} from '@kubevirt-utils/resources/vm/utils/selectors';
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { DescriptionList, GridItem } from '@patternfly/react-core';
 

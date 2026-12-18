@@ -7,7 +7,7 @@ import useWorkerNodes from '@kubevirt-utils/resources/node/hooks/useWorkerNodes'
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 
 import { type DistributionBucket } from '../../shared/DistributionBarChart/DistributionBarChart';
-import { type StatusScoreItem } from '../../shared/StatusScoreList/StatusScoreList';
+import type { StatusScoreItem } from '../../shared/StatusScoreList/types';
 import {
   buildLabelMap,
   computeDistributionScore,

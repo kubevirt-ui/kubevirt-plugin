@@ -11,7 +11,7 @@ import ModalPendingChangesAlert from '@kubevirt-utils/components/PendingChanges/
 import TabModal from '@kubevirt-utils/components/TabModal/TabModal';
 import { useDeferredFieldError } from '@kubevirt-utils/hooks/useDeferredFieldError';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getHostname } from '@kubevirt-utils/resources/vm';
+import { getHostname } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { createDNS1123LabelSchema } from '@kubevirt-utils/utils/createDNS1123LabelSchema';
 import { getNoModalChangesTooltip } from '@kubevirt-utils/utils/text';
 import { ensurePath } from '@kubevirt-utils/utils/utils';

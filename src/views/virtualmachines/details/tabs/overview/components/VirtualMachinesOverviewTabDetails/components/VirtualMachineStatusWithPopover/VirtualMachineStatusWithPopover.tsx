@@ -5,7 +5,7 @@ import {
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
-import { printableVMStatus } from '@virtualmachines/utils';
+import { printableVMStatus } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import MigrationProgressPopover from './MigrationProgressPopover';
 import StatusPopoverButton from './StatusPopoverButton';

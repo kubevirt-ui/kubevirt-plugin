@@ -7,13 +7,11 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import MutedTextSpan from '@kubevirt-utils/components/MutedTextSpan/MutedTextSpan';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import {
-  getTemplateVirtualMachineCPU,
-  type Template,
-  updateTemplate,
-} from '@kubevirt-utils/resources/template';
 import useTemplateCPUMemoryDisplayValue from '@kubevirt-utils/resources/template/hooks/useTemplateCPUMemoryDisplayValue';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { updateTemplate } from '@kubevirt-utils/resources/template/utils/helpers';
+import { getTemplateVirtualMachineCPU } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 
 import CPUMemoryModal from './CPUMemoryModal/CPUMemoryModal';
 

@@ -1,4 +1,7 @@
-import { errorPrintableVMStatus, printableVMStatus } from '@virtualmachines/utils';
+import {
+  errorPrintableVMStatus,
+  printableVMStatus,
+} from '@virtualmachines/utils/virtualMachineStatuses';
 
 export const getStatusClass = (vmStatus: string): string => {
   switch (vmStatus) {

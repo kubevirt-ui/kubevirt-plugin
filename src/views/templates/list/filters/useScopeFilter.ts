@@ -2,12 +2,10 @@ import { useMemo } from 'react';
 
 import type { KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import type { TemplateOrRequest } from '@kubevirt-utils/resources/template';
-import {
-  isCommonTemplate,
-  isDefaultVariantTemplate,
-  isOpenShiftTemplate,
-} from '@kubevirt-utils/resources/template';
+import { isCommonTemplate } from '@kubevirt-utils/resources/template/utils/helpers';
+import { isDefaultVariantTemplate } from '@kubevirt-utils/resources/template/utils/selectors';
+import type { TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
+import { isOpenShiftTemplate } from '@kubevirt-utils/resources/template/utils/types';
 
 import { TemplateFilterType } from './types';
 

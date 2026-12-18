@@ -2,7 +2,7 @@ import { type FC, useEffect, useMemo, useRef, useState } from 'react';
 import { useWatch } from 'react-hook-form';
 import { useLocation, useNavigate } from 'react-router';
 
-import { useCloudIdentityProvider } from '@kubevirt-utils/components/CloudIdentity';
+import { default as useCloudIdentityProvider } from '@kubevirt-utils/components/CloudIdentity/hooks/useProvider';
 import ConfigurationSearch from '@kubevirt-utils/components/ConfigurationSearch/ConfigurationSearch';
 import Loading from '@kubevirt-utils/components/Loading/Loading';
 import { COLON, HASH } from '@kubevirt-utils/constants/constants';

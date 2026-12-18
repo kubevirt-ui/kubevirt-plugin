@@ -2,8 +2,8 @@ import { type FC } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import BaseISOBadge from '@kubevirt-utils/components/ISOBadge/ISOBadge';
-import { getDisks } from '@kubevirt-utils/resources/vm';
 import { isCDROMDisk } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
+import { getDisks } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 
 type ISOBadgeProps = {
   diskName: string;

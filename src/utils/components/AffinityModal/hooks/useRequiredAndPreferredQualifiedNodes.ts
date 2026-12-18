@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 
 import { type IoK8sApiCoreV1Node } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 
-import { intersectionWith, unionWith } from '../utils/helpers';
+import { intersectionWith, unionWith } from '../utils/predicates';
 import { AffinityCondition, type AffinityRowData, AffinityType } from '../utils/types';
 import { useAffinitiesQualifiedNodes } from './useAffinitiesQualifiedNodes';
 

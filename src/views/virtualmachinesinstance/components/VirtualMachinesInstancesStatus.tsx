@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { icon } from '@kubevirt-utils/resources/vmi';
+import { icon } from '@kubevirt-utils/resources/vmi/utils/status';
 
 type VirtualMachinesInstancesStatusProps = {
   status: string;

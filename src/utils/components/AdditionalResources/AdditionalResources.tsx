@@ -2,8 +2,8 @@ import { type FC, type ReactElement } from 'react';
 
 import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isOpenShiftTemplate, type Template } from '@kubevirt-utils/resources/template';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isOpenShiftTemplate, type Template } from '@kubevirt-utils/resources/template/utils/types';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
 import DescriptionItem from '../DescriptionItem/DescriptionItem';

@@ -4,12 +4,12 @@ import { useLocation, useNavigate, useParams, useSearchParams } from 'react-rout
 import { runningTourSignal } from '@kubevirt-utils/components/GuidedTour/utils/guidedTourSignals';
 import useLocalStorage from '@kubevirt-utils/hooks/useLocalStorage';
 import { SINGLE_CLUSTER_KEY } from '@kubevirt-utils/resources/constants';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { useLastNamespace } from '@openshift-console/dynamic-plugin-sdk-internal';
 import { useSignals } from '@preact/signals-react/runtime';
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import useTreeViewSelect from '../useTreeViewSelect';
 

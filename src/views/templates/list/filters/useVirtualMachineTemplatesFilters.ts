@@ -4,7 +4,7 @@ import useClusterFilter from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/f
 import useProjectFilter from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/filters/useProjectFilter';
 import type { KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import useIsVMTemplateFeatureEnabled from '@kubevirt-utils/hooks/useVMTemplateFeatureFlag/useIsVMTemplateFeatureEnabled';
-import { type Template, type TemplateOrRequest } from '@kubevirt-utils/resources/template';
+import type { Template, TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
 import useIsACMPage from '@multicluster/useIsACMPage';
 
 import useArchitectureFilter from './useArchitectureFilter';

@@ -1,6 +1,6 @@
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { kubevirtK8sGet } from '@multicluster/k8sRequests';
-import { updateDisks } from '@virtualmachines/details/tabs/configuration/details/utils/utils';
+import { updateDisks } from '@virtualmachines/details/tabs/configuration/details/utils/vmDiskUtils';
 
 import {
   createDataVolumeName,
@@ -12,7 +12,7 @@ jest.mock('@multicluster/k8sRequests', () => ({
   kubevirtK8sGet: jest.fn(),
 }));
 
-jest.mock('@virtualmachines/details/tabs/configuration/details/utils/utils', () => ({
+jest.mock('@virtualmachines/details/tabs/configuration/details/utils/vmDiskUtils', () => ({
   updateDisks: jest.fn(),
 }));
 

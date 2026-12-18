@@ -2,7 +2,7 @@ import { type FC } from 'react';
 import { Link } from 'react-router';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { OS_IMAGE_LINKS, OS_NAME_TYPES } from '@kubevirt-utils/resources/template';
+import { OS_IMAGE_LINKS, OS_NAME_TYPES } from '@kubevirt-utils/resources/template/utils/constants';
 
 import { urlSourceHelperTextMapper } from './utils/constants';
 import { type DiskSourceUrlInputProps } from './utils/types';

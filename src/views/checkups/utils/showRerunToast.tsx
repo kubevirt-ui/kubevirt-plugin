@@ -1,7 +1,7 @@
 import { type TFunction } from 'i18next';
 
 import { type IoK8sApiCoreV1ConfigMap } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { type ToastActions } from '@kubevirt-utils/hooks/useKubevirtToast';
+import type { ToastActions } from '@kubevirt-utils/hooks/useKubevirtToast/types';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getCluster } from '@multicluster/helpers/selectors';
 

@@ -1,8 +1,6 @@
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import {
-  logVMBulkActionPerformed,
-  type VMActionTelemetry,
-} from '@kubevirt-utils/extensions/telemetry';
+import type { VMActionTelemetry } from '@kubevirt-utils/extensions/telemetry/utils/types';
+import { logVMBulkActionPerformed } from '@kubevirt-utils/extensions/telemetry/vm-actions';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';

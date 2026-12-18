@@ -4,7 +4,7 @@ import {
   isExcludedValue,
   stripExclusionPrefix,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/utils';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import type { OptionsLookup } from '../../types';
 

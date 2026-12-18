@@ -9,7 +9,7 @@ import {
   HEADLESS_SERVICE_LABEL,
   HEADLESS_SERVICE_NAME,
 } from '@kubevirt-utils/utils/headless-service';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { type GenerateVMSpecTemplateConfiguration } from '../types';
 

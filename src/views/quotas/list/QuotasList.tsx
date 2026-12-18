@@ -14,7 +14,7 @@ import {
   modelToRef,
 } from '@kubevirt-utils/models';
 import { type ApplicationAwareQuota } from '@kubevirt-utils/resources/quotas/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   type K8sResourceKind,
   ListPageBody,

@@ -11,9 +11,14 @@ import {
   getPreferenceArchitecture,
 } from '@kubevirt-utils/resources/preference/architecture';
 import { getAnnotation, getName } from '@kubevirt-utils/resources/shared/metadata';
-import { LINUX, OS_NAME_TYPES, RHEL, WINDOWS } from '@kubevirt-utils/resources/template';
-import { VM_OS_ANNOTATION } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import {
+  LINUX,
+  OS_NAME_TYPES,
+  RHEL,
+  WINDOWS,
+} from '@kubevirt-utils/resources/template/utils/constants';
+import { VM_OS_ANNOTATION } from '@kubevirt-utils/resources/vm/utils/annotations';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { OperatingSystemType } from '@virtualmachines/wizard/steps/InstanceTypesSteps/GuestOSStep/utils/constants';
 
 import { getGuestOperatingSystemDisplayName } from './preferenceNameUtils';

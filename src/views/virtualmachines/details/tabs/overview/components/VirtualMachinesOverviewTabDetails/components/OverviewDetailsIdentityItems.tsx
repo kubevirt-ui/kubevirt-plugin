@@ -10,13 +10,13 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getLabel, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
-import { getArchitecture } from '@kubevirt-utils/resources/vm';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
+import { getArchitecture } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { Timestamp } from '@openshift-console/dynamic-plugin-sdk';
 import { Flex, Split, SplitItem, Stack, StackItem } from '@patternfly/react-core';
 import VMNotMigratableLabel from '@virtualmachines/list/components/VMNotMigratableLabel/VMNotMigratableLabel';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';
-import { printableVMStatus } from '@virtualmachines/utils';
+import { printableVMStatus } from '@virtualmachines/utils/virtualMachineStatuses';
 
 import PanicDetectedStatusLink from './PanicDetectedStatusLink';
 import VirtualMachineMigrationPercentage from './VirtualMachineMigrationPercentage';

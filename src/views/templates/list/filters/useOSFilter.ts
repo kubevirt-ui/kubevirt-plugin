@@ -3,13 +3,12 @@ import { useMemo } from 'react';
 import useIsWindowsSupportedArchitecture from '@kubevirt-utils/hooks/useIsWindowsSupportedArchitecture';
 import { type KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { OS_NAME_TYPES, OS_NAMES } from '@kubevirt-utils/resources/template/utils/constants';
+import { getTemplateOS } from '@kubevirt-utils/resources/template/utils/selectors';
 import {
-  getTemplateOS,
   isVirtualMachineTemplateRequest,
-  OS_NAME_TYPES,
-  OS_NAMES,
   type TemplateOrRequest,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/types';
 
 import { TemplateFilterType } from './types';
 

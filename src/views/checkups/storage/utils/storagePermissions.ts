@@ -15,7 +15,7 @@ import {
   serviceAccountResource,
   storageCheckupRole,
   storageCheckupRoleBinding,
-} from './storageResources';
+} from './storageRbacResources';
 
 type AccessReview = { status?: { allowed?: boolean } };
 

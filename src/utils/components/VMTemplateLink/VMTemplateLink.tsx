@@ -2,11 +2,8 @@ import type { FC } from 'react';
 import { Link } from 'react-router';
 
 import { TemplateModel } from '@kubevirt-ui-ext/kubevirt-api/console';
-import {
-  getTemplateModel,
-  isOpenShiftTemplate,
-  type Template,
-} from '@kubevirt-utils/resources/template';
+import { getTemplateModel } from '@kubevirt-utils/resources/template/utils/helpers';
+import { isOpenShiftTemplate, type Template } from '@kubevirt-utils/resources/template/utils/types';
 import { getTemplateURL, getVMTemplateURL } from '@kubevirt-utils/resources/template/utils/url';
 import { getGroupVersionKindForModel, ResourceIcon } from '@openshift-console/dynamic-plugin-sdk';
 

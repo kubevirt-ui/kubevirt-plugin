@@ -2,8 +2,8 @@ import { useCallback } from 'react';
 import { type TFunction } from 'i18next';
 
 import { toTemplateCategoryLabelValue } from '@kubevirt-utils/resources/template/utils/getTemplateCategoryLabel';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { validateK8sLabelValue } from '@kubevirt-utils/utils/labelValidation/labelValidation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { HelperText, HelperTextItem, type SelectOptionProps } from '@patternfly/react-core';
 import { InfoIcon } from '@patternfly/react-icons';
 

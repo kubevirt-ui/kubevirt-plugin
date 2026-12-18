@@ -2,7 +2,10 @@ import { DataVolumeModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { type V1beta1DataVolume } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getAnnotation, getLabels, getName } from '@kubevirt-utils/resources/shared/metadata';
-import { getDataVolumeTemplates, getVolumes } from '@kubevirt-utils/resources/vm';
+import {
+  getDataVolumeTemplates,
+  getVolumes,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { escapeJsonPointerToken, isEmpty } from '@kubevirt-utils/utils/utils';
 import { k8sDelete, type Patch } from '@openshift-console/dynamic-plugin-sdk';
 import { VM_FOLDER_LABEL } from '@virtualmachines/tree/utils/constants';

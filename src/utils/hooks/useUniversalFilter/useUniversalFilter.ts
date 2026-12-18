@@ -6,7 +6,7 @@ import {
   type KubevirtFilterState,
   type OnSetFilters,
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 export type UniversalFilter = {
   hasQueryKey: (filterId: string) => boolean;

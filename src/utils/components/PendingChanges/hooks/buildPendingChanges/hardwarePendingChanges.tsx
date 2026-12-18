@@ -4,8 +4,11 @@ import HardwareDevicesHeadlessModeModal from '@kubevirt-utils/components/Hardwar
 import HardwareDevicesModal from '@kubevirt-utils/components/HardwareDevices/modal/HardwareDevicesModal';
 import { HARDWARE_DEVICE_TYPE } from '@kubevirt-utils/components/HardwareDevices/utils/constants';
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
-import { getGPUDevices, getHostDevices } from '@kubevirt-utils/resources/vm';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import {
+  getGPUDevices,
+  getHostDevices,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { type PendingChange } from '../../utils/types';
 import { getAdditionalHardwarePendingChanges } from './additionalHardwarePendingChanges';

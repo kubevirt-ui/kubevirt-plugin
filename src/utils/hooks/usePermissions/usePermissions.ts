@@ -1,8 +1,8 @@
 import { NetworkAttachmentDefinitionModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { VirtualMachineCloneModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { UploadTokenRequestModel } from '@kubevirt-utils/models';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { UploadTokenRequestModel } from '@kubevirt-utils/models/consoleModels';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { useAccessReview, useActiveNamespace } from '@openshift-console/dynamic-plugin-sdk';
 
 import { ALL_NAMESPACES_SESSION_KEY } from '../constants';

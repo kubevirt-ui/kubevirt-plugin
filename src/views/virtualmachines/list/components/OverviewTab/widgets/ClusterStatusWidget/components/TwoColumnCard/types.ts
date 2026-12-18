@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 
-import type { OLSPromptType } from '@lightspeed/utils/prompts';
+import type { OLSPromptType } from '@lightspeed/utils/promptTypes';
 
-import type { StatusScoreItem } from '../../../shared/StatusScoreList/StatusScoreList';
+import type { StatusScoreItem } from '../../../shared/StatusScoreList/types';
 import type { SeverityCount } from '../../hooks/clusterMetricConstants';
 
 export type SeverityCountListProps = {

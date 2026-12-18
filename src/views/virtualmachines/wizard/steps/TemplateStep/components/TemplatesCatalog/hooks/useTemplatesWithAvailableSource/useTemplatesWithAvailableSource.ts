@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 
 import { type V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import { getUID } from '@kubevirt-utils/resources/shared/metadata';
-import { type Template } from '@kubevirt-utils/resources/template';
 import { useSingleClusterAvailableSources } from '@kubevirt-utils/resources/template/hooks/useSingleClusterAvailableSources';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { getAvailableTemplates } from '@virtualmachines/wizard/steps/TemplateStep/components/TemplatesCatalog/utils/getAvailableTemplates';
 
 import useTemplates from './useTemplates';

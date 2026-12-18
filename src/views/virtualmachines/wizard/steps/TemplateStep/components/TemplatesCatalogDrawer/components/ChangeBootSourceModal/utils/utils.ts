@@ -9,13 +9,13 @@ import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata
 import {
   getTemplateOSAnnotation,
   getTemplatePVCName,
-  type Template,
-} from '@kubevirt-utils/resources/template';
-import { getPreferenceMatcher } from '@kubevirt-utils/resources/vm';
+} from '@kubevirt-utils/resources/template/utils/selectors';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import {
   getMatchingOSLabel,
   getOperatingSystem,
 } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
+import { getPreferenceMatcher } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { getPreferenceIdentifierFromResourceName } from '@virtualmachines/wizard/components/BootableVolumeList/utils/utils';
 import { type BootSourceOverride } from '@virtualmachines/wizard/form/types';
 

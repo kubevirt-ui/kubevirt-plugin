@@ -1,4 +1,4 @@
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { UPLOAD_PROGRESS_STATUS } from './constants';
 import { type UploadsStoreSliceData } from './features/uploads/types/types';

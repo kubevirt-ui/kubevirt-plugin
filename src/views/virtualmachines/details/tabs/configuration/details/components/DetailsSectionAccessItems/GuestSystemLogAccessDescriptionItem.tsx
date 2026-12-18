@@ -4,10 +4,10 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { Switch } from '@patternfly/react-core';
 
-import { updateGuestSystemAccessLog } from '../../utils/utils';
+import { updateGuestSystemAccessLog } from '../../utils/vmUpdateUtils';
 
 type GuestSystemLogAccessDescriptionItemProps = {
   canUpdateVM: boolean;

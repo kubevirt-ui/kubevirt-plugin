@@ -1,11 +1,11 @@
 import type { FC } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
-import { isHotPluggableEnabled } from '@kubevirt-utils/components/DiskModal/utils/helpers';
+import { isHotPluggableEnabled } from '@kubevirt-utils/components/DiskModal/utils/hotplugHelpers';
 import useKubevirtHyperconvergeConfiguration from '@kubevirt-utils/hooks/useKubevirtHyperconvergeConfiguration';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { isRunning } from '@virtualmachines/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { isRunning } from '@virtualmachines/utils/utils';
 
 import TabModal from '../TabModal/TabModal';
 import AdvancedSettings from './components/AdvancedSettings/AdvancedSettings';

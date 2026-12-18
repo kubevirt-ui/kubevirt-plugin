@@ -1,5 +1,5 @@
 import { type V1beta1DataVolume } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
-import { UploadTokenRequestModel } from '@kubevirt-utils/models';
+import { UploadTokenRequestModel } from '@kubevirt-utils/models/consoleModels';
 import { DATA_VOLUME_PHASE } from '@kubevirt-utils/resources/cdi/constants';
 import { getAPIVersionForModel } from '@kubevirt-utils/resources/shared/accessReview';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';

@@ -1,4 +1,4 @@
-import { MultiNamespaceVirtualMachineStorageMigrationPlanModel } from '@kubevirt-utils/models';
+import { MultiNamespaceVirtualMachineStorageMigrationPlanModel } from '@kubevirt-utils/models/migrationModels';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { migrateVMs } from '@virtualmachines/actions/components/VirtualMachineMigration/backends/multiNs/migrateVMs';
 

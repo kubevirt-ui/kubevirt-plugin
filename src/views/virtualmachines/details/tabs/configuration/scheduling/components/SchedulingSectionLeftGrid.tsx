@@ -15,7 +15,7 @@ import Tolerations from '@kubevirt-utils/components/Tolerations/Tolerations';
 import TolerationsModal from '@kubevirt-utils/components/TolerationsModal/TolerationsModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { updateVM } from '@kubevirt-utils/resources/vm/utils/update';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { DescriptionList, GridItem } from '@patternfly/react-core';
 import Descheduler from '@virtualmachines/details/tabs/configuration/scheduling/components/Descheduler';
 import DeschedulerPopover from '@virtualmachines/details/tabs/configuration/scheduling/components/DeschedulerPopover';

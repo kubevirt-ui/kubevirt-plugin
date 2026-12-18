@@ -9,7 +9,7 @@ import {
   TEST_STATUS_FAILED,
   TEST_STATUS_PENDING,
   TEST_STATUS_RUNNING,
-} from '../../../utils';
+} from '../../../utils/constants';
 import OverallProgressCard from './OverallProgressCard';
 import TestSuiteProgressCard from './TestSuiteProgressCard';
 import type { OverallProgress } from './utils/types';

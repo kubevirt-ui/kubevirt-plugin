@@ -23,7 +23,7 @@ import {
   PopoverPosition,
 } from '@patternfly/react-core';
 
-import { printableVMStatus } from '../../../../../utils';
+import { printableVMStatus } from '../../../../../utils/virtualMachineStatuses';
 import IndicationLabelList from '../../../snapshots/components/IndicationLabel/IndicationLabelList';
 import SnapshotDeleteModal from './component/SnapshotDeleteModal';
 import { icon } from './utils/snapshotStatus';

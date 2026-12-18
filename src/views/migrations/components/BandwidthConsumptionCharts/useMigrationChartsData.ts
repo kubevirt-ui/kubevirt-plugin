@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { getPrometheusData } from '@kubevirt-utils/components/Charts/utils/utils';
+import { getPrometheusData } from '@kubevirt-utils/components/Charts/utils/prometheusData';
 import { ALL_CLUSTERS_KEY } from '@kubevirt-utils/hooks/constants';
 import useActiveNamespace from '@kubevirt-utils/hooks/useActiveNamespace';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';

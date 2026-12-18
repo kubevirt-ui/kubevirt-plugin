@@ -4,7 +4,7 @@ import AddBootableVolumeWizard from '@kubevirt-utils/components/AddBootableVolum
 import { runningTourSignal } from '@kubevirt-utils/components/GuidedTour/utils/guidedTourSignals';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Button, ButtonVariant } from '@patternfly/react-core';
 import { useSignals } from '@preact/signals-react/runtime';
 

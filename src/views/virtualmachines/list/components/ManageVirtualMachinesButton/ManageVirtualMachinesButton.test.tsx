@@ -23,7 +23,7 @@ jest.mock('@openshift-console/dynamic-plugin-sdk', () => ({
   useActiveNamespace: (): [string, (ns: string) => void] => mockUseActiveNamespace(),
 }));
 
-jest.mock('@kubevirt-utils/resources/vm', () => ({
+jest.mock('@kubevirt-utils/resources/vm/utils/utils', () => ({
   getVMListPath: (...args: unknown[]): string => mockGetVMListPath(...args),
 }));
 

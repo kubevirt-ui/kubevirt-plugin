@@ -8,7 +8,7 @@ import {
 } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { paginationDefaultValues } from '@kubevirt-utils/hooks/usePagination/utils/constants';
 import { type PaginationState } from '@kubevirt-utils/hooks/usePagination/utils/types';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { type ColumnLayout } from '@openshift-console/dynamic-plugin-sdk';
 import { Pagination, StackItem } from '@patternfly/react-core';
 

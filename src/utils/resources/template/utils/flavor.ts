@@ -10,11 +10,13 @@ import { type InstanceTypeUnion } from '@kubevirt-utils/resources/instancetype/t
 import {
   type CPUMemoryDisplayOptions,
   type CPUMemoryDisplayValue,
-  getCPU,
   getCPUMemoryDisplayValue,
+} from '@kubevirt-utils/resources/vm/utils/cpuMemory';
+import {
+  getCPU,
   getMemory,
   getMemoryCPU,
-} from '@kubevirt-utils/resources/vm';
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 
 import {
   getTemplateFlavor,

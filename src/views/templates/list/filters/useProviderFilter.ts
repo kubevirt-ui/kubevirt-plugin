@@ -3,13 +3,15 @@ import { useMemo } from 'react';
 import type { KubevirtFilter } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getLabel } from '@kubevirt-utils/resources/shared/metadata';
-import type { TemplateOrRequest } from '@kubevirt-utils/resources/template';
+import {
+  TEMPLATE_TYPE_BASE,
+  TEMPLATE_TYPE_LABEL,
+} from '@kubevirt-utils/resources/template/utils/constants';
+import type { TemplateOrRequest } from '@kubevirt-utils/resources/template/utils/types';
 import {
   isOpenShiftTemplate,
   isVirtualMachineTemplateRequest,
-  TEMPLATE_TYPE_BASE,
-  TEMPLATE_TYPE_LABEL,
-} from '@kubevirt-utils/resources/template';
+} from '@kubevirt-utils/resources/template/utils/types';
 import { OTHER } from '@kubevirt-utils/utils/constants';
 
 import { getTemplateProviderName } from '../../utils/selectors';

@@ -7,7 +7,7 @@ import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { useCanListNamespaces } from '@kubevirt-utils/hooks/useCanListNamespaces';
 import useProjects from '@kubevirt-utils/hooks/useProjects';
 import { VirtualMachineModelRef } from '@kubevirt-utils/models';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Bullseye } from '@patternfly/react-core';
 
 const VirtualizationLandingPage: FC = () => {

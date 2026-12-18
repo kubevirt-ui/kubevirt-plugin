@@ -4,7 +4,7 @@ import {
   type V1NodeNetworkConfigurationPolicy,
   type V1NodeNetworkConfigurationPolicySpec,
 } from '@kubevirt-ui-ext/kubevirt-api/nmstate';
-import { type SelectTypeaheadOptionProps } from '@kubevirt-utils/components/SelectTypeahead/SelectTypeahead';
+import type { SelectTypeaheadOptionProps } from '@kubevirt-utils/components/SelectTypeahead/utils/types';
 import {
   modelToGroupVersionKind,
   NodeNetworkConfigurationPolicyModel,

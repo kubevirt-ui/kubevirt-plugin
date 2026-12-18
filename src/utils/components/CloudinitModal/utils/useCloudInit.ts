@@ -5,11 +5,11 @@ import {
   type V1VirtualMachine,
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { produceVMDisks } from '@kubevirt-utils/components/DiskModal/utils/helpers';
 import { InterfaceTypes } from '@kubevirt-utils/components/DiskModal/utils/types';
-import { getVolumes } from '@kubevirt-utils/resources/vm';
+import { produceVMDisks } from '@kubevirt-utils/components/DiskModal/utils/vmProducers';
+import { getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { isEqualObject } from '@kubevirt-utils/utils/isEqualObject';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { safeYAMLToJS } from '@kubevirt-utils/utils/yaml';
 
 import {

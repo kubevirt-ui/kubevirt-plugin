@@ -7,7 +7,8 @@ import ComponentReady from '@kubevirt-utils/components/Charts/ComponentReady/Com
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useVMQueries from '@kubevirt-utils/hooks/useVMQueries';
 import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
-import { getCPU, getVCPUCount } from '@kubevirt-utils/resources/vm';
+import { getCPU } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { getVCPUCount } from '@kubevirt-utils/resources/vm/utils/utils';
 import { humanizeCpuCores } from '@kubevirt-utils/utils/humanize.js';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { PrometheusEndpoint } from '@openshift-console/dynamic-plugin-sdk';

@@ -1,5 +1,5 @@
 import { type IoK8sApiCoreV1ConfigMap } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import {
   SELF_VALIDATION_ACCEPT_WINDOWS_EULA_KEY,
@@ -12,7 +12,7 @@ import {
   SELF_VALIDATION_TEST_SKIPS_KEY,
   SELF_VALIDATION_TEST_SUITES_KEY,
   SELF_VALIDATION_WIN_IMAGE_DOWNLOAD_URL_KEY,
-} from '../constants';
+} from '../checkupConfigConstants';
 
 import { KUBEVIRT_VM_LATENCY_LABEL, STATUS_START_TIME_STAMP } from '../../../utils/utils';
 

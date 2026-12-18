@@ -2,7 +2,7 @@ import type { FC, ReactNode } from 'react';
 import { Trans } from 'react-i18next';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Flex, Icon, Spinner } from '@patternfly/react-core';
 import { ExclamationCircleIcon, SaveIcon } from '@patternfly/react-icons';
 import type { SavedSearchEntry } from '@search/savedSearches/types';

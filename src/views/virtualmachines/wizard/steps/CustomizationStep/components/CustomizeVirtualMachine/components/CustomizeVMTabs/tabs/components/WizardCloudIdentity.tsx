@@ -1,14 +1,12 @@
 import { type FC } from 'react';
 import { useWatch } from 'react-hook-form';
 
-import {
-  CloudIdentityDescription,
-  type CloudIdentityFormValues,
-  CloudIdentityModal,
-  getCloudIdentityServiceAccountName,
-  updateCloudIdentityVM,
-  useCloudIdentityProvider,
-} from '@kubevirt-utils/components/CloudIdentity';
+import { default as CloudIdentityDescription } from '@kubevirt-utils/components/CloudIdentity/Description';
+import { default as useCloudIdentityProvider } from '@kubevirt-utils/components/CloudIdentity/hooks/useProvider';
+import { default as CloudIdentityModal } from '@kubevirt-utils/components/CloudIdentity/Modal';
+import type { CloudIdentityFormValues } from '@kubevirt-utils/components/CloudIdentity/types/types';
+import { getServiceAccountName as getCloudIdentityServiceAccountName } from '@kubevirt-utils/components/CloudIdentity/utils/serviceAccount';
+import { updateVM as updateCloudIdentityVM } from '@kubevirt-utils/components/CloudIdentity/utils/vm';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';

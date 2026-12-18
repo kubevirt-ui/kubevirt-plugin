@@ -17,7 +17,7 @@ jest.mock('@multicluster/useIsACMPage', () => jest.fn());
 jest.mock('@multicluster/hooks/useK8sWatchData', () => jest.fn());
 jest.mock('@multicluster/k8sRequests', () => ({ kubevirtK8sPatch: jest.fn() }));
 jest.mock('@kubevirt-utils/hooks/useClusterInstanceTypes', () => jest.fn());
-jest.mock('@kubevirt-utils/hooks/useKubevirtToast', () => ({
+jest.mock('@kubevirt-utils/hooks/useKubevirtToast/useKubevirtToast', () => ({
   __esModule: true,
   default: () => ({ addDangerToast: jest.fn() }),
 }));

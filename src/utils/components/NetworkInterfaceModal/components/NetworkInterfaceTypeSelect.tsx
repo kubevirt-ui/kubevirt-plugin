@@ -6,7 +6,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { interfaceTypesProxy } from '@kubevirt-utils/resources/vm/utils/network/constants';
 import { FormGroup, SelectOption } from '@patternfly/react-core';
 
-import { isPodNetworkName } from '../utils/helpers';
+import { isPodNetworkName } from '../utils/networkInterfaceHelpers';
 
 type NetworkInterfaceTypeSelectProps = {
   interfaceType: string;

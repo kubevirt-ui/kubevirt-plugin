@@ -7,7 +7,7 @@ import {
   type V1Volume,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { type RHELAutomaticSubscriptionData } from '@kubevirt-utils/hooks/useRHELAutomaticSubscription/utils/types';
-import { getVolumes } from '@kubevirt-utils/resources/vm';
+import { getVolumes } from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { isEmpty, kubevirtConsole } from '@kubevirt-utils/utils/utils';
 import { safeYAMLToJS } from '@kubevirt-utils/utils/yaml';
 import { AutomaticSubscriptionTypeEnum } from '@settings/tabs/ClusterTab/components/GuestManagmentSection/AutomaticSubscriptionRHELGuests/components/AutomaticSubscriptionType/utils/utils';

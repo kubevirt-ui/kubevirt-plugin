@@ -15,7 +15,7 @@ import {
   isPodNetwork,
 } from '@kubevirt-utils/resources/vm/utils/network/selectors';
 import { getInterfacesAndNetworks } from '@kubevirt-utils/resources/vm/utils/network/utils';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import useNetworkRowFilters from '../../hooks/useNetworkRowFilters';
 import type { SimpleNICPresentation } from '../../utils/types';

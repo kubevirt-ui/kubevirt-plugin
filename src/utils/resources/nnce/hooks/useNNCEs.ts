@@ -1,6 +1,6 @@
 import { modelToGroupVersionKind } from '@kubevirt-ui-ext/kubevirt-api/console';
 import type { V1beta1NodeNetworkConfigurationEnactment } from '@kubevirt-ui-ext/kubevirt-api/nmstate';
-import { NodeNetworkConfigurationEnactmentModel } from '@kubevirt-utils/models';
+import { NodeNetworkConfigurationEnactmentModel } from '@kubevirt-utils/models/platformModels';
 import type { WatchK8sResult } from '@openshift-console/dynamic-plugin-sdk';
 import { useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
 

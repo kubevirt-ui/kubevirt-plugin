@@ -10,7 +10,7 @@ import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 
-import { updatedHostname } from '../../utils/utils';
+import { updatedHostname } from '../../utils/vmUpdateUtils';
 
 type HostnameDescriptionItemProps = {
   canUpdateVM: boolean;

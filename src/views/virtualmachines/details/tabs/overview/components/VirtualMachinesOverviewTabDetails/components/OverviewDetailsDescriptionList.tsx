@@ -17,11 +17,14 @@ import { TREE_VIEW_FOLDERS } from '@kubevirt-utils/hooks/useFeatures/constants';
 import { useFeatures } from '@kubevirt-utils/hooks/useFeatures/useFeatures';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getDescription } from '@kubevirt-utils/resources/shared/metadata';
-import { getInstanceTypeMatcher, hasNUMAConfiguration } from '@kubevirt-utils/resources/vm';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { getOSLabel } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
-import { getOSNameFromGuestAgent } from '@kubevirt-utils/resources/vmi';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import {
+  getInstanceTypeMatcher,
+  hasNUMAConfiguration,
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
+import { getOSNameFromGuestAgent } from '@kubevirt-utils/resources/vmi/utils/guest-agent';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { DescriptionList, Flex, pluralize, Skeleton } from '@patternfly/react-core';
 
 import InstanceTypeDescription from './InstanceTypeDescription';

@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 
 import { type IoK8sApiCoreV1Node } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 
-import { withOperatorPredicate } from '../utils/helpers';
+import { withOperatorPredicate } from '../utils/predicates';
 import { type AffinityRowData } from '../utils/types';
 
 const matchesAffinity = (node: IoK8sApiCoreV1Node, aff: AffinityRowData): boolean =>

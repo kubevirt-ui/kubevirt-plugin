@@ -7,15 +7,19 @@ import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider
 import WorkloadProfileModal from '@kubevirt-utils/components/WorkloadProfileModal/WorkloadProfileModal';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import {
+  TEMPLATE_WORKLOAD_LABEL,
+  type WORKLOADS,
+} from '@kubevirt-utils/resources/template/utils/constants';
+import { updateTemplate } from '@kubevirt-utils/resources/template/utils/helpers';
+import {
   getTemplateVirtualMachineObject,
   getTemplateWorkload,
+} from '@kubevirt-utils/resources/template/utils/selectors';
+import {
   isVirtualMachineTemplate,
   type Template,
-  TEMPLATE_WORKLOAD_LABEL,
-  updateTemplate,
-  type WORKLOADS,
-} from '@kubevirt-utils/resources/template';
-import { VM_WORKLOAD_ANNOTATION } from '@kubevirt-utils/resources/vm/utils';
+} from '@kubevirt-utils/resources/template/utils/types';
+import { VM_WORKLOAD_ANNOTATION } from '@kubevirt-utils/resources/vm/utils/annotations';
 import { ensurePath } from '@kubevirt-utils/utils/utils';
 
 import { type TemplateDetailsGridProps } from '../TemplateDetailsPage';

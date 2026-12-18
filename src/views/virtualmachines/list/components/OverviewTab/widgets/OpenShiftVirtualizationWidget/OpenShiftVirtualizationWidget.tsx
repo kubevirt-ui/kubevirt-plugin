@@ -1,9 +1,9 @@
 import { type FC, useMemo } from 'react';
 
-import { healthStateMapping } from '@kubevirt-utils/components/HealthState/utils';
-import { isForbiddenError } from '@kubevirt-utils/errors/clusterMetricsAccess';
+import { healthStateMapping } from '@kubevirt-utils/components/HealthState/healthStateMapping';
 import useInfrastructureAlerts from '@kubevirt-utils/hooks/useInfrastructureAlerts/useInfrastructureAlerts';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { isForbiddenError } from '@kubevirt-utils/resources/errorStatusChecks';
 import { HealthState } from '@openshift-console/dynamic-plugin-sdk';
 import { Card, CardBody, CardHeader, CardTitle, Skeleton } from '@patternfly/react-core';
 

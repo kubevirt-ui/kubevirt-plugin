@@ -1,7 +1,7 @@
 import { type FC, Fragment } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { Divider, SelectGroup, SelectOption } from '@patternfly/react-core';
 
 import { NO_RESULTS } from '../utils/constants';

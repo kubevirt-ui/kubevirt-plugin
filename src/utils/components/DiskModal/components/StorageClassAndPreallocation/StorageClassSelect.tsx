@@ -11,7 +11,7 @@ import useReadyStorageClasses from '@kubevirt-utils/hooks/useReadyStorageClasses
 import { StorageClassModel } from '@kubevirt-utils/models';
 import { convertResourceArrayToMap } from '@kubevirt-utils/resources/shared/maps';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { FormGroup } from '@patternfly/react-core';
 
 import type { V1DiskFormState } from '../../utils/types';

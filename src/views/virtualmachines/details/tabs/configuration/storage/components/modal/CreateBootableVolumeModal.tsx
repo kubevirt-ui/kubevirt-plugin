@@ -23,17 +23,20 @@ import { modelToGroupVersionKind, PersistentVolumeClaimModel } from '@kubevirt-u
 import { getPVCSize } from '@kubevirt-utils/resources/bootableresources/selectors';
 import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
 import { getResourceUrl } from '@kubevirt-utils/resources/shared/resourceAccess';
-import { getInstanceTypeMatcher, getPreferenceMatcher } from '@kubevirt-utils/resources/vm';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { type DiskRowDataLayout } from '@kubevirt-utils/resources/vm/utils/disk/constants';
+import {
+  getInstanceTypeMatcher,
+  getPreferenceMatcher,
+} from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { formatQuantityString } from '@kubevirt-utils/utils/units';
 import PopoverContentWithLightspeedButton from '@lightspeed/components/PopoverContentWithLightspeedButton/PopoverContentWithLightspeedButton';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { getCluster } from '@multicluster/helpers/selectors';
 import useK8sWatchData from '@multicluster/hooks/useK8sWatchData';
 import { PopoverPosition, Stack, Title } from '@patternfly/react-core';
 
-import { createBootableVolumeFromDisk } from './utils';
+import { createBootableVolumeFromDisk } from './bootableVolumeUtils';
 
 type CreateBootableVolumeModalProps = {
   diskObj: DiskRowDataLayout;

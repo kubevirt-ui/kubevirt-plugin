@@ -2,7 +2,7 @@ import { type FC } from 'react';
 
 import { type V1CPU } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { parseCPU } from '@kubevirt-utils/resources/template/utils';
+import { parseCPU } from '@kubevirt-utils/resources/template/utils/flavor';
 
 import './CPUHelperText.scss';
 

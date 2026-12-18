@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
-import { getFleetSettingsURL } from '@multicluster/urls';
+import { getFleetSettingsURL } from '@multicluster/urls/fleetPageUrls';
 import useIsACMPage from '@multicluster/useIsACMPage';
 import { DOWNLOADS_TAB_IDS } from '@settings/search/constants';
 import { SETTINGS_TABS } from '@settings/tabs';

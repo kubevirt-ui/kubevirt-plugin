@@ -1,4 +1,4 @@
-import { getFleetCheckupsURL } from '@multicluster/urls';
+import { getFleetCheckupsURL } from '@multicluster/urls/fleetPageUrls';
 
 import { CHECKUP_URLS } from '../../../views/checkups/utils/constants';
 

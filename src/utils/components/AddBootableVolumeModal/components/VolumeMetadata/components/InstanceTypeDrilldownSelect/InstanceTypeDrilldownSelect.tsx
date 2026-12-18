@@ -9,9 +9,9 @@ import {
 } from '@kubevirt-utils/constants/instancetypes-and-preferences';
 import useInstanceTypesAndPreferences from '@kubevirt-utils/hooks/useInstanceTypesAndPreferences';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { universalComparator } from '@kubevirt-utils/utils/utils';
+import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 import PopoverContentWithLightspeedButton from '@lightspeed/components/PopoverContentWithLightspeedButton/PopoverContentWithLightspeedButton';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { FormGroup, PopoverPosition, type PopperProps } from '@patternfly/react-core';
 
 import ComposableDrilldownSelect from './components/ComposableDrilldownSelect/ComposableDrilldownSelect';

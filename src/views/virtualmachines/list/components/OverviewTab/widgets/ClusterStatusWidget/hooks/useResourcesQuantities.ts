@@ -8,7 +8,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { NetworkAttachmentDefinitionModelGroupVersionKind } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { ALL_NAMESPACES_SESSION_KEY } from '@kubevirt-utils/hooks/constants';
-import { TEMPLATE_TYPE_LABEL } from '@kubevirt-utils/resources/template';
+import { TEMPLATE_TYPE_LABEL } from '@kubevirt-utils/resources/template/utils/constants';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useKubevirtWatchResources from '@multicluster/hooks/useKubevirtWatchResources';
 import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';

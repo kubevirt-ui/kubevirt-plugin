@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 import { DEFAULT_NAMESPACE } from '@kubevirt-utils/constants/constants';
 import { ALL_PROJECTS } from '@kubevirt-utils/hooks/constants';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 export type UseInitialProjectSelectionProps = {
   cluster: string;

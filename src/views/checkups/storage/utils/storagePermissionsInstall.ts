@@ -11,7 +11,7 @@ import {
   type IoK8sApiRbacV1Role,
 } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { isConflictError } from '@kubevirt-utils/errors/errorTypes';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { kubevirtK8sCreate, kubevirtK8sGet, kubevirtK8sPatch } from '@multicluster/k8sRequests';
 import { type K8sModel } from '@openshift-console/dynamic-plugin-sdk';
 
@@ -22,7 +22,7 @@ import {
   storageCheckupRole,
   storageCheckupRoleBinding,
   storageClusterRoleBinding,
-} from './storageResources';
+} from './storageRbacResources';
 
 const ignoreConflict = async (request: Promise<unknown>): Promise<void> => {
   try {

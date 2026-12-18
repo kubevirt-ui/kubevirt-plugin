@@ -4,8 +4,8 @@ import type { V1VirtualMachineInstance } from '@kubevirt-ui-ext/kubevirt-api/kub
 import { usePods } from '@kubevirt-utils/hooks/usePods';
 import { modelToGroupVersionKind, PodModel } from '@kubevirt-utils/models';
 import { getName, getNamespace, getUID } from '@kubevirt-utils/resources/shared/metadata';
-import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm';
-import { getVMIPod } from '@kubevirt-utils/resources/vmi';
+import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
+import { getVMIPod } from '@kubevirt-utils/resources/vmi/utils/pod';
 import MulticlusterResourceLink from '@multicluster/components/MulticlusterResourceLink/MulticlusterResourceLink';
 import { getCluster } from '@multicluster/helpers/selectors';
 

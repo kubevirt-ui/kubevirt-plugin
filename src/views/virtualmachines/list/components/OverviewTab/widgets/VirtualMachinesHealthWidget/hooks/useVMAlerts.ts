@@ -6,7 +6,7 @@ import { OPERATOR_LABEL_KEY } from '@kubevirt-utils/constants/prometheus';
 import { ALL_NAMESPACES_SESSION_KEY } from '@kubevirt-utils/hooks/constants';
 import useAlerts from '@kubevirt-utils/hooks/useAlerts/useAlerts';
 import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { type Alert, AlertSeverity, AlertStates } from '@openshift-console/dynamic-plugin-sdk';
 

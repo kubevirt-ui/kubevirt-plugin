@@ -5,7 +5,7 @@ import {
   getClusterMetricsUnavailableMessage,
 } from '@kubevirt-utils/errors/clusterMetricsAccess';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import {
   RedExclamationCircleIcon,
   YellowExclamationTriangleIcon,

@@ -12,7 +12,7 @@ import { getTargetProviderName } from '@kubevirt-utils/resources/plan/selectors'
 import { getCluster } from '@multicluster/helpers/selectors';
 import { Title } from '@patternfly/react-core';
 
-import { getClusterFromProvider } from '../utils';
+import { getClusterFromProvider } from '../providerUtils';
 
 import useComputeReadiness from '../hooks/useComputeReadiness';
 import useNetworkReadiness from '../hooks/useNetworkReadiness';

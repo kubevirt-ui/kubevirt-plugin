@@ -6,12 +6,12 @@ import {
   FEATURE_PERSISTENT_RESERVATION,
 } from '@kubevirt-utils/hooks/useFeatures/constants';
 import { useFeatures } from '@kubevirt-utils/hooks/useFeatures/useFeatures';
-import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { buildFeatureGatePatches } from '@kubevirt-utils/resources/hyperconverged/featureGates';
 import { getHyperConvergedModelFromResource } from '@kubevirt-utils/resources/hyperconverged/model';
 import { isFeatureGateEnabled } from '@kubevirt-utils/resources/hyperconverged/selectors';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import type { HyperConverged } from '@kubevirt-utils/resources/hyperconverged/types';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { kubevirtK8sPatch } from '@multicluster/k8sRequests';
 import { Alert, AlertVariant } from '@patternfly/react-core';
 import { useSettingsCluster } from '@settings/context/SettingsClusterContext';

@@ -1,5 +1,6 @@
 import { type V1beta1VirtualMachineClusterPreference } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { ANNOTATIONS, type Template } from '@kubevirt-utils/resources/template';
+import { ANNOTATIONS } from '@kubevirt-utils/resources/template/utils/annotations';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 
 import { getIconByOSName, getTemplateOSIcon } from './os-icons';
 

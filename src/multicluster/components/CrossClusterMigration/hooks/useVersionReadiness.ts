@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import useClusterVersion from '@kubevirt-utils/hooks/useClusterVersion/useClusterVersion';
 import { useKubevirtClusterServiceVersion } from '@kubevirt-utils/hooks/useKubevirtClusterServiceVersion';
 
-import { getClusterMajorMinorVersion } from '../utils';
+import { getClusterMajorMinorVersion } from '../providerUtils';
 
 type UseVersionReadinessReturnType = (
   sourceCluster: string,

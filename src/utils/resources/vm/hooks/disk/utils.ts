@@ -14,11 +14,11 @@ import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata
 import { type DiskRawData } from '@kubevirt-utils/resources/vm/utils/disk/constants';
 import { getDiskDrive } from '@kubevirt-utils/resources/vm/utils/disk/selectors';
 import { getVMIDisks } from '@kubevirt-utils/resources/vmi/utils/selectors';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 import { getCluster } from '@multicluster/helpers/selectors';
 import { type WatchK8sResource } from '@openshift-console/dynamic-plugin-sdk';
 
-import { getDataVolumeTemplates, getVolumes } from '../../utils';
+import { getDataVolumeTemplates, getVolumes } from '../../utils/selectors/deviceSelectors';
 
 const PersistentVolumeClaimGroupVersionKind = modelToGroupVersionKind(PersistentVolumeClaimModel);
 

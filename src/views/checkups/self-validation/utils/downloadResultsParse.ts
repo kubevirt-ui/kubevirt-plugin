@@ -4,9 +4,12 @@ import { type IoK8sApiCoreV1ConfigMap } from '@kubevirt-ui-ext/kubevirt-api/kube
 import { type IoK8sApiBatchV1Job } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
 import { kubevirtConsole } from '@kubevirt-utils/utils/utils';
 
-import { SELF_VALIDATION_RESULTS_FILE_KEY, SELF_VALIDATION_RESULTS_URL_KEY } from './constants';
+import {
+  SELF_VALIDATION_RESULTS_FILE_KEY,
+  SELF_VALIDATION_RESULTS_URL_KEY,
+} from './checkupConfigConstants';
+import { getResultsConfigMapName } from './selfValidationDuration';
 import { getTimestampFromJob } from './selfValidationJob/jobExtraction';
-import { getResultsConfigMapName } from './selfValidationResults';
 
 export const getDefaultErrorMessage = (t: TFunction): string => {
   return t('Failed to download results. Please try again later.');

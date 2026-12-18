@@ -7,9 +7,9 @@ import {
   getNamespacesWithVMsCount,
 } from '@virtualmachines/list/utils/utils';
 
+import { GRID_NARROW_WIDE, GRID_THREE_EQUAL, GRID_TWO_EQUAL } from '../../constants';
 import useCanListNodes from '../../hooks/useCanListNodes';
 import type { OverviewSectionData } from '../../types';
-import { GRID_NARROW_WIDE, GRID_THREE_EQUAL, GRID_TWO_EQUAL } from '../../types';
 import ClusterUtilizationWidget from '../ClusterUtilizationWidget/ClusterUtilizationWidget';
 import OpenShiftVirtualizationWidget from '../OpenShiftVirtualizationWidget/OpenShiftVirtualizationWidget';
 import OverviewSection from '../OverviewSection/OverviewSection';

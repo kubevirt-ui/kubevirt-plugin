@@ -5,7 +5,7 @@ import {
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { vmiStatuses } from '@kubevirt-utils/resources/vmi';
+import { vmiStatuses } from '@kubevirt-utils/resources/vmi/utils/status';
 import { CheckCircleIcon } from '@patternfly/react-icons';
 
 import { isAppliedToVMI } from './utils/isAppliedToVMI';

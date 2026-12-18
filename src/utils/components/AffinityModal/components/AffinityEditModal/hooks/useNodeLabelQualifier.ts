@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 
 import { type IoK8sApiCoreV1Node } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
-import { withOperatorPredicate } from '../../../utils/helpers';
+import { withOperatorPredicate } from '../../../utils/predicates';
 import { type AffinityLabel } from '../../../utils/types';
 
 export const useNodeLabelQualifier = <T extends AffinityLabel = AffinityLabel>(

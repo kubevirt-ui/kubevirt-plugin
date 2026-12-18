@@ -2,15 +2,15 @@ import produce from 'immer';
 
 import type { V1beta1DataSource } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
 import type { V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { createPVCBootableVolume } from '@kubevirt-utils/components/AddBootableVolumeModal/bootableVolumeSources';
 import { dataVolumeSpecFromCreateParams } from '@kubevirt-utils/components/AddBootableVolumeModal/bootableVolumeSources/createFields';
+import { createPVCBootableVolume } from '@kubevirt-utils/components/AddBootableVolumeModal/bootableVolumeSources/createFromPVC';
 import { emptyDataSource } from '@kubevirt-utils/components/AddBootableVolumeModal/consts';
 import type { AddBootableVolumeState } from '@kubevirt-utils/components/AddBootableVolumeModal/types';
 import { DEFAULT_PREFERENCE_LABEL } from '@kubevirt-utils/constants/instancetypes-and-preferences';
-import { getPreferenceMatcher } from '@kubevirt-utils/resources/vm';
 import type { DiskRowDataLayout } from '@kubevirt-utils/resources/vm/utils/disk/constants';
+import { getPreferenceMatcher } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { ARCHITECTURE_LABEL } from '@kubevirt-utils/utils/architecture';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 const getBootableVolumeDraft = (
   diskObj: DiskRowDataLayout,

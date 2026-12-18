@@ -2,7 +2,7 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { getVMIDevices, getVMIVolumes } from '@kubevirt-utils/resources/vmi';
+import { getVMIDevices, getVMIVolumes } from '@kubevirt-utils/resources/vmi/utils/selectors';
 
 import { CLOUD_IDENTITY_VOLUME_NAME } from '../constants/constants';
 import { getChanged } from './vm';

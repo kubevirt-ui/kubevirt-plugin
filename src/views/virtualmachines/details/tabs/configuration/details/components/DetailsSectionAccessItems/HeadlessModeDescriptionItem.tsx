@@ -5,9 +5,9 @@ import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/Descript
 import HeadlessMode from '@kubevirt-utils/components/HeadlessMode/HeadlessMode';
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 
-import { updateHeadlessMode } from '../../utils/utils';
+import { updateHeadlessMode } from '../../utils/vmUpdateUtils';
 
 type HeadlessModeDescriptionItemProps = {
   canUpdateVM: boolean;

@@ -1,12 +1,12 @@
 import { type TFunction } from 'i18next';
 
+import type {
+  SearchItem,
+  SearchItemWithTab,
+} from '@kubevirt-utils/components/ConfigurationSearch/types';
 import { idIsHighlighted } from '@kubevirt-utils/components/SearchItem/useIsHighlighted';
 import { VIRTUALIZATION_PATHS } from '@kubevirt-utils/constants/constants';
 import { getNamespacePathSegment } from '@kubevirt-utils/utils/utils';
-import {
-  type SearchItem,
-  type SearchItemWithTab,
-} from '@virtualmachines/details/tabs/configuration/utils/search';
 
 import { SETTINGS_TABS } from '../tabs';
 

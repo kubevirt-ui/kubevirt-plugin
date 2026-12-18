@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { VM_WORKLOAD_ANNOTATION } from '@kubevirt-utils/resources/vm';
+import { VM_WORKLOAD_ANNOTATION } from '@kubevirt-utils/resources/vm/utils/annotations';
 
 type WorkloadProfileProps = {
   annotations: {

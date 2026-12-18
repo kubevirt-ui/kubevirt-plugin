@@ -1,7 +1,7 @@
 import { type FC, useState } from 'react';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import { isHeadlessMode } from '@kubevirt-utils/resources/vm';
+import { isHeadlessMode } from '@kubevirt-utils/resources/vm/utils/selectors/domainSelectors';
 import { Switch } from '@patternfly/react-core';
 
 type HeadlessModeProps = {

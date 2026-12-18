@@ -1,8 +1,5 @@
 import { type DistributionBucket } from '../../shared/DistributionBarChart/DistributionBarChart';
-import {
-  type ExtraScoreItem,
-  type StatusScoreItem,
-} from '../../shared/StatusScoreList/StatusScoreList';
+import type { ExtraScoreItem, StatusScoreItem } from '../../shared/StatusScoreList/types';
 import { THRESHOLD_MEDIUM, TOP_N } from './clusterMetricConstants';
 import { formatPercent, getStatusAscending } from './clusterMetricUtils';
 

@@ -1,11 +1,9 @@
 import { type V1beta1VirtualMachineClusterPreference } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getIconClass } from '@kubevirt-utils/resources/shared/metadata';
-import {
-  getTemplateOSAnnotation,
-  isValidTemplateIconUrl,
-  type OS_NAME_TYPES,
-  type Template,
-} from '@kubevirt-utils/resources/template';
+import type { OS_NAME_TYPES } from '@kubevirt-utils/resources/template/utils/constants';
+import { getTemplateOSAnnotation } from '@kubevirt-utils/resources/template/utils/selectors';
+import { isValidTemplateIconUrl } from '@kubevirt-utils/resources/template/utils/templateUrlValidation';
+import type { Template } from '@kubevirt-utils/resources/template/utils/types';
 import { OS_WINDOWS_PREFIX } from '@kubevirt-utils/resources/vm/utils/operation-system/operationSystem';
 
 import bsd from './svg/bsd.svg';

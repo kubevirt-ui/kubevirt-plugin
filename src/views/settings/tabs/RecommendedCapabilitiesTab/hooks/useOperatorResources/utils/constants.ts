@@ -1,4 +1,4 @@
-import { type OperatorGroupKind, type SubscriptionKind } from '@kubevirt-utils/types/olm';
+import type { OperatorGroupKind, SubscriptionKind } from '@kubevirt-utils/types/olmCatalog';
 
 export const EMPTY_OPERATOR_GROUPS: OperatorGroupKind[] = [];
 export const EMPTY_SUBSCRIPTIONS: SubscriptionKind[] = [];

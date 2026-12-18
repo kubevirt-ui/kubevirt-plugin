@@ -2,7 +2,10 @@ import type { FC } from 'react';
 
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { getGPUDevices, getHostDevices } from '@kubevirt-utils/resources/vm';
+import {
+  getGPUDevices,
+  getHostDevices,
+} from '@kubevirt-utils/resources/vm/utils/selectors/deviceSelectors';
 import { DescriptionList, Stack, StackItem } from '@patternfly/react-core';
 import { useWizardReviewVM } from '@virtualmachines/wizard/hooks/useWizardReviewVM';
 

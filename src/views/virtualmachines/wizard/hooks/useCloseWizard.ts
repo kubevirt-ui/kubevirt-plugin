@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 
-import { getVMListURL } from '@multicluster/urls';
+import { getVMListURL } from '@multicluster/urls/vmUrls';
 import { type VMWizardFormValues } from '@virtualmachines/wizard/form/types';
 
 type UseCloseWizard = () => () => void;

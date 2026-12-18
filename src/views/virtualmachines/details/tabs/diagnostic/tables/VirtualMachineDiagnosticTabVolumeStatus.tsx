@@ -2,8 +2,9 @@ import { type FC, useMemo } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
-import { columnSorting, isEmpty } from '@kubevirt-utils/utils/utils';
-import { OLSPromptType } from '@lightspeed/utils/prompts';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { columnSorting } from '@kubevirt-utils/utils/sortingUtils';
+import { OLSPromptType } from '@lightspeed/utils/promptTypes';
 import { ListPageBody } from '@openshift-console/dynamic-plugin-sdk';
 import { Label } from '@patternfly/react-core';
 import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';

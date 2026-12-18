@@ -6,7 +6,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { PATHS_TO_HIGHLIGHT } from '@kubevirt-utils/resources/vm/utils/constants';
 import { PageSection, Title } from '@patternfly/react-core';
 
-import { onSubmitYAML } from '../details/utils/utils';
+import { onSubmitYAML } from '../details/utils/vmUpdateUtils';
 import type { ConfigurationInnerTabProps } from '../utils/types';
 import AddNetworkInterfaceButton from './components/AddNetworkInterfaceButton';
 import NetworkInterfaceList from './components/list/NetworkInterfaceList';

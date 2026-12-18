@@ -11,7 +11,7 @@ import {
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { updateVM } from '@kubevirt-utils/resources/vm/utils/update';
-import { getCloudInitCredentials } from '@kubevirt-utils/resources/vmi';
+import { getCloudInitCredentials } from '@kubevirt-utils/resources/vmi/utils/cloud-init';
 import { getVMILabelForServiceSelector } from '@kubevirt-utils/resources/vmi/utils/services';
 import {
   ensurePath,

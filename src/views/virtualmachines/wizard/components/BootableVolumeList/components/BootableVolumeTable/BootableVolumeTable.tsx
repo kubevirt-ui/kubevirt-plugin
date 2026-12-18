@@ -5,6 +5,7 @@ import {
   type V1beta1VirtualMachinePreference,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import type { TableColumnWithOptionalIndex } from '@kubevirt-utils/hooks/useKubevirtUserSettings/useKubevirtUserSettingsTableColumns';
 import { type BootableVolume } from '@kubevirt-utils/resources/bootableresources/types';
 import type { NamespacedResourceMap, ResourceMap } from '@kubevirt-utils/resources/shared/maps';
 import { Table, TableVariant, Tbody, Th, Thead, Tr } from '@patternfly/react-table';
@@ -16,7 +17,6 @@ import {
   type UseBootableVolumesValues,
 } from '@virtualmachines/wizard/utils/types';
 
-import { type TableColumnWithOptionalIndex } from '../../types';
 import BootableVolumeRow from '../BootableVolumeRow/BootableVolumeRow';
 
 type BootableVolumeTableProps = {

@@ -1,5 +1,6 @@
 import { CLUSTER_LIST_FILTER_TYPE } from '@kubevirt-utils/utils/constants';
-import { isEmpty, universalComparator } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
+import { universalComparator } from '@kubevirt-utils/utils/sortingUtils';
 
 const sortClusterNames = (clusterNames: string[]): string[] =>
   [...clusterNames].sort((a, b) => universalComparator(a, b));

@@ -13,7 +13,10 @@ import useClusterParam from '@multicluster/hooks/useClusterParam';
 import { Operator } from '@openshift-console/dynamic-plugin-sdk';
 
 import { createJobWatchConfig, getJobByName } from '../../../utils/utils';
-import { SELF_VALIDATION_LABEL_VALUE, SELF_VALIDATION_RESULTS_ONLY_LABEL } from '../../utils';
+import {
+  SELF_VALIDATION_LABEL_VALUE,
+  SELF_VALIDATION_RESULTS_ONLY_LABEL,
+} from '../../utils/checkupConfigConstants';
 
 type UseWatchCheckupDataResults = {
   configMap: IoK8sApiCoreV1ConfigMap | undefined;

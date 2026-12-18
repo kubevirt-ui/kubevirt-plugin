@@ -1,6 +1,6 @@
 import StartPauseModal from '@kubevirt-utils/components/StartPauseModal/StartPauseModal';
 import { VirtualMachineDetailsTab } from '@kubevirt-utils/constants/tabs-constants';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { type PendingChange } from '../../utils/types';
 import { type PendingChangeContext } from './types';

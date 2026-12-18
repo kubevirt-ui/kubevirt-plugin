@@ -6,7 +6,7 @@ import { getCurrentValue } from '@kubevirt-utils/components/Charts/MetricChartUt
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 
 import { type MetricQuotaData } from '../../hooks/useProjectResourceQuota';
-import { type TopClustersMetricData } from '../../hooks/useTopClustersChartData';
+import type { TopClustersMetricData } from '../../utils/topClustersChartUtils';
 import { getMetricSubtitle } from '../../utils/utils';
 
 export type WidgetConfig = {

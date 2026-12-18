@@ -7,7 +7,7 @@ import {
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { getAnnotations, getLabels, getName } from '@kubevirt-utils/resources/shared/metadata';
 import { getVMStatus } from '@kubevirt-utils/resources/shared/vmAndDataSources';
-import { VM_TEMPLATE_ANNOTATION } from '@kubevirt-utils/resources/vm';
+import { VM_TEMPLATE_ANNOTATION } from '@kubevirt-utils/resources/vm/utils/annotations';
 import { type K8sResourceKind } from '@openshift-console/dynamic-plugin-sdk';
 import {
   type OverviewItem,

@@ -2,7 +2,7 @@ import produce from 'immer';
 import isEqual from 'lodash/isEqual';
 import { create } from 'zustand';
 
-import { VirtualMachineRowFilterType } from '@virtualmachines/utils';
+import { VirtualMachineRowFilterType } from '@virtualmachines/utils/constants';
 
 import { type AdvancedSearchInputs, type AdvancedSearchQueryInputs } from '../../../utils/types';
 import { type DateSelectOption } from '../constants/dateSelect';

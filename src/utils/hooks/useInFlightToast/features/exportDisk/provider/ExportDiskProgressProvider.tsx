@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import ExportUploadWatcherEntry from '@kubevirt-utils/hooks/useInFlightToast/features/exportDisk/provider/ExportUploadWatcherEntry';
-import { isEmpty } from '@kubevirt-utils/utils/utils';
+import { isEmpty } from '@kubevirt-utils/utils/isEmpty';
 
 import { EXPORT_DISK_STORE_SLICE } from '../../../constants';
 import UploadProgressToastSliceListener from '../../../InFlightToastSliceListener';

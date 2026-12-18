@@ -4,12 +4,10 @@ import {
   type V1VirtualMachine,
   type V1VirtualMachineInstance,
 } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
-import {
-  CloudIdentityDescription,
-  CloudIdentityIndicator,
-  CloudIdentityModal,
-  useCloudIdentityProvider,
-} from '@kubevirt-utils/components/CloudIdentity';
+import { default as CloudIdentityDescription } from '@kubevirt-utils/components/CloudIdentity/Description';
+import { default as useCloudIdentityProvider } from '@kubevirt-utils/components/CloudIdentity/hooks/useProvider';
+import { default as CloudIdentityIndicator } from '@kubevirt-utils/components/CloudIdentity/Indicator';
+import { default as CloudIdentityModal } from '@kubevirt-utils/components/CloudIdentity/Modal';
 import DescriptionItem from '@kubevirt-utils/components/DescriptionItem/DescriptionItem';
 import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider';
 import SearchItem from '@kubevirt-utils/components/SearchItem/SearchItem';

@@ -5,15 +5,16 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import Timestamp from '@kubevirt-utils/components/Timestamp/Timestamp';
 import { getDescription } from '@kubevirt-utils/resources/shared/metadata';
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
-import { getIPAddressesDisplayValue, getVMINodeName } from '@kubevirt-utils/resources/vmi';
+import { getIPAddressesDisplayValue } from '@kubevirt-utils/resources/vmi/utils/ips';
+import { getVMINodeName } from '@kubevirt-utils/resources/vmi/utils/selectors';
 import { Truncate } from '@patternfly/react-core';
 
 import VMIPCell from './cells/VMIPCell';
 import VMNodeCell from './cells/VMNodeCell';
 import VMStatusCell from './cells/VMStatusCell';
 import { filterConditions } from './components/VirtualMachineRow/utils/utils';
-import { VMStatusConditionLabelList } from './components/VMStatusConditionLabel';
 import { getConditionsDisplayValue } from './components/VMStatusConditionLabel/utils';
+import { VMStatusConditionLabelList } from './components/VMStatusConditionLabel/VMStatusConditionLabel';
 import { VM_COLUMN_KEYS, type VMCallbacks, type VMColumn } from './vmColumnTypes';
 import { sortByDescription, sortByNode } from './vmSortFunctions';
 

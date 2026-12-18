@@ -19,13 +19,13 @@ import {
   SELF_VALIDATION_TEST_SKIPS_KEY,
   SELF_VALIDATION_TEST_SUITES_KEY,
   SELF_VALIDATION_WIN_IMAGE_DOWNLOAD_URL_KEY,
-} from '../constants';
+} from '../checkupConfigConstants';
 
+import { isJobRunning } from '../../../utils/jobStatus';
 import { STATUS_COMPLETION_TIME_STAMP, STATUS_START_TIME_STAMP } from '../../../utils/utils';
 import { createJobWithPVC } from './createJobWithPVC';
 import { deleteSelfValidationJob } from './deleteJob';
 import { type WarningCallback } from './helpers';
-import { isJobRunning } from './jobExtraction';
 import { selfValidationJob } from './jobTemplate';
 
 type PatchOperation = {

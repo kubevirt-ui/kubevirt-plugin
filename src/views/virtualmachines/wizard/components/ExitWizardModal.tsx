@@ -12,10 +12,8 @@ import {
   StackItem,
 } from '@patternfly/react-core';
 
-import {
-  PendingBootableVolumeUploadsBody,
-  PendingBootableVolumeUploadsFooter,
-} from './PendingBootableVolumeUploadsModal/components';
+import { default as PendingBootableVolumeUploadsBody } from './PendingBootableVolumeUploadsModal/components/Body';
+import { default as PendingBootableVolumeUploadsFooter } from './PendingBootableVolumeUploadsModal/components/Footer';
 import { useBootableVolumeUploadEntries } from './PendingBootableVolumeUploadsModal/hooks/useBootableVolumeUploadEntries';
 import { usePendingUploadsCancellation } from './PendingBootableVolumeUploadsModal/hooks/usePendingUploadsCancellation';
 import { type PendingBootableVolumeUploadsConfig } from './PendingBootableVolumeUploadsModal/types';

@@ -1,7 +1,7 @@
 import { type FC, useMemo } from 'react';
 
-import { isForbiddenError } from '@kubevirt-utils/errors/clusterMetricsAccess';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
+import { isForbiddenError } from '@kubevirt-utils/resources/errorStatusChecks';
 import { Alert, Flex } from '@patternfly/react-core';
 
 import useVMAlerts from '../hooks/useVMAlerts';
