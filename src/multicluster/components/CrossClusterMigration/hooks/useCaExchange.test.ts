@@ -48,6 +48,24 @@ describe('useCaExchange', () => {
     });
   });
 
+  it('does not re-post when clearKubevirtCA is toggled without another exchange click', async () => {
+    mockConsoleFetch.mockResolvedValueOnce(successResponse({ status: 'success' }));
+
+    const { result } = renderHook(() => useCaExchange('/advisor', true, 'source', 'target'));
+
+    await act(async () => {
+      result.current.exchange();
+    });
+
+    expect(mockConsoleFetch).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      result.current.setClearKubevirtCA(true);
+    });
+
+    expect(mockConsoleFetch).toHaveBeenCalledTimes(1);
+  });
+
   it('posts the source and target ManagedCluster names', async () => {
     mockConsoleFetch.mockResolvedValueOnce(
       successResponse({

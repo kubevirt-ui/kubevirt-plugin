@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import useConsoleFetch from '@kubevirt-utils/hooks/useConsoleFetch';
 
@@ -61,6 +61,7 @@ const useCaExchange = (
   const [requestKey, setRequestKey] = useState(0);
   const [routeError, setRouteError] = useState<Error | null>(null);
   const [clearKubevirtCA, setClearKubevirtCA] = useState(false);
+  const exchangeBodyRef = useRef('');
 
   const url = advisorBaseURL ? `${advisorBaseURL}${CA_EXCHANGE_PATH}` : null;
   const isCurrentRequestedPair =
@@ -70,17 +71,13 @@ const useCaExchange = (
 
   const requestInit = useMemo(
     () => ({
-      body: JSON.stringify({
-        clusterA: sourceCluster,
-        clusterB: targetCluster,
-        ...(clearKubevirtCA ? { clearKubevirtCA: true } : {}),
-      }),
+      body: exchangeBodyRef.current,
       headers: {
         'Content-Type': 'application/json',
       },
       method: 'POST',
     }),
-    [clearKubevirtCA, sourceCluster, targetCluster],
+    [requestKey, sourceCluster, targetCluster],
   );
 
   const { data, error, loaded, loading } = useConsoleFetch<CclmCaExchangeResponse>(
@@ -96,6 +93,7 @@ const useCaExchange = (
     setRequestedPair(null);
     setRequestKey((currentRequestKey) => currentRequestKey + 1);
     setRouteError(null);
+    setClearKubevirtCA(false);
   }, [sourceCluster, targetCluster]);
 
   const exchange = useCallback((): void => {
@@ -108,9 +106,14 @@ const useCaExchange = (
     }
 
     setRouteError(null);
+    exchangeBodyRef.current = JSON.stringify({
+      clusterA: sourceCluster,
+      clusterB: targetCluster,
+      ...(clearKubevirtCA ? { clearKubevirtCA: true } : {}),
+    });
     setRequestedPair({ sourceCluster, targetCluster });
     setRequestKey((currentRequestKey) => currentRequestKey + 1);
-  }, [advisorBaseURL, isAdvisorRouteLoaded, sourceCluster, targetCluster]);
+  }, [advisorBaseURL, clearKubevirtCA, isAdvisorRouteLoaded, sourceCluster, targetCluster]);
 
   const requestError = routeError ?? error ?? null;
   const getState = (): CclmCaExchangeState => {
