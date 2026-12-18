@@ -1,5 +1,8 @@
+import { isNamespaceTerminating } from '@kubevirt-utils/resources/namespace/helper';
+import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { type TreeViewDataItem } from '@patternfly/react-core';
 
+import { isProjectVisibleInTree } from '../hooks/useAutoSelectTreeViewItem/utils';
 import {
   CLUSTER_SELECTOR_PREFIX,
   CLUSTER_SET_SELECTOR_PREFIX,
@@ -9,6 +12,7 @@ import {
 } from './constants';
 import {
   filterNamespaceItems,
+  getAllRightClickableTreeViewItems,
   getEffectiveShowEmptyProjects,
   isShowOnlyVMProjectsChecked,
 } from './treeHelpers';
@@ -64,6 +68,13 @@ describe('filterNamespaceItems', () => {
     expect(filterNamespaceItems(projectItem('kube-system', []), true)).toBe(false);
   });
 
+  it('should show disabled terminating projects regardless of the empty-project preference', () => {
+    const item = { ...projectItem('terminating', []), isDisabled: true };
+
+    expect(filterNamespaceItems(item, false)).toBe(true);
+    expect(filterNamespaceItems(item, true)).toBe(true);
+  });
+
   it('should keep cluster set folders when child projects are filtered out', () => {
     const clusterSetItem: TreeViewDataItem = {
       children: [
@@ -78,5 +89,39 @@ describe('filterNamespaceItems', () => {
     };
 
     expect(filterNamespaceItems(clusterSetItem, false)).toBe(true);
+  });
+});
+
+describe('getAllRightClickableTreeViewItems', () => {
+  it('should exclude disabled items', () => {
+    const activeProject = projectItem('active');
+    const terminatingProject = { ...projectItem('terminating'), isDisabled: true };
+
+    expect(getAllRightClickableTreeViewItems([activeProject, terminatingProject])).toEqual([
+      activeProject,
+    ]);
+  });
+});
+
+describe('terminating projects', () => {
+  it('should detect server-side deletion state', () => {
+    const deletionTimestamp = {
+      metadata: { deletionTimestamp: '2026-12-15T12:00:00Z' },
+    } as K8sResourceCommon;
+    const terminatingPhase = {
+      metadata: {},
+      status: { phase: 'Terminating' },
+    } as K8sResourceCommon;
+    const active = { metadata: {}, status: { phase: 'Active' } } as K8sResourceCommon;
+
+    expect(isNamespaceTerminating(deletionTimestamp)).toBe(true);
+    expect(isNamespaceTerminating(terminatingPhase)).toBe(true);
+    expect(isNamespaceTerminating(active)).toBe(false);
+  });
+
+  it('should not select a disabled project', () => {
+    const project = { ...projectItem('terminating', []), isDisabled: true };
+
+    expect(isProjectVisibleInTree(project, SHOW)).toBe(false);
   });
 });

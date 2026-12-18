@@ -28,7 +28,7 @@ export const useTreeViewData = (): UseTreeViewData => {
     loaded,
     loadError,
     namespacesByCluster,
-    projectNames,
+    projects,
     treeViewFoldersEnabled,
     vms,
   } = useTreeViewDataResources();
@@ -59,7 +59,7 @@ export const useTreeViewData = (): UseTreeViewData => {
     }
 
     return createSingleClusterTreeViewData(
-      projectNames,
+      projects,
       vms,
       location.pathname,
       treeViewFoldersEnabled,
@@ -69,7 +69,7 @@ export const useTreeViewData = (): UseTreeViewData => {
   }, [
     loaded,
     isACMTreeView,
-    projectNames,
+    projects,
     vms,
     location.pathname,
     treeViewFoldersEnabled,

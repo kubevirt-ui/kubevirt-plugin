@@ -12,7 +12,7 @@ export type UseTreeViewDataResources = {
   loaded: boolean;
   loadError: unknown;
   namespacesByCluster: Record<string, K8sResourceCommon[]>;
-  projectNames: string[];
+  projects: K8sResourceCommon[];
   treeViewFoldersEnabled: boolean;
   vms: V1VirtualMachine[];
 };

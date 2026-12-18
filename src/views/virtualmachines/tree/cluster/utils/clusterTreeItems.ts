@@ -2,6 +2,7 @@ import { createElement } from 'react';
 import { type TFunction } from 'i18next';
 
 import { ALL_CLUSTERS } from '@kubevirt-utils/hooks/constants';
+import { isNamespaceTerminating } from '@kubevirt-utils/resources/namespace/helper';
 import { isEmpty, universalComparator } from '@kubevirt-utils/utils/utils';
 import { getACMVMListURL } from '@multicluster/urls';
 import { type TreeViewDataItem } from '@patternfly/react-core';
@@ -62,6 +63,7 @@ const createClusterProjectChildren = (
         clusterSelected,
         false,
         args.currentFolderName,
+        isNamespaceTerminating(project),
       ),
     );
   }
