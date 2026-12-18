@@ -27,11 +27,13 @@ export type CclmCaExchangeResponse = {
 };
 
 type UseCaExchange = {
+  clearKubevirtCA: boolean;
   error: Error | null;
   exchange: () => void;
   isExchanging: boolean;
   isReady: boolean;
   response: CclmCaExchangeResponse | null;
+  setClearKubevirtCA: (value: boolean) => void;
   state: CclmCaExchangeState;
 };
 
@@ -58,6 +60,7 @@ const useCaExchange = (
   const [requestedPair, setRequestedPair] = useState<RequestedClusterPair | null>(null);
   const [requestKey, setRequestKey] = useState(0);
   const [routeError, setRouteError] = useState<Error | null>(null);
+  const [clearKubevirtCA, setClearKubevirtCA] = useState(false);
 
   const url = advisorBaseURL ? `${advisorBaseURL}${CA_EXCHANGE_PATH}` : null;
   const isCurrentRequestedPair =
@@ -70,13 +73,14 @@ const useCaExchange = (
       body: JSON.stringify({
         clusterA: sourceCluster,
         clusterB: targetCluster,
+        ...(clearKubevirtCA ? { clearKubevirtCA: true } : {}),
       }),
       headers: {
         'Content-Type': 'application/json',
       },
       method: 'POST',
     }),
-    [sourceCluster, targetCluster],
+    [clearKubevirtCA, sourceCluster, targetCluster],
   );
 
   const { data, error, loaded, loading } = useConsoleFetch<CclmCaExchangeResponse>(
@@ -119,11 +123,13 @@ const useCaExchange = (
   const state = getState();
 
   return {
+    clearKubevirtCA,
     error: requestError,
     exchange,
     isExchanging: loading,
     isReady: data?.status === 'success',
     response: data ?? null,
+    setClearKubevirtCA,
     state,
   };
 };

@@ -22,6 +22,32 @@ describe('useCaExchange', () => {
     jest.clearAllMocks();
   });
 
+  it('includes clearKubevirtCA when enabled', async () => {
+    mockConsoleFetch.mockResolvedValueOnce(
+      successResponse({
+        status: 'success',
+      }),
+    );
+
+    const { result } = renderHook(() =>
+      useCaExchange('/advisor', true, 'source-cluster', 'target-cluster'),
+    );
+
+    act(() => {
+      result.current.setClearKubevirtCA(true);
+    });
+
+    await act(async () => {
+      result.current.exchange();
+    });
+
+    expect(JSON.parse(mockConsoleFetch.mock.calls[0][1].body as string)).toEqual({
+      clearKubevirtCA: true,
+      clusterA: 'source-cluster',
+      clusterB: 'target-cluster',
+    });
+  });
+
   it('posts the source and target ManagedCluster names', async () => {
     mockConsoleFetch.mockResolvedValueOnce(
       successResponse({
