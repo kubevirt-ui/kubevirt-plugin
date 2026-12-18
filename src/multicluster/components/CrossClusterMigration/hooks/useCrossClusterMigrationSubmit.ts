@@ -25,19 +25,16 @@ import { cleanupPartialResources, getCreateMigration } from './utils';
 const useCrossClusterMigrationSubmit = (
   migrationPlan: V1beta1Plan,
   setMigrationPlan: Updater<V1beta1Plan>,
-  storageMap: V1beta1StorageMap | null,
-  networkMap: V1beta1NetworkMap | null,
-  startMigrationImmediately: boolean,
+  storageMap: V1beta1StorageMap,
+  networkMap: V1beta1NetworkMap,
 ): {
   error: Error | null;
   isSubmitting: boolean;
-  migrationStarted: boolean;
   onSubmit: () => Promise<void>;
   success: boolean;
 } => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [migrationStarted, setMigrationStarted] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
   // Ref guard prevents duplicate submissions from rapid/concurrent clicks
@@ -52,16 +49,6 @@ const useCrossClusterMigrationSubmit = (
     setIsSubmitting(true);
     setError(null);
     setSuccess(false);
-    setMigrationStarted(false);
-
-    if (!storageMap || !networkMap) {
-      setError(
-        new Error('Storage and network maps must be ready before creating a migration plan.'),
-      );
-      isSubmittingRef.current = false;
-      setIsSubmitting(false);
-      return;
-    }
 
     let createdStorageMap: undefined | V1beta1StorageMap;
     let createdNetworkMap: undefined | V1beta1NetworkMap;
@@ -134,14 +121,11 @@ const useCrossClusterMigrationSubmit = (
         ns: MTV_MIGRATION_NAMESPACE,
       });
 
-      if (startMigrationImmediately) {
-        await kubevirtK8sCreate({
-          data: getCreateMigration(createdMigrationPlan),
-          model: MigrationModel,
-          ns: MTV_MIGRATION_NAMESPACE,
-        });
-        setMigrationStarted(true);
-      }
+      await kubevirtK8sCreate({
+        data: getCreateMigration(createdMigrationPlan),
+        model: MigrationModel,
+        ns: MTV_MIGRATION_NAMESPACE,
+      });
       setMigrationPlan(createdMigrationPlan);
 
       const sourceProviderName = getSourceProviderName(migrationPlan);
@@ -163,19 +147,11 @@ const useCrossClusterMigrationSubmit = (
       setIsSubmitting(false);
       isSubmittingRef.current = false;
     }
-  }, [
-    migrationPlan,
-    networkMap,
-    providers,
-    setMigrationPlan,
-    startMigrationImmediately,
-    storageMap,
-  ]);
+  }, [storageMap, migrationPlan, networkMap, providers, setMigrationPlan]);
 
   return {
     error,
     isSubmitting,
-    migrationStarted,
     onSubmit,
     success,
   };

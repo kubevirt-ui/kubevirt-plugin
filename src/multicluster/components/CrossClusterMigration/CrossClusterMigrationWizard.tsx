@@ -1,6 +1,5 @@
 /* Copyright Contributors to the Open Cluster Management project */
 import type { FC } from 'react';
-import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useImmer } from 'use-immer';
 
@@ -59,20 +58,12 @@ const CrossClusterMigrationWizard: FC<{
     targetCluster,
   );
 
-  const [canSubmitMigration, setCanSubmitMigration] = useState(false);
-  const [startMigrationImmediately, setStartMigrationImmediately] = useState(false);
-  const onCanSubmitChange = useCallback((canSubmit: boolean) => {
-    setCanSubmitMigration(canSubmit);
-  }, []);
-
-  const { error, isSubmitting, migrationStarted, onSubmit, success } =
-    useCrossClusterMigrationSubmit(
-      migrationPlan,
-      setMigrationPlan,
-      storageMap,
-      networkMap,
-      startMigrationImmediately,
-    );
+  const { error, isSubmitting, onSubmit, success } = useCrossClusterMigrationSubmit(
+    migrationPlan,
+    setMigrationPlan,
+    storageMap,
+    networkMap,
+  );
 
   return (
     <Wizard
@@ -111,7 +102,7 @@ const CrossClusterMigrationWizard: FC<{
       </WizardStep>
       <WizardStep
         footer={{
-          isNextDisabled: isSubmitting || success || !canSubmitMigration,
+          isNextDisabled: isSubmitting || success,
           nextButtonProps: { isLoading: isSubmitting },
           nextButtonText: t('Migrate'),
         }}
@@ -121,12 +112,9 @@ const CrossClusterMigrationWizard: FC<{
         <ReadinessStep
           migrationPlan={migrationPlan}
           networkMap={networkMap}
-          onCanSubmitChange={onCanSubmitChange}
           setMigrationPlan={setMigrationPlan}
           setNetworkMap={setNetworkMap}
           setStorageMap={setStorageMap}
-          setStartMigrationImmediately={setStartMigrationImmediately}
-          startMigrationImmediately={startMigrationImmediately}
           storageMap={storageMap}
           vms={vms}
         />
@@ -134,13 +122,7 @@ const CrossClusterMigrationWizard: FC<{
         {error && <ErrorAlert error={error} />}
         {success && (
           <Alert title={t('Migration plan created')} variant="success">
-            <p>
-              {migrationStarted
-                ? t('The migration plan was created and the migration was started.')
-                : t(
-                    'The migration plan was created. Start the migration from MTV when you are ready.',
-                  )}
-            </p>
+            <p>{t('The migration plan has been created successfully')}</p>
             <Button
               onClick={() => {
                 navigate(getResourceUrl({ model: PlanModel, resource: migrationPlan }));

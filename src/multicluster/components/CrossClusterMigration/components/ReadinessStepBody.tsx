@@ -1,4 +1,4 @@
-import { type FC, useEffect } from 'react';
+import { type FC } from 'react';
 import { type Updater } from 'use-immer';
 
 import {
@@ -10,7 +10,7 @@ import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { getTargetProviderName } from '@kubevirt-utils/resources/plan/selectors';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { Checkbox, FormGroup, Title } from '@patternfly/react-core';
+import { Title } from '@patternfly/react-core';
 
 import { getClusterFromProvider } from '../utils';
 
@@ -24,12 +24,9 @@ import ReadinessWizardSteps from './ReadinessWizardSteps';
 type ReadinessStepBodyProps = {
   migrationPlan: V1beta1Plan;
   networkMap: V1beta1NetworkMap;
-  onCanSubmitChange: (canSubmit: boolean) => void;
   setMigrationPlan: Updater<V1beta1Plan>;
   setNetworkMap: Updater<V1beta1NetworkMap>;
   setStorageMap: Updater<V1beta1StorageMap>;
-  setStartMigrationImmediately: (value: boolean) => void;
-  startMigrationImmediately: boolean;
   storageMap: V1beta1StorageMap;
   vms: V1VirtualMachine[];
 };
@@ -37,11 +34,8 @@ type ReadinessStepBodyProps = {
 const ReadinessStepBody: FC<ReadinessStepBodyProps> = ({
   migrationPlan,
   networkMap,
-  onCanSubmitChange,
   setNetworkMap,
   setStorageMap,
-  setStartMigrationImmediately,
-  startMigrationImmediately,
   storageMap,
   vms,
 }) => {
@@ -80,26 +74,6 @@ const ReadinessStepBody: FC<ReadinessStepBodyProps> = ({
     targetKubevirtVersion,
   } = useVersionReadiness(getCluster(vms?.[0]), targetCluster);
 
-  useEffect(() => {
-    const checksLoaded =
-      storageLoaded && networkLoaded && computeLoaded && versionLoaded;
-    const allReady =
-      storageIsReady && networkIsReady && computeIsReady && versionIsReady;
-    onCanSubmitChange(checksLoaded && allReady && !!storageMap && !!networkMap);
-  }, [
-    computeIsReady,
-    computeLoaded,
-    networkIsReady,
-    networkLoaded,
-    networkMap,
-    onCanSubmitChange,
-    storageIsReady,
-    storageLoaded,
-    storageMap,
-    versionIsReady,
-    versionLoaded,
-  ]);
-
   return (
     <>
       <Title className="cross-cluster-migration-title" headingLevel="h4">
@@ -133,20 +107,6 @@ const ReadinessStepBody: FC<ReadinessStepBodyProps> = ({
         versionLoaded={versionLoaded}
         vmsArchs={vmsArchs}
       />
-
-      <FormGroup className="pf-v6-u-mt-md">
-        <Checkbox
-          id="cclm-start-migration-immediately"
-          isChecked={startMigrationImmediately}
-          label={t('Start migration immediately after creating the plan')}
-          onChange={(_event, checked) => setStartMigrationImmediately(checked)}
-        />
-        <p className="pf-v6-c-helper-text">
-          {t(
-            'When unchecked, only the migration plan and maps are created so you can review them in MTV before starting the migration manually.',
-          )}
-        </p>
-      </FormGroup>
     </>
   );
 };

@@ -17,12 +17,9 @@ import ReadinessStepBody from './ReadinessStepBody';
 type ReadinessStepProps = {
   migrationPlan: V1beta1Plan;
   networkMap: V1beta1NetworkMap;
-  onCanSubmitChange: (canSubmit: boolean) => void;
   setMigrationPlan: Updater<V1beta1Plan>;
   setNetworkMap: Updater<V1beta1NetworkMap>;
   setStorageMap: Updater<V1beta1StorageMap>;
-  setStartMigrationImmediately: (value: boolean) => void;
-  startMigrationImmediately: boolean;
   storageMap: V1beta1StorageMap;
   vms: V1VirtualMachine[];
 };
@@ -30,12 +27,9 @@ type ReadinessStepProps = {
 const ReadinessStep: FC<ReadinessStepProps> = ({
   migrationPlan,
   networkMap,
-  onCanSubmitChange,
   setMigrationPlan,
   setNetworkMap,
   setStorageMap,
-  setStartMigrationImmediately,
-  startMigrationImmediately,
   storageMap,
   vms,
 }) => {
@@ -63,12 +57,9 @@ const ReadinessStep: FC<ReadinessStepProps> = ({
       <ReadinessStepBody
         migrationPlan={migrationPlan}
         networkMap={networkMap}
-        onCanSubmitChange={onCanSubmitChange}
         setMigrationPlan={setMigrationPlan}
         setNetworkMap={setNetworkMap}
         setStorageMap={setStorageMap}
-        setStartMigrationImmediately={setStartMigrationImmediately}
-        startMigrationImmediately={startMigrationImmediately}
         storageMap={storageMap}
         vms={selectedFetchedVMs}
       />
