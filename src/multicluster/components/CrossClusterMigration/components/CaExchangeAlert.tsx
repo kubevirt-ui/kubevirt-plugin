@@ -1,7 +1,7 @@
 import { type FC } from 'react';
 
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { Alert, AlertVariant, Button, ButtonVariant } from '@patternfly/react-core';
+import { Alert, AlertVariant, Button, ButtonVariant, Checkbox, FormGroup } from '@patternfly/react-core';
 
 import type useCaExchange from '../hooks/useCaExchange';
 import { type CclmCaExchangeState } from '../hooks/useCaExchange';
@@ -86,15 +86,31 @@ const CaExchangeAlert: FC<CaExchangeAlertProps> = ({
       {caExchange.error?.message && <p>{caExchange.error.message}</p>}
 
       {advisorBaseURL && isSourceProxyCclmEnabled && isTargetProxyCclmEnabled && (
-        <Button
-          className="pf-v6-u-mt-sm"
-          isDisabled={caExchange.isExchanging}
-          isLoading={caExchange.isExchanging}
-          onClick={caExchange.exchange}
-          variant={ButtonVariant.secondary}
-        >
-          {getButtonText()}
-        </Button>
+        <>
+          <FormGroup className="pf-v6-u-mt-sm">
+            <Checkbox
+              id="cclm-ca-exchange-clear-kubevirt-ca"
+              isChecked={caExchange.clearKubevirtCA}
+              isDisabled={caExchange.isExchanging}
+              label={t('Clear and refresh kubevirt-ca before exchange')}
+              onChange={(_event, checked) => caExchange.setClearKubevirtCA(checked)}
+            />
+            <p className="pf-v6-c-helper-text">
+              {t(
+                'Destructive: removes peer CAs on each spoke until the CNV operator reconciles. Use when kubevirt-ca bundles are oversized or stale.',
+              )}
+            </p>
+          </FormGroup>
+          <Button
+            className="pf-v6-u-mt-sm"
+            isDisabled={caExchange.isExchanging}
+            isLoading={caExchange.isExchanging}
+            onClick={caExchange.exchange}
+            variant={ButtonVariant.secondary}
+          >
+            {getButtonText()}
+          </Button>
+        </>
       )}
     </Alert>
   );

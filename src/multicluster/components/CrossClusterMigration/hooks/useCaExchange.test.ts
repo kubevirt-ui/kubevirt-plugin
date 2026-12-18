@@ -22,6 +22,74 @@ describe('useCaExchange', () => {
     jest.clearAllMocks();
   });
 
+  it('includes clearKubevirtCA when enabled', async () => {
+    mockConsoleFetch.mockResolvedValueOnce(
+      successResponse({
+        status: 'success',
+      }),
+    );
+
+    const { result } = renderHook(() =>
+      useCaExchange('/advisor', true, 'source-cluster', 'target-cluster'),
+    );
+
+    act(() => {
+      result.current.setClearKubevirtCA(true);
+    });
+
+    await act(async () => {
+      result.current.exchange();
+    });
+
+    expect(JSON.parse(mockConsoleFetch.mock.calls[0][1].body as string)).toEqual({
+      clearKubevirtCA: true,
+      clusterA: 'source-cluster',
+      clusterB: 'target-cluster',
+    });
+  });
+
+  it('does not re-post when the advisor route returns after a completed exchange', async () => {
+    mockConsoleFetch.mockResolvedValueOnce(successResponse({ status: 'success' }));
+
+    const { rerender, result } = renderHook(
+      ({ advisorBaseURL }: { advisorBaseURL: null | string }) =>
+        useCaExchange(advisorBaseURL, true, 'source', 'target'),
+      { initialProps: { advisorBaseURL: '/advisor' } },
+    );
+
+    await act(async () => {
+      result.current.exchange();
+    });
+
+    expect(mockConsoleFetch).toHaveBeenCalledTimes(1);
+
+    await act(async () => {
+      rerender({ advisorBaseURL: null });
+      rerender({ advisorBaseURL: '/advisor' });
+    });
+
+    expect(mockConsoleFetch).toHaveBeenCalledTimes(1);
+    expect(result.current.isReady).toBe(true);
+  });
+
+  it('does not re-post when clearKubevirtCA is toggled without another exchange click', async () => {
+    mockConsoleFetch.mockResolvedValueOnce(successResponse({ status: 'success' }));
+
+    const { result } = renderHook(() => useCaExchange('/advisor', true, 'source', 'target'));
+
+    await act(async () => {
+      result.current.exchange();
+    });
+
+    expect(mockConsoleFetch).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      result.current.setClearKubevirtCA(true);
+    });
+
+    expect(mockConsoleFetch).toHaveBeenCalledTimes(1);
+  });
+
   it('posts the source and target ManagedCluster names', async () => {
     mockConsoleFetch.mockResolvedValueOnce(
       successResponse({
