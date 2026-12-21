@@ -14,7 +14,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { getNamespace } from '@kubevirt-utils/resources/shared';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getCluster } from '@multicluster/helpers/selectors';
-import { ButtonVariant, Stack, StackItem } from '@patternfly/react-core';
+import { ButtonVariant, ExpandableSection, Stack, StackItem } from '@patternfly/react-core';
 import { DECLARATIVE_HOTPLUG_VOLUMES_FEATURE_GATE } from '@settings/tabs/ClusterTab/components/GeneralSettings/AdvancedCDROMFeatures/hooks/constants';
 import { useISOOptions } from '@virtualmachines/details/tabs/configuration/storage/components/modal/hooks/useISOOptions';
 import { useMountCDROMForm } from '@virtualmachines/details/tabs/configuration/storage/components/modal/hooks/useMountCDROMForm';
@@ -22,6 +22,8 @@ import { isRunning } from '@virtualmachines/utils';
 
 import TabModal from '../TabModal/TabModal';
 
+import AdvancedSettingsToggleContent from './components/AdvancedSettings/AdvancedSettingsToggleContent';
+import SerialNumberInput from './components/AdvancedSettings/SerialNumberInput';
 import CDROMRestartRequiredAlert from './components/CDROMRestartRequiredAlert/CDROMRestartRequiredAlert';
 import CDROMSourceOptions from './components/CDROMSourceOptions/CDROMSourceOptions';
 import DiskNameInput from './components/DiskNameInput/DiskNameInput';
@@ -42,6 +44,7 @@ const AddCDROMModal: FC<V1SubDiskModalProps> = ({
   const isVMRunning = isRunning(vm);
   const [hyperConvergeConfig] = useHyperConvergeConfiguration(getCluster(vm));
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isAdvancedExpanded, setIsAdvancedExpanded] = useState(false);
   const vmNamespace = getNamespace(vm);
 
   const isDeclarativeHotplugEnabled = Boolean(
@@ -82,6 +85,11 @@ const AddCDROMModal: FC<V1SubDiskModalProps> = ({
   const uploadFile = useWatch({ control, name: FORM_FIELD_UPLOAD_FILE });
   const hasUploadFile = !isEmpty(uploadFile?.file);
   const hasFormErrors = !isEmpty(errors);
+  const hasAdvancedError = Boolean(errors.disk?.name ?? errors.disk?.serial);
+
+  useEffect(() => {
+    if (hasAdvancedError) setIsAdvancedExpanded(true);
+  }, [hasAdvancedError]);
 
   const closesOnSubmitAfterSave =
     !uploadEnabled || Boolean(selectedISO) || emptyDriveSelected || !hasUploadFile;
@@ -156,9 +164,6 @@ const AddCDROMModal: FC<V1SubDiskModalProps> = ({
             isVMRunning={isVMRunning}
             variant="add"
           />
-          <StackItem>
-            <DiskNameInput />
-          </StackItem>
           <CDROMSourceOptions
             emptyDriveOption={emptyDriveOption}
             existingISOSelected={existingISOSelected}
@@ -171,6 +176,28 @@ const AddCDROMModal: FC<V1SubDiskModalProps> = ({
             selectedISO={selectedISO}
             uploadEnabled={uploadEnabled}
           />
+          <StackItem>
+            <ExpandableSection
+              isExpanded={isAdvancedExpanded}
+              isIndented
+              onToggle={(_event, expanded) => setIsAdvancedExpanded(expanded)}
+              toggleContent={
+                <AdvancedSettingsToggleContent
+                  hasError={hasAdvancedError}
+                  isExpanded={isAdvancedExpanded}
+                />
+              }
+            >
+              <Stack hasGutter>
+                <StackItem>
+                  <DiskNameInput />
+                </StackItem>
+                <StackItem>
+                  <SerialNumberInput vm={vm} />
+                </StackItem>
+              </Stack>
+            </ExpandableSection>
+          </StackItem>
         </Stack>
       </TabModal>
     </FormProvider>
