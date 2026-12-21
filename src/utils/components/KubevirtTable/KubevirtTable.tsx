@@ -43,16 +43,13 @@ const KubevirtTable = <TData, TCallbacks = undefined>(
   } = props;
 
   const [searchParams, setSearchParams] = useSearchParams();
+
   const setSortSearchParams = useCallback(
     (params: URLSearchParams) => {
-      window.setTimeout(() => {
-        const currentParams = new URLSearchParams(window.location.search);
-        if (areSearchParamsEqual(currentParams, params)) {
-          return;
-        }
+      const currentParams = new URLSearchParams(window.location.search);
+      if (areSearchParamsEqual(currentParams, params)) return;
 
-        setSearchParams(params, { replace: true });
-      }, 0);
+      setSearchParams(params, { replace: true });
     },
     [setSearchParams],
   );

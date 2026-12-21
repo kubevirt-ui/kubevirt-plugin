@@ -18,18 +18,10 @@ export const navigateExitFromWizard = (navigate: NavigateFunction, destination: 
     return;
   }
 
-  let completed = false;
-  const finish = (): void => {
-    if (completed) return;
-    completed = true;
-    window.removeEventListener('popstate', onPopstate, { capture: true });
-    navigateReplaceExitFromWizard(navigate, destination);
-  };
-
-  const onPopstate = (): void => {
-    finish();
-  };
-
-  window.addEventListener('popstate', onPopstate, { capture: true });
+  window.addEventListener(
+    'popstate',
+    (): void => navigateReplaceExitFromWizard(navigate, destination),
+    { capture: true, once: true },
+  );
   window.history.go(-1);
 };

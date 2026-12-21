@@ -11,19 +11,24 @@ export type VMWizardLocationState = {
   returnTo?: string;
 };
 
+export type WizardExitTarget = {
+  isHistoryEntry: boolean;
+  url: string;
+};
+
 const pathnameFromReturnTo = (returnTo: string): string => returnTo.split(/[?#]/)[0] ?? returnTo;
 
 /** Exit target for Back/Cancel: keep the page that opened the wizard, including its query string. */
-const useWizardExitURL = (): string => {
+const useWizardExitURL = (): WizardExitTarget => {
   const location = useLocation();
   const vmListURL = useWizardVMListURL();
 
   return useMemo(() => {
     const returnTo = (location.state as VMWizardLocationState | null)?.returnTo;
     if (returnTo && !isVMWizardURL(pathnameFromReturnTo(returnTo))) {
-      return returnTo;
+      return { isHistoryEntry: true, url: returnTo };
     }
-    return vmListURL;
+    return { isHistoryEntry: false, url: vmListURL };
   }, [location.state, vmListURL]);
 };
 

@@ -18,22 +18,16 @@ const useMigratedSearchParams: UseMigratedSearchParams = () => {
 
   const setSearchParamsIfChanged = useCallback<SetURLSearchParams>(
     (nextInit, navigateOptions) => {
+      const currentParams = new URLSearchParams(window.location.search);
       const nextParams = toURLSearchParams(
-        typeof nextInit === 'function' ? nextInit(rawSearchParams) : nextInit,
+        typeof nextInit === 'function' ? nextInit(new URLSearchParams(currentParams)) : nextInit,
       );
 
-      // Defer so this does not add a query string before the console namespace
-      // listener runs. That listener pushes a duplicate entry when search is set.
-      window.setTimeout(() => {
-        const currentParams = new URLSearchParams(window.location.search);
-        if (areSearchParamsEqual(currentParams, nextParams)) {
-          return;
-        }
+      if (areSearchParamsEqual(currentParams, nextParams)) return;
 
-        setSearchParams(nextParams, { replace: true, ...navigateOptions });
-      }, 0);
+      setSearchParams(nextParams, { replace: true, ...navigateOptions });
     },
-    [rawSearchParams, setSearchParams],
+    [setSearchParams],
   );
 
   const migrationDoneRef = useRef(false);

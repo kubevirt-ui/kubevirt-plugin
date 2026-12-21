@@ -29,6 +29,7 @@ describe('navigateExitFromWizard', () => {
     });
 
     navigateExitFromWizard(navigate, VM_LIST_URL);
+    window.dispatchEvent(new PopStateEvent('popstate'));
 
     expect(goSpy).toHaveBeenCalledWith(-1);
     expect(navigate).toHaveBeenCalledWith(VM_LIST_URL, { replace: true });

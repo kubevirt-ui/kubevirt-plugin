@@ -7,10 +7,13 @@ import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getACMVMListURL, getVMListURL } from '@multicluster/urls';
 
 import {
+  type AreToolbarFiltersSyncedWithPathScopeArgs,
   type GetFleetPathToolbarFiltersArgs,
+  type GetPathScopeFiltersArgs,
   type ListClusterProjectQueryFilters,
   type NavigateToWidenedVmListPathParams,
   type PathScope,
+  type PathScopeFilters,
   type SyncFleetToolbarFromQueryArgs,
   type WidenUrlPathForToolbarFiltersResult,
 } from './types/types';
@@ -29,29 +32,32 @@ export const hasMismatch = (targetValue: string | undefined, filterValues: strin
 const sortedFilterKey = (values: string[]): string =>
   [...values].sort((left, right) => left.localeCompare(right)).join('\0');
 
-const queryFilterValuesMatch = (
-  searchParams: URLSearchParams,
-  key: string,
-  expected: string[],
-): boolean =>
-  sortedFilterKey(searchParams.getAll(key).filter(Boolean)) === sortedFilterKey(expected);
+const filterValuesMatch = (current: string[], expected: string[]): boolean =>
+  sortedFilterKey(current) === sortedFilterKey(expected);
 
-/** True when the URL query already matches the path's project and cluster filters. */
-export const areToolbarFiltersSyncedWithPathScope = (
-  searchParams: URLSearchParams,
-  namespace: string | undefined,
-  cluster: string | undefined,
-  clusterFilterValues: string[],
-  projectFilterValues: string[],
-): boolean => {
-  const expectedProject = namespace ? [namespace] : projectFilterValues;
-  const expectedCluster = cluster ? [cluster] : clusterFilterValues;
+export const getPathScopeFilters = ({
+  cluster,
+  clusterFilterValues,
+  namespace,
+  projectFilterValues,
+}: GetPathScopeFiltersArgs): PathScopeFilters => ({
+  [CLUSTER_LIST_FILTER_TYPE]: cluster ? [cluster] : clusterFilterValues,
+  [PROJECT_LIST_FILTER_TYPE]: namespace ? [namespace] : projectFilterValues,
+});
 
-  return (
-    queryFilterValuesMatch(searchParams, PROJECT_LIST_FILTER_TYPE, expectedProject) &&
-    queryFilterValuesMatch(searchParams, CLUSTER_LIST_FILTER_TYPE, expectedCluster)
+/** True when the toolbar's project and cluster filters match the current path scope. */
+export const areToolbarFiltersSyncedWithPathScope = ({
+  pathScopeFilters,
+  toolbarFilters,
+}: AreToolbarFiltersSyncedWithPathScopeArgs): boolean =>
+  filterValuesMatch(
+    toolbarFilters[PROJECT_LIST_FILTER_TYPE] ?? [],
+    pathScopeFilters[PROJECT_LIST_FILTER_TYPE],
+  ) &&
+  filterValuesMatch(
+    toolbarFilters[CLUSTER_LIST_FILTER_TYPE] ?? [],
+    pathScopeFilters[CLUSTER_LIST_FILTER_TYPE],
   );
-};
 
 export const widenUrlPathForToolbarFilters = (
   pathScope: PathScope,

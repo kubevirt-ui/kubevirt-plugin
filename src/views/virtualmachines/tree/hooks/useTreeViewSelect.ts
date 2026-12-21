@@ -1,12 +1,11 @@
 import type { MouseEvent } from 'react';
 import { useCallback, useState } from 'react';
-import { useNavigate } from 'react-router';
 
 import { logTreeViewAction } from '@kubevirt-utils/extensions/telemetry/multicluster';
 import { TELEMETRY_TREE_VIEW_ACTION } from '@kubevirt-utils/extensions/telemetry/utils/property-constants';
 
-import { navigateTreeItemHref } from '../utils/navigateTreeItemHref';
 import type { TreeViewDataItemWithHref } from '../utils/utils';
+import useNavigateTreeItemHref from './useNavigateTreeItemHref';
 
 const useTreeViewSelect = (): [
   selected: TreeViewDataItemWithHref,
@@ -14,7 +13,7 @@ const useTreeViewSelect = (): [
   setSelected: (item: TreeViewDataItemWithHref) => void,
 ] => {
   const [selected, setSelected] = useState<TreeViewDataItemWithHref>(null);
-  const navigate = useNavigate();
+  const navigateTreeItemHref = useNavigateTreeItemHref();
 
   const onSelect = useCallback(
     (_event: MouseEvent, treeViewItem: TreeViewDataItemWithHref) => {
@@ -24,10 +23,10 @@ const useTreeViewSelect = (): [
       );
 
       if (treeViewItem.href) {
-        navigateTreeItemHref(navigate, treeViewItem.href);
+        navigateTreeItemHref(treeViewItem.href);
       }
     },
-    [navigate],
+    [navigateTreeItemHref],
   );
 
   return [selected, onSelect, setSelected];

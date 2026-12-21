@@ -18,11 +18,7 @@ export const toURLSearchParams = (nextInit?: URLSearchParamsInit): URLSearchPara
     return nextInit;
   }
 
-  if (typeof nextInit === 'string') {
-    return new URLSearchParams(nextInit);
-  }
-
-  if (Array.isArray(nextInit)) {
+  if (typeof nextInit === 'string' || Array.isArray(nextInit)) {
     return new URLSearchParams(nextInit);
   }
 

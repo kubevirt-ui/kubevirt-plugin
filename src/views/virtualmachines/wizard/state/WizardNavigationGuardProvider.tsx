@@ -35,7 +35,7 @@ const WizardNavigationGuardProvider: FC<PropsWithChildren> = ({ children }) => {
   const [isBlocked, setIsBlocked] = useState(true);
   const isPendingRef = useRef(false);
 
-  const wizardExitURL = useWizardExitURL();
+  const { isHistoryEntry: isWizardExitHistoryEntry, url: wizardExitURL } = useWizardExitURL();
 
   useWizardBeforeUnload(isBlocked && shouldConfirmExit);
 
@@ -69,12 +69,20 @@ const WizardNavigationGuardProvider: FC<PropsWithChildren> = ({ children }) => {
   );
 
   const replaceExitToVMList = useCallback((): void => {
+    if (isWizardExitHistoryEntry) {
+      window.history.go(-1);
+      return;
+    }
     navigateReplaceExitFromWizard(navigate, wizardExitURL);
-  }, [navigate, wizardExitURL]);
+  }, [isWizardExitHistoryEntry, navigate, wizardExitURL]);
 
   const exitToVMListAfterSentinelPop = useCallback((): void => {
+    if (isWizardExitHistoryEntry) {
+      window.history.go(-2);
+      return;
+    }
     navigateExitFromWizard(navigate, wizardExitURL);
-  }, [navigate, wizardExitURL]);
+  }, [isWizardExitHistoryEntry, navigate, wizardExitURL]);
 
   const openExitModal = useCallback(
     (onConfirm: () => void): boolean => {
@@ -97,6 +105,7 @@ const WizardNavigationGuardProvider: FC<PropsWithChildren> = ({ children }) => {
     releaseNavigation,
     replaceExitToVMList,
     shouldConfirmExit,
+    wizardExitURL,
   });
 
   const value = useMemo<WizardNavigationGuardContextValue>(

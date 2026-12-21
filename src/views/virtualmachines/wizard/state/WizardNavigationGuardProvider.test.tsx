@@ -69,8 +69,13 @@ type GuardMocks = {
 
 const installMocks = ({
   isDirty = true,
+  isHistoryEntry = true,
   pendingUploadKeys = [],
-}: { isDirty?: boolean; pendingUploadKeys?: string[] } = {}): GuardMocks => {
+}: {
+  isDirty?: boolean;
+  isHistoryEntry?: boolean;
+  pendingUploadKeys?: string[];
+} = {}): GuardMocks => {
   const createModal = jest.fn();
   const navigate = jest.fn();
   let currentPendingUploadKeys = pendingUploadKeys;
@@ -81,7 +86,7 @@ const installMocks = ({
 
   mockUseVMWizardForm.mockReturnValue({ control: {}, formState: { isDirty }, getValues, setValue });
   mockUseWatch.mockImplementation(() => currentPendingUploadKeys);
-  mockUseWizardExitURL.mockReturnValue(VM_LIST_EXIT_URL);
+  mockUseWizardExitURL.mockReturnValue({ isHistoryEntry, url: VM_LIST_EXIT_URL });
   mockUseModal.mockReturnValue({ createModal });
   mockUseNavigate.mockReturnValue(navigate);
 
@@ -184,8 +189,8 @@ describe('WizardNavigationGuardProvider', () => {
     });
 
     expect(createModal).not.toHaveBeenCalled();
-    expect(navigate).toHaveBeenCalledWith(VM_LIST_EXIT_URL, { replace: true });
-    expect(goSpy).not.toHaveBeenCalledWith(-1);
+    expect(navigate).not.toHaveBeenCalled();
+    expect(goSpy).toHaveBeenCalledWith(-1);
 
     goSpy.mockRestore();
   });
@@ -206,7 +211,7 @@ describe('WizardNavigationGuardProvider', () => {
     goSpy.mockRestore();
   });
 
-  it('should navigate to the VM list URL when confirming browser Back exit', () => {
+  it('should reuse the opening history entry when confirming browser Back exit', () => {
     const { createModal, navigate } = installMocks({ isDirty: true });
     const goSpy = jest.spyOn(window.history, 'go');
 
@@ -226,10 +231,75 @@ describe('WizardNavigationGuardProvider', () => {
       exitModal.props.onExit();
     });
 
-    expect(navigate).toHaveBeenCalledWith(VM_LIST_EXIT_URL, { replace: true });
-    expect(goSpy).not.toHaveBeenCalledWith(-2);
+    expect(navigate).not.toHaveBeenCalled();
+    expect(goSpy).toHaveBeenCalledWith(-2);
 
     goSpy.mockRestore();
+  });
+
+  it('should reuse the opening history entry when Cancel is confirmed', () => {
+    const { createModal, navigate } = installMocks({ isDirty: true });
+    const goSpy = jest.spyOn(window.history, 'go');
+
+    renderGuard();
+
+    act(() => {
+      window.history.pushState({}, '', VM_LIST_EXIT_URL);
+    });
+
+    const exitModal = createModal.mock.calls[0][0]({
+      appendTo: () => document.body,
+      isOpen: true,
+      onClose: jest.fn(),
+    });
+
+    act(() => {
+      exitModal.props.onExit();
+    });
+
+    expect(navigate).not.toHaveBeenCalled();
+    expect(goSpy).toHaveBeenCalledWith(-2);
+
+    goSpy.mockRestore();
+  });
+
+  it('should reuse the opening history entry when Cancel does not need confirmation', () => {
+    const { createModal, navigate } = installMocks({ isDirty: false });
+    const goSpy = jest.spyOn(window.history, 'go');
+
+    renderGuard();
+
+    act(() => {
+      window.history.pushState({}, '', VM_LIST_EXIT_URL);
+    });
+
+    expect(createModal).not.toHaveBeenCalled();
+    expect(navigate).not.toHaveBeenCalled();
+    expect(goSpy).toHaveBeenCalledWith(-2);
+
+    goSpy.mockRestore();
+  });
+
+  it('should use the generated VM list fallback when no opening history entry is known', () => {
+    const { createModal, navigate } = installMocks({ isDirty: true, isHistoryEntry: false });
+
+    renderGuard();
+
+    act(() => {
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+
+    const exitModal = createModal.mock.calls[0][0]({
+      appendTo: () => document.body,
+      isOpen: true,
+      onClose: jest.fn(),
+    });
+
+    act(() => {
+      exitModal.props.onExit();
+    });
+
+    expect(navigate).toHaveBeenCalledWith(VM_LIST_EXIT_URL, { replace: true });
   });
 
   it('should confirm before leaving when an upload is active even if the form is clean', () => {
