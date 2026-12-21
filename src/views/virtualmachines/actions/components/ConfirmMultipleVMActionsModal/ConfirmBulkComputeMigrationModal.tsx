@@ -6,6 +6,7 @@ import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTransla
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { Stack, StackItem } from '@patternfly/react-core';
 import { migrateVM } from '@virtualmachines/actions/actions';
+import useShowComputeMigrationStartedToast from '@virtualmachines/actions/components/VirtualMachineComputeMigration/hooks/useShowComputeMigrationStartedToast';
 
 import BulkMigrateFailuresModal from './components/BulkMigrateFailuresModal';
 import VMsCountByNamespacePopoverLink from './components/VMsCountByNamespacePopoverLink';
@@ -32,6 +33,7 @@ const ConfirmBulkComputeMigrationModal: FC<ConfirmBulkComputeMigrationModalProps
   vms,
 }) => {
   const { t } = useKubevirtTranslation();
+  const showComputeMigrationStartedToast = useShowComputeMigrationStartedToast();
   const [migrateFailures, setMigrateFailures] = useState<{
     failedToStartCount: number;
     failedToStartVmsByNamespace: Record<string, string[]>;
@@ -73,6 +75,8 @@ const ConfirmBulkComputeMigrationModal: FC<ConfirmBulkComputeMigrationModalProps
       });
       return false;
     }
+
+    showComputeMigrationStartedToast(vms);
   };
 
   const defaultBody = (

@@ -17,6 +17,8 @@ import { cancelFailedMigrationIfPresent, migrateVM } from '@virtualmachines/acti
 import ComputeMigrationModalContent from '@virtualmachines/actions/components/VirtualMachineComputeMigration/components/ComputeMigrationModalContent';
 import { MigrationOptions } from '@virtualmachines/actions/components/VirtualMachineComputeMigration/utils/types';
 
+import useShowComputeMigrationStartedToast from './hooks/useShowComputeMigrationStartedToast';
+
 import './ComputeMigrationModal.scss';
 
 type ComputeMigrationModalProps = {
@@ -35,6 +37,7 @@ const ComputeMigrationModal: FC<ComputeMigrationModalProps> = ({
   vmim,
 }) => {
   const { t } = useKubevirtTranslation();
+  const showComputeMigrationStartedToast = useShowComputeMigrationStartedToast();
   const latestVmim = useVirtualMachineInstanceMigration(vm);
 
   const [migrationOption, setMigrationOption] = useState<MigrationOptions>(
@@ -68,8 +71,10 @@ const ComputeMigrationModal: FC<ComputeMigrationModalProps> = ({
       });
       logVMActionPerformed(TELEMETRY_VM_ACTION.MIGRATE, vm);
       await migrateVM(vm, targetNode);
+
+      showComputeMigrationStartedToast(vm);
     },
-    [activeVmim, vm],
+    [activeVmim, showComputeMigrationStartedToast, vm],
   );
 
   const isMigrateDisabled = migrationOption === MigrationOptions.MANUAL && !selectedNode;
