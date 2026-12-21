@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-import useConsoleFetch from '@kubevirt-utils/hooks/useConsoleFetch';
+import { consoleFetch } from '@openshift-console/dynamic-plugin-sdk';
 
 export type CclmCaExchangeState = 'failure' | 'idle' | 'loading' | 'success' | 'warning';
 
@@ -37,12 +37,6 @@ type UseCaExchange = {
   state: CclmCaExchangeState;
 };
 
-type RequestedClusterPair = {
-  requestId: number;
-  sourceCluster: string;
-  targetCluster: string;
-};
-
 const CA_EXCHANGE_PATH = '/api/v1/proxy-cclm/ca-exchange';
 
 const getExchangeState = (response: CclmCaExchangeResponse | undefined): CclmCaExchangeState => {
@@ -52,128 +46,112 @@ const getExchangeState = (response: CclmCaExchangeResponse | undefined): CclmCaE
   return 'failure';
 };
 
+const deriveCaExchangeState = (
+  error: Error | null,
+  isExchanging: boolean,
+  response: CclmCaExchangeResponse | null,
+): CclmCaExchangeState => {
+  if (error) return 'failure';
+  if (isExchanging) return 'loading';
+  if (response) return getExchangeState(response);
+  return 'idle';
+};
+
+const postCaExchange = async (
+  advisorBaseURL: string,
+  sourceCluster: string,
+  targetCluster: string,
+  clearKubevirtCA: boolean,
+): Promise<CclmCaExchangeResponse | null> => {
+  const url = `${advisorBaseURL}${CA_EXCHANGE_PATH}`;
+  const body = JSON.stringify({
+    clusterA: sourceCluster,
+    clusterB: targetCluster,
+    ...(clearKubevirtCA ? { clearKubevirtCA: true } : {}),
+  });
+
+  const res = await consoleFetch(
+    url,
+    {
+      body,
+      headers: { 'Content-Type': 'application/json' },
+      method: 'POST',
+    },
+    undefined,
+  );
+  const payload: unknown = await res.json().catch(() => undefined);
+
+  if (!res.ok) {
+    const message =
+      (payload as { message?: string } | undefined)?.message ?? `Request failed with ${res.status}`;
+    throw new Error(message);
+  }
+
+  return (payload as CclmCaExchangeResponse) ?? null;
+};
+
 const useCaExchange = (
   advisorBaseURL: null | string,
   isAdvisorRouteLoaded: boolean,
   sourceCluster: string,
   targetCluster: string,
 ): UseCaExchange => {
-  const [requestedPair, setRequestedPair] = useState<RequestedClusterPair | null>(null);
-  const [requestKey, setRequestKey] = useState(0);
-  const [routeError, setRouteError] = useState<Error | null>(null);
   const [clearKubevirtCA, setClearKubevirtCA] = useState(false);
-  const [committedResponse, setCommittedResponse] = useState<CclmCaExchangeResponse | null>(null);
-  const [committedFetchError, setCommittedFetchError] = useState<Error | null>(null);
-  const exchangeBodyRef = useRef('');
-  const exchangeRequestIdRef = useRef(0);
-
-  const url = advisorBaseURL ? `${advisorBaseURL}${CA_EXCHANGE_PATH}` : null;
-  const isCurrentRequestedPair =
-    requestedPair?.sourceCluster === sourceCluster &&
-    requestedPair?.targetCluster === targetCluster;
-  const requestURL = isCurrentRequestedPair ? url : null;
-
-  const requestInit = useMemo(
-    () => ({
-      body: exchangeBodyRef.current,
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      method: 'POST',
-    }),
-    [requestKey, sourceCluster, targetCluster],
-  );
-
-  const { data, error, loaded, loading } = useConsoleFetch<CclmCaExchangeResponse>(
-    requestURL,
-    undefined,
-    {
-      ...requestInit,
-      refreshKey: requestKey,
-    },
-  );
+  const [isExchanging, setIsExchanging] = useState(false);
+  const [response, setResponse] = useState<CclmCaExchangeResponse | null>(null);
+  const [error, setError] = useState<Error | null>(null);
+  const requestIdRef = useRef(0);
 
   useEffect(() => {
-    exchangeRequestIdRef.current += 1;
-    setRequestedPair(null);
-    setRequestKey((currentRequestKey) => currentRequestKey + 1);
-    setRouteError(null);
+    requestIdRef.current += 1;
     setClearKubevirtCA(false);
-    setCommittedResponse(null);
-    setCommittedFetchError(null);
-    exchangeBodyRef.current = '';
+    setIsExchanging(false);
+    setResponse(null);
+    setError(null);
+
+    return (): void => {
+      requestIdRef.current += 1;
+    };
   }, [sourceCluster, targetCluster]);
-
-  useEffect(() => {
-    if (!advisorBaseURL) {
-      setRequestedPair(null);
-    }
-  }, [advisorBaseURL]);
-
-  useEffect(() => {
-    if (!requestedPair || loading || !loaded) {
-      return;
-    }
-    if (requestedPair.requestId !== exchangeRequestIdRef.current) {
-      return;
-    }
-
-    if (error) {
-      setCommittedFetchError(error);
-      setCommittedResponse(null);
-    } else if (data !== undefined) {
-      setCommittedResponse(data);
-      setCommittedFetchError(null);
-    }
-
-    setRequestedPair(null);
-    exchangeBodyRef.current = '';
-  }, [data, error, loaded, loading, requestedPair]);
 
   const exchange = useCallback((): void => {
     if (!sourceCluster || !targetCluster) return;
 
     if (!advisorBaseURL) {
       if (!isAdvisorRouteLoaded) return;
-      setRouteError(new Error('The migration advisor route is not available.'));
+      setError(new Error('The migration advisor route is not available.'));
       return;
     }
 
-    const requestId = exchangeRequestIdRef.current + 1;
-    exchangeRequestIdRef.current = requestId;
+    const requestId = requestIdRef.current + 1;
+    requestIdRef.current = requestId;
 
-    setRouteError(null);
-    setCommittedFetchError(null);
-    exchangeBodyRef.current = JSON.stringify({
-      clusterA: sourceCluster,
-      clusterB: targetCluster,
-      ...(clearKubevirtCA ? { clearKubevirtCA: true } : {}),
-    });
-    setRequestedPair({ requestId, sourceCluster, targetCluster });
-    setRequestKey((currentRequestKey) => currentRequestKey + 1);
+    setError(null);
+    setResponse(null);
+    setIsExchanging(true);
+
+    postCaExchange(advisorBaseURL, sourceCluster, targetCluster, clearKubevirtCA)
+      .then((data) => {
+        if (requestId === requestIdRef.current) setResponse(data);
+      })
+      .catch((requestError: unknown) => {
+        if (requestId !== requestIdRef.current) return;
+        setError(requestError instanceof Error ? requestError : new Error(String(requestError)));
+      })
+      .finally(() => {
+        if (requestId === requestIdRef.current) setIsExchanging(false);
+      });
   }, [advisorBaseURL, clearKubevirtCA, isAdvisorRouteLoaded, sourceCluster, targetCluster]);
-
-  const response = data ?? committedResponse;
-  const requestError = routeError ?? error ?? committedFetchError ?? null;
-  const getState = (): CclmCaExchangeState => {
-    if (routeError) return 'failure';
-    if (loading) return 'loading';
-    if (response) return getExchangeState(response);
-    if (requestError) return 'failure';
-    return 'idle';
-  };
-
-  const state = getState();
 
   return {
     clearKubevirtCA,
-    error: requestError,
+    error,
     exchange,
-    isExchanging: loading,
+    isExchanging,
     isReady: response?.status === 'success',
     response,
     setClearKubevirtCA,
-    state,
+    state: deriveCaExchangeState(error, isExchanging, response),
   };
 };
 

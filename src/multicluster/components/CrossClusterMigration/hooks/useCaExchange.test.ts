@@ -63,10 +63,8 @@ describe('useCaExchange', () => {
 
     expect(mockConsoleFetch).toHaveBeenCalledTimes(1);
 
-    await act(async () => {
-      rerender({ advisorBaseURL: null });
-      rerender({ advisorBaseURL: '/advisor' });
-    });
+    rerender({ advisorBaseURL: null });
+    rerender({ advisorBaseURL: '/advisor' });
 
     expect(mockConsoleFetch).toHaveBeenCalledTimes(1);
     expect(result.current.isReady).toBe(true);
