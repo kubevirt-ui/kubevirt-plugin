@@ -23,11 +23,13 @@ describe('CaExchangeAlert', () => {
       <CaExchangeAlert
         {...baseProps}
         caExchange={{
+          clearKubevirtCA: false,
           error: null,
           exchange: jest.fn(),
           isExchanging: false,
           isReady: false,
           response: null,
+          setClearKubevirtCA: jest.fn(),
           state: 'idle',
         }}
         selectedClusterTarget=""
@@ -42,11 +44,13 @@ describe('CaExchangeAlert', () => {
       <CaExchangeAlert
         {...baseProps}
         caExchange={{
+          clearKubevirtCA: false,
           error: null,
           exchange: jest.fn(),
           isExchanging: false,
           isReady: false,
           response: null,
+          setClearKubevirtCA: jest.fn(),
           state: 'idle',
         }}
         isSourceProxyCclmEnabled={false}
@@ -61,11 +65,13 @@ describe('CaExchangeAlert', () => {
       <CaExchangeAlert
         {...baseProps}
         caExchange={{
+          clearKubevirtCA: false,
           error: null,
           exchange: jest.fn(),
           isExchanging: false,
           isReady: false,
           response: null,
+          setClearKubevirtCA: jest.fn(),
           state: 'idle',
         }}
         isTargetProxyCclmEnabled={false}
@@ -80,11 +86,13 @@ describe('CaExchangeAlert', () => {
       <CaExchangeAlert
         {...baseProps}
         caExchange={{
+          clearKubevirtCA: false,
           error: null,
           exchange: jest.fn(),
           isExchanging: false,
           isReady: false,
           response: null,
+          setClearKubevirtCA: jest.fn(),
           state: 'warning',
         }}
       />,
