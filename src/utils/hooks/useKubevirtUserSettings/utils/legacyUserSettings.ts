@@ -62,9 +62,11 @@ const getSpokeClusterNames = async (): Promise<string[]> => {
     });
 
     return (managedClusters ?? [])
-      .filter((cluster) => cluster?.metadata?.labels?.['local-cluster'] !== 'true')
-      .map((cluster) => getName(cluster))
-      .filter((name): name is string => Boolean(name));
+      .filter(
+        (cluster) =>
+          cluster?.metadata?.labels?.['local-cluster'] !== 'true' && Boolean(getName(cluster)),
+      )
+      .map((cluster) => getName(cluster) as string);
   } catch {
     return [];
   }
