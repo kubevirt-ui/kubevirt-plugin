@@ -2,7 +2,10 @@ import { type FC, useMemo } from 'react';
 
 import { useDeferredFieldError } from '@kubevirt-utils/hooks/useDeferredFieldError';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { validateLabelEntry } from '@kubevirt-utils/utils/labelValidation/labelValidation';
+import {
+  validateK8sLabelValue,
+  validateLabelKey,
+} from '@kubevirt-utils/utils/labelValidation/labelValidation';
 import {
   Button,
   ButtonVariant,
@@ -40,21 +43,27 @@ const LabelRow: FC<LabelRowProps> = ({
 }) => {
   const { t } = useKubevirtTranslation();
 
-  const error = useMemo(
+  const keyError = useMemo(
     () =>
-      validateLabelEntry(
-        label.key,
-        label.value,
-        t,
-        initialKeys,
-        existingKeys,
-        autoAppliedKeys,
-        allowSystemKeys,
-      ),
-    [label.key, label.value, t, initialKeys, existingKeys, autoAppliedKeys, allowSystemKeys],
+      validateLabelKey(label.key, t, initialKeys, existingKeys, autoAppliedKeys, allowSystemKeys),
+    [label.key, t, initialKeys, existingKeys, autoAppliedKeys, allowSystemKeys],
   );
 
-  const { errorText, onValueChange, revealError, validated } = useDeferredFieldError(error);
+  const valueError = useMemo(() => validateK8sLabelValue(label.value, t), [label.value, t]);
+
+  const {
+    errorText: keyErrorText,
+    onValueChange: onKeyChange,
+    revealError: revealKeyError,
+    validated: keyValidated,
+  } = useDeferredFieldError(keyError);
+
+  const {
+    errorText: valueErrorText,
+    onValueChange,
+    revealError: revealValueError,
+    validated: valueValidated,
+  } = useDeferredFieldError(valueError);
 
   return (
     <>
@@ -69,11 +78,12 @@ const LabelRow: FC<LabelRowProps> = ({
         ) : (
           <LabelKeyInput
             existingKeys={existingKeys}
-            onBlur={revealError}
+            onBlur={revealKeyError}
             onChange={(newKey) => {
-              onValueChange();
+              onKeyChange();
               onChange({ ...label, key: newKey });
             }}
+            validated={keyValidated}
             value={label.key}
           />
         )}
@@ -82,14 +92,14 @@ const LabelRow: FC<LabelRowProps> = ({
         <TextInput
           aria-label={t('label value')}
           isDisabled={isValueProtected}
-          onBlur={revealError}
+          onBlur={revealValueError}
           onChange={(_event, newValue) => {
             onValueChange();
             onChange({ ...label, value: newValue });
           }}
           placeholder={t('Value')}
           type="text"
-          validated={validated}
+          validated={valueValidated}
           value={label.value}
         />
       </GridItem>
@@ -103,10 +113,11 @@ const LabelRow: FC<LabelRowProps> = ({
           variant={ButtonVariant.plain}
         />
       </GridItem>
-      {errorText && (
+      {(keyErrorText ?? valueErrorText) && (
         <GridItem span={12}>
           <HelperText data-test="label-row-error">
-            <HelperTextItem variant="error">{errorText}</HelperTextItem>
+            {keyErrorText && <HelperTextItem variant="error">{keyErrorText}</HelperTextItem>}
+            {valueErrorText && <HelperTextItem variant="error">{valueErrorText}</HelperTextItem>}
           </HelperText>
         </GridItem>
       )}
