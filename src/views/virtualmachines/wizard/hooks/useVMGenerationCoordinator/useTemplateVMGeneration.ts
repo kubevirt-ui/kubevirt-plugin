@@ -9,8 +9,8 @@ import { useVMWizardState } from '@virtualmachines/wizard/state/useVMWizardState
 import { getFirstUnfulfilledRequiredParameter } from '@virtualmachines/wizard/steps/TemplateStep/components/TemplatesCatalogDrawer/utils/utils';
 
 import { type GeneratedVMDraft, type GenerationScope, type TemplateVMGeneration } from './types';
+import { getTemplateGeneratedDraftSource } from './utils/getTemplateGeneratedDraftSource';
 import {
-  getTemplateGeneratedDraftSource,
   getTemplateGenerationSource,
   type TemplateGenerationSource,
 } from './utils/getTemplateGenerationSource';
