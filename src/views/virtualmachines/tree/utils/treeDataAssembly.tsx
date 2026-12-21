@@ -2,7 +2,9 @@ import { type TFunction } from 'i18next';
 
 import { type V1VirtualMachine } from '@kubevirt-ui-ext/kubevirt-api/kubevirt';
 import { tourGuideVM } from '@kubevirt-utils/components/GuidedTour/utils/constants';
-import { getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { isNamespaceTerminating } from '@kubevirt-utils/resources/namespace/helper';
+import { getName, getNamespace } from '@kubevirt-utils/resources/shared/metadata';
+import { type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import { type TreeViewDataItem } from '@patternfly/react-core';
 
 import { createAllClustersTreeItem } from '../cluster/utils/clusterTreeItems';
@@ -19,7 +21,7 @@ import {
 import { getVMInfoFromPathname, treeDataMap } from './utils';
 
 export const createSingleClusterTreeViewData = (
-  projectNames: string[],
+  projects: K8sResourceCommon[],
   vms: V1VirtualMachine[],
   pathname: string,
   foldersEnabled: boolean,
@@ -29,7 +31,9 @@ export const createSingleClusterTreeViewData = (
   const { currentVMTab, vmName, vmNamespace } = getVMInfoFromPathname(pathname);
   const currentFolderName = getFolderNameFromQueryParams(queryParams);
 
-  const projectsToShow = isTourRunning ? [getNamespace(tourGuideVM)] : projectNames;
+  const projectsToShow: K8sResourceCommon[] = isTourRunning
+    ? [{ metadata: { name: getNamespace(tourGuideVM) } }]
+    : projects;
   const vmsToShow = isTourRunning ? [tourGuideVM] : vms;
 
   const treeViewDataMap: Record<string, TreeViewDataItem> = {};
@@ -42,9 +46,11 @@ export const createSingleClusterTreeViewData = (
     isTourRunning,
   );
 
-  const treeViewData = projectsToShow.map((project) =>
-    createProjectTreeItem(
-      project,
+  const treeViewData = projectsToShow.map((project) => {
+    const projectName = getName(project);
+
+    return createProjectTreeItem(
+      projectName,
       projectMap,
       vmName,
       vmNamespace,
@@ -54,8 +60,9 @@ export const createSingleClusterTreeViewData = (
       true,
       isTourRunning,
       currentFolderName,
-    ),
-  );
+      isNamespaceTerminating(project),
+    );
+  });
 
   const allNamespacesTreeItem = createAllNamespacesTreeItem(
     treeViewData,

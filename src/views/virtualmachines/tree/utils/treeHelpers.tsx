@@ -7,9 +7,10 @@ import {
   CLUSTER_SELECTOR_PREFIX,
   CLUSTER_SET_SELECTOR_PREFIX,
   FOLDER_SELECTOR_PREFIX,
+  HIDE,
   PROJECT_SELECTOR_PREFIX,
+  SHOW,
 } from './constants';
-import { HIDE, SHOW } from './constants';
 
 const nameMatchesSearch = (item: TreeViewDataItem, searchText: string): boolean =>
   (item.name as string).toLowerCase().includes(searchText.toLowerCase());
@@ -74,7 +75,7 @@ export const filterNamespaceItems = (
 ): boolean => {
   if (isProjectItem(item)) {
     const hasVMs = item.children?.length > 0;
-    if (hasVMs) return true;
+    if (item.isDisabled || hasVMs) return true;
 
     const projectName = item.name as string;
     if (isSystemNamespace(projectName)) return false;
@@ -96,11 +97,8 @@ export const filterNamespaceItems = (
   }
 };
 
-export const getAllTreeViewItems = (treeData: TreeViewDataItem[]): TreeViewDataItem[] => {
-  return treeData
-    ?.map((treeItem) => [treeItem, ...getAllTreeViewItems(treeItem.children ?? [])])
-    ?.flat();
-};
+export const getAllTreeViewItems = (treeData: TreeViewDataItem[]): TreeViewDataItem[] =>
+  treeData?.map((treeItem) => [treeItem, ...getAllTreeViewItems(treeItem.children ?? [])])?.flat();
 
 export const getAllTreeViewVMItems = (treeData: TreeViewDataItem[]): TreeViewDataItem[] =>
   getAllTreeViewItems(treeData).filter(isVMItem);
@@ -109,7 +107,10 @@ export const getAllRightClickableTreeViewItems = (
   treeData: TreeViewDataItem[],
 ): TreeViewDataItem[] =>
   getAllTreeViewItems(treeData).filter(
-    (treeItem) => !treeItem.id?.startsWith(ALL_CLUSTERS_ID) && !isClusterSetItem(treeItem),
+    (treeItem) =>
+      !treeItem.isDisabled &&
+      !treeItem.id?.startsWith(ALL_CLUSTERS_ID) &&
+      !isClusterSetItem(treeItem),
   );
 
 export const getAllTreeViewFolderItems = (treeData: TreeViewDataItem[]): TreeViewDataItem[] =>

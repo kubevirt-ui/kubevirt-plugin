@@ -35,7 +35,10 @@ const useTreeViewItemActions: UseTreeViewItemActions = (treeData) => {
   );
 
   const dropElements = useMemo(
-    () => [...getAllTreeViewFolderItems(treeData), ...getAllTreeViewProjectItems(treeData)],
+    () =>
+      [...getAllTreeViewFolderItems(treeData), ...getAllTreeViewProjectItems(treeData)].filter(
+        (item) => !item.isDisabled,
+      ),
     [treeData],
   );
 
@@ -99,7 +102,7 @@ const useTreeViewItemActions: UseTreeViewItemActions = (treeData) => {
         const dropInnerElements = [
           ...getAllTreeViewFolderItems([item]),
           ...getAllTreeViewProjectItems([item]),
-        ];
+        ].filter((treeItem) => !treeItem.isDisabled);
 
         for (const vmItem of vmItems ?? []) addDragEventListener(vmItem);
 
