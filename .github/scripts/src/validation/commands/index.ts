@@ -75,6 +75,7 @@ export const main = async (): Promise<void> => {
     author,
     approvalReviewOctokit,
     baseBranch,
+    dedicatedApprovalToken: Boolean(approvalReviewToken),
     commentId,
     contentsOctokit: createStatusOctokit(config),
     headSha: headSha ?? '',

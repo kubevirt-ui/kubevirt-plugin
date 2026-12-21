@@ -41,8 +41,10 @@ describe('ensureBotApprovingReview', () => {
     const result = await ensureBotApprovingReview(fakeOctokit(commentCalls), reviewOctokit, {
       author: 'alice',
       command: '/lgtm',
+      dedicatedApprovalToken: true,
       headSha: 'deadbeef',
       owner: 'kubevirt-ui',
+      prAuthor: 'pr-author',
       prNumber: 42,
       repo: 'kubevirt-plugin',
     });
@@ -59,8 +61,10 @@ describe('ensureBotApprovingReview', () => {
     const result = await ensureBotApprovingReview(fakeOctokit([]), reviewOctokit, {
       author: 'alice',
       command: '/approve',
+      dedicatedApprovalToken: true,
       headSha: 'deadbeef',
       owner: 'kubevirt-ui',
+      prAuthor: 'pr-author',
       prNumber: 42,
       repo: 'kubevirt-plugin',
     });
@@ -69,6 +73,53 @@ describe('ensureBotApprovingReview', () => {
     assert.equal(
       reviewCalls.some((c) => c.method === 'createReview'),
       false,
+    );
+  });
+
+  it('returns already-approved for a bot-authored PR that already has an approval', async () => {
+    const calls: Call[] = [];
+    const octokit = fakeOctokit(calls, [{ state: 'APPROVED', user: { login: 'upalatucci' } }]);
+    const result = await ensureBotApprovingReview(octokit, octokit, {
+      author: 'alice',
+      command: '/lgtm',
+      dedicatedApprovalToken: false,
+      headSha: 'deadbeef',
+      owner: 'kubevirt-ui',
+      prAuthor: 'kubevirt-plugin-bot[bot]',
+      prNumber: 42,
+      repo: 'kubevirt-plugin',
+    });
+
+    assert.equal(result, 'already-approved');
+    assert.equal(
+      calls.some((call) => call.method === 'createReview' || call.method === 'createComment'),
+      false,
+    );
+  });
+
+  it('does not call createReview when a bot-authored PR has no approval App token', async () => {
+    const calls: Call[] = [];
+    const octokit = fakeOctokit(calls);
+    const result = await ensureBotApprovingReview(octokit, octokit, {
+      author: 'alice',
+      command: '/lgtm',
+      dedicatedApprovalToken: false,
+      headSha: 'deadbeef',
+      owner: 'kubevirt-ui',
+      prAuthor: 'kubevirt-plugin-bot[bot]',
+      prNumber: 42,
+      repo: 'kubevirt-plugin',
+    });
+
+    assert.equal(result, 'failed');
+    assert.equal(
+      calls.some((call) => call.method === 'createReview'),
+      false,
+    );
+    const comment = calls.find((call) => call.method === 'createComment');
+    assert.match(
+      String((comment?.args as { body: string }).body),
+      /approval App token is not configured/,
     );
   });
 
@@ -92,8 +143,10 @@ describe('ensureBotApprovingReview', () => {
     const result = await ensureBotApprovingReview(commentOctokit, reviewOctokit, {
       author: 'alice',
       command: '/lgtm',
+      dedicatedApprovalToken: true,
       headSha: 'deadbeef',
       owner: 'kubevirt-ui',
+      prAuthor: 'pr-author',
       prNumber: 42,
       repo: 'kubevirt-plugin',
     });
