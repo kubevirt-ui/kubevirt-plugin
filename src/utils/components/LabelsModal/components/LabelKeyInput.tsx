@@ -18,6 +18,7 @@ import {
   Popper,
   TextInputGroup,
   TextInputGroupMain,
+  type ValidatedOptions,
 } from '@patternfly/react-core';
 import { InfoCircleIcon } from '@patternfly/react-icons';
 
@@ -27,10 +28,17 @@ type LabelKeyInputProps = {
   existingKeys: string[];
   onBlur?: () => void;
   onChange: (key: string) => void;
+  validated?: ValidatedOptions;
   value: string;
 };
 
-const LabelKeyInput: FC<LabelKeyInputProps> = ({ existingKeys, onBlur, onChange, value }) => {
+const LabelKeyInput: FC<LabelKeyInputProps> = ({
+  existingKeys,
+  onBlur,
+  onChange,
+  validated,
+  value,
+}) => {
   const { t } = useKubevirtTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const skipNextFocusRef = useRef(false);
@@ -101,7 +109,7 @@ const LabelKeyInput: FC<LabelKeyInputProps> = ({ existingKeys, onBlur, onChange,
         isVisible={isOpen && filteredSuggestions.length > 0}
         popper={menu}
         trigger={
-          <TextInputGroup data-test="label-key-input">
+          <TextInputGroup data-test="label-key-input" validated={validated}>
             <TextInputGroupMain
               aria-label={t('Label key')}
               onBlur={onBlur}

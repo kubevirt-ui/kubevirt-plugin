@@ -13,9 +13,8 @@ export const isSystemKey = (key: string): boolean =>
 
 export const hasDuplicateKeys = (keys: string[]): boolean => new Set(keys).size !== keys.length;
 
-export const validateLabelEntry = (
+export const validateLabelKey = (
   key: string,
-  value: string,
   t: TFunction,
   initialKeys?: Set<string>,
   allKeys?: string[],
@@ -38,13 +37,28 @@ export const validateLabelEntry = (
   if (!isInitialKey && autoAppliedKeys?.has(key))
     return t('This key is reserved for an auto-applied label');
 
-  const keyError = validateK8sLabelKey(key, t);
-  if (keyError) return keyError;
+  return validateK8sLabelKey(key, t);
+};
 
-  const valueError = validateK8sLabelValue(value, t);
-  if (valueError) return valueError;
+export const validateLabelEntry = (
+  key: string,
+  value: string,
+  t: TFunction,
+  initialKeys?: Set<string>,
+  allKeys?: string[],
+  autoAppliedKeys?: Set<string>,
+  allowSystemKeys = false,
+): string | undefined => {
+  if (!key.trim()) return undefined;
 
-  return undefined;
+  const isInitialKey = initialKeys?.has(key);
+
+  if (isInitialKey && isSystemKey(key)) return undefined;
+
+  return (
+    validateLabelKey(key, t, initialKeys, allKeys, autoAppliedKeys, allowSystemKeys) ??
+    validateK8sLabelValue(value, t)
+  );
 };
 
 export const validateK8sLabelKey = (key: string, t: TFunction): string | undefined => {
