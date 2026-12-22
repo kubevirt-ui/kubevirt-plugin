@@ -49,6 +49,7 @@ const fakeContentsOctokit = (ownersContent: string, calls: Call[]): Octokit =>
 const baseCtx = (octokit: Octokit, contentsOctokit: Octokit, author: string): ApprovalContext => ({
   approvalReviewOctokit: octokit,
   author,
+  dedicatedApprovalToken: true,
   baseBranch: 'main',
   commentId: 123,
   contentsOctokit,

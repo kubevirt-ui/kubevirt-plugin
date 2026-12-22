@@ -74,6 +74,7 @@ const baseCtx = (
   approvalReviewOctokit: octokit,
   author,
   baseBranch: 'main',
+  dedicatedApprovalToken: true,
   commentId: 123,
   contentsOctokit,
   headSha: 'abc123headsha',
