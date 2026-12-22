@@ -9,32 +9,41 @@ import { ALL_NAMESPACES_SESSION_KEY } from '../constants';
 
 type Key = 'attacheNetworks' | 'clone' | 'uploadImage';
 
-export type UsePermissions = () => {
+export type UsePermissions = (namespace?: string) => {
   capabilitiesData: { [key in Key]: { allowed: boolean; isLoading: boolean; taskName: string } };
   isLoading: boolean;
 };
 
-const usePermissions: UsePermissions = () => {
+const resolveNamespaceForAccessReview = (
+  namespaceOverride: string | undefined,
+  activeNamespace: string,
+): string | undefined => {
+  const candidate = namespaceOverride?.trim() ? namespaceOverride : activeNamespace;
+  return candidate !== ALL_NAMESPACES_SESSION_KEY ? candidate : undefined;
+};
+
+const usePermissions: UsePermissions = (namespace) => {
   const { t } = useKubevirtTranslation();
   const [activeNamespace] = useActiveNamespace();
+  const namespaceToVerifyAccess = resolveNamespaceForAccessReview(namespace, activeNamespace);
 
   const [canReadNads, canReadNadsLoading] = useAccessReview({
     group: NetworkAttachmentDefinitionModel.apiGroup,
-    ...(activeNamespace !== ALL_NAMESPACES_SESSION_KEY && { namespace: activeNamespace }),
+    ...(namespaceToVerifyAccess && { namespace: namespaceToVerifyAccess }),
     resource: NetworkAttachmentDefinitionModel.plural,
     verb: 'get',
   });
 
   const [canCloneVM, canCloneVMLoading] = useAccessReview({
     group: VirtualMachineCloneModel.apiGroup,
-    ...(activeNamespace !== ALL_NAMESPACES_SESSION_KEY && { namespace: activeNamespace }),
+    ...(namespaceToVerifyAccess && { namespace: namespaceToVerifyAccess }),
     resource: VirtualMachineCloneModel.plural,
     verb: 'create',
   });
 
   const [canCreateUploadToken, canCreateUploadTokenLoading] = useAccessReview({
     group: UploadTokenRequestModel.apiGroup,
-    ...(activeNamespace !== ALL_NAMESPACES_SESSION_KEY && { namespace: activeNamespace }),
+    ...(namespaceToVerifyAccess && { namespace: namespaceToVerifyAccess }),
     resource: UploadTokenRequestModel.plural,
     verb: 'create',
   });
