@@ -55,27 +55,20 @@ export const main = async (): Promise<void> => {
   const commentId = parseInt(requireEnv('COMMENT_ID'), 10);
   const prAuthor = requireEnv('PR_AUTHOR');
 
-  // BOT_TOKEN: all label/comment/reaction writes (+ same token in /clone).
+  // BOT_TOKEN: labels, comments, reactions, and /clone PR creation.
   const labelOctokit = createOctokit(config);
-  // APPROVAL_BOT_TOKEN: GitHub APPROVE review only (see ensureBotApprovingReview).
-  const approvalReviewToken = resolveApprovalReviewToken();
-  const approvalReviewOctokit = approvalReviewToken
-    ? createOctokit({ owner: config.owner, repo: config.repo, token: approvalReviewToken })
-    : labelOctokit;
-
-  if (!approvalReviewToken) {
-    console.warn(
-      'APPROVAL_BOT_TOKEN not set -- GitHub APPROVE reviews after /lgtm or /approve use ' +
-        'kubevirt-plugin-bot and will fail on PRs opened by that bot (e.g. /clone backports). ' +
-        'Configure APPROVAL_BOT_APP_ID and APPROVAL_BOT_PRIVATE_KEY.',
-    );
-  }
+  // GITHUB_TOKEN (github-actions[bot]): APPROVE reviews only. Never the clone author.
+  const approvalReviewOctokit = createOctokit({
+    owner: config.owner,
+    repo: config.repo,
+    token: resolveApprovalReviewToken(),
+  });
 
   const approvalCtx: ApprovalContext = {
     author,
     approvalReviewOctokit,
     baseBranch,
-    dedicatedApprovalToken: Boolean(approvalReviewToken),
+    dedicatedApprovalToken: true,
     commentId,
     contentsOctokit: createStatusOctokit(config),
     headSha: headSha ?? '',

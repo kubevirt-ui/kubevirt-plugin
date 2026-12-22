@@ -1,11 +1,10 @@
 /**
- * Submit a GitHub APPROVE review via the approval App so release-branch
+ * Submit a GitHub APPROVE review as github-actions[bot] so release-branch
  * protection is satisfied when an OWNERS approver comments /lgtm or /approve.
- * Uses a separate App from kubevirt-plugin-bot so /clone backports (opened by
- * the main bot) are not self-approved.
+ * The review client must be GITHUB_TOKEN, not kubevirt-plugin-bot: /clone
+ * backports are opened by that bot, which cannot approve its own pull request.
  *
- * Soft-fails when the approval token is missing or the review cannot be posted;
- * labels are still applied by the caller.
+ * Soft-fails when the review cannot be posted; labels are still applied.
  */
 
 import type { Octokit } from '@octokit/rest';
@@ -92,17 +91,27 @@ export const ensureBotApprovingReview = async (
       repo,
     });
     console.log(
-      `Approval-bot APPROVE review submitted on PR #${prNumber} for ${command} by ${author}.`,
+      `github-actions APPROVE review submitted on PR #${prNumber} for ${command} by ${author}.`,
     );
     return 'approved';
   } catch (err) {
     const msg = safeErrorMessage(err);
     console.warn(`Could not submit bot APPROVE on PR #${prNumber}: ${msg}`);
-    await postBotApproveFailureComment(
-      commentOctokit,
-      { author, command, owner, prNumber, repo },
-      `\`\`\`\n${msg}\n\`\`\``,
-    );
+    try {
+      await commentOctokit.issues.createComment({
+        body:
+          `⚠️ Could not submit a GitHub approving review on behalf of @${author} after \`${command}\`:\n\n` +
+          `\`\`\`\n${msg}\n\`\`\`\n\n` +
+          `Merge-pool labels were still applied. On branches that require an approving review, ` +
+          `please use GitHub **Approve**. Reviews are submitted as \`${GITHUB_APPROVE_BOT_LOGIN}\` ` +
+          `and require **Allow GitHub Actions to create and approve pull requests**.`,
+        issue_number: prNumber,
+        owner,
+        repo,
+      });
+    } catch (commentErr) {
+      console.warn(`Could not post bot-APPROVE failure comment: ${safeErrorMessage(commentErr)}`);
+    }
     return 'failed';
   }
 };
