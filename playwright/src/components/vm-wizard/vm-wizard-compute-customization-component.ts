@@ -9,6 +9,12 @@ export default class VmWizardComputeCustomizationComponent extends BaseComponent
     Manual: 'Manual',
     RerunOnFailure: 'Rerun on failure',
   };
+  private readonly _descriptionModal = this.testId('dialog-modal').filter({
+    has: this.page.getByRole('heading', { name: 'Description', exact: true }),
+  });
+  private readonly _descriptionModalTextarea = this._descriptionModal.getByRole('textbox', {
+    name: 'description text area',
+  });
   private readonly _inputTypeText = this.locator('input[type="text"]');
   private readonly _pfV6CMenuToggle = this.locator('.pf-v6-c-menu-toggle');
   private readonly _wizardFooterCreateButton = this.page
@@ -209,6 +215,38 @@ export default class VmWizardComputeCustomizationComponent extends BaseComponent
     } catch {
       return '';
     }
+  }
+
+  /** Opens the Description edit modal from the Customization > Details tab. */
+  async openCustomizationDescriptionModal(vmName: string): Promise<void> {
+    const editButton = this.testId(`${vmName}-description`);
+    await editButton.waitFor({ state: 'visible', timeout: TestTimeouts.UI_ELEMENT_VISIBILITY });
+    await this.robustClick(editButton);
+    await this._descriptionModal.waitFor({
+      state: 'visible',
+      timeout: TestTimeouts.UI_ELEMENT_VISIBILITY,
+    });
+  }
+
+  async fillCustomizationDescriptionModal(text: string): Promise<void> {
+    const textarea = this._descriptionModalTextarea;
+    await textarea.waitFor({ state: 'visible', timeout: TestTimeouts.SHORT_WAIT });
+    await textarea.fill(text);
+  }
+
+  async saveCustomizationDescriptionModal(): Promise<void> {
+    const saveButton = this._descriptionModal.getByTestId('save-button');
+    await this.robustClick(saveButton);
+    await this._descriptionModal.waitFor({
+      state: 'hidden',
+      timeout: TestTimeouts.UI_ACTION_COMPLETE,
+    });
+  }
+
+  /** Reads the description value as displayed on the Customization > Details tab (post-save). */
+  async getCustomizationDescription(vmName: string): Promise<string> {
+    const editButton = this.testId(`${vmName}-description`);
+    return (await editButton.textContent({ timeout: TestTimeouts.SHORT_WAIT }))?.trim() ?? '';
   }
 
   async getReviewDescription(): Promise<string> {

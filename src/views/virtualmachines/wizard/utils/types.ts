@@ -32,6 +32,7 @@ export type WizardStepNavItemConfig = {
   handleNavItemClick: VMGenerationNavItemClickHandler;
   isGeneratingVM: boolean;
   loaded: boolean;
+  publishInstanceTypeDraft: () => void;
 };
 
 export type VMWizardStepDisplay = WizardStepProps & {

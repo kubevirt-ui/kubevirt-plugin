@@ -1,21 +1,23 @@
 import React, { type FC } from 'react';
 
-import { setCustomizeWizardVMSignal } from '@kubevirt-utils/signals/customizeWizardVMSignal';
 import { type ButtonProps, useWizardContext, WizardFooter } from '@patternfly/react-core';
 import useCloseWizard from '@virtualmachines/wizard/hooks/useCloseWizard';
 import useWizardStepValidation from '@virtualmachines/wizard/hooks/useWizardStepValidation';
 import { VMWizardStep } from '@virtualmachines/wizard/utils/constants';
+import { type WizardStepNavItemConfig } from '@virtualmachines/wizard/utils/types';
 
-import useGenerateVM from '../../hooks/useGenerateVM/useGenerateVM';
+type ComputeResourcesStepFooterProps = {
+  navItemConfig: WizardStepNavItemConfig;
+};
 
-const ComputeResourcesStepFooter: FC = () => {
+const ComputeResourcesStepFooter: FC<ComputeResourcesStepFooterProps> = ({ navItemConfig }) => {
   const { activeStep, goToNextStep, goToPrevStep } = useWizardContext();
-  const { generatedVM, loaded } = useGenerateVM();
+  const { loaded, publishInstanceTypeDraft } = navItemConfig;
   const closeWizard = useCloseWizard();
   const { isNextDisabledForStep } = useWizardStepValidation();
 
   const handleGoToNextStep = (): void => {
-    setCustomizeWizardVMSignal(generatedVM);
+    publishInstanceTypeDraft();
     void goToNextStep();
   };
 
