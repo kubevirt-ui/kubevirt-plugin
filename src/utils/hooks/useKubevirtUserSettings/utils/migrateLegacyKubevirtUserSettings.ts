@@ -17,40 +17,14 @@ import { getName, getUID } from '@kubevirt-utils/resources/shared/metadata';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { k8sGet, type K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 
-import { USER_SETTINGS_KEYS } from './const';
-import { getUserPreferenceKey } from './getUserPreferenceKey';
-import { getLegacyUserSettings, type LegacyUserSettings } from './legacyUserSettings';
-import { type UserSettingsState } from './userSettingsInitialState';
+import {
+  buildLegacyPreferenceEntries,
+  getLegacyUserSettings,
+  getSpokeLegacySSHSettings,
+  type LegacyUserSettings,
+} from './legacyUserSettings';
 
 let migrationPromise: Promise<void> | undefined;
-
-const legacySettingsToPreferenceEntries = (legacy: LegacyUserSettings): Record<string, string> => {
-  const entries: Record<string, string> = {};
-
-  for (const settingKey of Object.values(USER_SETTINGS_KEYS) as (keyof UserSettingsState)[]) {
-    const value = legacy[settingKey];
-    if (value === undefined) continue;
-
-    entries[getUserPreferenceKey(settingKey)] = JSON.stringify(value);
-  }
-
-  return entries;
-};
-
-const legacySettingsToLocalStorageEntries = (
-  legacy: LegacyUserSettings,
-): Record<string, unknown> => {
-  const entries: Record<string, unknown> = {};
-
-  for (const settingKey of Object.values(USER_SETTINGS_KEYS) as (keyof UserSettingsState)[]) {
-    const value = legacy[settingKey];
-    if (value === undefined) continue;
-
-    entries[getUserPreferenceKey(settingKey)] = value;
-  }
-
-  return entries;
-};
 
 const omitExistingPreferenceKeys = <T extends Record<string, T[keyof T]>>(
   entries: T,
@@ -106,7 +80,10 @@ const getConsoleUserSettingsTarget = async (): Promise<ConsoleUserSettingsTarget
  * per-key JSON patch (never a whole `/data` replace that could drop keys written concurrently by
  * the user preferences), and creating the ConfigMap recovers from a concurrent create (409).
  */
-const migrateToConfigMap = async (legacy: LegacyUserSettings): Promise<void> => {
+const migrateToConfigMap = async (
+  legacy: LegacyUserSettings,
+  spokeSSHByCluster: Record<string, Record<string, string>>,
+): Promise<void> => {
   const target = await getConsoleUserSettingsTarget();
   if (!target) {
     return;
@@ -117,7 +94,7 @@ const migrateToConfigMap = async (legacy: LegacyUserSettings): Promise<void> => 
 
   const existingKeys = new Set(Object.keys(userConfigMap?.data ?? {}));
   const preferenceData = omitExistingPreferenceKeys(
-    legacySettingsToPreferenceEntries(legacy),
+    buildLegacyPreferenceEntries(legacy, spokeSSHByCluster, (value) => JSON.stringify(value)),
     existingKeys,
   );
 
@@ -143,15 +120,19 @@ const migrateToConfigMap = async (legacy: LegacyUserSettings): Promise<void> => 
 };
 
 const runLegacyKubevirtUserSettingsMigration = async (operatorNamespace: string): Promise<void> => {
-  const legacy = await getLegacyUserSettings(operatorNamespace);
-  if (isEmpty(legacy)) {
+  const [legacy, spokeSSHByCluster] = await Promise.all([
+    getLegacyUserSettings(operatorNamespace),
+    getSpokeLegacySSHSettings(operatorNamespace),
+  ]);
+
+  if (isEmpty(legacy) && isEmpty(spokeSSHByCluster)) {
     return;
   }
 
   if (isConsoleUserSettingsLocalStorage()) {
     const existingKeys = new Set(Object.keys(readConsoleUserSettingsLocalStorage()));
     const preferenceEntries = omitExistingPreferenceKeys(
-      legacySettingsToLocalStorageEntries(legacy),
+      buildLegacyPreferenceEntries(legacy, spokeSSHByCluster, (value) => value),
       existingKeys,
     );
 
@@ -166,7 +147,7 @@ const runLegacyKubevirtUserSettingsMigration = async (operatorNamespace: string)
     return;
   }
 
-  await migrateToConfigMap(legacy);
+  await migrateToConfigMap(legacy, spokeSSHByCluster);
 };
 
 /**
