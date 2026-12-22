@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 import { VirtualMachineModel } from '@kubevirt-ui-ext/kubevirt-api/console';
 import { AlertType, type SimplifiedAlert } from '@kubevirt-utils/components/AlertsCard/utils/types';
+import { useCanViewAlerts } from '@kubevirt-utils/components/AlertsCard/utils/useCanViewAlerts';
 import { alertIcon } from '@kubevirt-utils/components/AlertsCard/utils/utils';
 import { getPanicAlertDisplayName } from '@kubevirt-utils/components/PanicDeviceDescriptionItem/utils/panicAlerts';
 import Timestamp from '@kubevirt-utils/components/Timestamp/Timestamp';
@@ -17,6 +18,7 @@ type AlertStatusItemProps = {
 
 const AlertStatusItem: FC<AlertStatusItemProps> = ({ alertDetails, alertType }) => {
   const { t } = useKubevirtTranslation();
+  const canViewAlerts = useCanViewAlerts();
   const { alertName, description, isVMAlert, link, time } = alertDetails;
   const Icon = alertIcon[alertType];
 
@@ -45,9 +47,11 @@ const AlertStatusItem: FC<AlertStatusItemProps> = ({ alertDetails, alertType }) 
             {displayName}
           </div>
           <span className="alert-item__text co-break-word">{description}</span>
-          <div className="alert-item__more">
-            <Link to={link}>{linkText}</Link>
-          </div>
+          {canViewAlerts && (
+            <div className="alert-item__more">
+              <Link to={link}>{linkText}</Link>
+            </div>
+          )}
         </div>
       </div>
     </div>
