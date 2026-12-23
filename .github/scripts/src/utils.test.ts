@@ -35,26 +35,40 @@ describe('requireEnv', () => {
 });
 
 describe('resolveApprovalReviewToken', () => {
-  const original = process.env.APPROVAL_BOT_TOKEN;
+  const original = process.env.GITHUB_TOKEN;
+  const originalBot = process.env.BOT_TOKEN;
 
   afterEach(() => {
     if (original === undefined) {
-      delete process.env.APPROVAL_BOT_TOKEN;
+      delete process.env.GITHUB_TOKEN;
     } else {
-      process.env.APPROVAL_BOT_TOKEN = original;
+      process.env.GITHUB_TOKEN = original;
+    }
+    if (originalBot === undefined) {
+      delete process.env.BOT_TOKEN;
+    } else {
+      process.env.BOT_TOKEN = originalBot;
     }
   });
 
-  it('returns the token when APPROVAL_BOT_TOKEN is set', () => {
-    process.env.APPROVAL_BOT_TOKEN = 'approval-app-token';
-    assert.equal(resolveApprovalReviewToken(), 'approval-app-token');
+  it('returns GITHUB_TOKEN even when BOT_TOKEN is set', () => {
+    process.env.GITHUB_TOKEN = 'actions-token';
+    process.env.BOT_TOKEN = 'kubevirt-bot-token';
+    assert.equal(resolveApprovalReviewToken(), 'actions-token');
   });
 
-  it('returns undefined when APPROVAL_BOT_TOKEN is unset or empty', () => {
-    delete process.env.APPROVAL_BOT_TOKEN;
-    assert.equal(resolveApprovalReviewToken(), undefined);
-    process.env.APPROVAL_BOT_TOKEN = '';
-    assert.equal(resolveApprovalReviewToken(), undefined);
+  it('throws when GITHUB_TOKEN is unset or empty', () => {
+    delete process.env.GITHUB_TOKEN;
+    process.env.BOT_TOKEN = 'kubevirt-bot-token';
+    assert.throws(
+      () => resolveApprovalReviewToken(),
+      /Missing required environment variable: GITHUB_TOKEN/,
+    );
+    process.env.GITHUB_TOKEN = '';
+    assert.throws(
+      () => resolveApprovalReviewToken(),
+      /Missing required environment variable: GITHUB_TOKEN/,
+    );
   });
 });
 

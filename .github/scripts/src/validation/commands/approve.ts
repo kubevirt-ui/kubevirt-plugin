@@ -58,7 +58,7 @@ export type ApprovalContext = {
   headSha: string;
   /** Bot token client -- used for labels/reactions/comments. */
   octokit: Octokit;
-  /** Approval App token client -- submits GitHub APPROVE reviews (distinct from kubevirt-plugin-bot). */
+  /** github-actions[bot] client -- submits GitHub APPROVE reviews, not kubevirt-plugin-bot. */
   approvalReviewOctokit: Octokit;
   /** True when APPROVAL_BOT_TOKEN was minted. Required to APPROVE /clone backports. */
   dedicatedApprovalToken: boolean;

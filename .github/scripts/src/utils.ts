@@ -47,17 +47,12 @@ export const resolveLabelWriteToken = (): string => {
 };
 
 /**
- * Installation token for the approval GitHub App (`kubevirt-plugin-approval-bot`).
- * Used only for `pulls.createReview` with event APPROVE — never for labels,
- * comments, or opening PRs (those use `resolveLabelWriteToken` / BOT_TOKEN).
- *
- * Must be a different App from kubevirt-plugin-bot: backport PRs opened via
- * `/clone` are authored by the main bot, which cannot approve its own PRs.
+ * Token for `pulls.createReview` with event APPROVE after `/lgtm` or `/approve`.
+ * Always the Actions token (`github-actions[bot]`), never `BOT_TOKEN`.
+ * `/clone` opens backport PRs as `kubevirt-plugin-bot`, which cannot approve
+ * its own pull requests. Labels and clone still use `resolveLabelWriteToken`.
  */
-export const resolveApprovalReviewToken = (): string | undefined => {
-  const token = process.env.APPROVAL_BOT_TOKEN;
-  return token ? token : undefined;
-};
+export const resolveApprovalReviewToken = (): string => requireEnv('GITHUB_TOKEN');
 
 /** Extract a safe error message without leaking headers or response bodies. */
 export const safeErrorMessage = (err: unknown): string => {

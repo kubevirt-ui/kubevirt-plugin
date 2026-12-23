@@ -28,7 +28,8 @@ export const executeClone = async (ctx: CommandContext): Promise<void> => {
   process.env.BASE_BRANCH = pullRequest.base.ref;
   process.env.REPO_OWNER = ctx.owner;
   process.env.REPO_NAME = ctx.repo;
-  process.env.GITHUB_TOKEN = token;
+  // Keep GITHUB_TOKEN as github-actions[bot]. /lgtm in this same process
+  // approves with that token. Clone opens the PR with BOT_TOKEN.
   process.env.BOT_TOKEN = process.env.BOT_TOKEN ?? token;
 
   await runClone();
