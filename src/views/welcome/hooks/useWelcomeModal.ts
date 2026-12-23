@@ -9,6 +9,11 @@ import { USER_SETTINGS_KEYS } from '@kubevirt-utils/hooks/useKubevirtUserSetting
 import { type QuickStartUserSettings } from '@kubevirt-utils/hooks/useKubevirtUserSettings/utils/userSettingsInitialState';
 import { useSignals } from '@preact/signals-react/runtime';
 
+import {
+  markWelcomeModalShownThisSession,
+  wasWelcomeModalShownThisSession,
+} from '../utils/welcomeModalSession';
+
 type UseWelcomeModalReturn = {
   isOpen: boolean;
   onClose: () => void;
@@ -29,9 +34,15 @@ const useWelcomeModal = (): UseWelcomeModalReturn => {
       return;
     }
 
-    const shouldOpenModal = !runningTourSignal.value && !quickStarts?.dontShowWelcomeModal;
+    const shownThisSession = wasWelcomeModalShownThisSession();
+    const shouldOpenModal =
+      !runningTourSignal.value && !quickStarts?.dontShowWelcomeModal && !shownThisSession;
 
-    isModalOpenedRef.current = shouldOpenModal;
+    if (shouldOpenModal) {
+      markWelcomeModalShownThisSession();
+    }
+
+    isModalOpenedRef.current = shouldOpenModal || shownThisSession;
     dismissOnboardingPopoverByWelcomeModalSignal.value = shouldOpenModal;
     setIsOpen(shouldOpenModal);
   }, [loaded, quickStarts?.dontShowWelcomeModal]);
