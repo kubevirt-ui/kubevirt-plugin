@@ -226,6 +226,9 @@ test.describe(
 
         const wizardClosed = await vmWizardNavigationPage.verifyWizardClosed();
         expect(wizardClosed, 'Wizard should close after confirming exit').toBe(true);
+
+        const redirected = await vmWizardNavigationPage.verifyRedirectedToVmList();
+        expect(redirected, 'Should navigate back to the VM list, not leave the cluster').toBe(true);
       });
     });
 

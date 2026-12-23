@@ -7,10 +7,13 @@ import { isEmpty } from '@kubevirt-utils/utils/utils';
 import { getACMVMListURL, getVMListURL } from '@multicluster/urls';
 
 import {
+  type AreToolbarFiltersSyncedWithPathScopeArgs,
   type GetFleetPathToolbarFiltersArgs,
+  type GetPathScopeFiltersArgs,
   type ListClusterProjectQueryFilters,
   type NavigateToWidenedVmListPathParams,
   type PathScope,
+  type PathScopeFilters,
   type SyncFleetToolbarFromQueryArgs,
   type WidenUrlPathForToolbarFiltersResult,
 } from './types/types';
@@ -25,6 +28,36 @@ const getClusterProjectValuesFromSearchParams = (
 export const hasMismatch = (targetValue: string | undefined, filterValues: string[]): boolean =>
   !!targetValue &&
   (isEmpty(filterValues) || filterValues.length > 1 || !filterValues.includes(targetValue));
+
+const sortedFilterKey = (values: string[]): string =>
+  [...values].sort((left, right) => left.localeCompare(right)).join('\0');
+
+const filterValuesMatch = (current: string[], expected: string[]): boolean =>
+  sortedFilterKey(current) === sortedFilterKey(expected);
+
+export const getPathScopeFilters = ({
+  cluster,
+  clusterFilterValues,
+  namespace,
+  projectFilterValues,
+}: GetPathScopeFiltersArgs): PathScopeFilters => ({
+  [CLUSTER_LIST_FILTER_TYPE]: cluster ? [cluster] : clusterFilterValues,
+  [PROJECT_LIST_FILTER_TYPE]: namespace ? [namespace] : projectFilterValues,
+});
+
+/** True when the toolbar's project and cluster filters match the current path scope. */
+export const areToolbarFiltersSyncedWithPathScope = ({
+  pathScopeFilters,
+  toolbarFilters,
+}: AreToolbarFiltersSyncedWithPathScopeArgs): boolean =>
+  filterValuesMatch(
+    toolbarFilters[PROJECT_LIST_FILTER_TYPE] ?? [],
+    pathScopeFilters[PROJECT_LIST_FILTER_TYPE],
+  ) &&
+  filterValuesMatch(
+    toolbarFilters[CLUSTER_LIST_FILTER_TYPE] ?? [],
+    pathScopeFilters[CLUSTER_LIST_FILTER_TYPE],
+  );
 
 export const widenUrlPathForToolbarFilters = (
   pathScope: PathScope,

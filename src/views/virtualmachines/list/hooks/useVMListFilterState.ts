@@ -45,7 +45,7 @@ export const useVMListFilterState = (
     [onSetFilters, resetPagination],
   );
 
-  useFilterSync(handleSetFilters);
+  useFilterSync({ filters, onSetFilters: handleSetFilters });
 
   const clearAllFiltersWithReset = useCallback(() => {
     deselectAllVMs();

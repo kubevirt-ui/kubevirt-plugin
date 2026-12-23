@@ -1,18 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 
-import type { OnSetFilters } from '@kubevirt-utils/hooks/useKubevirtDataViewFilters/types';
 import useNamespaceParam from '@kubevirt-utils/hooks/useNamespaceParam';
-import {
-  CLUSTER_LIST_FILTER_TYPE,
-  PROJECT_LIST_FILTER_TYPE,
-} from '@kubevirt-utils/utils/constants';
 import useClusterParam from '@multicluster/hooks/useClusterParam';
 import useIsACMPage from '@multicluster/useIsACMPage';
 
-import { type FilterSyncPrevState } from './types/types';
+import { type FilterSyncPrevState, type UseFilterSyncArgs } from './types/types';
 import {
+  areToolbarFiltersSyncedWithPathScope,
   getListClusterProjectQueryFilterValues,
+  getPathScopeFilters,
   navigateToWidenedVmListPath,
   syncFleetToolbarFromQuery,
   widenUrlPathForToolbarFilters,
@@ -30,16 +27,17 @@ import {
  * A `pathChangedAutomaticallyRef` ref prevents the broadening navigation
  * from triggering an unwanted filter-state reset on the next render.
  */
-const useFilterSync = (onSetFilters: OnSetFilters): void => {
+const useFilterSync = ({ filters, onSetFilters }: UseFilterSyncArgs): void => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const namespace = useNamespaceParam();
   const cluster = useClusterParam();
   const isACMPage = useIsACMPage();
 
+  const initialQuery = getListClusterProjectQueryFilterValues(searchParams, namespace);
   const prevFilterSyncRef = useRef<FilterSyncPrevState>({
     cluster,
-    clusterProjectQueryKey: undefined,
+    clusterProjectQueryKey: initialQuery.clusterProjectQueryKey,
     namespace,
   });
   const pathChangedAutomaticallyRef = useRef(false);
@@ -60,13 +58,25 @@ const useFilterSync = (onSetFilters: OnSetFilters): void => {
       return;
     }
 
-    if (pathChanged) {
-      onSetFilters({
-        [CLUSTER_LIST_FILTER_TYPE]: cluster ? [cluster] : clusterFilterValues,
-        [PROJECT_LIST_FILTER_TYPE]: namespace ? [namespace] : projectFilterValues,
+    const pathScopeFilters = getPathScopeFilters({
+      cluster,
+      clusterFilterValues,
+      namespace,
+      projectFilterValues,
+    });
+
+    const shouldSyncToolbarFromPath =
+      pathChanged &&
+      !areToolbarFiltersSyncedWithPathScope({
+        pathScopeFilters,
+        toolbarFilters: filters,
       });
-      return;
+
+    if (shouldSyncToolbarFromPath) {
+      onSetFilters(pathScopeFilters);
     }
+
+    if (pathChanged) return;
 
     const { scope, shouldNavigate } = widenUrlPathForToolbarFilters(
       { cluster, namespace },
@@ -81,10 +91,10 @@ const useFilterSync = (onSetFilters: OnSetFilters): void => {
       return;
     }
 
-    if (!cluster && !pathChanged && clusterProjectQueryKeyChanged) {
+    if (!cluster && clusterProjectQueryKeyChanged) {
       syncFleetToolbarFromQuery({ namespace, onSetFilters, searchParams });
     }
-  }, [searchParams, namespace, cluster, isACMPage, navigate, onSetFilters]);
+  }, [searchParams, namespace, cluster, isACMPage, navigate, filters, onSetFilters]);
 };
 
 export default useFilterSync;

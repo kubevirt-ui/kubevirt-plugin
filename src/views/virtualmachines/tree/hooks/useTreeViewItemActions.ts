@@ -1,5 +1,4 @@
 import { type MouseEvent, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router';
 
 import { tourContextMenuTriggerSignal } from '@kubevirt-utils/components/GuidedTour/utils/guidedTourSignals';
 import { useQueryParamsMethods } from '@kubevirt-utils/hooks/useQueryParamsMethods';
@@ -16,6 +15,7 @@ import {
 } from '../utils/utils';
 import { RIGHT_CLICK_LISTENER } from './constants';
 import { addDragEventListener, addDropEventListeners } from './dragndrop';
+import useNavigateTreeItemHref from './useNavigateTreeItemHref';
 
 type UseTreeViewItemActions = (treeData: TreeViewDataItem[]) => {
   addListeners: TreeViewProps['onExpand'];
@@ -27,7 +27,7 @@ const useTreeViewItemActions: UseTreeViewItemActions = (treeData) => {
   const [triggerElement, setTriggerElement] = useState<HTMLElement>();
 
   const { removeQueryArgumentValues } = useQueryParamsMethods();
-  const navigate = useNavigate();
+  const navigateTreeItemHref = useNavigateTreeItemHref();
 
   const removeGroupValue = useCallback(
     (group: string) => removeQueryArgumentValues(VirtualMachineRowFilterType.Group, [group]),
@@ -92,7 +92,7 @@ const useTreeViewItemActions: UseTreeViewItemActions = (treeData) => {
   const addListeners = useCallback(
     (_event: MouseEvent, item: TreeViewDataItem) => {
       if (item.id.startsWith(CLUSTER_SELECTOR_PREFIX) && (item as TreeViewDataItemWithHref).href)
-        navigate((item as TreeViewDataItemWithHref).href);
+        navigateTreeItemHref((item as TreeViewDataItemWithHref).href);
 
       // wait for children elements to show
       setTimeout(() => {
@@ -111,7 +111,7 @@ const useTreeViewItemActions: UseTreeViewItemActions = (treeData) => {
         for (const clickableItem of allRightClickableItems) addRightClickEvent(clickableItem);
       }, 200);
     },
-    [addRightClickEvent, navigate, removeGroupValue],
+    [addRightClickEvent, navigateTreeItemHref, removeGroupValue],
   );
 
   useEffect(() => tourContextMenuTriggerSignal.subscribe(setTriggerElement), []);
