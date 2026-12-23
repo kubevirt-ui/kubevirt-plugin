@@ -63,11 +63,7 @@ test.describe(
       });
     });
 
-    test('Migrate a running VM to a specific node', async ({
-      apiClient,
-      vmListPage,
-      utils,
-    }) => {
+    test('Migrate a running VM to a specific node', async ({ apiClient, vmListPage, utils }) => {
       test.setTimeout(utils.TestTimeouts.TEST_EXTENDED);
       await utils.withAllure({
         suite: LIVE_MIGRATION_SUITE,
@@ -106,7 +102,14 @@ const STORAGE_MIGRATION_SUITE = 'VM Storage Migration';
 
 test.describe(
   'VM storage migration wizard',
-  { tag: [ROUTE_VIRTUAL_MACHINES_MIGRATIONS_TAG, T2_TAG, '@tier2-storage-migration', ADMIN_ONLY_TAG] },
+  {
+    tag: [
+      ROUTE_VIRTUAL_MACHINES_MIGRATIONS_TAG,
+      T2_TAG,
+      '@tier2-storage-migration',
+      ADMIN_ONLY_TAG,
+    ],
+  },
   () => {
     test.beforeEach(async ({ apiClient, utils }) => {
       const storageMigrationAvailable = await apiClient.isStorageMigrationAvailable();
@@ -163,6 +166,50 @@ test.describe(
       await test.step('Close modal without migrating', async () => {
         await vmListPage.closeMigrationModal();
       });
+    });
+
+    test('Selected volumes persists after wizard Back', async ({
+      apiClient,
+      page,
+      vmListPage,
+      utils,
+    }) => {
+      test.setTimeout(utils.TestTimeouts.TEST_EXTENDED);
+
+      const ns = await setupTestNamespace(apiClient, 'stor-mig-back');
+      const vmName = utils.generateRandomVmName('stor-mig-back');
+
+      await apiClient.createVmFromTemplate(
+        utils.TEMPLATE_METADATA_NAMES.RHEL9,
+        vmName,
+        ns,
+        'openshift',
+        true,
+      );
+      apiClient.trackResource('VirtualMachine', vmName, ns);
+      await utils.waitForVirtualMachineReady(apiClient, vmName, ns, utils.TestTimeouts.VM_BOOTUP);
+
+      await vmListPage.navigateToProjectViaTreeView(ns);
+      await vmListPage.clickVmListTab();
+
+      await vmListPage.openStorageMigrationModal(vmName);
+
+      await test.step('Select partial volume migration and advance to next step', async () => {
+        await vmListPage.clickSelectedVolumesRadio();
+        await vmListPage.selectFirstVolumeRowInMigrationModal();
+        await vmListPage.clickStorageMigrationWizardNext();
+      });
+
+      await test.step('Return to migration details and verify selection mode', async () => {
+        await vmListPage.clickStorageMigrationWizardBack();
+
+        const modal = page.locator('#virtual-machine-migration-modal');
+        await expect(modal.locator('input#selected-volumes')).toBeChecked();
+        await expect(modal.locator('input#all-volumes')).not.toBeChecked();
+        await expect(modal.locator('[aria-label="Select all rows"]')).toBeVisible();
+      });
+
+      await vmListPage.closeMigrationModal();
     });
 
     test('Perform full storage class migration and verify completion', async ({
