@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type Dispatch, type FC, type SetStateAction } from 'react';
 import { Trans } from 'react-i18next';
 import { type Updater } from 'use-immer';
 
@@ -36,18 +36,22 @@ import MigrationVolumeSelection from './components/MigrationVolumeSelection';
 import SelectedStorageTooltip from './components/SelectedStorageTooltip';
 
 type VirtualMachineMigrationDetailsProps = {
+  migrateEntireVm: boolean;
   migrationPlanName: string;
   pvcs: IoK8sApiCoreV1PersistentVolumeClaim[];
   selectedPVCs: IoK8sApiCoreV1PersistentVolumeClaim[];
+  setMigrateEntireVm: Dispatch<SetStateAction<boolean>>;
   setMigrationPlanName: (name: string) => void;
   setSelectedMigrations: Updater<SelectedMigration[]>;
   vms: V1VirtualMachine[];
 };
 
 const VirtualMachineMigrationDetails: FC<VirtualMachineMigrationDetailsProps> = ({
+  migrateEntireVm,
   migrationPlanName,
   pvcs,
   selectedPVCs,
+  setMigrateEntireVm,
   setMigrationPlanName,
   setSelectedMigrations,
   vms,
@@ -122,8 +126,10 @@ const VirtualMachineMigrationDetails: FC<VirtualMachineMigrationDetailsProps> = 
           </FormGroup>
         </StackItem>
         <MigrationVolumeSelection
+          migrateEntireVm={migrateEntireVm}
           pvcs={pvcs}
           selectedPVCs={selectedPVCs}
+          setMigrateEntireVm={setMigrateEntireVm}
           setSelectedMigrations={setSelectedMigrations}
           vms={vms}
         />

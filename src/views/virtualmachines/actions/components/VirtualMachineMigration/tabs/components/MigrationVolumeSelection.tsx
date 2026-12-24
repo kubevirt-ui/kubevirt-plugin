@@ -1,4 +1,4 @@
-import { type FC, useState } from 'react';
+import { type Dispatch, type FC, type SetStateAction } from 'react';
 import { type Updater } from 'use-immer';
 
 import { type IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
@@ -12,48 +12,51 @@ import { getAllSelectedMigrations } from '../../utils/utils';
 import SelectMigrationDisksTable from './SelectMigrationDisksTable';
 
 type MigrationVolumeSelectionProps = {
+  migrateEntireVm: boolean;
   pvcs: IoK8sApiCoreV1PersistentVolumeClaim[];
   selectedPVCs: IoK8sApiCoreV1PersistentVolumeClaim[];
+  setMigrateEntireVm: Dispatch<SetStateAction<boolean>>;
   setSelectedMigrations: Updater<SelectedMigration[]>;
   vms: V1VirtualMachine[];
 };
 
 const MigrationVolumeSelection: FC<MigrationVolumeSelectionProps> = ({
+  migrateEntireVm,
   pvcs,
   selectedPVCs,
+  setMigrateEntireVm,
   setSelectedMigrations,
   vms,
 }) => {
   const { t } = useKubevirtTranslation();
-  const [allPVCsSelected, setAllPVCsSelected] = useState(true);
 
   return (
     <>
       <StackItem>
         <Radio
           id="all-volumes"
-          isChecked={allPVCsSelected}
+          isChecked={migrateEntireVm}
           isDisabled={isEmpty(pvcs)}
           label={t('The entire VirtualMachine')}
           name="volumes"
           onChange={(): void => {
-            setAllPVCsSelected(true);
+            setMigrateEntireVm(true);
             setSelectedMigrations(getAllSelectedMigrations(vms, pvcs));
           }}
         />
         <Radio
           id="selected-volumes"
-          isChecked={!allPVCsSelected}
+          isChecked={!migrateEntireVm}
           isDisabled={isEmpty(pvcs)}
           label={t('Selected volumes')}
           name="volumes"
           onChange={(): void => {
-            setAllPVCsSelected(false);
+            setMigrateEntireVm(false);
             setSelectedMigrations([]);
           }}
         />
       </StackItem>
-      {!allPVCsSelected && (
+      {!migrateEntireVm && (
         <StackItem>
           <SelectMigrationDisksTable
             pvcs={pvcs}

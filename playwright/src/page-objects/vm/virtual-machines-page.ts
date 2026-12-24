@@ -245,6 +245,14 @@ export default class VirtualMachinesPage extends TreeContextMenuMixin(PageCommon
     return this.listMigration.clickSelectedVolumesRadio();
   }
 
+  async clickStorageMigrationWizardBack(): Promise<void> {
+    return this.listMigration.clickStorageMigrationWizardBack();
+  }
+
+  async clickStorageMigrationWizardNext(): Promise<void> {
+    return this.listMigration.clickStorageMigrationWizardNext();
+  }
+
   async clickStartAfterCreateCheckbox() {
     return this.templateCreate.clickStartAfterCreateCheckbox();
   }
@@ -1124,6 +1132,10 @@ export default class VirtualMachinesPage extends TreeContextMenuMixin(PageCommon
 
   async selectAllVolumesInMigrationModal(): Promise<void> {
     return this.listMigration.selectAllVolumesInMigrationModal();
+  }
+
+  async selectFirstVolumeRowInMigrationModal(): Promise<void> {
+    return this.listMigration.selectFirstVolumeRowInMigrationModal();
   }
 
   async selectProjectInFilterMenu(projectName: string): Promise<void> {

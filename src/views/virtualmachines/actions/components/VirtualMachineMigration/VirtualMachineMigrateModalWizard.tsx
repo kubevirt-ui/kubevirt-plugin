@@ -38,6 +38,7 @@ const VirtualMachineMigrateModalWizard: FC<VirtualMachineMigrateModalWizardProps
     isDetailsStepInvalid,
     isSameStorageClass,
     keepOriginalVolumes,
+    migrateEntireVm,
     migrationError,
     migrationLoading,
     migrationPlan,
@@ -48,6 +49,7 @@ const VirtualMachineMigrateModalWizard: FC<VirtualMachineMigrateModalWizardProps
     selectedMigrations,
     selectedPVCs,
     setKeepOriginalVolumes,
+    setMigrateEntireVm,
     setMigrationPlanName,
     setSelectedMigrations,
     setSelectedStorageClass,
@@ -95,9 +97,11 @@ const VirtualMachineMigrateModalWizard: FC<VirtualMachineMigrateModalWizardProps
           >
             {scLoaded ? (
               <VirtualMachineMigrationDetails
+                migrateEntireVm={migrateEntireVm}
                 migrationPlanName={migrationPlanName}
                 pvcs={migrationNamespacesPVCs ?? []}
                 selectedPVCs={selectedPVCs}
+                setMigrateEntireVm={setMigrateEntireVm}
                 setMigrationPlanName={setMigrationPlanName}
                 setSelectedMigrations={setSelectedMigrations}
                 vms={vms}
