@@ -24,9 +24,13 @@ export const verifyWelcomeModalVisibility = async (
   const modal = page.locator(WELCOME_MODAL_LOCATOR);
   if (expectVisible) {
     await modal.waitFor({ state: 'visible', timeout });
+    expect(await modal.isVisible(), 'Welcome modal should be visible').toBe(true);
+    return;
   }
-  const visible = await modal.isVisible();
-  expect(visible, 'Welcome modal should be visible').toBe(expectVisible);
+
+  // Give the page time to open the modal if the session gate failed.
+  await page.waitForTimeout(timeout);
+  expect(await modal.isVisible(), 'Welcome modal should stay hidden').toBe(false);
 };
 
 export const resetUserSettings = async (apiClient: RequestContextClient) => {
@@ -53,12 +57,14 @@ export const getTourTotalSteps = async (page: Page): Promise<number> => {
   return match ? parseInt(match[1], 10) : 0;
 };
 
-export const enterVirtualMachinesPage = async (page: Page, nav: NavigationComponent) => {
+export const enterVirtualMachinesPage = async (
+  page: Page,
+  nav: NavigationComponent,
+  expectModal: boolean,
+) => {
   await nav.clickNavVirtualMachines();
   await page.waitForLoadState('load');
-  await page.reload({ waitUntil: 'load' });
-  await page.waitForLoadState('load');
-  await verifyWelcomeModalVisibility(page, true, TestTimeouts.DEFAULT);
+  await verifyWelcomeModalVisibility(page, expectModal, TestTimeouts.DEFAULT);
 };
 
 export const checkIfModalIsVisibleAfterCheckboxClick = async (page: Page) => {
