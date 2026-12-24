@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 import { useVMWizardForm } from '../form/VMWizardFormProvider';
 import useWizardBeforeUnload from '../hooks/useWizardBeforeUnload';
 import useWizardExitURL from '../hooks/useWizardExitURL';
-import useWizardHistoryNavigationGuard from '../hooks/useWizardHistoryNavigationGuard';
+import useWizardHistoryNavigationGuard from '../hooks/useWizardHistoryNavigationGuard/useWizardHistoryNavigationGuard';
 import useWizardNavigationConfirmation from '../hooks/useWizardNavigationConfirmation';
 import {
   navigateExitFromWizard,
@@ -31,36 +31,36 @@ const WizardNavigationGuardProvider: FC<PropsWithChildren> = ({ children }) => {
     useWizardNavigationConfirmation();
   const shouldConfirmExit = isDirty || hasActiveBootableVolumeUploads;
 
-  const isBlockedRef = useRef(true);
-  const [isBlocked, setIsBlocked] = useState(true);
-  const isPendingRef = useRef(false);
+  const isGuardActiveRef = useRef(true);
+  const [isGuardActive, setIsGuardActive] = useState(true);
+  const isExitPendingRef = useRef(false);
 
   const { isHistoryEntry: isWizardExitHistoryEntry, url: wizardExitURL } = useWizardExitURL();
 
-  useWizardBeforeUnload(isBlocked && shouldConfirmExit);
+  useWizardBeforeUnload(isGuardActive && shouldConfirmExit);
 
-  const releaseNavigation = useCallback((): void => {
-    isBlockedRef.current = false;
-    setIsBlocked(false);
+  const releaseNavigationGuard = useCallback((): void => {
+    isGuardActiveRef.current = false;
+    setIsGuardActive(false);
   }, []);
 
   const blockWizardNavigation = useCallback((): void => {
-    isBlockedRef.current = true;
-    setIsBlocked(true);
+    isGuardActiveRef.current = true;
+    setIsGuardActive(true);
   }, []);
 
   const finishNavigation = useCallback(
     (onConfirm: () => void): void => {
-      isPendingRef.current = false;
-      releaseNavigation();
+      isExitPendingRef.current = false;
+      releaseNavigationGuard();
       onConfirm();
     },
-    [releaseNavigation],
+    [releaseNavigationGuard],
   );
 
   const completeWizardAndNavigate = useCallback(
     (destinationUrl: string): void => {
-      isPendingRef.current = true;
+      isExitPendingRef.current = true;
       confirmWizardCompletion(() => {
         finishNavigation(() => navigateExitFromWizard(navigate, destinationUrl));
       });
@@ -68,7 +68,7 @@ const WizardNavigationGuardProvider: FC<PropsWithChildren> = ({ children }) => {
     [confirmWizardCompletion, finishNavigation, navigate],
   );
 
-  const replaceExitToVMList = useCallback((): void => {
+  const exitWizardAfterSentinelPop = useCallback((): void => {
     if (isWizardExitHistoryEntry) {
       window.history.go(-1);
       return;
@@ -76,7 +76,7 @@ const WizardNavigationGuardProvider: FC<PropsWithChildren> = ({ children }) => {
     navigateReplaceExitFromWizard(navigate, wizardExitURL);
   }, [isWizardExitHistoryEntry, navigate, wizardExitURL]);
 
-  const exitToVMListAfterSentinelPop = useCallback((): void => {
+  const exitWizardFromSentinel = useCallback((): void => {
     if (isWizardExitHistoryEntry) {
       window.history.go(-2);
       return;
@@ -84,10 +84,10 @@ const WizardNavigationGuardProvider: FC<PropsWithChildren> = ({ children }) => {
     navigateExitFromWizard(navigate, wizardExitURL);
   }, [isWizardExitHistoryEntry, navigate, wizardExitURL]);
 
-  const openExitModal = useCallback(
+  const openExitConfirmation = useCallback(
     (onConfirm: () => void): boolean => {
       const handleContinueCreating = (): void => {
-        isPendingRef.current = false;
+        isExitPendingRef.current = false;
       };
 
       return openWizardExitConfirmation(handleContinueCreating, () => finishNavigation(onConfirm));
@@ -96,14 +96,14 @@ const WizardNavigationGuardProvider: FC<PropsWithChildren> = ({ children }) => {
   );
 
   useWizardHistoryNavigationGuard({
-    exitToVMListAfterSentinelPop,
-    isBlocked,
-    isBlockedRef,
-    isPendingRef,
+    exitWizardAfterSentinelPop,
+    exitWizardFromSentinel,
+    isExitPendingRef,
+    isGuardActive,
+    isGuardActiveRef,
     navigate,
-    openExitModal,
-    releaseNavigation,
-    replaceExitToVMList,
+    openExitConfirmation,
+    releaseNavigationGuard,
     shouldConfirmExit,
     wizardExitURL,
   });
