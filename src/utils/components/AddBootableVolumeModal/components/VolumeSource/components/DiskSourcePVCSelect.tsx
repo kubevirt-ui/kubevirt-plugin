@@ -5,10 +5,8 @@ import { getSortedNamespaceNames } from '@kubevirt-utils/hooks/useAllowedNamespa
 import usePVCs from '@kubevirt-utils/hooks/usePVCs';
 import { filterResourcesByAllowedPreferences } from '@kubevirt-utils/resources/bootableresources/preferenceLabelFilter';
 import { getPVCSize } from '@kubevirt-utils/resources/bootableresources/selectors';
-import { getCloneSourceFleetAccessReview } from '@kubevirt-utils/resources/cdi/pvcClonePermission';
 import { getName } from '@kubevirt-utils/resources/shared/metadata';
 import { formatQuantityString } from '@kubevirt-utils/utils/units';
-import { type FleetAccessReviewResourceAttributes } from '@stolostron/multicluster-sdk';
 
 import DiskSourcePVCSelectName from './DiskSourcePVCSelectName';
 import DiskSourcePVCSelectNamespace from './DiskSourcePVCSelectNamespace';
@@ -32,12 +30,8 @@ const DiskSourcePVCSelect: FC<DiskSourcePVCSelectProps> = ({
   selectPVCNamespace,
   setDiskSize,
 }) => {
-  const cloneAccessReview = useMemo(
-    (): FleetAccessReviewResourceAttributes => getCloneSourceFleetAccessReview(cluster),
-    [cluster],
-  );
-
-  const { namespaces, namespacesLoaded } = useAllowedNamespaces(cloneAccessReview);
+  // Projects the user can list; cross-NS clone is gated by PVCClonePermissionAlert.
+  const { namespaces, namespacesLoaded } = useAllowedNamespaces(null, cluster);
   const [pvcs, pvcsLoaded] = usePVCs(pvcNamespaceSelected, cluster);
 
   const selectableProjectNames = useMemo(() => getSortedNamespaceNames(namespaces), [namespaces]);

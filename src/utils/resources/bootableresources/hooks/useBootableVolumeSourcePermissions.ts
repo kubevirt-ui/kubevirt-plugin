@@ -18,7 +18,7 @@ type BootableVolumeSourcePermissions = {
 const useBootableVolumeSourcePermissions = (namespace: string): BootableVolumeSourcePermissions => {
   const { canCreateDS, canCreatePVC, canCreateSnapshots, loading } =
     useCanCreateBootableVolume(namespace);
-  const { capabilitiesData, isLoading: permissionsLoading } = usePermissions();
+  const { capabilitiesData, isLoading: permissionsLoading } = usePermissions(namespace);
   const canUploadImage = Boolean(capabilitiesData.uploadImage.allowed && canCreatePVC);
 
   const permissionBySource = useMemo(
