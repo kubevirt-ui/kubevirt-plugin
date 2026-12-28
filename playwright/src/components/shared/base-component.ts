@@ -27,11 +27,11 @@ export default class BaseComponent {
     '[class*="skeleton"]',
   ];
 
-  protected readonly _deleteConfirmationButton = this.locator(
-    '[role="dialog"] button.pf-m-danger:has-text("Delete")',
-  );
-
   constructor(public readonly page: Page) {}
+
+  protected get _deleteConfirmationButton(): Locator {
+    return this.locator('[role="dialog"] button.pf-m-danger:has-text("Delete")');
+  }
 
   private get _loadingLocator(): Locator {
     return this.page
