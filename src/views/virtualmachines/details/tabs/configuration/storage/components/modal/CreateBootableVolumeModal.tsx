@@ -26,6 +26,7 @@ import { getInstanceTypeMatcher, getPreferenceMatcher } from '@kubevirt-utils/re
 import { NO_DATA_DASH } from '@kubevirt-utils/resources/vm/utils/constants';
 import { type DiskRowDataLayout } from '@kubevirt-utils/resources/vm/utils/disk/constants';
 import { formatQuantityString } from '@kubevirt-utils/utils/units';
+import { isDNS1123Label } from '@kubevirt-utils/utils/validation';
 import PopoverContentWithLightspeedButton from '@lightspeed/components/PopoverContentWithLightspeedButton/PopoverContentWithLightspeedButton';
 import { OLSPromptType } from '@lightspeed/utils/prompts';
 import { getCluster } from '@multicluster/helpers/selectors';
@@ -110,7 +111,10 @@ const CreateBootableVolumeModal: FC<CreateBootableVolumeModalProps> = ({
   return (
     <TabModal<V1beta1DataSource>
       headerText={t('Save as bootable volume')}
-      isDisabled={!bootableVolume?.labels?.[DEFAULT_PREFERENCE_LABEL]}
+      isDisabled={
+        !bootableVolume?.labels?.[DEFAULT_PREFERENCE_LABEL] ||
+        !isDNS1123Label(bootableVolume?.bootableVolumeName ?? '')
+      }
       isOpen={isOpen}
       onClose={onClose}
       onSubmit={onSubmit}

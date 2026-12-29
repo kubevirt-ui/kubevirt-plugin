@@ -1,16 +1,21 @@
-import React, { FC, useState } from 'react';
+import React, { type FC, useState } from 'react';
 
 import ApplyStorageProfileSettings from '@kubevirt-utils/components/ApplyStorageProfileSettings/ApplyStorageProfileSettings';
 import CapacityInput from '@kubevirt-utils/components/CapacityInput/CapacityInput';
 import FormGroupHelperText from '@kubevirt-utils/components/FormGroupHelperText/FormGroupHelperText';
 import ProjectDropdown from '@kubevirt-utils/components/ProjectDropdown/ProjectDropdown';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
-import { useRequiredFieldValidation } from '@kubevirt-utils/hooks/useRequiredFieldValidation';
-import { getFieldRequiredMessage } from '@kubevirt-utils/utils/validation';
-import { ExpandableSection, FormGroup, Grid, GridItem, TextInput } from '@patternfly/react-core';
+import { getNameValidationMessage } from '@kubevirt-utils/utils/validation';
+import {
+  ExpandableSection,
+  FormGroup,
+  Grid,
+  GridItem,
+  TextInput,
+  ValidatedOptions,
+} from '@patternfly/react-core';
 
-import { AddBootableVolumeState, SetBootableVolumeFieldType } from '../../types';
-
+import { type AddBootableVolumeState, type SetBootableVolumeFieldType } from '../../types';
 import DefaultStorageClassAlert from './StorageClass/DefaultStorageClassAlert';
 import StorageClassSelect from './StorageClass/StorageClassSelect';
 
@@ -29,6 +34,7 @@ const VolumeDestination: FC<VolumeDestinationProps> = ({
 }) => {
   const { t } = useKubevirtTranslation();
   const [showSCAlert, setShowSCAlert] = useState(false);
+  const [isVolumeNameTouched, setIsVolumeNameTouched] = useState(false);
 
   const {
     accessMode,
@@ -40,11 +46,12 @@ const VolumeDestination: FC<VolumeDestinationProps> = ({
     volumeMode,
   } = bootableVolume || {};
 
-  const {
-    isInvalid: isVolumeNameInvalid,
-    onBlur: onVolumeNameBlur,
-    validated: volumeNameValidated,
-  } = useRequiredFieldValidation(bootableVolumeName);
+  const volumeNameError = getNameValidationMessage(t, bootableVolumeName ?? '');
+  const isVolumeNameEmpty = !bootableVolumeName?.trim();
+  const isVolumeNameInvalid = !!volumeNameError && (isVolumeNameTouched || !isVolumeNameEmpty);
+  const volumeNameValidated = isVolumeNameInvalid
+    ? ValidatedOptions.error
+    : ValidatedOptions.default;
 
   return (
     <>
@@ -52,17 +59,15 @@ const VolumeDestination: FC<VolumeDestinationProps> = ({
         <TextInput
           id="volume-name"
           isDisabled={isDisabled}
-          onBlur={onVolumeNameBlur}
-          onChange={(_, value: string) => setBootableVolumeField('bootableVolumeName')(value)}
+          onBlur={() => setIsVolumeNameTouched(true)}
+          onChange={(_event, value: string) => setBootableVolumeField('bootableVolumeName')(value)}
           type="text"
           validated={volumeNameValidated}
           value={bootableVolumeName ?? ''}
         />
-        {isVolumeNameInvalid && (
-          <FormGroupHelperText validated={volumeNameValidated}>
-            {getFieldRequiredMessage(t)}
-          </FormGroupHelperText>
-        )}
+        <FormGroupHelperText validated={isVolumeNameInvalid ? ValidatedOptions.error : undefined}>
+          {isVolumeNameInvalid ? volumeNameError : t('Example: windows-server-2022-iso')}
+        </FormGroupHelperText>
       </FormGroup>
       <FormGroup label={t('Destination project')}>
         <ProjectDropdown

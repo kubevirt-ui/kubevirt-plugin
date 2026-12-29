@@ -3,10 +3,10 @@ import { useMemo } from 'react';
 import { TLS_CERT_SOURCE_EXISTING } from '@kubevirt-utils/components/TLSCertificateSection';
 import { DEFAULT_PREFERENCE_LABEL } from '@kubevirt-utils/constants/instancetypes-and-preferences';
 import { isEmpty } from '@kubevirt-utils/utils/utils';
-import { isValidCronExpression } from '@kubevirt-utils/utils/validation';
+import { isDNS1123Label, isValidCronExpression } from '@kubevirt-utils/utils/validation';
 
 import { DROPDOWN_FORM_SELECTION } from '../consts';
-import { UseAddBootableVolumeFormValidationParams } from '../types';
+import type { UseAddBootableVolumeFormValidationParams } from '../types';
 
 export const useAddBootableVolumeFormValidation = ({
   bootableVolume,
@@ -16,7 +16,7 @@ export const useAddBootableVolumeFormValidation = ({
     if (sourceType !== DROPDOWN_FORM_SELECTION.USE_REGISTRY) return true;
 
     const { cronExpression, registryCredentials, registryURL } = bootableVolume;
-    const { password, username } = registryCredentials || {};
+    const { password, username } = registryCredentials ?? {};
 
     const areCredentialsEmpty = isEmpty(username) && isEmpty(password);
     const areCredentialsFilled = !isEmpty(username) && !isEmpty(password);
@@ -62,10 +62,10 @@ export const useAddBootableVolumeFormValidation = ({
 
   const isFormValid = useMemo(() => {
     const hasRequiredPreference = !!bootableVolume?.labels?.[DEFAULT_PREFERENCE_LABEL];
-    const hasVolumeName = !!bootableVolume?.bootableVolumeName?.trim();
+    const hasValidVolumeName = isDNS1123Label(bootableVolume?.bootableVolumeName ?? '');
     return (
       hasRequiredPreference &&
-      hasVolumeName &&
+      hasValidVolumeName &&
       isRegistryFormValid &&
       isTlsCertValid &&
       isSourceValid
