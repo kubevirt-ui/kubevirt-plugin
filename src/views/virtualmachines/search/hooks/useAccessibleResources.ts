@@ -15,6 +15,7 @@ import {
 } from '@openshift-console/dynamic-plugin-sdk';
 import { type AdvancedSearchFilter } from '@stolostron/multicluster-sdk';
 import { getSearchQueries } from '@virtualmachines/search/utils';
+import { useAllowedNamespacesForResource } from '@virtualmachines/tree/hooks/useAllowedNamespacesForResource';
 import { OBJECTS_FETCHING_LIMIT } from '@virtualmachines/utils/constants';
 
 type UseAccessibleResourcesArgs = {
@@ -34,6 +35,8 @@ type UseAccessibleResourcesReturn<T> = {
   loadError?: Error;
   resources: T[];
 };
+
+const toResourcePlural = (kind: string): string => `${kind.toLowerCase()}s`;
 
 export const useAccessibleResources = <T>({
   clusters,
@@ -56,13 +59,25 @@ export const useAccessibleResources = <T>({
     return clusters ? undefined : cluster;
   }, [clusters, cluster]);
 
-  const namespacesToWatch = useMemo(() => {
+  const candidateNamespaces = useMemo(() => {
     if (watchNamespaces) return watchNamespaces;
-    if (!onlyUserProjects || !projectNames) return projectNames;
+    // Single-namespace views should not open watches for every visible project.
+    if (namespace) return [namespace];
+    if (!onlyUserProjects || !projectNames) return projectNames ?? [];
     return projectNames.filter((ns) => !isSystemNamespace(ns));
-  }, [onlyUserProjects, projectNames, watchNamespaces]);
+  }, [namespace, onlyUserProjects, projectNames, watchNamespaces]);
 
-  const loadPerNamespace = !isACMPage && projectNamesLoaded && !isAdmin;
+  const namespacesReady = Boolean(namespace) || projectNamesLoaded;
+  const loadPerNamespace = !isACMPage && namespacesReady && !isAdmin;
+
+  const { allowedNamespaces, loading: accessReviewsLoading } = useAllowedNamespacesForResource(
+    loadPerNamespace,
+    candidateNamespaces,
+    {
+      group: groupVersionKind.group,
+      resource: toResourcePlural(groupVersionKind.kind),
+    },
+  );
 
   const shouldFetchClusterWide = isAdmin || isACMPage;
   const [allResources, allResourcesLoaded, allResourcesLoadError] = useKubevirtWatchResource<T[]>(
@@ -85,7 +100,7 @@ export const useAccessibleResources = <T>({
   const allowedResources = useK8sWatchResources<{ [key: string]: T[] }>(
     Object.fromEntries(
       loadPerNamespace
-        ? (namespacesToWatch || []).map((ns) => [
+        ? allowedNamespaces.map((ns) => [
             ns,
             {
               fieldSelector,
@@ -100,15 +115,16 @@ export const useAccessibleResources = <T>({
   );
 
   const resources = useMemo(() => {
-    const vms = loadPerNamespace
+    const watched = loadPerNamespace
       ? Object.values(allowedResources).flatMap((resource) => resource.data || [])
       : allResources;
-    return vms || [];
+    return watched || [];
   }, [allResources, allowedResources, loadPerNamespace]);
 
   const loaded = shouldFetchClusterWide
     ? allResourcesLoaded || !!allResourcesLoadError
-    : projectNamesLoaded &&
+    : namespacesReady &&
+      !accessReviewsLoading &&
       (isEmpty(allowedResources) ||
         Object.values(allowedResources).some((resource) => resource.loaded || resource.loadError));
 
