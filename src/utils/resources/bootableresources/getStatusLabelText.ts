@@ -4,12 +4,8 @@ import type {
   V1beta1DataSource,
   V1beta1DataVolume,
 } from '@kubevirt-ui-ext/kubevirt-api/containerized-data-importer';
-import { isDataSourceReady } from '@kubevirt-utils/resources/template/hooks/useVmTemplateSource/utils';
 
-import {
-  BOOTABLE_VOLUME_UPLOAD_STATUS,
-  getBootableVolumeUploadStatus,
-} from './getBootableVolumeUploadStatus';
+import { BOOTABLE_VOLUME_STATUS, getBootableVolumeStatus } from './getBootableVolumeStatus';
 
 type GetStatusLabelTextArgs = {
   dataSource: V1beta1DataSource;
@@ -24,23 +20,16 @@ export const getStatusLabelText = ({
   isCloning,
   t,
 }: GetStatusLabelTextArgs): string | undefined => {
-  const uploadStatus = getBootableVolumeUploadStatus(dataSource, dataVolume);
-
-  if (uploadStatus === BOOTABLE_VOLUME_UPLOAD_STATUS.UPLOADING) {
-    return t('Upload in progress');
+  switch (getBootableVolumeStatus(dataSource, dataVolume, isCloning)) {
+    case BOOTABLE_VOLUME_STATUS.UPLOADING:
+      return t('Upload in progress');
+    case BOOTABLE_VOLUME_STATUS.IMPORTING:
+      return t('Import in progress');
+    case BOOTABLE_VOLUME_STATUS.CLONING:
+      return t('Clone in progress');
+    case BOOTABLE_VOLUME_STATUS.PROVISIONING:
+      return t('Provisioning');
+    default:
+      return undefined;
   }
-
-  if (uploadStatus === BOOTABLE_VOLUME_UPLOAD_STATUS.PROVISIONING) {
-    return t('Provisioning');
-  }
-
-  if (isCloning) {
-    return t('Clone in progress');
-  }
-
-  if (dataVolume && !isDataSourceReady(dataSource)) {
-    return t('Provisioning');
-  }
-
-  return undefined;
 };
