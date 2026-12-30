@@ -1,0 +1,13 @@
+.pf-v6-c-tooltip.rich-tooltip {
+  --pf-v6-c-tooltip--MaxWidth: none;
+  --pf-v6-c-tooltip__content--Color: var(--pf-t--global--text--color--regular);
+  --pf-v6-c-tooltip__content--BackgroundColor: var(
+    --pf-t--global--background--color--floating--default
+  );
+  --pf-v6-c-tooltip__content--BorderRadius: var(--pf-t--global--border--radius--medium);
+  --pf-v6-c-tooltip__arrow--BackgroundColor: var(
+    --pf-t--global--background--color--floating--default
+  );
+
+  border-radius: var(--pf-t--global--border--radius--medium);
+}
