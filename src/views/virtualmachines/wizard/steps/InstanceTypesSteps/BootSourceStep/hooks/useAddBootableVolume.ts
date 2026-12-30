@@ -51,7 +51,8 @@ const useAddBootableVolume = (): AddBootableVolume => {
   });
   const { isFamilyVisible, loaded: familiesLoaded } = useDisabledInstanceTypeFamilies(cluster);
 
-  const { canCreateDS, canCreatePVC } = useCanCreateBootableVolume(volumeListNamespace);
+  const namespace = getAddVolumeNamespace(volumeListNamespace, project);
+  const { canCreateDS, canCreatePVC } = useCanCreateBootableVolume(namespace ?? '');
   const canCreate = canCreateDS || canCreatePVC;
 
   const applyBootableVolume: OnSelectBootableVolume = (args) => {
@@ -94,7 +95,7 @@ const useAddBootableVolume = (): AddBootableVolume => {
     canCreate,
     cluster,
     lockedPreference: preference ?? guestOperatingSystem ?? undefined,
-    namespace: getAddVolumeNamespace(volumeListNamespace, project),
+    namespace,
     onCreateVolume,
     onDeleteVolume,
     onSelectBootableVolume,
