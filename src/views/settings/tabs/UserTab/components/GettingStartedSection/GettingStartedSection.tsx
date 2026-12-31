@@ -13,6 +13,8 @@ import { useSignals } from '@preact/signals-react/runtime';
 import ExpandSection from '@settings/ExpandSection/ExpandSection';
 import { USER_TAB_IDS } from '@settings/search/constants';
 
+import { clearWelcomeModalSession } from '../../../../../welcome/utils/welcomeModalSession';
+
 const GettingStartedSection: FC = () => {
   useSignals();
   const { t } = useKubevirtTranslation();
@@ -33,9 +35,10 @@ const GettingStartedSection: FC = () => {
           title={
             <SearchItem id={USER_TAB_IDS.welcomeInformation}>{t('Welcome information')}</SearchItem>
           }
-          turnOnSwitch={(checked) =>
-            setQuickStarts({ ...quickStarts, dontShowWelcomeModal: !checked })
-          }
+          turnOnSwitch={(checked) => {
+            if (checked) clearWelcomeModalSession();
+            setQuickStarts({ ...quickStarts, dontShowWelcomeModal: !checked });
+          }}
         />
         <SectionWithSwitch
           dataTestID="guided-tour"
