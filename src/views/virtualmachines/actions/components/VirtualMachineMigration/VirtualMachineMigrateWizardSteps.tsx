@@ -1,5 +1,4 @@
-import { type FC } from 'react';
-import { type SetStateAction } from 'react';
+import { type Dispatch, type FC, type SetStateAction } from 'react';
 import { type Updater } from 'use-immer';
 
 import { type IoK8sApiCoreV1PersistentVolumeClaim } from '@kubevirt-ui-ext/kubevirt-api/kubernetes';
@@ -20,6 +19,7 @@ type VirtualMachineMigrateWizardStepsProps = {
   isDetailsStepInvalid: boolean;
   isSameStorageClass: boolean;
   keepOriginalVolumes: boolean;
+  migrateEntireVm: boolean;
   migrationError: Error | null;
   migrationLoading: boolean;
   migrationNamespacesPVCs: IoK8sApiCoreV1PersistentVolumeClaim[];
@@ -27,6 +27,7 @@ type VirtualMachineMigrateWizardStepsProps = {
   scLoaded: boolean;
   selectedPVCs: IoK8sApiCoreV1PersistentVolumeClaim[];
   setKeepOriginalVolumes: (value: SetStateAction<boolean>) => void;
+  setMigrateEntireVm: Dispatch<SetStateAction<boolean>>;
   setMigrationPlanName: (value: SetStateAction<string>) => void;
   setSelectedMigrations: Updater<null | SelectedMigration[]>;
   setSelectedStorageClass: (value: SetStateAction<string>) => void;
@@ -42,6 +43,7 @@ const VirtualMachineMigrateWizardSteps: FC<VirtualMachineMigrateWizardStepsProps
   isDetailsStepInvalid,
   isSameStorageClass,
   keepOriginalVolumes,
+  migrateEntireVm,
   migrationError,
   migrationLoading,
   migrationNamespacesPVCs,
@@ -49,6 +51,7 @@ const VirtualMachineMigrateWizardSteps: FC<VirtualMachineMigrateWizardStepsProps
   scLoaded,
   selectedPVCs,
   setKeepOriginalVolumes,
+  setMigrateEntireVm,
   setMigrationPlanName,
   setSelectedMigrations,
   setSelectedStorageClass,
@@ -67,9 +70,11 @@ const VirtualMachineMigrateWizardSteps: FC<VirtualMachineMigrateWizardStepsProps
       >
         {scLoaded ? (
           <VirtualMachineMigrationDetails
+            migrateEntireVm={migrateEntireVm}
             migrationPlanName={migrationPlanName}
             pvcs={migrationNamespacesPVCs ?? ([] as IoK8sApiCoreV1PersistentVolumeClaim[])}
             selectedPVCs={selectedPVCs}
+            setMigrateEntireVm={setMigrateEntireVm}
             setMigrationPlanName={setMigrationPlanName}
             setSelectedMigrations={setSelectedMigrations}
             vms={vms}

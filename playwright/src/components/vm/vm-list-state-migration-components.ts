@@ -279,6 +279,16 @@ export class VmListMigrationComponent extends BaseComponent {
     await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
   }
 
+  async clickStorageMigrationWizardBack(): Promise<void> {
+    await this._buttonpfV6CButtonpfMSecondary.click();
+    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
+  }
+
+  async clickStorageMigrationWizardNext(): Promise<void> {
+    await this._buttonpfV6CButtonpfMPrimary.click();
+    await this.page.waitForTimeout(TestTimeouts.UI_STABILIZE);
+  }
+
   async closeMigrationModal(): Promise<void> {
     const closeButton = this._migrationModal.locator('.pf-v6-c-wizard__close');
     await closeButton.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
@@ -641,6 +651,13 @@ export class VmListMigrationComponent extends BaseComponent {
     const selectAllRows = this._selectAllRows;
     await selectAllRows.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
     await selectAllRows.click({ force: true });
+    await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
+  }
+
+  async selectFirstVolumeRowInMigrationModal(): Promise<void> {
+    const firstRowCheckbox = this._migrationModal.getByRole('checkbox', { name: 'Select row 0' });
+    await firstRowCheckbox.waitFor({ state: 'visible', timeout: TestTimeouts.ELEMENT_WAIT });
+    await this.robustClick(firstRowCheckbox);
     await this.page.waitForTimeout(TestTimeouts.UI_DELAY_SHORT);
   }
 
