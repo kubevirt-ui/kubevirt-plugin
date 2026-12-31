@@ -21,11 +21,13 @@ type UseMigrationModalStateResult = {
   isDetailsStepInvalid: boolean;
   isSameStorageClass: boolean;
   keepOriginalVolumes: boolean;
+  migrateEntireVm: boolean;
   migrationPlanName: string;
   scLoaded: boolean;
   selectedMigrations: null | SelectedMigration[];
   selectedPVCs: IoK8sApiCoreV1PersistentVolumeClaim[];
   setKeepOriginalVolumes: Dispatch<SetStateAction<boolean>>;
+  setMigrateEntireVm: Dispatch<SetStateAction<boolean>>;
   setMigrationPlanName: Dispatch<SetStateAction<string>>;
   setSelectedMigrations: Updater<null | SelectedMigration[]>;
   setSelectedStorageClass: Dispatch<SetStateAction<string>>;
@@ -39,6 +41,7 @@ const useMigrationModalState = (vms: V1VirtualMachine[]): UseMigrationModalState
 
   const [migrationPlanName, setMigrationPlanName] = useState(() => generateMigPlanName(vms));
   const [keepOriginalVolumes, setKeepOriginalVolumes] = useState(false);
+  const [migrateEntireVm, setMigrateEntireVm] = useState(true);
   const [selectedMigrations, setSelectedMigrations] = useImmer<null | SelectedMigration[]>(null);
 
   const selectedPVCs: IoK8sApiCoreV1PersistentVolumeClaim[] = useMemo(
@@ -77,11 +80,13 @@ const useMigrationModalState = (vms: V1VirtualMachine[]): UseMigrationModalState
     isDetailsStepInvalid,
     isSameStorageClass,
     keepOriginalVolumes,
+    migrateEntireVm,
     migrationPlanName,
     scLoaded,
     selectedMigrations,
     selectedPVCs,
     setKeepOriginalVolumes,
+    setMigrateEntireVm,
     setMigrationPlanName,
     setSelectedMigrations,
     setSelectedStorageClass,
