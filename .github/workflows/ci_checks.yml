@@ -4,9 +4,13 @@ on:
     types:
       - opened
       - synchronize
+    branches:
+      - main
+      - release-*
   push:
     branches:
       - main
+      - release-*
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -66,9 +70,9 @@ jobs:
 
       # ── lockfile hermetic completeness (fast, no network) ──
       - name: Verify lockfile hermetic completeness
-        run: python3 scripts/check-lockfile-hermetic.py
+        run: node scripts/check-lockfile-hermetic.mts
 
-            # ── Hermeto offline install verification ──────────────
+      # ── Hermeto offline install verification ──────────────
       - name: Prefetch npm dependencies with Hermeto
         id: hermeto
         continue-on-error: true
