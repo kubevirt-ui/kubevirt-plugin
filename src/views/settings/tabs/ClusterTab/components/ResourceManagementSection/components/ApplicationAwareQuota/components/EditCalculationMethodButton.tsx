@@ -5,11 +5,14 @@ import { useModal } from '@kubevirt-utils/components/ModalProvider/ModalProvider
 import { type HyperConverged } from '@kubevirt-utils/hooks/useHyperConvergeConfiguration';
 import { useKubevirtTranslation } from '@kubevirt-utils/hooks/useKubevirtTranslation';
 import { type CalculationMethod } from '@kubevirt-utils/resources/quotas/types';
-import { ButtonVariant, Popover, PopoverPosition } from '@patternfly/react-core';
+import { ButtonVariant, Tooltip, TooltipPosition } from '@patternfly/react-core';
 
 import { type CalculationMethodContentMapper } from '../types';
 
 import EditCalculationMethodModal from './EditCalculationMethodModal';
+
+import '@kubevirt-utils/styles/tooltip.scss';
+import './EditCalculationMethodButton.scss';
 
 type EditCalculationMethodButtonProps = {
   calculationMethodContentMapper: CalculationMethodContentMapper;
@@ -40,18 +43,17 @@ const EditCalculationMethodButton: FC<EditCalculationMethodButtonProps> = ({
   };
 
   return (
-    <Popover
-      bodyContent={t('Edit quota calculation method')}
-      className="edit-calculation-method-button__popover"
-      hasAutoWidth
-      position={PopoverPosition.right}
-      // eslint-disable-next-line @typescript-eslint/no-deprecated -- keep hover UX until Popover trigger migration
-      triggerAction="hover"
+    <Tooltip
+      className="rich-tooltip edit-calculation-method-button-tooltip"
+      content={t('Edit quota calculation method')}
+      position={TooltipPosition.right}
     >
-      <EditButton onClick={onClick} variant={ButtonVariant.link}>
-        {selectedLabel}
-      </EditButton>
-    </Popover>
+      <span>
+        <EditButton onClick={onClick} variant={ButtonVariant.link}>
+          {selectedLabel}
+        </EditButton>
+      </span>
+    </Tooltip>
   );
 };
 
