@@ -127,7 +127,7 @@ export default class VmWizardBootSourceComponent extends BaseComponent {
         const contentName = nameCell?.querySelector('.pf-v6-c-content')?.textContent?.trim();
         const rawName = (contentName || nameCell?.textContent || '').trim();
         const name = rawName
-          .replace(/\s*(Clone in progress|Upload in progress|Deprecated).*$/i, '')
+          .replace(/\s*((?:Clone|Import|Upload) in progress|Deprecated).*$/i, '')
           .trim();
         if (name && variant) acc.push({ name, variant });
         return acc;
