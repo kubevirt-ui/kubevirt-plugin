@@ -17,6 +17,7 @@ import MultiClusterHealthStatus from './MultiClusterHealthStatus';
 
 type OpenShiftVirtualizationWidgetBodyProps = {
   alertsError?: unknown;
+  alertsPath?: string;
   criticalClusters?: string[];
   criticalCount?: number;
   csvError: unknown;
@@ -34,6 +35,7 @@ type OpenShiftVirtualizationWidgetBodyProps = {
 
 const OpenShiftVirtualizationWidgetBody: FC<OpenShiftVirtualizationWidgetBodyProps> = ({
   alertsError,
+  alertsPath,
   criticalClusters,
   criticalCount,
   csvError,
@@ -99,7 +101,9 @@ const OpenShiftVirtualizationWidgetBody: FC<OpenShiftVirtualizationWidgetBodyPro
             tooltip={healthForbidden ? permissionMessage : undefined}
           />
           <StatusCountItem
+            className="openshift-virtualization-widget__alerts-count"
             count={alertsForbidden ? undefined : numberOfAlerts}
+            href={alertsForbidden ? undefined : alertsPath}
             isLoading={isLoading && !alertsForbidden}
             label={t('Alerts')}
             span={6}
