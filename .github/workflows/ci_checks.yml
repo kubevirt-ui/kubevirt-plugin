@@ -4,9 +4,13 @@ on:
     types:
       - opened
       - synchronize
+    branches:
+      - main
+      - release-*
   push:
     branches:
       - main
+      - release-*
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -63,6 +67,12 @@ jobs:
         id: build
         continue-on-error: true
         run: npm run build
+
+      # ── lockfile hermetic completeness (fast, no network) ──
+      - name: Verify lockfile hermetic completeness
+        id: lockfile_hermetic
+        continue-on-error: true
+        run: node scripts/check-lockfile-hermetic.mts
 
       # ── Hermeto offline install verification ──────────────
       - name: Prefetch npm dependencies with Hermeto
@@ -128,6 +138,7 @@ jobs:
         env:
           STEP_RESULTS: >-
             {
+              "lockfile-hermetic": "${{ steps.lockfile_hermetic.outcome }}",
               "actionlint": "${{ steps.actionlint.outcome }}",
               "lint": "${{ steps.lint.outcome }}",
               "module-resolutions": "${{ steps.module_resolutions.outcome }}",
