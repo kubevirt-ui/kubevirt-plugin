@@ -2,9 +2,10 @@
 /**
  * Check that package-lock.json is hermetic-complete.
  *
- * Every non-link packages["node_modules/*"] entry must have both
- * `resolved` and `integrity` for offline (Konflux/Hermeto) builds.
+ * Every non-link, non-bundled packages["node_modules/*"] entry must have
+ * both `resolved` and `integrity` for offline (Konflux/Hermeto) builds.
  *
+ * Requires Node >=22.18 (native type-strip for .mts) or run via `npx tsx`.
  * Exit 0 if complete, 2 if missing — do not generate artifact on failure.
  */
 
@@ -12,6 +13,7 @@ import { readFileSync } from 'node:fs';
 
 type PackageEntry = {
   link?: boolean;
+  inBundle?: boolean;
   resolved?: string;
   integrity?: string;
 };
@@ -23,7 +25,17 @@ type Lockfile = {
 function check(path: string): { total: number; missing: number; offenders: string[] } {
   const raw = readFileSync(path, 'utf8');
   const data = JSON.parse(raw) as Lockfile;
-  const packages = data.packages ?? {};
+  const rawPackages = (data as unknown as Record<string, unknown>).packages;
+  if (
+    rawPackages === undefined ||
+    rawPackages === null ||
+    typeof rawPackages !== 'object' ||
+    Array.isArray(rawPackages)
+  ) {
+    console.error(`Invalid package-lock.json: missing or malformed "packages" in ${path}`);
+    process.exit(2);
+  }
+  const packages = rawPackages as Record<string, PackageEntry>;
   let total = 0;
   let missing = 0;
   const offenders: string[] = [];
@@ -31,6 +43,7 @@ function check(path: string): { total: number; missing: number; offenders: strin
   for (const [key, entry] of Object.entries(packages)) {
     if (!key.startsWith('node_modules/')) continue;
     if (entry.link) continue;
+    if (entry.inBundle) continue;
     total += 1;
     if (!entry.resolved || !entry.integrity) {
       missing += 1;
