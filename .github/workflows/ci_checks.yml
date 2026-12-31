@@ -64,7 +64,11 @@ jobs:
         continue-on-error: true
         run: npm run build
 
-      # ── Hermeto offline install verification ──────────────
+      # ── lockfile hermetic completeness (fast, no network) ──
+      - name: Verify lockfile hermetic completeness
+        run: python3 scripts/check-lockfile-hermetic.py
+
+            # ── Hermeto offline install verification ──────────────
       - name: Prefetch npm dependencies with Hermeto
         id: hermeto
         continue-on-error: true
