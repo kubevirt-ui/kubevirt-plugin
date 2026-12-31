@@ -1,4 +1,9 @@
-.virtual-machine-migration-modal .selected-storage-tooltip {
+.selected-storage-tooltip {
+  &__body {
+    max-height: min(50vh, 500px);
+    overflow-y: auto;
+  }
+
   button {
     margin-top: var(--pf-t--global--spacer--md);
   }

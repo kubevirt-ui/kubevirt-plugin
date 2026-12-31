@@ -27,26 +27,28 @@ const SelectedStorageTooltip: FC<SelectedStorageTooltipProps> = ({ children, vms
     ?.map((vm) => {
       const vmVolumes = getVolumes(vm);
 
-      return vmVolumes.map((volume) => ({ diskName: volume.name, vmName: getName(vm) }));
+      return vmVolumes?.map((volume) => ({ diskName: volume.name, vmName: getName(vm) }));
     })
     .flat();
 
   const tooltipContent = (
     <div className="selected-storage-tooltip">
-      <Table borders={false} variant={TableVariant.compact}>
-        <Thead>
-          <Tr>
-            <Th>{t('VirtualMachine')}</Th>
-            <Th>{t('Volume name')}</Th>
-          </Tr>
-        </Thead>
-        {rows.slice(0, showMore ? rows.length : MAX_ROWS_VIEW_MORE).map((row) => (
-          <Tr key={`${row.vmName}-${row.diskName}`}>
-            <Td>{row.vmName}</Td>
-            <Td>{row.diskName}</Td>
-          </Tr>
-        ))}
-      </Table>
+      <div className="selected-storage-tooltip__body">
+        <Table borders={false} variant={TableVariant.compact}>
+          <Thead>
+            <Tr>
+              <Th>{t('VirtualMachine')}</Th>
+              <Th>{t('Volume name')}</Th>
+            </Tr>
+          </Thead>
+          {rows.slice(0, showMore ? rows.length : MAX_ROWS_VIEW_MORE).map((row) => (
+            <Tr key={`${row.vmName}-${row.diskName}`}>
+              <Td>{row.vmName}</Td>
+              <Td>{row.diskName}</Td>
+            </Tr>
+          ))}
+        </Table>
+      </div>
 
       {rows.length > MAX_ROWS_VIEW_MORE && (
         <Button
